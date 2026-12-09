@@ -1369,6 +1369,10 @@ class Driver:
                 t_send=sent.t_send,
                 t_recv=sent.t_recv,
                 t_planned_send=t0 if k == 0 else None,
+                # A prompt length the dataset counted harness-side, for a context-linear
+                # TTFT budget (``ContextLinearLatencySLO``), as the trajectory driver stamps.
+                extras=({PREFILL_TOKENS_EXTRA: turn_env.metadata[PREFILL_TOKENS_EXTRA]}
+                        if PREFILL_TOKENS_EXTRA in turn_env.metadata else {}),
             ))
             rtp = sent.response.output.first_of("text") if sent.response is not None else None
             messages.append(

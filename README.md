@@ -145,4 +145,5 @@ uv run python scripts/assemble_references.py
 | [docs/tasks.md](docs/tasks.md) | The seven tasks: what the agent builds, the model, the hardware, the workload |
 | [docs/scoring.md](docs/scoring.md) | What a score means and how to read a record |
 | [docs/adding-a-task.md](docs/adding-a-task.md) | Writing a task |
+| [docs/megakernel-tasks.md](docs/megakernel-tasks.md) | The megakernel tasks (draft): batch-1 decode strata, the launch audit, what is left to wire |
 | [docs/wire-protocol.md](docs/wire-protocol.md) | The HTTP contract between the harness and a submission's server |
