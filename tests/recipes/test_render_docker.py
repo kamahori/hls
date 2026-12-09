@@ -9,7 +9,7 @@ import pytest
 from hls.recipes import catalog, pins
 from hls.recipes.model import BaseImage, ImageDecl, LayerImage, RegistryImage, UvPin, parent_of, registry_of
 from hls.recipes.model import CONSTRAINTS
-from hls.recipes.render import TASKS_DIR, environment, files_for, post_script, recipe_key, render_def
+from hls.recipes.render import TASKS_DIR, environment, files_for, post_script, recipe_key, render_def, task_path
 from hls.recipes.render_docker import (DOCKERFILE_SYNTAX, LOCKS_CONTEXT, PARENT_CONTEXT, SCRIPT_END, build_inputs,
                                        dockerfile_key, heredoc, parent_context, quoted, render_dockerfile)
 from hls.stages.images import image_keys
@@ -188,8 +188,8 @@ def test_a_tasks_own_layer_copies_its_locks_and_files_from_its_tasks_directory(t
     """A task's own layer reads its lock files from ``locks/`` of its task's directory and
     the files it copies in from the directory itself, never from the catalog's lock directory,
     and the Dockerfile copies each to the path the .def does."""
-    assert decl.owner == task
-    own = TASKS_DIR / task
+    assert catalog.owns(decl.owner, task)
+    own = task_path(decl.owner)
     locks = [n for n in (decl.apt_lock, decl.pip_lock) if n is not None]
     wanted = {**{n: own / "locks" / n for n in locks}, **{Path(f).name: own / f for f in decl.files.values()}}
     if decl.fetched is not None:

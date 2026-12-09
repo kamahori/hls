@@ -61,7 +61,7 @@ _RELEASE = re.compile(r"\d+\.\d+\.\d+")
 # Nsight Systems' package names the CUDA major and minor it belongs to.
 _NSIGHT = re.compile(r"cuda-nsight-systems-(\d+)-(\d+)")
 # A task's directory under tasks/, a Python package name.
-_TASK_DIR = re.compile(r"[a-z][a-z0-9_]*")
+_TASK_DIR = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*")
 # A file of a task's directory, relative to it: plain segments, none of them . or .. or hidden.
 _TASK_FILE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*")
 # A value a layer's environment exports as it stands: it may name another variable ($PATH), never
@@ -109,8 +109,9 @@ AptPin = Annotated[str, _matching(_APT_PIN, "an apt pin name=version")]
 PipPin = Annotated[str, _matching(_PIP_PIN, "a pip pin name==version")]
 #: A Python project's name, as a pip lock names it.
 ProjectName = Annotated[str, _matching(_PROJECT, "a project name")]
-#: A task's directory under ``tasks/``.
-TaskDir = Annotated[str, _matching(_TASK_DIR, "a task directory ([a-z][a-z0-9_]*)")]
+#: A directory under ``tasks/`` by its dotted path: ``sample_task``, or a nested one such as
+#: ``megakernels`` or ``megakernels.qwen3_06b.decode_b1`` (``hls.recipes.render.task_path``).
+TaskDir = Annotated[str, _matching(_TASK_DIR, "a task directory ([a-z][a-z0-9_]*, dotted when nested)")]
 #: A file of a task's directory, by its path relative to the directory.
 TaskFile = Annotated[str, _matching(_TASK_FILE, "a path relative to the task's directory")]
 #: Where a .deb is downloaded from.

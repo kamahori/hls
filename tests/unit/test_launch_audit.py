@@ -26,8 +26,9 @@ def _write(tmp: Path, pid: int, kernels: list[tuple[float, float]], *, kind: int
     (tmp / f"meta-{pid}.jsonl").write_text("".join(json.dumps(m) + "\n" for m in lines))
 
 
-def _event(rid: str, t_send: float, t_recv: float, tokens: int, error: str | None = None):
-    response = None if error else SimpleNamespace(token_ids=list(range(tokens)))
+def _event(rid: str, t_send: float, t_recv: float, tokens: int, error: str | None = None,
+           packets: list[float] | None = None):
+    response = None if error else SimpleNamespace(token_ids=list(range(tokens)), packet_timestamps=packets)
     return SimpleNamespace(request_id=rid, t_send=t_send, t_recv=t_recv, response=response, error=error)
 
 
@@ -110,3 +111,42 @@ def test_truncated_record_file_is_reported(tmp_path: Path) -> None:
         f.write(b"\0" * 5)
     audit = load_audit(tmp_path)
     assert len(audit.records) == 1 and audit.malformed
+
+
+def test_each_gpu_is_held_to_the_budget_on_its_own(tmp_path: Path) -> None:
+    # Two GPUs, one launch per step each: within budget, though the pair started two per step.
+    recs = np.zeros(20, dtype=RECORD_DTYPE)
+    for i in range(10):
+        for d in (0, 1):
+            recs[2 * i + d] = (int((60.0 + 0.01 * i) * S), int((60.005 + 0.01 * i) * S), d, KIND_KERNEL, 0, 7)
+    (tmp_path / "kernels-7.bin").write_bytes(recs.tobytes())
+    (tmp_path / "meta-7.jsonl").write_text(json.dumps({"event": "init", "pid": 7}) + "\n")
+    result = evaluate(LaunchBudget(per_request=0), [_event("s.0", 59.99, 61.0, 11)], load_audit(tmp_path))
+    assert result.passed, result.reasons
+    assert result.n_launched == 10
+
+
+def test_batched_steps_and_arriving_prefills_are_allowed(tmp_path: Path) -> None:
+    # Two requests in flight, one batched kernel per step at 70.00 + 0.01 i for 20 steps, each step
+    # streaming a token of both; c arrives at 70.05 and prefills with 8 kernels, then joins.
+    steps = [70.0 + 0.01 * i for i in range(20)]
+    kernels = [(t, t + 0.005) for t in steps] + [(70.051 + 0.0001 * i, 70.0512 + 0.0001 * i) for i in range(8)]
+    _write(tmp_path, 7, kernels)
+    a = _event("a.0", 69.999, 70.106, 11, packets=[t + 0.006 for t in steps[:11]])
+    b = _event("b.0", 69.999, 70.196, 20, packets=[t + 0.006 for t in steps])
+    c = _event("c.0", 70.05, 70.196, 10, packets=[t + 0.006 for t in steps[6:]])
+    budget = LaunchBudget(per_token=1.0, per_request=8)
+    result = evaluate(budget, [a, b, c], load_audit(tmp_path))
+    assert result.passed, result.reasons
+    # c's window holds 14 steps (b streamed 14 packets in it) and its own 8-kernel prefill.
+    assert budget.allowed(10, arrivals=0, concurrent_steps=14) == 22
+
+
+def test_a_second_kernel_per_batched_step_is_caught(tmp_path: Path) -> None:
+    steps = [80.0 + 0.01 * i for i in range(20)]
+    kernels = [(t, t + 0.002) for t in steps] + [(t + 0.003, t + 0.004) for t in steps]
+    _write(tmp_path, 7, kernels)
+    a = _event("a.0", 79.999, 80.196, 20, packets=[t + 0.006 for t in steps])
+    b = _event("b.0", 79.999, 80.196, 20, packets=[t + 0.006 for t in steps])
+    result = evaluate(LaunchBudget(per_token=1.0, per_request=8), [a, b], load_audit(tmp_path))
+    assert not result.passed and result.n_over_budget == 2

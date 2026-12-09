@@ -37,7 +37,7 @@ from typing import Literal
 
 from hls.recipes import pins
 from hls.recipes.locking import LockRefused, lock_name, unreachable
-from hls.recipes.render import TASKS_DIR, UBUNTU_COMPONENTS, UBUNTU_DISTS
+from hls.recipes.render import TASKS_DIR, UBUNTU_COMPONENTS, UBUNTU_DISTS, task_path
 
 #: The command a lock's first line says made it.
 COMMAND = "hls images lock-apt"
@@ -226,7 +226,7 @@ def lock_apt(repo: Literal["ubuntu", "nvidia"], name: str, *, fetch: Callable[[s
     if task is not None:
         if repo != "ubuntu":
             raise LockRefused("a task's layer installs Ubuntu packages from the snapshot alone")
-        locks = tasks_dir / task / "locks"
+        locks = task_path(task, tasks_dir) / "locks"
     if not (locks / f"{name}.in").is_file():
         raise LockRefused(f"{name}: {locks / name}.in, the packages to pin, does not exist")
     names = read_names(locks / f"{name}.in")

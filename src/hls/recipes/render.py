@@ -220,11 +220,19 @@ def node_url(node: NodePin) -> str:
     return f"https://nodejs.org/dist/v{node.version}/{_node_top(node)}.tar.gz"
 
 
+def task_path(key: str, tasks_dir: Path = TASKS_DIR) -> Path:
+    """The directory under *tasks_dir* that the dotted task key *key* names: ``sample_task`` is
+    ``tasks/sample_task``, ``megakernels.qwen3_06b.decode_b1`` is
+    ``tasks/megakernels/qwen3_06b/decode_b1``. A key is also the task module's package
+    (``tasks.<key>.task``), so the two can never disagree."""
+    return tasks_dir.joinpath(*key.split("."))
+
+
 def lock_dir(decl: ImageDecl, locks_dir: Path, tasks_dir: Path = TASKS_DIR) -> Path:
     """The directory *decl*'s lock files are in: ``locks/`` of its task's directory under
     *tasks_dir* for a task's own layer, *locks_dir*, the shared one, for every other image."""
     if isinstance(decl, LayerImage) and decl.owner is not None:
-        return tasks_dir / decl.owner / "locks"
+        return task_path(decl.owner, tasks_dir) / "locks"
     return locks_dir
 
 
@@ -246,7 +254,7 @@ def files_for(decl: ImageDecl, locks_dir: Path, tasks_dir: Path = TASKS_DIR) -> 
         # Shared whichever task owns the layer: the files belong to a package's version.
         files[f"{LOCK_ROOT}/{decl.fetched.lock}"] = locks_dir / decl.fetched.lock
     if isinstance(decl, LayerImage) and decl.owner is not None:
-        files.update({target: tasks_dir / decl.owner / source for target, source in decl.files.items()})
+        files.update({target: task_path(decl.owner, tasks_dir) / source for target, source in decl.files.items()})
     return dict(sorted(files.items()))
 
 

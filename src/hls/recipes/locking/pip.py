@@ -66,7 +66,7 @@ from typing import Literal
 from hls.egress.denied_packages import DENIED_PACKAGES
 from hls.recipes import pins
 from hls.recipes.locking import LockRefused, lock_name
-from hls.recipes.render import TASKS_DIR
+from hls.recipes.render import TASKS_DIR, task_path
 
 #: The command a lock's first line says made it.
 COMMAND = "hls images lock-pip"
@@ -231,7 +231,7 @@ def lock_pip(kind: Literal["base", "layer"], name: str, *, compiler: Callable[..
     if no_deps and (kind != "layer" or not task or not server or parent or source_builds):
         raise LockRefused("--no-deps compiles the lock of a task's server layer, with no parent lock and no "
                           "source build")
-    own = locks if task is None else tasks_dir / task / "locks"
+    own = locks if task is None else task_path(task, tasks_dir) / "locks"
     src = own / f"{name}.in"
     if not src.is_file():
         raise LockRefused(f"{name}: {src}, the requirements to compile, does not exist")

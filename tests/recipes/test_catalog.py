@@ -135,6 +135,11 @@ REROLLS = {
 }
 
 
+#: Every task of the megakernel family (tasks/megakernels) rerolls on the same images.
+MEGAKERNEL_REROLL = ("s-a-tf-5-13-1-agent", "s-a-tf-5-13-1", "s-a-tf-5-13-1")
+REROLLS.update({key: MEGAKERNEL_REROLL for key in task_keys() if key.startswith("megakernels.")})
+
+
 def test_each_task_rerolls_on_the_images_its_module_declares():
     assert set(REROLLS) == set(task_keys())
     for task, expected in REROLLS.items():
@@ -146,7 +151,9 @@ def test_each_task_rerolls_on_the_images_its_module_declares():
 #: base whose base holds torch, none on deepresearch's and agentic_coding's, whose base, cuda,
 #: holds nothing.
 SUBMISSION_CONSTRAINTS = ({task: CONSTRAINTS for task in (*COMPARABILITY, "sample_task")}
-                          | {"deepresearch": None, "agentic_coding": None})
+                          | {"deepresearch": None, "agentic_coding": None}
+                          # The megakernel family packages on the shared s-a layer, as sample_task does.
+                          | {task: CONSTRAINTS for task in task_keys() if task.startswith("megakernels.")})
 
 
 def test_a_package_installs_under_the_constraints_file_its_submission_base_holds():
@@ -476,7 +483,7 @@ def test_a_task_module_names_its_directory_in_the_catalog():
     present = task_keys()
     assert {"deepresearch", "multimodal_asr", "multimodal_omni", "multimodal_tts", "multitenant_slo"} <= set(present)
     assert [catalog_task(task_module(d)) for d in present] == present
-    assert all((tasks_dir / d / "task.py").is_file() for d in present)
+    assert all((tasks_dir.joinpath(*d.split(".")) / "task.py").is_file() for d in present)
 
 
 @pytest.mark.parametrize("module", ["tasks.multimodal_asr", "multimodal_asr.task",

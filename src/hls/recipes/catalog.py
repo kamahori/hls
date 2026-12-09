@@ -40,7 +40,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validat
 from hls.recipes import pins
 from hls.recipes.model import (CONSTRAINTS, BaseImage, CapImage, Fetched, ImageDecl, LayerImage, RegistryImage,
                                order, parent_of)
-from hls.recipes.render import TASKS_DIR, check_environments
+from hls.recipes.render import TASKS_DIR, check_environments, task_path
 from hls.taskref import first_on_import_path
 
 #: Variables of the bases' environment.
@@ -266,27 +266,51 @@ class TaskImages(BaseModel):
     decls: list[ImageDecl] = Field(default_factory=list)
 
 
+#: A task's key: its directory's path under ``tasks/``, dotted. One segment for a task at the top
+#: (``sample_task``), several for one nested in a family (``megakernels.qwen3_06b.decode_b1``).
+TASK_KEY = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*")
+
+
 def _checked_dir(task: str) -> None:
-    """Raise ValueError unless *task* is a directory under ``tasks/`` holding a task module."""
-    if not re.fullmatch(r"[a-z][a-z0-9_]*", task) or not (TASKS_DIR / task / "task.py").is_file():
-        raise ValueError(f"no task {task!r}: a task is a directory under tasks/ holding task.py; there are "
-                         f"{task_keys()}")
+    """Raise ValueError unless *task* is the key of a directory under ``tasks/`` holding a task
+    module, every directory on its path a package."""
+    ok = TASK_KEY.fullmatch(task) is not None and (task_path(task) / "task.py").is_file()
+    if ok:
+        parts = task.split(".")
+        ok = all((task_path(".".join(parts[:i])) / "__init__.py").is_file() for i in range(1, len(parts) + 1))
+    if not ok:
+        raise ValueError(f"no task {task!r}: a task is a directory under tasks/ holding task.py (a nested one named "
+                         f"by its dotted path, every directory on it a package); there are {task_keys()}")
 
 
 def task_module(task: str) -> str:
-    """The module that defines task *task*'s TASK and IMAGES, *task* being its directory under
-    ``tasks/``, as a dotted name: ``tasks.<task>.task``. Raise ValueError for a directory that is
-    no task."""
+    """The module that defines task *task*'s TASK and IMAGES, *task* being its directory's dotted
+    path under ``tasks/``, as a dotted name: ``tasks.<task>.task``. Raise ValueError for a
+    directory that is no task."""
     _checked_dir(task)
     return f"tasks.{task}.task"
 
 
 def task_keys(tasks_dir: Path = TASKS_DIR) -> list[str]:
-    """Every task directory of *tasks_dir*, the checkout's ``tasks/``, sorted: each directory that
-    holds a package and its ``task.py``; none for a checkout that has no ``tasks/``."""
+    """Every task directory of *tasks_dir*, the checkout's ``tasks/``, by its dotted key, sorted:
+    each package directory that holds a ``task.py``, found through packages only, so a family
+    directory (``tasks/megakernels``, a package with no ``task.py``) holds tasks at any depth;
+    none for a checkout that has no ``tasks/``."""
     if not tasks_dir.is_dir():
         return []
-    return sorted(p.name for p in tasks_dir.iterdir() if (p / "__init__.py").is_file() and (p / "task.py").is_file())
+    keys: list[str] = []
+
+    def walk(directory: Path, prefix: str) -> None:
+        for p in sorted(directory.iterdir()):
+            if not p.is_dir() or not TASK_KEY.fullmatch(p.name) or not (p / "__init__.py").is_file():
+                continue
+            key = f"{prefix}{p.name}"
+            if (p / "task.py").is_file():
+                keys.append(key)
+            walk(p, f"{key}.")
+
+    walk(tasks_dir, "")
+    return sorted(keys)
 
 
 def catalog_task(task_module: str) -> str:
@@ -297,11 +321,12 @@ def catalog_task(task_module: str) -> str:
     task module: it would key the task's instances, budget and credit under a TASK that is not the
     task's. Raise ValueError for a module of another shape and for a directory that is no task."""
     parts = task_module.split(".")
-    if len(parts) != 3 or parts[0] != "tasks" or not parts[1] or parts[2] != "task":
+    if len(parts) < 3 or parts[0] != "tasks" or not all(parts[1:-1]) or parts[-1] != "task":
         raise ValueError(f"{task_module!r} is not a task module: a task module is tasks.<directory>.task, "
-                         "the module of tasks/<directory>/task.py")
-    _checked_dir(parts[1])
-    return parts[1]
+                         "the module of tasks/<directory>/task.py (<directory> dotted when nested)")
+    key = ".".join(parts[1:-1])
+    _checked_dir(key)
+    return key
 
 
 def image_set(task: str) -> ImageSet:
@@ -352,6 +377,15 @@ def _chain(name: str, own: dict[str, ImageDecl]) -> list[ImageDecl]:
     return out
 
 
+def owns(owner: str | None, task: str) -> bool:
+    """Whether a layer whose locks are under *owner* may be one of task *task*'s own images: the
+    task's own directory, or a family directory the task is nested in (``megakernels`` for
+    ``megakernels.qwen3_06b.decode_b1``), whose images every task of the family shares."""
+    if owner is None:
+        return False
+    return task == owner or task.startswith(owner + ".")
+
+
 def task_images(task: str) -> TaskImages:
     """Task *task*'s images, *task* being its directory under ``tasks/``, as its module
     declares them (``image_set``). Raise ValueError for a directory that is no task, a module that
@@ -363,8 +397,9 @@ def task_images(task: str) -> TaskImages:
     by_name: dict[str, ImageDecl] = {d.name: d for d in [*declared.images, *roles.values()]
                                      if d.name not in SERVER_LAYERS}
     for decl in by_name.values():
-        if isinstance(decl, LayerImage) and decl.owner != task:
-            raise ValueError(f"image {decl.name} of {task} keeps its locks under tasks/{decl.owner}, not tasks/{task}")
+        if isinstance(decl, LayerImage) and not owns(decl.owner, task):
+            raise ValueError(f"image {decl.name} of {task} keeps its locks under tasks/{decl.owner}, not tasks/{task} "
+                             "nor a family directory holding it")
     layer = declared.layer
     cap = AGENT_CAPS.get(layer) or agent_cap(layer)
     if layer not in LAYERS and (cap.name in SHARED or cap.name in by_name):

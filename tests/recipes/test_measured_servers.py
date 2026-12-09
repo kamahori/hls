@@ -22,6 +22,8 @@ EXPECTED = {
     "multimodal_omni": (["python", "/app/server_vllm_omni.py"], {}),
     "deepresearch": (["python", "/app/server.py"], {}),
     "agentic_coding": (["python3", "/app/server.py"], {"PYTHONPATH": "/app"}),
+    # Every task of the megakernel family serves stock vLLM as its baseline.
+    **{task: VLLM for task in catalog.task_keys() if task.startswith("megakernels.")},
 }
 
 
