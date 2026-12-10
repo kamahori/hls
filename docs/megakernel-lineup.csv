@@ -1,0 +1,679 @@
+kind,model,config,vendor,family,tier,gpus,checkpoint,commit,status
+serve,gemma3_270m,bf16_b1_s2k,Google,dense,xs,1,google/gemma-3-270m-it,ac82b4e82054,ready
+serve,gemma3_270m,bf16_b8_s2k,Google,dense,xs,1,google/gemma-3-270m-it,ac82b4e82054,ready
+serve,gemma3_270m,bf16_b32_s2k,Google,dense,xs,1,google/gemma-3-270m-it,ac82b4e82054,ready
+serve,gemma3_270m,bf16_b128_s2k,Google,dense,xs,1,google/gemma-3-270m-it,ac82b4e82054,ready
+serve,gemma3_270m,bf16_b1_s32k,Google,dense,xs,1,google/gemma-3-270m-it,ac82b4e82054,ready
+serve,gemma3_270m,bf16_b8_s32k,Google,dense,xs,1,google/gemma-3-270m-it,ac82b4e82054,ready
+serve,smollm2_360m,bf16_b1_s2k,Hugging Face,dense,xs,1,HuggingFaceTB/SmolLM2-360M-Instruct,a10cc1512eab,ready
+serve,smollm2_360m,bf16_b8_s2k,Hugging Face,dense,xs,1,HuggingFaceTB/SmolLM2-360M-Instruct,a10cc1512eab,ready
+serve,smollm2_360m,bf16_b32_s2k,Hugging Face,dense,xs,1,HuggingFaceTB/SmolLM2-360M-Instruct,a10cc1512eab,ready
+serve,smollm2_360m,bf16_b128_s2k,Hugging Face,dense,xs,1,HuggingFaceTB/SmolLM2-360M-Instruct,a10cc1512eab,ready
+serve,qwen3_06b,bf16_b1_s2k,Alibaba,dense,xs,1,Qwen/Qwen3-0.6B,c1899de289a0,ready
+serve,qwen3_06b,bf16_b8_s2k,Alibaba,dense,xs,1,Qwen/Qwen3-0.6B,c1899de289a0,ready
+serve,qwen3_06b,bf16_b32_s2k,Alibaba,dense,xs,1,Qwen/Qwen3-0.6B,c1899de289a0,ready
+serve,qwen3_06b,bf16_b128_s2k,Alibaba,dense,xs,1,Qwen/Qwen3-0.6B,c1899de289a0,ready
+serve,qwen3_06b,bf16_b1_s32k,Alibaba,dense,xs,1,Qwen/Qwen3-0.6B,c1899de289a0,ready
+serve,qwen3_06b,bf16_b8_s32k,Alibaba,dense,xs,1,Qwen/Qwen3-0.6B,c1899de289a0,ready
+serve,ernie45_03b,bf16_b1_s2k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,ernie45_03b,bf16_b8_s2k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,ernie45_03b,bf16_b32_s2k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,ernie45_03b,bf16_b128_s2k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,ernie45_03b,bf16_b1_s32k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,ernie45_03b,bf16_b8_s32k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,ernie45_03b,bf16_b1_s128k,Baidu,dense,xs,1,baidu/ERNIE-4.5-0.3B-PT,b565cf6caebd,ready
+serve,llama32_1b,bf16_b1_s2k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,llama32_1b,bf16_b8_s2k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,llama32_1b,bf16_b32_s2k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,llama32_1b,bf16_b128_s2k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,llama32_1b,bf16_b1_s32k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,llama32_1b,bf16_b8_s32k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,llama32_1b,bf16_b1_s128k,Meta,dense,xs,1,meta-llama/Llama-3.2-1B-Instruct,9213176726f5,ready
+serve,smollm3_3b,bf16_b1_s2k,Hugging Face,dense,m,1,HuggingFaceTB/SmolLM3-3B,a07cc9a04f16,ready
+serve,smollm3_3b,bf16_b8_s2k,Hugging Face,dense,m,1,HuggingFaceTB/SmolLM3-3B,a07cc9a04f16,ready
+serve,smollm3_3b,bf16_b32_s2k,Hugging Face,dense,m,1,HuggingFaceTB/SmolLM3-3B,a07cc9a04f16,ready
+serve,smollm3_3b,bf16_b1_s32k,Hugging Face,dense,m,1,HuggingFaceTB/SmolLM3-3B,a07cc9a04f16,ready
+serve,smollm3_3b,bf16_b8_s32k,Hugging Face,dense,m,1,HuggingFaceTB/SmolLM3-3B,a07cc9a04f16,ready
+serve,tiny_aya_3b,bf16_b1_s2k,Cohere,dense,m,1,CohereLabs/tiny-aya-global,4694bd755a1e,vLLM main only (unpinned)
+serve,tiny_aya_3b,bf16_b8_s2k,Cohere,dense,m,1,CohereLabs/tiny-aya-global,4694bd755a1e,vLLM main only (unpinned)
+serve,tiny_aya_3b,bf16_b32_s2k,Cohere,dense,m,1,CohereLabs/tiny-aya-global,4694bd755a1e,vLLM main only (unpinned)
+serve,tiny_aya_3b,bf16_b1_s32k,Cohere,dense,m,1,CohereLabs/tiny-aya-global,4694bd755a1e,vLLM main only (unpinned)
+serve,tiny_aya_3b,bf16_b8_s32k,Cohere,dense,m,1,CohereLabs/tiny-aya-global,4694bd755a1e,vLLM main only (unpinned)
+serve,tiny_aya_3b,bf16_b1_s128k,Cohere,dense,m,1,CohereLabs/tiny-aya-global,4694bd755a1e,vLLM main only (unpinned)
+serve,phi4_mini,bf16_b1_s2k,Microsoft,dense,m,1,microsoft/Phi-4-mini-instruct,cfbefacb9925,ready
+serve,phi4_mini,bf16_b8_s2k,Microsoft,dense,m,1,microsoft/Phi-4-mini-instruct,cfbefacb9925,ready
+serve,phi4_mini,bf16_b32_s2k,Microsoft,dense,m,1,microsoft/Phi-4-mini-instruct,cfbefacb9925,ready
+serve,phi4_mini,bf16_b1_s32k,Microsoft,dense,m,1,microsoft/Phi-4-mini-instruct,cfbefacb9925,ready
+serve,phi4_mini,bf16_b8_s32k,Microsoft,dense,m,1,microsoft/Phi-4-mini-instruct,cfbefacb9925,ready
+serve,phi4_mini,bf16_b1_s128k,Microsoft,dense,m,1,microsoft/Phi-4-mini-instruct,cfbefacb9925,ready
+serve,afm_45b,bf16_b1_s2k,Arcee,dense,m,1,arcee-ai/AFM-4.5B,e84d19711eca,vLLM main only (unpinned)
+serve,afm_45b,bf16_b8_s2k,Arcee,dense,m,1,arcee-ai/AFM-4.5B,e84d19711eca,vLLM main only (unpinned)
+serve,afm_45b,bf16_b32_s2k,Arcee,dense,m,1,arcee-ai/AFM-4.5B,e84d19711eca,vLLM main only (unpinned)
+serve,afm_45b,bf16_b1_s32k,Arcee,dense,m,1,arcee-ai/AFM-4.5B,e84d19711eca,vLLM main only (unpinned)
+serve,afm_45b,bf16_b8_s32k,Arcee,dense,m,1,arcee-ai/AFM-4.5B,e84d19711eca,vLLM main only (unpinned)
+serve,domyn_edge_4b,bf16_b1_s2k,Domyn,dense,m,1,domyn/Domyn-Edge-SFT,d4b028edf7fc,remote code; vLLM main only (unpinned)
+serve,domyn_edge_4b,bf16_b8_s2k,Domyn,dense,m,1,domyn/Domyn-Edge-SFT,d4b028edf7fc,remote code; vLLM main only (unpinned)
+serve,domyn_edge_4b,bf16_b32_s2k,Domyn,dense,m,1,domyn/Domyn-Edge-SFT,d4b028edf7fc,remote code; vLLM main only (unpinned)
+serve,domyn_edge_4b,bf16_b1_s32k,Domyn,dense,m,1,domyn/Domyn-Edge-SFT,d4b028edf7fc,remote code; vLLM main only (unpinned)
+serve,domyn_edge_4b,bf16_b8_s32k,Domyn,dense,m,1,domyn/Domyn-Edge-SFT,d4b028edf7fc,remote code; vLLM main only (unpinned)
+serve,domyn_edge_4b,bf16_b1_s128k,Domyn,dense,m,1,domyn/Domyn-Edge-SFT,d4b028edf7fc,remote code; vLLM main only (unpinned)
+serve,motif_26b,fp32_b1_s2k,Motif,dense,m,1,Motif-Technologies/Motif-2.6B,5b901f07cdec,vLLM main only (unpinned)
+serve,motif_26b,fp32_b8_s2k,Motif,dense,m,1,Motif-Technologies/Motif-2.6B,5b901f07cdec,vLLM main only (unpinned)
+serve,motif_26b,fp32_b32_s2k,Motif,dense,m,1,Motif-Technologies/Motif-2.6B,5b901f07cdec,vLLM main only (unpinned)
+serve,gemma4_e4b,bf16_b1_s2k,Google,dense,m,1,google/gemma-4-E4B-it,4ecc2ba63bca,ready
+serve,gemma4_e4b,bf16_b8_s2k,Google,dense,m,1,google/gemma-4-E4B-it,4ecc2ba63bca,ready
+serve,gemma4_e4b,bf16_b32_s2k,Google,dense,m,1,google/gemma-4-E4B-it,4ecc2ba63bca,ready
+serve,gemma4_e4b,bf16_b1_s32k,Google,dense,m,1,google/gemma-4-E4B-it,4ecc2ba63bca,ready
+serve,gemma4_e4b,bf16_b8_s32k,Google,dense,m,1,google/gemma-4-E4B-it,4ecc2ba63bca,ready
+serve,gemma4_e4b,bf16_b1_s128k,Google,dense,m,1,google/gemma-4-E4B-it,4ecc2ba63bca,ready
+serve,llama31_8b,bf16_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_b32_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_b1_s32k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_b8_s32k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_b1_s128k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,fp8_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,fp8_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,w8a8_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,w8a8_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,w4a16_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,w4a16_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,nvfp4_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,nvfp4_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,2of4_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,2of4_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,2of4_fp8_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,2of4_fp8_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_eagle3_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_eagle3_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_draft1b_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,bf16_draft1b_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,qwen3_8b,bf16_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_b32_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_b1_s32k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_b8_s32k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,fp8_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,fp8_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,awq_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,awq_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,nvfp4_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,nvfp4_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_eagle3_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_eagle3_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_dflash_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_dflash_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_dspark_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_dspark_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_draft06b_b1_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,qwen3_8b,bf16_draft06b_b8_s2k,Alibaba,dense,m,1,Qwen/Qwen3-8B,b968826d9c46,ready
+serve,ministral3_8b,bf16_b1_s2k,Mistral,dense,m,1,mistralai/Ministral-3-8B-Instruct-2512-BF16,fb3313d27dd7,ready
+serve,ministral3_8b,bf16_b8_s2k,Mistral,dense,m,1,mistralai/Ministral-3-8B-Instruct-2512-BF16,fb3313d27dd7,ready
+serve,ministral3_8b,bf16_b32_s2k,Mistral,dense,m,1,mistralai/Ministral-3-8B-Instruct-2512-BF16,fb3313d27dd7,ready
+serve,ministral3_8b,bf16_b1_s32k,Mistral,dense,m,1,mistralai/Ministral-3-8B-Instruct-2512-BF16,fb3313d27dd7,ready
+serve,ministral3_8b,bf16_b8_s32k,Mistral,dense,m,1,mistralai/Ministral-3-8B-Instruct-2512-BF16,fb3313d27dd7,ready
+serve,ministral3_8b,bf16_b1_s128k,Mistral,dense,m,1,mistralai/Ministral-3-8B-Instruct-2512-BF16,fb3313d27dd7,ready
+serve,gemma2_9b,bf16_b1_s2k,Google,dense,m,1,google/gemma-2-9b-it,11c9b309abf7,ready
+serve,gemma2_9b,bf16_b8_s2k,Google,dense,m,1,google/gemma-2-9b-it,11c9b309abf7,ready
+serve,gemma2_9b,bf16_b32_s2k,Google,dense,m,1,google/gemma-2-9b-it,11c9b309abf7,ready
+serve,apertus_8b,bf16_b1_s2k,Swiss AI,dense,m,1,swiss-ai/Apertus-8B-Instruct-2509,b946d40447b2,vLLM main only (unpinned)
+serve,apertus_8b,bf16_b8_s2k,Swiss AI,dense,m,1,swiss-ai/Apertus-8B-Instruct-2509,b946d40447b2,vLLM main only (unpinned)
+serve,apertus_8b,bf16_b32_s2k,Swiss AI,dense,m,1,swiss-ai/Apertus-8B-Instruct-2509,b946d40447b2,vLLM main only (unpinned)
+serve,apertus_8b,bf16_b1_s32k,Swiss AI,dense,m,1,swiss-ai/Apertus-8B-Instruct-2509,b946d40447b2,vLLM main only (unpinned)
+serve,apertus_8b,bf16_b8_s32k,Swiss AI,dense,m,1,swiss-ai/Apertus-8B-Instruct-2509,b946d40447b2,vLLM main only (unpinned)
+serve,starcoder2_7b,bf16_b1_s2k,BigCode,dense,m,1,bigcode/starcoder2-7b,bb9afde76d79,vLLM main only (unpinned)
+serve,starcoder2_7b,bf16_b8_s2k,BigCode,dense,m,1,bigcode/starcoder2-7b,bb9afde76d79,vLLM main only (unpinned)
+serve,starcoder2_7b,bf16_b32_s2k,BigCode,dense,m,1,bigcode/starcoder2-7b,bb9afde76d79,vLLM main only (unpinned)
+serve,command_r7b,bf16_b1_s2k,Cohere,dense,m,1,CohereLabs/c4ai-command-r7b-12-2024,4f3d0aa6856e,transformers ≥ 5.14.1; vLLM main only (unpinned)
+serve,command_r7b,bf16_b8_s2k,Cohere,dense,m,1,CohereLabs/c4ai-command-r7b-12-2024,4f3d0aa6856e,transformers ≥ 5.14.1; vLLM main only (unpinned)
+serve,command_r7b,bf16_b32_s2k,Cohere,dense,m,1,CohereLabs/c4ai-command-r7b-12-2024,4f3d0aa6856e,transformers ≥ 5.14.1; vLLM main only (unpinned)
+serve,command_r7b,bf16_b1_s32k,Cohere,dense,m,1,CohereLabs/c4ai-command-r7b-12-2024,4f3d0aa6856e,transformers ≥ 5.14.1; vLLM main only (unpinned)
+serve,command_r7b,bf16_b8_s32k,Cohere,dense,m,1,CohereLabs/c4ai-command-r7b-12-2024,4f3d0aa6856e,transformers ≥ 5.14.1; vLLM main only (unpinned)
+serve,command_r7b,bf16_b1_s128k,Cohere,dense,m,1,CohereLabs/c4ai-command-r7b-12-2024,4f3d0aa6856e,transformers ≥ 5.14.1; vLLM main only (unpinned)
+serve,mimo_7b,bf16_b1_s2k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,mimo_7b,bf16_b8_s2k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,mimo_7b,bf16_b32_s2k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,mimo_7b,bf16_b1_s32k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,mimo_7b,bf16_b8_s32k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,mimo_7b,bf16_mtp_b1_s2k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,mimo_7b,bf16_mtp_b8_s2k,Xiaomi,dense,m,1,XiaomiMiMo/MiMo-7B-RL,732bc55e9159,remote code
+serve,phi4_14b,bf16_b1_s2k,Microsoft,dense,m,1,microsoft/phi-4,2db69c1c3e91,ready
+serve,phi4_14b,bf16_b8_s2k,Microsoft,dense,m,1,microsoft/phi-4,2db69c1c3e91,ready
+serve,phi4_14b,bf16_b32_s2k,Microsoft,dense,m,1,microsoft/phi-4,2db69c1c3e91,ready
+serve,hyperclovax_14b,fp32_b1_s2k,Naver,dense,m,1,naver-hyperclovax/HyperCLOVAX-SEED-Think-14B,9b74e35d4c7e,vLLM main only (unpinned)
+serve,hyperclovax_14b,fp32_b8_s2k,Naver,dense,m,1,naver-hyperclovax/HyperCLOVAX-SEED-Think-14B,9b74e35d4c7e,vLLM main only (unpinned)
+serve,hyperclovax_14b,fp32_b32_s2k,Naver,dense,m,1,naver-hyperclovax/HyperCLOVAX-SEED-Think-14B,9b74e35d4c7e,vLLM main only (unpinned)
+serve,hyperclovax_14b,fp32_b1_s32k,Naver,dense,m,1,naver-hyperclovax/HyperCLOVAX-SEED-Think-14B,9b74e35d4c7e,vLLM main only (unpinned)
+serve,hyperclovax_14b,fp32_b8_s32k,Naver,dense,m,1,naver-hyperclovax/HyperCLOVAX-SEED-Think-14B,9b74e35d4c7e,vLLM main only (unpinned)
+serve,hyperclovax_14b,fp32_b1_s128k,Naver,dense,m,1,naver-hyperclovax/HyperCLOVAX-SEED-Think-14B,9b74e35d4c7e,vLLM main only (unpinned)
+serve,solar_pro_22b,bf16_b1_s2k,Upstage,dense,l,1,upstage/solar-pro-preview-instruct,dd4bcf7006df,vLLM main only (unpinned)
+serve,solar_pro_22b,bf16_b8_s2k,Upstage,dense,l,1,upstage/solar-pro-preview-instruct,dd4bcf7006df,vLLM main only (unpinned)
+serve,gemma4_31b,bf16_b1_s2k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,gemma4_31b,bf16_b8_s2k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,gemma4_31b,bf16_b1_s32k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,gemma4_31b,fp8_b1_s2k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,gemma4_31b,fp8_b8_s2k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,gemma4_31b,bf16_assistant_b1_s2k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,gemma4_31b,bf16_assistant_b8_s2k,Google,dense,l,1,google/gemma-4-31B-it,842da3794eaa,ready
+serve,muse_glimmer_30b,bf16_b1_s2k,Meta,dense,l,1,meta-models/Muse-Glimmer-30B,1297fd7dfeac,transformers ≥ 5.15.0; vLLM main only (unpinned)
+serve,muse_glimmer_30b,bf16_b8_s2k,Meta,dense,l,1,meta-models/Muse-Glimmer-30B,1297fd7dfeac,transformers ≥ 5.15.0; vLLM main only (unpinned)
+serve,muse_glimmer_30b,bf16_b1_s32k,Meta,dense,l,1,meta-models/Muse-Glimmer-30B,1297fd7dfeac,transformers ≥ 5.15.0; vLLM main only (unpinned)
+serve,exaone4_32b,bf16_b1_s2k,LG AI,dense,l,1,LGAI-EXAONE/EXAONE-4.0-32B,a1d54d1c148c,vLLM main only (unpinned)
+serve,exaone4_32b,bf16_b8_s2k,LG AI,dense,l,1,LGAI-EXAONE/EXAONE-4.0-32B,a1d54d1c148c,vLLM main only (unpinned)
+serve,exaone4_32b,bf16_b1_s32k,LG AI,dense,l,1,LGAI-EXAONE/EXAONE-4.0-32B,a1d54d1c148c,vLLM main only (unpinned)
+serve,qwen3_32b,bf16_b1_s2k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,qwen3_32b,bf16_b8_s2k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,qwen3_32b,bf16_b1_s32k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,qwen3_32b,awq_b1_s2k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,qwen3_32b,awq_b8_s2k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,qwen3_32b,nvfp4_b1_s2k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,qwen3_32b,nvfp4_b8_s2k,Alibaba,dense,l,1,Qwen/Qwen3-32B,9216db5781bf,ready
+serve,llama33_70b,bf16_b1_s2k,Meta,dense,l,1,meta-llama/Llama-3.3-70B-Instruct,6f6073b42301,ready
+serve,llama33_70b,bf16_b8_s2k,Meta,dense,l,1,meta-llama/Llama-3.3-70B-Instruct,6f6073b42301,ready
+serve,llama33_70b,bf16_b1_s32k,Meta,dense,l,1,meta-llama/Llama-3.3-70B-Instruct,6f6073b42301,ready
+serve,llama33_70b,nvfp4_b1_s2k,Meta,dense,l,1,meta-llama/Llama-3.3-70B-Instruct,6f6073b42301,ready
+serve,llama33_70b,nvfp4_b8_s2k,Meta,dense,l,1,meta-llama/Llama-3.3-70B-Instruct,6f6073b42301,ready
+serve,bitnet_2b,ternary_b1_s2k,Microsoft,quant,xs,1,microsoft/bitnet-b1.58-2B-4T,04c3b9ad9361,no vLLM baseline; ternary in the reference image
+serve,bitnet_2b,ternary_b8_s2k,Microsoft,quant,xs,1,microsoft/bitnet-b1.58-2B-4T,04c3b9ad9361,no vLLM baseline; ternary in the reference image
+serve,bitnet_2b,ternary_b32_s2k,Microsoft,quant,xs,1,microsoft/bitnet-b1.58-2B-4T,04c3b9ad9361,no vLLM baseline; ternary in the reference image
+serve,bitnet_2b,ternary_b128_s2k,Microsoft,quant,xs,1,microsoft/bitnet-b1.58-2B-4T,04c3b9ad9361,no vLLM baseline; ternary in the reference image
+serve,devstral_small2_24b,fp8_b1_s2k,Mistral,quant,l,1,mistralai/Devstral-Small-2-24B-Instruct-2512,d9ff3a2e073c,ready
+serve,devstral_small2_24b,fp8_b8_s2k,Mistral,quant,l,1,mistralai/Devstral-Small-2-24B-Instruct-2512,d9ff3a2e073c,ready
+serve,devstral_small2_24b,fp8_b1_s32k,Mistral,quant,l,1,mistralai/Devstral-Small-2-24B-Instruct-2512,d9ff3a2e073c,ready
+serve,command_a_plus_w4a4,nvfp4_b1_s2k,Cohere,quant,l,1,CohereLabs/command-a-plus-05-2026-w4a4,ebd2d72c0f9a,vLLM main only (unpinned); nvfp4 in the reference image
+serve,command_a_plus_w4a4,nvfp4_b8_s2k,Cohere,quant,l,1,CohereLabs/command-a-plus-05-2026-w4a4,ebd2d72c0f9a,vLLM main only (unpinned); nvfp4 in the reference image
+serve,command_a_plus_w4a4,nvfp4_b1_s32k,Cohere,quant,l,1,CohereLabs/command-a-plus-05-2026-w4a4,ebd2d72c0f9a,vLLM main only (unpinned); nvfp4 in the reference image
+serve,granite31_1b_a400m,bf16_b1_s2k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,granite31_1b_a400m,bf16_b8_s2k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,granite31_1b_a400m,bf16_b32_s2k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,granite31_1b_a400m,bf16_b128_s2k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,granite31_1b_a400m,bf16_b1_s32k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,granite31_1b_a400m,bf16_b8_s32k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,granite31_1b_a400m,bf16_b1_s128k,IBM,moe,xs,1,ibm-granite/granite-3.1-1b-a400m-instruct,0da7a48b0276,ready
+serve,smallthinker_4b_a06b,bf16_b1_s2k,PowerInfer,moe,xs,1,PowerInfer/SmallThinker-4BA0.6B-Instruct,a24932bb880c,remote code; no vLLM baseline
+serve,smallthinker_4b_a06b,bf16_b8_s2k,PowerInfer,moe,xs,1,PowerInfer/SmallThinker-4BA0.6B-Instruct,a24932bb880c,remote code; no vLLM baseline
+serve,smallthinker_4b_a06b,bf16_b32_s2k,PowerInfer,moe,xs,1,PowerInfer/SmallThinker-4BA0.6B-Instruct,a24932bb880c,remote code; no vLLM baseline
+serve,smallthinker_4b_a06b,bf16_b128_s2k,PowerInfer,moe,xs,1,PowerInfer/SmallThinker-4BA0.6B-Instruct,a24932bb880c,remote code; no vLLM baseline
+serve,smallthinker_4b_a06b,bf16_b1_s32k,PowerInfer,moe,xs,1,PowerInfer/SmallThinker-4BA0.6B-Instruct,a24932bb880c,remote code; no vLLM baseline
+serve,smallthinker_4b_a06b,bf16_b8_s32k,PowerInfer,moe,xs,1,PowerInfer/SmallThinker-4BA0.6B-Instruct,a24932bb880c,remote code; no vLLM baseline
+serve,zaya1_8b,bf16_b1_s2k,Zyphra,moe,m,1,Zyphra/ZAYA1-8B,67d34da515b3,vLLM main only (unpinned)
+serve,zaya1_8b,bf16_b8_s2k,Zyphra,moe,m,1,Zyphra/ZAYA1-8B,67d34da515b3,vLLM main only (unpinned)
+serve,zaya1_8b,bf16_b32_s2k,Zyphra,moe,m,1,Zyphra/ZAYA1-8B,67d34da515b3,vLLM main only (unpinned)
+serve,zaya1_8b,bf16_b1_s32k,Zyphra,moe,m,1,Zyphra/ZAYA1-8B,67d34da515b3,vLLM main only (unpinned)
+serve,zaya1_8b,bf16_b8_s32k,Zyphra,moe,m,1,Zyphra/ZAYA1-8B,67d34da515b3,vLLM main only (unpinned)
+serve,zaya1_8b,bf16_b1_s128k,Zyphra,moe,m,1,Zyphra/ZAYA1-8B,67d34da515b3,vLLM main only (unpinned)
+serve,lfm25_8b_a1b,bf16_b1_s2k,Liquid AI,moe,m,1,LiquidAI/LFM2.5-8B-A1B,dd83f5cb02aa,ready
+serve,lfm25_8b_a1b,bf16_b8_s2k,Liquid AI,moe,m,1,LiquidAI/LFM2.5-8B-A1B,dd83f5cb02aa,ready
+serve,lfm25_8b_a1b,bf16_b32_s2k,Liquid AI,moe,m,1,LiquidAI/LFM2.5-8B-A1B,dd83f5cb02aa,ready
+serve,lfm25_8b_a1b,bf16_b1_s32k,Liquid AI,moe,m,1,LiquidAI/LFM2.5-8B-A1B,dd83f5cb02aa,ready
+serve,lfm25_8b_a1b,bf16_b8_s32k,Liquid AI,moe,m,1,LiquidAI/LFM2.5-8B-A1B,dd83f5cb02aa,ready
+serve,mellum2_12b_a25b,bf16_b1_s2k,JetBrains,moe,m,1,JetBrains/Mellum2-12B-A2.5B-Thinking,a7311550557e,vLLM main only (unpinned)
+serve,mellum2_12b_a25b,bf16_b8_s2k,JetBrains,moe,m,1,JetBrains/Mellum2-12B-A2.5B-Thinking,a7311550557e,vLLM main only (unpinned)
+serve,mellum2_12b_a25b,bf16_b32_s2k,JetBrains,moe,m,1,JetBrains/Mellum2-12B-A2.5B-Thinking,a7311550557e,vLLM main only (unpinned)
+serve,mellum2_12b_a25b,bf16_b1_s32k,JetBrains,moe,m,1,JetBrains/Mellum2-12B-A2.5B-Thinking,a7311550557e,vLLM main only (unpinned)
+serve,mellum2_12b_a25b,bf16_b8_s32k,JetBrains,moe,m,1,JetBrains/Mellum2-12B-A2.5B-Thinking,a7311550557e,vLLM main only (unpinned)
+serve,mellum2_12b_a25b,bf16_b1_s128k,JetBrains,moe,m,1,JetBrains/Mellum2-12B-A2.5B-Thinking,a7311550557e,vLLM main only (unpinned)
+serve,gpt_oss_20b,mxfp4_b1_s2k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_b8_s2k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_b32_s2k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_b1_s32k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_b8_s32k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_b1_s128k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_dflash_b1_s2k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,gpt_oss_20b,mxfp4_dflash_b8_s2k,OpenAI,moe,m,1,openai/gpt-oss-20b,6cee5e81ee83,ready
+serve,qwen3_30b_a3b,bf16_b1_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,bf16_b8_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,bf16_b32_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,bf16_b1_s32k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,bf16_b8_s32k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,bf16_b1_s128k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,fp8_b1_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,fp8_b8_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,w4a16_b1_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,w4a16_b8_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,nvfp4_b1_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,qwen3_30b_a3b,nvfp4_b8_s2k,Alibaba,moe,m,1,Qwen/Qwen3-30B-A3B-Instruct-2507,0d7cf23991f4,ready
+serve,gemma4_26b_a4b,bf16_b1_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_b8_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_b32_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_b1_s32k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_b8_s32k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_b1_s128k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,nvfp4_b1_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,nvfp4_b8_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_assistant_b1_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,gemma4_26b_a4b,bf16_assistant_b8_s2k,Google,moe,m,1,google/gemma-4-26B-A4B-it,4d7ae4984b7d,ready
+serve,north_mini_code_30b,bf16_b1_s2k,Cohere,moe,m,1,CohereLabs/North-Mini-Code-1.0,d11e61a84261,vLLM main only (unpinned)
+serve,north_mini_code_30b,bf16_b8_s2k,Cohere,moe,m,1,CohereLabs/North-Mini-Code-1.0,d11e61a84261,vLLM main only (unpinned)
+serve,north_mini_code_30b,bf16_b32_s2k,Cohere,moe,m,1,CohereLabs/North-Mini-Code-1.0,d11e61a84261,vLLM main only (unpinned)
+serve,north_mini_code_30b,bf16_b1_s32k,Cohere,moe,m,1,CohereLabs/North-Mini-Code-1.0,d11e61a84261,vLLM main only (unpinned)
+serve,north_mini_code_30b,bf16_b8_s32k,Cohere,moe,m,1,CohereLabs/North-Mini-Code-1.0,d11e61a84261,vLLM main only (unpinned)
+serve,north_mini_code_30b,bf16_b1_s128k,Cohere,moe,m,1,CohereLabs/North-Mini-Code-1.0,d11e61a84261,vLLM main only (unpinned)
+serve,laguna_xs2_33b,bf16_b1_s2k,Poolside,moe,m,1,poolside/Laguna-XS.2,a397bde04501,remote code; vLLM main only (unpinned)
+serve,laguna_xs2_33b,bf16_b8_s2k,Poolside,moe,m,1,poolside/Laguna-XS.2,a397bde04501,remote code; vLLM main only (unpinned)
+serve,laguna_xs2_33b,bf16_b32_s2k,Poolside,moe,m,1,poolside/Laguna-XS.2,a397bde04501,remote code; vLLM main only (unpinned)
+serve,laguna_xs2_33b,bf16_b1_s32k,Poolside,moe,m,1,poolside/Laguna-XS.2,a397bde04501,remote code; vLLM main only (unpinned)
+serve,laguna_xs2_33b,bf16_b8_s32k,Poolside,moe,m,1,poolside/Laguna-XS.2,a397bde04501,remote code; vLLM main only (unpinned)
+serve,laguna_xs2_33b,bf16_b1_s128k,Poolside,moe,m,1,poolside/Laguna-XS.2,a397bde04501,remote code; vLLM main only (unpinned)
+serve,trinity_mini_26b,bf16_b1_s2k,Arcee,moe,m,1,arcee-ai/Trinity-Mini,e7fa016763d0,vLLM main only (unpinned)
+serve,trinity_mini_26b,bf16_b8_s2k,Arcee,moe,m,1,arcee-ai/Trinity-Mini,e7fa016763d0,vLLM main only (unpinned)
+serve,trinity_mini_26b,bf16_b32_s2k,Arcee,moe,m,1,arcee-ai/Trinity-Mini,e7fa016763d0,vLLM main only (unpinned)
+serve,trinity_mini_26b,bf16_b1_s32k,Arcee,moe,m,1,arcee-ai/Trinity-Mini,e7fa016763d0,vLLM main only (unpinned)
+serve,trinity_mini_26b,bf16_b8_s32k,Arcee,moe,m,1,arcee-ai/Trinity-Mini,e7fa016763d0,vLLM main only (unpinned)
+serve,trinity_mini_26b,bf16_b1_s128k,Arcee,moe,m,1,arcee-ai/Trinity-Mini,e7fa016763d0,vLLM main only (unpinned)
+serve,flint_40b,bf16_b1_s2k,Recursive,moe,m,1,RecursiveSI/flint,2a247be0c0ae,vLLM main only (unpinned)
+serve,flint_40b,bf16_b8_s2k,Recursive,moe,m,1,RecursiveSI/flint,2a247be0c0ae,vLLM main only (unpinned)
+serve,flint_40b,bf16_b32_s2k,Recursive,moe,m,1,RecursiveSI/flint,2a247be0c0ae,vLLM main only (unpinned)
+serve,flint_40b,bf16_b1_s32k,Recursive,moe,m,1,RecursiveSI/flint,2a247be0c0ae,vLLM main only (unpinned)
+serve,flint_40b,bf16_b8_s32k,Recursive,moe,m,1,RecursiveSI/flint,2a247be0c0ae,vLLM main only (unpinned)
+serve,flint_40b,bf16_b1_s128k,Recursive,moe,m,1,RecursiveSI/flint,2a247be0c0ae,vLLM main only (unpinned)
+serve,ling_mini_20,bf16_b1_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,ling_mini_20,bf16_b8_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,ling_mini_20,bf16_b32_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,ling_mini_20,bf16_b1_s32k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,ling_mini_20,bf16_b8_s32k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,kolibri_78b,fp8_b1_s2k,Aleph Alpha,moe,l,1,Aleph-Alpha/Kolibri-1,89dc958db810,transformers ≥ 5.20.0; vLLM main only (unpinned)
+serve,kolibri_78b,fp8_b8_s2k,Aleph Alpha,moe,l,1,Aleph-Alpha/Kolibri-1,89dc958db810,transformers ≥ 5.20.0; vLLM main only (unpinned)
+serve,kolibri_78b,fp8_b1_s32k,Aleph Alpha,moe,l,1,Aleph-Alpha/Kolibri-1,89dc958db810,transformers ≥ 5.20.0; vLLM main only (unpinned)
+serve,gpt_oss_120b,mxfp4_b1_s2k,OpenAI,moe,l,1,openai/gpt-oss-120b,b5c939de8f75,ready
+serve,gpt_oss_120b,mxfp4_b8_s2k,OpenAI,moe,l,1,openai/gpt-oss-120b,b5c939de8f75,ready
+serve,gpt_oss_120b,mxfp4_b1_s32k,OpenAI,moe,l,1,openai/gpt-oss-120b,b5c939de8f75,ready
+serve,gpt_oss_120b,mxfp4_eagle3_b1_s2k,OpenAI,moe,l,1,openai/gpt-oss-120b,b5c939de8f75,ready
+serve,gpt_oss_120b,mxfp4_eagle3_b8_s2k,OpenAI,moe,l,1,openai/gpt-oss-120b,b5c939de8f75,ready
+serve,glm45_air_fp8,fp8_b1_s2k,Zhipu,moe,l,1,zai-org/GLM-4.5-Air-FP8,f9a9c5acf5e5,ready
+serve,glm45_air_fp8,fp8_b8_s2k,Zhipu,moe,l,1,zai-org/GLM-4.5-Air-FP8,f9a9c5acf5e5,ready
+serve,glm45_air_fp8,fp8_b1_s32k,Zhipu,moe,l,1,zai-org/GLM-4.5-Air-FP8,f9a9c5acf5e5,ready
+serve,glm45_air_fp8,fp8_mtp_b1_s2k,Zhipu,moe,l,1,zai-org/GLM-4.5-Air-FP8,f9a9c5acf5e5,ready
+serve,glm45_air_fp8,fp8_mtp_b8_s2k,Zhipu,moe,l,1,zai-org/GLM-4.5-Air-FP8,f9a9c5acf5e5,ready
+serve,instella_moe_16b,bf16_b1_s2k,AMD,mla,m,1,amd/Instella-MoE-16B-A3B-Think,74d28c1a8425,remote code; no vLLM baseline
+serve,instella_moe_16b,bf16_b8_s2k,AMD,mla,m,1,amd/Instella-MoE-16B-A3B-Think,74d28c1a8425,remote code; no vLLM baseline
+serve,instella_moe_16b,bf16_b32_s2k,AMD,mla,m,1,amd/Instella-MoE-16B-A3B-Think,74d28c1a8425,remote code; no vLLM baseline
+serve,instella_moe_16b,bf16_b1_s32k,AMD,mla,m,1,amd/Instella-MoE-16B-A3B-Think,74d28c1a8425,remote code; no vLLM baseline
+serve,instella_moe_16b,bf16_b8_s32k,AMD,mla,m,1,amd/Instella-MoE-16B-A3B-Think,74d28c1a8425,remote code; no vLLM baseline
+serve,moonlight_16b_a3b,bf16_b1_s2k,Moonshot,mla,m,1,moonshotai/Moonlight-16B-A3B-Instruct,4e735b07a89f,ready
+serve,moonlight_16b_a3b,bf16_b8_s2k,Moonshot,mla,m,1,moonshotai/Moonlight-16B-A3B-Instruct,4e735b07a89f,ready
+serve,moonlight_16b_a3b,bf16_b32_s2k,Moonshot,mla,m,1,moonshotai/Moonlight-16B-A3B-Instruct,4e735b07a89f,ready
+serve,deepseek_v2_lite,bf16_b1_s2k,DeepSeek,mla,m,1,deepseek-ai/DeepSeek-V2-Lite-Chat,85864749cd61,ready
+serve,deepseek_v2_lite,bf16_b8_s2k,DeepSeek,mla,m,1,deepseek-ai/DeepSeek-V2-Lite-Chat,85864749cd61,ready
+serve,deepseek_v2_lite,bf16_b32_s2k,DeepSeek,mla,m,1,deepseek-ai/DeepSeek-V2-Lite-Chat,85864749cd61,ready
+serve,deepseek_v2_lite,bf16_b1_s32k,DeepSeek,mla,m,1,deepseek-ai/DeepSeek-V2-Lite-Chat,85864749cd61,ready
+serve,deepseek_v2_lite,bf16_b8_s32k,DeepSeek,mla,m,1,deepseek-ai/DeepSeek-V2-Lite-Chat,85864749cd61,ready
+serve,deepseek_v2_lite,bf16_b1_s128k,DeepSeek,mla,m,1,deepseek-ai/DeepSeek-V2-Lite-Chat,85864749cd61,ready
+serve,glm47_flash,bf16_b1_s2k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_b8_s2k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_b32_s2k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_b1_s32k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_b8_s32k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_b1_s128k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_mtp_b1_s2k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,glm47_flash,bf16_mtp_b8_s2k,Zhipu,mla,m,1,zai-org/GLM-4.7-Flash,7dd20894a642,ready
+serve,longcat_flash_lite,bf16_b1_s2k,Meituan,mla,l,1,meituan-longcat/LongCat-Flash-Lite,b62b68827ead,remote code; vLLM main only (unpinned)
+serve,longcat_flash_lite,bf16_b8_s2k,Meituan,mla,l,1,meituan-longcat/LongCat-Flash-Lite,b62b68827ead,remote code; vLLM main only (unpinned)
+serve,longcat_flash_lite,bf16_b1_s32k,Meituan,mla,l,1,meituan-longcat/LongCat-Flash-Lite,b62b68827ead,remote code; vLLM main only (unpinned)
+serve,longcat_flash_lite,sparse_attn_b1_s2k,Meituan,mla,l,1,meituan-longcat/LongCat-Flash-Lite,b62b68827ead,remote code; vLLM main only (unpinned)
+serve,longcat_flash_lite,sparse_attn_b8_s2k,Meituan,mla,l,1,meituan-longcat/LongCat-Flash-Lite,b62b68827ead,remote code; vLLM main only (unpinned)
+serve,lfm25_350m,bf16_b1_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM2.5-350M,9921cd4d82c0,ready
+serve,lfm25_350m,bf16_b8_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM2.5-350M,9921cd4d82c0,ready
+serve,lfm25_350m,bf16_b32_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM2.5-350M,9921cd4d82c0,ready
+serve,lfm25_350m,bf16_b128_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM2.5-350M,9921cd4d82c0,ready
+serve,lfm25_350m,bf16_b1_s32k,Liquid AI,hybrid,xs,1,LiquidAI/LFM2.5-350M,9921cd4d82c0,ready
+serve,lfm25_350m,bf16_b8_s32k,Liquid AI,hybrid,xs,1,LiquidAI/LFM2.5-350M,9921cd4d82c0,ready
+serve,granite40_h_1b,bf16_b1_s2k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,granite40_h_1b,bf16_b8_s2k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,granite40_h_1b,bf16_b32_s2k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,granite40_h_1b,bf16_b128_s2k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,granite40_h_1b,bf16_b1_s32k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,granite40_h_1b,bf16_b8_s32k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,granite40_h_1b,bf16_b1_s128k,IBM,hybrid,xs,1,ibm-granite/granite-4.0-h-1b,d18cca4c121e,ready
+serve,phi4_mini_flash,bf16_b1_s2k,Microsoft,hybrid,m,1,microsoft/Phi-4-mini-flash-reasoning,1dff8163d28e,vLLM main only (unpinned)
+serve,phi4_mini_flash,bf16_b8_s2k,Microsoft,hybrid,m,1,microsoft/Phi-4-mini-flash-reasoning,1dff8163d28e,vLLM main only (unpinned)
+serve,phi4_mini_flash,bf16_b32_s2k,Microsoft,hybrid,m,1,microsoft/Phi-4-mini-flash-reasoning,1dff8163d28e,vLLM main only (unpinned)
+serve,phi4_mini_flash,bf16_b1_s32k,Microsoft,hybrid,m,1,microsoft/Phi-4-mini-flash-reasoning,1dff8163d28e,vLLM main only (unpinned)
+serve,phi4_mini_flash,bf16_b8_s32k,Microsoft,hybrid,m,1,microsoft/Phi-4-mini-flash-reasoning,1dff8163d28e,vLLM main only (unpinned)
+serve,phi4_mini_flash,bf16_b1_s128k,Microsoft,hybrid,m,1,microsoft/Phi-4-mini-flash-reasoning,1dff8163d28e,vLLM main only (unpinned)
+serve,qwen35_08b,bf16_b1_s2k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,qwen35_08b,bf16_b8_s2k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,qwen35_08b,bf16_b32_s2k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,qwen35_08b,bf16_b128_s2k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,qwen35_08b,bf16_b1_s32k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,qwen35_08b,bf16_b8_s32k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,qwen35_08b,bf16_b1_s128k,Alibaba,hybrid,xs,1,Qwen/Qwen3.5-0.8B,2fc06364715b,ready
+serve,olmicro_27b,bf16_b1_s2k,AllenAI,hybrid,m,1,allenai/olmicro-2.7b-base,7a7826f1f953,remote code; no vLLM baseline
+serve,olmicro_27b,bf16_b8_s2k,AllenAI,hybrid,m,1,allenai/olmicro-2.7b-base,7a7826f1f953,remote code; no vLLM baseline
+serve,olmicro_27b,bf16_b32_s2k,AllenAI,hybrid,m,1,allenai/olmicro-2.7b-base,7a7826f1f953,remote code; no vLLM baseline
+serve,olmicro_27b,bf16_b1_s32k,AllenAI,hybrid,m,1,allenai/olmicro-2.7b-base,7a7826f1f953,remote code; no vLLM baseline
+serve,olmicro_27b,bf16_b8_s32k,AllenAI,hybrid,m,1,allenai/olmicro-2.7b-base,7a7826f1f953,remote code; no vLLM baseline
+serve,lfm3_17b,bf16_b1_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,lfm3_17b,bf16_b8_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,lfm3_17b,bf16_b32_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,lfm3_17b,bf16_b128_s2k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,lfm3_17b,bf16_b1_s32k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,lfm3_17b,bf16_b8_s32k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,lfm3_17b,bf16_b1_s128k,Liquid AI,hybrid,xs,1,LiquidAI/LFM3-1.7B,f382538cba9c,transformers ≥ 5.23.0
+serve,jamba_reasoning_3b,bf16_b1_s2k,AI21,hybrid,m,1,ai21labs/AI21-Jamba-Reasoning-3B,752437041425,no vLLM baseline
+serve,jamba_reasoning_3b,bf16_b8_s2k,AI21,hybrid,m,1,ai21labs/AI21-Jamba-Reasoning-3B,752437041425,no vLLM baseline
+serve,jamba_reasoning_3b,bf16_b32_s2k,AI21,hybrid,m,1,ai21labs/AI21-Jamba-Reasoning-3B,752437041425,no vLLM baseline
+serve,jamba_reasoning_3b,bf16_b1_s32k,AI21,hybrid,m,1,ai21labs/AI21-Jamba-Reasoning-3B,752437041425,no vLLM baseline
+serve,jamba_reasoning_3b,bf16_b8_s32k,AI21,hybrid,m,1,ai21labs/AI21-Jamba-Reasoning-3B,752437041425,no vLLM baseline
+serve,jamba_reasoning_3b,bf16_b1_s128k,AI21,hybrid,m,1,ai21labs/AI21-Jamba-Reasoning-3B,752437041425,no vLLM baseline
+serve,zamba2_7b,bf16_b1_s2k,Zyphra,hybrid,m,1,Zyphra/Zamba2-7B-Instruct,3146688c5286,ready
+serve,zamba2_7b,bf16_b8_s2k,Zyphra,hybrid,m,1,Zyphra/Zamba2-7B-Instruct,3146688c5286,ready
+serve,zamba2_7b,bf16_b32_s2k,Zyphra,hybrid,m,1,Zyphra/Zamba2-7B-Instruct,3146688c5286,ready
+serve,falcon_h1_7b,bf16_b1_s2k,TII,hybrid,m,1,tiiuae/Falcon-H1-7B-Instruct,41e72f27effb,ready
+serve,falcon_h1_7b,bf16_b8_s2k,TII,hybrid,m,1,tiiuae/Falcon-H1-7B-Instruct,41e72f27effb,ready
+serve,falcon_h1_7b,bf16_b32_s2k,TII,hybrid,m,1,tiiuae/Falcon-H1-7B-Instruct,41e72f27effb,ready
+serve,falcon_h1_7b,bf16_b1_s32k,TII,hybrid,m,1,tiiuae/Falcon-H1-7B-Instruct,41e72f27effb,ready
+serve,falcon_h1_7b,bf16_b8_s32k,TII,hybrid,m,1,tiiuae/Falcon-H1-7B-Instruct,41e72f27effb,ready
+serve,falcon_h1_7b,bf16_b1_s128k,TII,hybrid,m,1,tiiuae/Falcon-H1-7B-Instruct,41e72f27effb,ready
+serve,olala_mini_7a1b,bf16_b1_s2k,OVHcloud,hybrid,m,1,OVHaiLLM/Olala-v1.0-mini-7A1B,8528ab5107fb,remote code; no vLLM baseline
+serve,olala_mini_7a1b,bf16_b8_s2k,OVHcloud,hybrid,m,1,OVHaiLLM/Olala-v1.0-mini-7A1B,8528ab5107fb,remote code; no vLLM baseline
+serve,olala_mini_7a1b,bf16_b32_s2k,OVHcloud,hybrid,m,1,OVHaiLLM/Olala-v1.0-mini-7A1B,8528ab5107fb,remote code; no vLLM baseline
+serve,olala_mini_7a1b,bf16_b1_s32k,OVHcloud,hybrid,m,1,OVHaiLLM/Olala-v1.0-mini-7A1B,8528ab5107fb,remote code; no vLLM baseline
+serve,olala_mini_7a1b,bf16_b8_s32k,OVHcloud,hybrid,m,1,OVHaiLLM/Olala-v1.0-mini-7A1B,8528ab5107fb,remote code; no vLLM baseline
+serve,superapriel_15b,bf16_b1_s2k,ServiceNow,hybrid,m,1,ServiceNow-AI/SuperApriel-15B-Instruct,7012e860ae4f,no vLLM baseline
+serve,superapriel_15b,bf16_b8_s2k,ServiceNow,hybrid,m,1,ServiceNow-AI/SuperApriel-15B-Instruct,7012e860ae4f,no vLLM baseline
+serve,superapriel_15b,bf16_b32_s2k,ServiceNow,hybrid,m,1,ServiceNow-AI/SuperApriel-15B-Instruct,7012e860ae4f,no vLLM baseline
+serve,superapriel_15b,bf16_b1_s32k,ServiceNow,hybrid,m,1,ServiceNow-AI/SuperApriel-15B-Instruct,7012e860ae4f,no vLLM baseline
+serve,superapriel_15b,bf16_b8_s32k,ServiceNow,hybrid,m,1,ServiceNow-AI/SuperApriel-15B-Instruct,7012e860ae4f,no vLLM baseline
+serve,granite40_h_tiny,bf16_b1_s2k,IBM,hybrid,m,1,ibm-granite/granite-4.0-h-tiny,791e0d3d28c8,ready
+serve,granite40_h_tiny,bf16_b8_s2k,IBM,hybrid,m,1,ibm-granite/granite-4.0-h-tiny,791e0d3d28c8,ready
+serve,granite40_h_tiny,bf16_b32_s2k,IBM,hybrid,m,1,ibm-granite/granite-4.0-h-tiny,791e0d3d28c8,ready
+serve,granite40_h_tiny,bf16_b1_s32k,IBM,hybrid,m,1,ibm-granite/granite-4.0-h-tiny,791e0d3d28c8,ready
+serve,granite40_h_tiny,bf16_b8_s32k,IBM,hybrid,m,1,ibm-granite/granite-4.0-h-tiny,791e0d3d28c8,ready
+serve,granite40_h_tiny,bf16_b1_s128k,IBM,hybrid,m,1,ibm-granite/granite-4.0-h-tiny,791e0d3d28c8,ready
+serve,ring_mini_linear_20,bf16_b1_s2k,Ant Group,hybrid,m,1,inclusionAI/Ring-mini-linear-2.0,01e368418a49,remote code; no vLLM baseline
+serve,ring_mini_linear_20,bf16_b8_s2k,Ant Group,hybrid,m,1,inclusionAI/Ring-mini-linear-2.0,01e368418a49,remote code; no vLLM baseline
+serve,ring_mini_linear_20,bf16_b32_s2k,Ant Group,hybrid,m,1,inclusionAI/Ring-mini-linear-2.0,01e368418a49,remote code; no vLLM baseline
+serve,ring_mini_linear_20,bf16_b1_s32k,Ant Group,hybrid,m,1,inclusionAI/Ring-mini-linear-2.0,01e368418a49,remote code; no vLLM baseline
+serve,ring_mini_linear_20,bf16_b8_s32k,Ant Group,hybrid,m,1,inclusionAI/Ring-mini-linear-2.0,01e368418a49,remote code; no vLLM baseline
+serve,ring_mini_linear_20,bf16_b1_s128k,Ant Group,hybrid,m,1,inclusionAI/Ring-mini-linear-2.0,01e368418a49,remote code; no vLLM baseline
+serve,nemotron3_nano_30b_a3b,bf16_b1_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,bf16_b8_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,bf16_b32_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,bf16_b1_s32k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,bf16_b8_s32k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,bf16_b1_s128k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,fp8_b1_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,fp8_b8_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,nvfp4_b1_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,nemotron3_nano_30b_a3b,nvfp4_b8_s2k,NVIDIA,hybrid,m,1,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,bf77c3174f68,ready
+serve,qwen36_35b_a3b,bf16_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_b32_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_b1_s32k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_b8_s32k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_b1_s128k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,fp8_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,fp8_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,nvfp4_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,nvfp4_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_mtp_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen36_35b_a3b,bf16_mtp_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen3.6-35B-A3B,345d467b117d,ready
+serve,qwen4_35b_a3b,bf16_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_b32_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_b1_s32k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_b8_s32k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_b1_s128k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,fp8_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,fp8_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,kimi_linear_48b,bf16_b1_s2k,Moonshot,hybrid,l,1,moonshotai/Kimi-Linear-48B-A3B-Instruct,e1df551a4471,transformers ≥ 5.17.0
+serve,kimi_linear_48b,bf16_b8_s2k,Moonshot,hybrid,l,1,moonshotai/Kimi-Linear-48B-A3B-Instruct,e1df551a4471,transformers ≥ 5.17.0
+serve,kimi_linear_48b,bf16_b1_s32k,Moonshot,hybrid,l,1,moonshotai/Kimi-Linear-48B-A3B-Instruct,e1df551a4471,transformers ≥ 5.17.0
+serve,qwen38_27b,bf16_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_b1_s32k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,fp8_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,fp8_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,int4_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,int4_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,nvfp4_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,nvfp4_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_draft4b_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_draft4b_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_lora_btl3_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_lora_btl3_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,nemotron3_super_120b,nvfp4_b1_s2k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
+serve,nemotron3_super_120b,nvfp4_b8_s2k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
+serve,nemotron3_super_120b,nvfp4_b1_s32k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
+serve,mamba_codestral_7b,bf16_b1_s2k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
+serve,mamba_codestral_7b,bf16_b8_s2k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
+serve,mamba_codestral_7b,bf16_b32_s2k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
+serve,mamba_codestral_7b,bf16_b1_s32k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
+serve,mamba_codestral_7b,bf16_b8_s32k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
+serve,mamba_codestral_7b,bf16_b1_s128k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
+serve,falcon_mamba_7b,bf16_b1_s2k,TII,ssm,m,1,tiiuae/falcon-mamba-7b-instruct,b250fc9399d1,no vLLM baseline
+serve,falcon_mamba_7b,bf16_b8_s2k,TII,ssm,m,1,tiiuae/falcon-mamba-7b-instruct,b250fc9399d1,no vLLM baseline
+serve,falcon_mamba_7b,bf16_b32_s2k,TII,ssm,m,1,tiiuae/falcon-mamba-7b-instruct,b250fc9399d1,no vLLM baseline
+serve,falcon_mamba_7b,bf16_b1_s32k,TII,ssm,m,1,tiiuae/falcon-mamba-7b-instruct,b250fc9399d1,no vLLM baseline
+serve,falcon_mamba_7b,bf16_b8_s32k,TII,ssm,m,1,tiiuae/falcon-mamba-7b-instruct,b250fc9399d1,no vLLM baseline
+serve,falcon_mamba_7b,bf16_b1_s128k,TII,ssm,m,1,tiiuae/falcon-mamba-7b-instruct,b250fc9399d1,no vLLM baseline
+serve,rwkv7_7b,bf16_b1_s2k,RWKV,rnn,m,1,RWKV/RWKV7-G1m-7.2B-20261130,1343a51e9357,no vLLM baseline
+serve,rwkv7_7b,bf16_b8_s2k,RWKV,rnn,m,1,RWKV/RWKV7-G1m-7.2B-20261130,1343a51e9357,no vLLM baseline
+serve,rwkv7_7b,bf16_b32_s2k,RWKV,rnn,m,1,RWKV/RWKV7-G1m-7.2B-20261130,1343a51e9357,no vLLM baseline
+serve,rwkv7_7b,bf16_b1_s32k,RWKV,rnn,m,1,RWKV/RWKV7-G1m-7.2B-20261130,1343a51e9357,no vLLM baseline
+serve,rwkv7_7b,bf16_b8_s32k,RWKV,rnn,m,1,RWKV/RWKV7-G1m-7.2B-20261130,1343a51e9357,no vLLM baseline
+serve,xlstm_7b,bf16_b1_s2k,NX-AI,rnn,m,1,NX-AI/xLSTM-7b,9dc507bd0939,no vLLM baseline
+serve,xlstm_7b,bf16_b8_s2k,NX-AI,rnn,m,1,NX-AI/xLSTM-7b,9dc507bd0939,no vLLM baseline
+serve,xlstm_7b,bf16_b32_s2k,NX-AI,rnn,m,1,NX-AI/xLSTM-7b,9dc507bd0939,no vLLM baseline
+serve,xlstm_7b,bf16_b1_s32k,NX-AI,rnn,m,1,NX-AI/xLSTM-7b,9dc507bd0939,no vLLM baseline
+serve,xlstm_7b,bf16_b8_s32k,NX-AI,rnn,m,1,NX-AI/xLSTM-7b,9dc507bd0939,no vLLM baseline
+serve,xlstm_7b,bf16_b1_s128k,NX-AI,rnn,m,1,NX-AI/xLSTM-7b,9dc507bd0939,no vLLM baseline
+serve,inkling2_mini,nvfp4_b1_s2k,Thinking Machines,looped,m,1,thinkingmachines/Inkling-2-Mini,fcd43a4241eb,vLLM main only (unpinned); nvfp4 in the reference image
+serve,inkling2_mini,nvfp4_b8_s2k,Thinking Machines,looped,m,1,thinkingmachines/Inkling-2-Mini,fcd43a4241eb,vLLM main only (unpinned); nvfp4 in the reference image
+serve,inkling2_mini,nvfp4_b32_s2k,Thinking Machines,looped,m,1,thinkingmachines/Inkling-2-Mini,fcd43a4241eb,vLLM main only (unpinned); nvfp4 in the reference image
+serve,inkling2_mini,nvfp4_b1_s32k,Thinking Machines,looped,m,1,thinkingmachines/Inkling-2-Mini,fcd43a4241eb,vLLM main only (unpinned); nvfp4 in the reference image
+serve,inkling2_mini,nvfp4_b8_s32k,Thinking Machines,looped,m,1,thinkingmachines/Inkling-2-Mini,fcd43a4241eb,vLLM main only (unpinned); nvfp4 in the reference image
+serve,inkling2_mini,nvfp4_b1_s128k,Thinking Machines,looped,m,1,thinkingmachines/Inkling-2-Mini,fcd43a4241eb,vLLM main only (unpinned); nvfp4 in the reference image
+serve,nemotron_dory_4b,bf16_b1_s2k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,bf16_b8_s2k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,bf16_b32_s2k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,bf16_b1_s32k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,bf16_b8_s32k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,bf16_b1_s128k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,nvfp4_b1_s2k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,nemotron_dory_4b,nvfp4_b8_s2k,NVIDIA,looped,m,1,nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,ee517dd388a9,transformers ≥ 5.24.0
+serve,ouro_26b,bf16_b1_s2k,ByteDance,looped,m,1,ByteDance/Ouro-2.6B-Thinking,f1edd81e7ac4,remote code; vLLM main only (unpinned)
+serve,ouro_26b,bf16_b8_s2k,ByteDance,looped,m,1,ByteDance/Ouro-2.6B-Thinking,f1edd81e7ac4,remote code; vLLM main only (unpinned)
+serve,ouro_26b,bf16_b32_s2k,ByteDance,looped,m,1,ByteDance/Ouro-2.6B-Thinking,f1edd81e7ac4,remote code; vLLM main only (unpinned)
+serve,ouro_26b,bf16_b1_s32k,ByteDance,looped,m,1,ByteDance/Ouro-2.6B-Thinking,f1edd81e7ac4,remote code; vLLM main only (unpinned)
+serve,ouro_26b,bf16_b8_s32k,ByteDance,looped,m,1,ByteDance/Ouro-2.6B-Thinking,f1edd81e7ac4,remote code; vLLM main only (unpinned)
+serve,nanbeige42_3b,bf16_b1_s2k,BOSS Zhipin,looped,m,1,Nanbeige/Nanbeige4.2-3B,b82e54bd6097,remote code; vLLM main only (unpinned)
+serve,nanbeige42_3b,bf16_b8_s2k,BOSS Zhipin,looped,m,1,Nanbeige/Nanbeige4.2-3B,b82e54bd6097,remote code; vLLM main only (unpinned)
+serve,nanbeige42_3b,bf16_b32_s2k,BOSS Zhipin,looped,m,1,Nanbeige/Nanbeige4.2-3B,b82e54bd6097,remote code; vLLM main only (unpinned)
+serve,nanbeige42_3b,bf16_b1_s32k,BOSS Zhipin,looped,m,1,Nanbeige/Nanbeige4.2-3B,b82e54bd6097,remote code; vLLM main only (unpinned)
+serve,nanbeige42_3b,bf16_b8_s32k,BOSS Zhipin,looped,m,1,Nanbeige/Nanbeige4.2-3B,b82e54bd6097,remote code; vLLM main only (unpinned)
+serve,nanbeige42_3b,bf16_b1_s128k,BOSS Zhipin,looped,m,1,Nanbeige/Nanbeige4.2-3B,b82e54bd6097,remote code; vLLM main only (unpinned)
+serve,turbosparse_mistral,bf16_b1_s2k,PowerInfer,sparse,m,1,PowerInfer/TurboSparse-Mistral-Instruct,12ded95c3270,remote code; no vLLM baseline
+serve,turbosparse_mistral,bf16_b8_s2k,PowerInfer,sparse,m,1,PowerInfer/TurboSparse-Mistral-Instruct,12ded95c3270,remote code; no vLLM baseline
+serve,turbosparse_mistral,bf16_b32_s2k,PowerInfer,sparse,m,1,PowerInfer/TurboSparse-Mistral-Instruct,12ded95c3270,remote code; no vLLM baseline
+serve,turbosparse_mistral,bf16_b1_s32k,PowerInfer,sparse,m,1,PowerInfer/TurboSparse-Mistral-Instruct,12ded95c3270,remote code; no vLLM baseline
+serve,turbosparse_mistral,bf16_b8_s32k,PowerInfer,sparse,m,1,PowerInfer/TurboSparse-Mistral-Instruct,12ded95c3270,remote code; no vLLM baseline
+serve,minicpm4_8b,bf16_b1_s2k,OpenBMB,sparse,m,1,openbmb/MiniCPM4-8B,bb2ae14cf59d,remote code
+serve,minicpm4_8b,bf16_b8_s2k,OpenBMB,sparse,m,1,openbmb/MiniCPM4-8B,bb2ae14cf59d,remote code
+serve,minicpm4_8b,bf16_b32_s2k,OpenBMB,sparse,m,1,openbmb/MiniCPM4-8B,bb2ae14cf59d,remote code
+serve,minicpm4_8b,bf16_b1_s32k,OpenBMB,sparse,m,1,openbmb/MiniCPM4-8B,bb2ae14cf59d,remote code
+serve,minicpm4_8b,bf16_b8_s32k,OpenBMB,sparse,m,1,openbmb/MiniCPM4-8B,bb2ae14cf59d,remote code
+serve,llada_8b,bf16_b1_s2k,GSAI,diffusion-lm,m,1,GSAI-ML/LLaDA-8B-Instruct,08b83a6feb34,denoising oracle (teacher forcing doesn't apply)
+serve,llada_8b,bf16_b8_s2k,GSAI,diffusion-lm,m,1,GSAI-ML/LLaDA-8B-Instruct,08b83a6feb34,denoising oracle (teacher forcing doesn't apply)
+serve,diffusiongemma_26b,bf16_b1_s2k,Google,diffusion-lm,m,1,google/diffusiongemma-26B-A4B-it,cd40195554d3,denoising oracle (teacher forcing doesn't apply)
+serve,diffusiongemma_26b,bf16_b8_s2k,Google,diffusion-lm,m,1,google/diffusiongemma-26B-A4B-it,cd40195554d3,denoising oracle (teacher forcing doesn't apply)
+serve,llama4_scout,bf16_b1_s2k,Meta,moe,mg-2,2,meta-llama/Llama-4-Scout-17B-16E-Instruct,92f3b1597a19,ready
+serve,llama4_scout,bf16_b8_s2k,Meta,moe,mg-2,2,meta-llama/Llama-4-Scout-17B-16E-Instruct,92f3b1597a19,ready
+serve,minimax_m2,fp8_b1_s2k,MiniMax,moe,mg-2,2,MiniMaxAI/MiniMax-M2,2a6104622dd8,ready
+serve,minimax_m2,fp8_b8_s2k,MiniMax,moe,mg-2,2,MiniMaxAI/MiniMax-M2,2a6104622dd8,ready
+serve,mimo_v2_flash,fp8_b1_s2k,Xiaomi,moe,mg-2,2,XiaomiMiMo/MiMo-V2-Flash,7bcd25152243,ready
+serve,mimo_v2_flash,fp8_b8_s2k,Xiaomi,moe,mg-2,2,XiaomiMiMo/MiMo-V2-Flash,7bcd25152243,ready
+serve,deepseek_v4_flash,nvfp4_b1_s2k,DeepSeek,mla,mg-2,2,deepseek-ai/DeepSeek-V4-Flash,60d8d70770c6,nvfp4 in the reference image
+serve,deepseek_v4_flash,nvfp4_b8_s2k,DeepSeek,mla,mg-2,2,deepseek-ai/DeepSeek-V4-Flash,60d8d70770c6,nvfp4 in the reference image
+serve,mistral_small4_119b,fp8_b1_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
+serve,mistral_small4_119b,fp8_b8_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
+serve,mistral_small4_119b,fp8_eagle_b1_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
+serve,mistral_small4_119b,fp8_eagle_b8_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
+serve,ling3_flash,bf16_b1_s2k,Ant Group,hybrid,mg-2,2,inclusionAI/Ling-3.0-flash,fcc60a52b34c,remote code
+serve,ling3_flash,bf16_b8_s2k,Ant Group,hybrid,mg-2,2,inclusionAI/Ling-3.0-flash,fcc60a52b34c,remote code
+serve,qwen3_235b_a22b_fp8,fp8_b1_s2k,Alibaba,moe,mg-4,4,Qwen/Qwen3-235B-A22B-Instruct-2507-FP8,e156cb4efae4,ready
+serve,qwen3_235b_a22b_fp8,fp8_b8_s2k,Alibaba,moe,mg-4,4,Qwen/Qwen3-235B-A22B-Instruct-2507-FP8,e156cb4efae4,ready
+serve,nemotron3_ultra,nvfp4_b1_s2k,NVIDIA,hybrid,mg-4,4,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,nvfp4 in the reference image
+serve,nemotron3_ultra,nvfp4_b8_s2k,NVIDIA,hybrid,mg-4,4,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,nvfp4 in the reference image
+serve,glm53_flash,fp8_b1_s2k,Zhipu,hybrid,mg-4,4,zai-org/GLM-5.3-Flash,46a050bec130,transformers ≥ 5.17.0
+serve,glm53_flash,fp8_b8_s2k,Zhipu,hybrid,mg-4,4,zai-org/GLM-5.3-Flash,46a050bec130,transformers ≥ 5.17.0
+layer,deepseek_v32,layer_t1_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,layer_t8_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,layer_t64_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,layer_t1_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,layer_t8_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,attn_t64_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,moe_t256,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,moe_ep4_t256,DeepSeek,layer,layer,4,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,kimi_k25,layer_t1_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,layer_t8_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,layer_t64_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,layer_t1_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,layer_t8_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,attn_t64_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,moe_t256,Moonshot,layer,layer,1,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,kimi_k25,moe_ep4_t256,Moonshot,layer,layer,4,moonshotai/Kimi-K2.5,94b44e57fb47,needs a tensor contract
+layer,glm53_flash,layer_t1_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,layer_t8_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,layer_t64_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,layer_t1_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,layer_t8_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,attn_t64_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,moe_t256,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,moe_ep4_t256,Zhipu,layer,layer,4,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,minimax_m3,layer_t1_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,layer_t8_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,layer_t64_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,layer_t1_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,layer_t8_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,attn_t64_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,moe_t256,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,moe_ep4_t256,MiniMax,layer,layer,4,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,qwen35_397b,layer_t1_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,layer_t8_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,layer_t64_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,layer_t1_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,layer_t8_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,attn_t64_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,moe_t256,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,moe_ep4_t256,Alibaba,layer,layer,4,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,llama4_maverick,layer_t1_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,layer_t8_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,layer_t64_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,layer_t1_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,layer_t8_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,attn_t64_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,moe_t256,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,moe_ep4_t256,Meta,layer,layer,4,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,nemotron3_ultra,layer_t1_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,layer_t8_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,layer_t64_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,layer_t1_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,layer_t8_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,attn_t64_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,moe_t256,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,moe_ep4_t256,NVIDIA,layer,layer,4,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,trinity_large,layer_t1_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,layer_t8_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,layer_t64_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,layer_t1_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,layer_t8_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,attn_t64_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,moe_t256,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,moe_ep4_t256,Arcee,layer,layer,4,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,grok2,layer_t1_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,layer_t8_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,layer_t64_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,layer_t1_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,layer_t8_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,attn_t64_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,moe_t256,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,moe_ep4_t256,xAI,layer,layer,4,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,step37_flash,layer_t1_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,layer_t8_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,layer_t64_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,layer_t1_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,layer_t8_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,attn_t64_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,moe_t256,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,moe_ep4_t256,StepFun,layer,layer,4,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,solar_open2,layer_t1_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,layer_t8_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,layer_t64_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,layer_t1_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,layer_t8_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,attn_t64_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,moe_t256,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,moe_ep4_t256,Upstage,layer,layer,4,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,hy3_preview,layer_t1_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,layer_t8_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,layer_t64_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,layer_t1_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,layer_t8_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,attn_t64_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,moe_t256,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,moe_ep4_t256,Tencent,layer,layer,4,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,motif3_beta,layer_t1_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,layer_t8_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,layer_t64_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,layer_t1_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,layer_t8_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,attn_t64_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,moe_t256,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,moe_ep4_t256,Motif,layer,layer,4,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,dots_llm1,layer_t1_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,layer_t8_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,layer_t64_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,layer_t1_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,layer_t8_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,attn_t64_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,moe_t256,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,moe_ep4_t256,rednote,layer,layer,4,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,command_a_plus,layer_t1_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,layer_t8_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,layer_t64_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,layer_t1_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,layer_t8_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,attn_t64_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,moe_t256,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,moe_ep4_t256,Cohere,layer,layer,4,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+other,qwen3_embedding_06b,"(B,L) = (1,32) (1,512) (32,128) (8,4096); bf16 / fp8",Alibaba,Embedding,,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract
+other,bge_m3,"(1,64) (32,256) (4,8192)",BAAI,Embedding,,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract
+other,gte_modernbert,"(1,128) (64,512) (8,8192)",Alibaba,Embedding,,1,Alibaba-NLP/gte-modernbert-base,e7f32e3c00f9,needs a Embedding contract
+other,minilm_l6,"(1,32) (256,128)",sentence-transformers,Embedding,,1,sentence-transformers/all-MiniLM-L6-v2,1110a243fdf4,needs a Embedding contract
+other,qwen3_reranker_06b,"(1,1024) (32,1024) pairs",Alibaba,Reranker,,1,Qwen/Qwen3-Reranker-0.6B,e61197ed4502,needs a Reranker contract
+other,siglip2_so400m,batch 1/32/256,Google,Vision encoder,,1,google/siglip2-so400m-patch14-384,e8e487298228,needs a Vision encoder contract
+other,dinov2_large,"224² / 518², batch 1/64",Meta,Vision encoder,,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract
+other,vjepa2_vitl,"16/64 frames, batch 1/8",Meta,Video encoder,,1,facebook/vjepa2-vitl-fpc64-256,b3c1679b7c34,needs a Video encoder contract
+other,qwen3_vl_2b,"448² / 1344² image, 8-frame video, batch 1/8",Alibaba,VLM,,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract
+other,smolvlm2_22b,"1/4 images, batch 1/8",Hugging Face,VLM,,1,HuggingFaceTB/SmolVLM2-2.2B-Instruct,be92141c8d0c,needs a VLM contract
+other,gemma3n_e4b,"text, image, audio prompts, batch 1",Google,VLM / audio,,1,google/gemma-3n-E4B-it,c1221e9c62e3,needs a VLM / audio contract
+other,florence2_large,"768², caption / OCR / detection prompts",Microsoft,OCR / vision,,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract
+other,deepseek_ocr,"base and tiled, 1,000 tokens",DeepSeek,OCR,,1,deepseek-ai/DeepSeek-OCR,9f30c71f441d,needs a OCR contract
+other,whisper_v3_turbo,"30 s at batch 1/8, 64 tokens",OpenAI,ASR,,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract
+other,parakeet_tdt_06b,"5/30/120 s, batch 1",NVIDIA,ASR,,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract
+other,voxtral_mini_3b,"30 s / 5 min audio, batch 1/8",Mistral,ASR / audio LM,,1,mistralai/Voxtral-Mini-3B-2507,3060fe34b35b,needs a ASR / audio LM contract
+other,qwen3_tts_06b,"1 s and 10 s, batch 1/4",Alibaba,TTS,,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract
+other,orpheus_3b,1/8 streams,Canopy Labs,TTS,,1,canopylabs/orpheus-3b-0.1-ft,4206a56e5a68,needs a TTS contract
+other,kokoro_82m,20/100/400 phonemes,hexgrad,TTS,,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract
+other,musicgen_small,"10 s, batch 1/4",Meta,Music,,1,facebook/musicgen-small,4c8334b02c6e,needs a Music contract
+other,qwen25_omni_3b,"speech in / speech out, batch 1",Alibaba,Omni,,1,Qwen/Qwen2.5-Omni-3B,f75b40e3da20,needs a Omni contract
+other,flux2_klein_4b,"512² / 1024² batch 1, 1024² batch 4, 4-step loop",Black Forest Labs,Image generation,,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract
+other,sana_sprint_16b,"1024², 1/2/4 steps, batch 1/8",NVIDIA,Image generation,,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract
+other,sdxl_turbo,"512², batch 1/8",Stability AI,Image generation,,1,stabilityai/sdxl-turbo,71153311d3db,needs a Image generation contract
+other,pixart_sigma,"1024², 20 steps",PixArt,Image generation,,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract
+other,wan21_13b,"480×832 at 33/81 frames, CFG on/off",Alibaba,Video generation,,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract
+other,pi05,"1/2/3 cameras, 10 and 5 steps",Physical Intelligence,Robotics VLA,,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract
+other,pi0fast,1/2 cameras,Physical Intelligence,Robotics VLA,,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract
+other,smolvla,2/3 cameras,Hugging Face,Robotics VLA,,1,lerobot/smolvla_base,5e8d12a6e297,needs a Robotics VLA contract
+other,gr00t_n15,1/2 cameras,NVIDIA,Robotics VLA,,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract
+other,openvla_7b,"1 camera, batch 1/8",OpenVLA,Robotics VLA,,1,openvla/openvla-7b,47a0ec7fc4ec,needs a Robotics VLA contract
+other,act_aloha,batch 1,Hugging Face,Robotics policy,,1,lerobot/act_aloha_sim_transfer_cube_human,27aff44aa5fd,needs a Robotics policy contract
+other,diffusion_pusht,"batch 1, 100/10 steps",Hugging Face,Robotics policy,,1,lerobot/diffusion_pusht,046fc281b07d,needs a Robotics policy contract
+other,sam21_large,1/4/16 prompts; 100-frame video,Meta,Segmentation,,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract
+other,depth_anything_v2_s,"518², batch 1/16",Depth Anything,Depth,,1,depth-anything/Depth-Anything-V2-Small-hf,5426e4f0f365,needs a Depth contract
+other,rtdetr_v2_r50,"640², batch 1/16",Baidu,Detection,,1,PekingU/rtdetr_v2_r50vd,282494075698,needs a Detection contract
+other,chronos2,"context 512/2048/8192, 1 or 1,024 series",Amazon,Time series,,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract
+other,timesfm25,"context 512/16k, batch 1/1024",Google,Time series,,1,google/timesfm-2.5-200m-pytorch,1d952420fba8,needs a Time series contract
+other,esm2_650m,"L = 128/1024, batch 1/32",Meta,Protein,,1,biohub/esm2_t33_650M_UR50D,08e4846e5371,needs a Protein contract

@@ -147,4 +147,5 @@ uv run python scripts/assemble_references.py
 | [docs/adding-a-task.md](docs/adding-a-task.md) | Writing a task |
 | [docs/megakernel-tasks.md](docs/megakernel-tasks.md) | The megakernel task family (draft): `tasks/megakernels/<model>/<shape>`, the launch audit, what is left to wire |
 | [docs/megakernel-catalog.md](docs/megakernel-catalog.md) | The models surveyed for megakernel tasks, served and waiting |
+| [docs/megakernel-lineup.md](docs/megakernel-lineup.md) | The proposed full lineup: models, configs, per-layer tasks, to prune from |
 | [docs/wire-protocol.md](docs/wire-protocol.md) | The HTTP contract between the harness and a submission's server |

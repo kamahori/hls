@@ -130,7 +130,8 @@ ending early, so most replies run the full output cap. The instruction-tuned one
 raw text all the same; the token gate doesn't care which.
 
 Every model here runs on the shared stack (vLLM 0.22.1, transformers 5.13.1). The models waiting
-on something else are in [megakernel-catalog.md](megakernel-catalog.md), with what each needs:
+on something else are in [megakernel-catalog.md](megakernel-catalog.md), with what each needs
+(the proposed full lineup, with configs and per-layer tasks, is [megakernel-lineup.md](megakernel-lineup.md)):
 - a newer transformers (MiniCPM5, Qwen4, Kimi-Linear, LFM3, Dory);
 - a quantization library in the reference image (AWQ, NVFP4);
 - a baseline other than vLLM (BitNet, TurboSparse);
