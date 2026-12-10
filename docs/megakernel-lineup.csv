@@ -80,10 +80,10 @@ serve,llama31_8b,w4a16_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e
 serve,llama31_8b,w4a16_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
 serve,llama31_8b,nvfp4_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
 serve,llama31_8b,nvfp4_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
-serve,llama31_8b,2of4_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
-serve,llama31_8b,2of4_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
-serve,llama31_8b,2of4_fp8_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
-serve,llama31_8b,2of4_fp8_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,sparse24_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,sparse24_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,sparse24_fp8_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
+serve,llama31_8b,sparse24_fp8_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
 serve,llama31_8b,bf16_eagle3_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
 serve,llama31_8b,bf16_eagle3_b8_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
 serve,llama31_8b,bf16_draft1b_b1_s2k,Meta,dense,m,1,meta-llama/Llama-3.1-8B-Instruct,0e9e39f249a1,ready
@@ -272,6 +272,8 @@ serve,ling_mini_20,bf16_b8_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f
 serve,ling_mini_20,bf16_b32_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
 serve,ling_mini_20,bf16_b1_s32k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
 serve,ling_mini_20,bf16_b8_s32k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,ling_mini_20,bf16_mtp_b1_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
+serve,ling_mini_20,bf16_mtp_b8_s2k,Ant Group,moe,m,1,inclusionAI/Ling-mini-2.0,a810f6416bc4,remote code
 serve,kolibri_78b,fp8_b1_s2k,Aleph Alpha,moe,l,1,Aleph-Alpha/Kolibri-1,89dc958db810,transformers ≥ 5.20.0; vLLM main only (unpinned)
 serve,kolibri_78b,fp8_b8_s2k,Aleph Alpha,moe,l,1,Aleph-Alpha/Kolibri-1,89dc958db810,transformers ≥ 5.20.0; vLLM main only (unpinned)
 serve,kolibri_78b,fp8_b1_s32k,Aleph Alpha,moe,l,1,Aleph-Alpha/Kolibri-1,89dc958db810,transformers ≥ 5.20.0; vLLM main only (unpinned)
@@ -417,6 +419,8 @@ serve,qwen4_35b_a3b,bf16_b8_s32k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88
 serve,qwen4_35b_a3b,bf16_b1_s128k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
 serve,qwen4_35b_a3b,fp8_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
 serve,qwen4_35b_a3b,fp8_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_mtp_b1_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
+serve,qwen4_35b_a3b,bf16_mtp_b8_s2k,Alibaba,hybrid,m,1,Qwen/Qwen4-35B-A3B,c93e56b88723,transformers ≥ 5.26.0
 serve,kimi_linear_48b,bf16_b1_s2k,Moonshot,hybrid,l,1,moonshotai/Kimi-Linear-48B-A3B-Instruct,e1df551a4471,transformers ≥ 5.17.0
 serve,kimi_linear_48b,bf16_b8_s2k,Moonshot,hybrid,l,1,moonshotai/Kimi-Linear-48B-A3B-Instruct,e1df551a4471,transformers ≥ 5.17.0
 serve,kimi_linear_48b,bf16_b1_s32k,Moonshot,hybrid,l,1,moonshotai/Kimi-Linear-48B-A3B-Instruct,e1df551a4471,transformers ≥ 5.17.0
@@ -431,11 +435,15 @@ serve,qwen38_27b,nvfp4_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,r
 serve,qwen38_27b,nvfp4_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
 serve,qwen38_27b,bf16_draft4b_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
 serve,qwen38_27b,bf16_draft4b_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_mtp_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
+serve,qwen38_27b,bf16_mtp_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
 serve,qwen38_27b,bf16_lora_btl3_b1_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
 serve,qwen38_27b,bf16_lora_btl3_b8_s2k,Alibaba,hybrid,l,1,Qwen/Qwen3.8-27B,37561816e66b,ready
 serve,nemotron3_super_120b,nvfp4_b1_s2k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
 serve,nemotron3_super_120b,nvfp4_b8_s2k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
 serve,nemotron3_super_120b,nvfp4_b1_s32k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
+serve,nemotron3_super_120b,nvfp4_mtp_b1_s2k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
+serve,nemotron3_super_120b,nvfp4_mtp_b8_s2k,NVIDIA,hybrid,l,1,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,ff433f5493e2,nvfp4 in the reference image
 serve,mamba_codestral_7b,bf16_b1_s2k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
 serve,mamba_codestral_7b,bf16_b8_s2k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
 serve,mamba_codestral_7b,bf16_b32_s2k,Mistral,ssm,m,1,mistralai/Mamba-Codestral-7B-v0.1,4f086c08c1e0,ready
@@ -506,6 +514,8 @@ serve,mimo_v2_flash,fp8_b1_s2k,Xiaomi,moe,mg-2,2,XiaomiMiMo/MiMo-V2-Flash,7bcd25
 serve,mimo_v2_flash,fp8_b8_s2k,Xiaomi,moe,mg-2,2,XiaomiMiMo/MiMo-V2-Flash,7bcd25152243,ready
 serve,deepseek_v4_flash,nvfp4_b1_s2k,DeepSeek,mla,mg-2,2,deepseek-ai/DeepSeek-V4-Flash,60d8d70770c6,nvfp4 in the reference image
 serve,deepseek_v4_flash,nvfp4_b8_s2k,DeepSeek,mla,mg-2,2,deepseek-ai/DeepSeek-V4-Flash,60d8d70770c6,nvfp4 in the reference image
+serve,deepseek_v4_flash,nvfp4_mtp_b1_s2k,DeepSeek,mla,mg-2,2,deepseek-ai/DeepSeek-V4-Flash,60d8d70770c6,nvfp4 in the reference image
+serve,deepseek_v4_flash,nvfp4_mtp_b8_s2k,DeepSeek,mla,mg-2,2,deepseek-ai/DeepSeek-V4-Flash,60d8d70770c6,nvfp4 in the reference image
 serve,mistral_small4_119b,fp8_b1_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
 serve,mistral_small4_119b,fp8_b8_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
 serve,mistral_small4_119b,fp8_eagle_b1_s2k,Mistral,moe,mg-2,2,mistralai/Mistral-Small-4-119B-2603,7ecb947bde38,ready
@@ -520,263 +530,748 @@ serve,glm53_flash,fp8_b1_s2k,Zhipu,hybrid,mg-4,4,zai-org/GLM-5.3-Flash,46a050bec
 serve,glm53_flash,fp8_b8_s2k,Zhipu,hybrid,mg-4,4,zai-org/GLM-5.3-Flash,46a050bec130,transformers ≥ 5.17.0
 serve,qwen38_flash_next,bf16_b1_s2k,Alibaba,hybrid,mg-4,4,Qwen/Qwen3.8-Flash-Next,812d96e10a0d,transformers ≥ 5.17.0
 serve,qwen38_flash_next,bf16_b8_s2k,Alibaba,hybrid,mg-4,4,Qwen/Qwen3.8-Flash-Next,812d96e10a0d,transformers ≥ 5.17.0
+serve,qwen38_flash_next,bf16_mtp_b1_s2k,Alibaba,hybrid,mg-4,4,Qwen/Qwen3.8-Flash-Next,812d96e10a0d,transformers ≥ 5.17.0
+serve,qwen38_flash_next,bf16_mtp_b8_s2k,Alibaba,hybrid,mg-4,4,Qwen/Qwen3.8-Flash-Next,812d96e10a0d,transformers ≥ 5.17.0
 serve,deepseek_v41_flash,fp8_b1_s2k,DeepSeek,mla,mg-4,4,deepseek-ai/DeepSeek-V4.1-Flash,314113f8a7da,vLLM main only (unpinned)
 serve,deepseek_v41_flash,fp8_b8_s2k,DeepSeek,mla,mg-4,4,deepseek-ai/DeepSeek-V4.1-Flash,314113f8a7da,vLLM main only (unpinned)
+serve,deepseek_v41_flash,fp8_mtp_b1_s2k,DeepSeek,mla,mg-4,4,deepseek-ai/DeepSeek-V4.1-Flash,314113f8a7da,vLLM main only (unpinned)
+serve,deepseek_v41_flash,fp8_mtp_b8_s2k,DeepSeek,mla,mg-4,4,deepseek-ai/DeepSeek-V4.1-Flash,314113f8a7da,vLLM main only (unpinned)
 serve,kimi_k27_code,int4_b1_s2k,Moonshot,mla,mg-8,8,moonshotai/Kimi-K2.7-Code,74797c9c6237,remote code; int4 in the reference image
 serve,kimi_k27_code,int4_b8_s2k,Moonshot,mla,mg-8,8,moonshotai/Kimi-K2.7-Code,74797c9c6237,remote code; int4 in the reference image
-layer,deepseek_v32,layer_t1_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
-layer,deepseek_v32,layer_t8_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
-layer,deepseek_v32,layer_t64_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
-layer,deepseek_v32,layer_t1_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
-layer,deepseek_v32,layer_t8_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
-layer,deepseek_v32,attn_t64_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_moe_t1_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_moe_t8_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_moe_t64_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_moe_t1_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_moe_t8_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_dense_t1_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_dense_t8_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_dense_t64_s2k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_dense_t1_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
+layer,deepseek_v32,mla_dsa_dense_t8_s32k,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
 layer,deepseek_v32,moe_t256,DeepSeek,layer,layer,1,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
 layer,deepseek_v32,moe_ep4_t256,DeepSeek,layer,layer,4,deepseek-ai/DeepSeek-V3.2,a7e62ac04ecb,needs a tensor contract
-layer,kimi_k3,layer_t1_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
-layer,kimi_k3,layer_t8_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
-layer,kimi_k3,layer_t64_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
-layer,kimi_k3,layer_t1_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
-layer,kimi_k3,layer_t8_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
-layer,kimi_k3,attn_t64_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,kda_moe_t1_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,kda_moe_t8_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,kda_moe_t64_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,gated_mla_moe_t1_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,gated_mla_moe_t8_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,gated_mla_moe_t64_s2k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,gated_mla_moe_t1_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
+layer,kimi_k3,gated_mla_moe_t8_s32k,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
 layer,kimi_k3,moe_t256,Moonshot,layer,layer,1,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
 layer,kimi_k3,moe_ep4_t256,Moonshot,layer,layer,4,moonshotai/Kimi-K3,0352df43ab9a,needs a tensor contract
-layer,glm53_flash,layer_t1_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
-layer,glm53_flash,layer_t8_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
-layer,glm53_flash,layer_t64_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
-layer,glm53_flash,layer_t1_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
-layer,glm53_flash,layer_t8_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
-layer,glm53_flash,attn_t64_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,kda_moe_t1_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,kda_moe_t8_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,kda_moe_t64_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,mla_dsa_moe_t1_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,mla_dsa_moe_t8_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,mla_dsa_moe_t64_s2k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,mla_dsa_moe_t1_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
+layer,glm53_flash,mla_dsa_moe_t8_s32k,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
 layer,glm53_flash,moe_t256,Zhipu,layer,layer,1,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
 layer,glm53_flash,moe_ep4_t256,Zhipu,layer,layer,4,zai-org/GLM-5.3-Flash,46a050bec130,needs a tensor contract
-layer,minimax_m3,layer_t1_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
-layer,minimax_m3,layer_t8_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
-layer,minimax_m3,layer_t64_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
-layer,minimax_m3,layer_t1_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
-layer,minimax_m3,layer_t8_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
-layer,minimax_m3,attn_t64_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,sparse_attn_moe_t1_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,sparse_attn_moe_t8_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,sparse_attn_moe_t64_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,sparse_attn_moe_t1_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,sparse_attn_moe_t8_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,gqa_moe_t1_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,gqa_moe_t8_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,gqa_moe_t64_s2k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,gqa_moe_t1_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
+layer,minimax_m3,gqa_moe_t8_s32k,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
 layer,minimax_m3,moe_t256,MiniMax,layer,layer,1,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
 layer,minimax_m3,moe_ep4_t256,MiniMax,layer,layer,4,MiniMaxAI/MiniMax-M3,8f11016727d9,needs a tensor contract
-layer,qwen35_397b,layer_t1_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
-layer,qwen35_397b,layer_t8_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
-layer,qwen35_397b,layer_t64_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
-layer,qwen35_397b,layer_t1_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
-layer,qwen35_397b,layer_t8_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
-layer,qwen35_397b,attn_t64_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gdn_moe_t1_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gdn_moe_t8_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gdn_moe_t64_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gated_attn_moe_t1_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gated_attn_moe_t8_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gated_attn_moe_t64_s2k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gated_attn_moe_t1_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
+layer,qwen35_397b,gated_attn_moe_t8_s32k,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
 layer,qwen35_397b,moe_t256,Alibaba,layer,layer,1,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
 layer,qwen35_397b,moe_ep4_t256,Alibaba,layer,layer,4,Qwen/Qwen3.5-397B-A17B,8472618112ab,needs a tensor contract
-layer,llama4_maverick,layer_t1_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
-layer,llama4_maverick,layer_t8_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
-layer,llama4_maverick,layer_t64_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
-layer,llama4_maverick,layer_t1_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
-layer,llama4_maverick,layer_t8_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
-layer,llama4_maverick,attn_t64_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,chunked_attn_moe_t1_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,chunked_attn_moe_t8_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,chunked_attn_moe_t64_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,chunked_attn_moe_t1_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,chunked_attn_moe_t8_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,nope_attn_dense_t1_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,nope_attn_dense_t8_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,nope_attn_dense_t64_s2k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,nope_attn_dense_t1_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
+layer,llama4_maverick,nope_attn_dense_t8_s32k,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
 layer,llama4_maverick,moe_t256,Meta,layer,layer,1,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
 layer,llama4_maverick,moe_ep4_t256,Meta,layer,layer,4,meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,94125d2bd830,needs a tensor contract
-layer,nemotron3_ultra,layer_t1_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,layer_t8_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,layer_t64_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,layer_t1_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,layer_t8_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,attn_t64_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,moe_t256,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,nemotron3_ultra,moe_ep4_t256,NVIDIA,layer,layer,4,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
-layer,trinity_large,layer_t1_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
-layer,trinity_large,layer_t8_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
-layer,trinity_large,layer_t64_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
-layer,trinity_large,layer_t1_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
-layer,trinity_large,layer_t8_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
-layer,trinity_large,attn_t64_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,nemotron3_ultra,mamba2_t1_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,mamba2_t8_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,mamba2_t64_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,gqa_t1_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,gqa_t8_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,gqa_t64_s2k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,gqa_t1_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,gqa_t8_s32k,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,latent_moe_t1,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,latent_moe_t8,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,latent_moe_t64,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,latent_moe_t256,NVIDIA,layer,layer,1,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,nemotron3_ultra,latent_moe_ep4_t256,NVIDIA,layer,layer,4,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,02462641f13d,needs a tensor contract
+layer,trinity_large,swa_moe_t1_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,swa_moe_t8_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,swa_moe_t64_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,swa_moe_t1_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,swa_moe_t8_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,global_moe_t1_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,global_moe_t8_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,global_moe_t64_s2k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,global_moe_t1_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
+layer,trinity_large,global_moe_t8_s32k,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
 layer,trinity_large,moe_t256,Arcee,layer,layer,1,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
 layer,trinity_large,moe_ep4_t256,Arcee,layer,layer,4,arcee-ai/Trinity-Large-Thinking,6d0ca02131d1,needs a tensor contract
-layer,grok2,layer_t1_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
-layer,grok2,layer_t8_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
-layer,grok2,layer_t64_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
-layer,grok2,layer_t1_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
-layer,grok2,layer_t8_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
-layer,grok2,attn_t64_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,gqa_moe_t1_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,gqa_moe_t8_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,gqa_moe_t64_s2k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,gqa_moe_t1_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
+layer,grok2,gqa_moe_t8_s32k,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
 layer,grok2,moe_t256,xAI,layer,layer,1,xai-org/grok-2,daf4395a80ad,needs a tensor contract
 layer,grok2,moe_ep4_t256,xAI,layer,layer,4,xai-org/grok-2,daf4395a80ad,needs a tensor contract
-layer,step37_flash,layer_t1_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
-layer,step37_flash,layer_t8_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
-layer,step37_flash,layer_t64_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
-layer,step37_flash,layer_t1_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
-layer,step37_flash,layer_t8_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
-layer,step37_flash,attn_t64_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,swa_moe_t1_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,swa_moe_t8_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,swa_moe_t64_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,swa_moe_t1_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,swa_moe_t8_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,global_moe_t1_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,global_moe_t8_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,global_moe_t64_s2k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,global_moe_t1_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
+layer,step37_flash,global_moe_t8_s32k,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
 layer,step37_flash,moe_t256,StepFun,layer,layer,1,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
 layer,step37_flash,moe_ep4_t256,StepFun,layer,layer,4,stepfun-ai/Step-3.7-Flash,5f6244077ac6,needs a tensor contract
-layer,solar_open2,layer_t1_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
-layer,solar_open2,layer_t8_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
-layer,solar_open2,layer_t64_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
-layer,solar_open2,layer_t1_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
-layer,solar_open2,layer_t8_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
-layer,solar_open2,attn_t64_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,kda_moe_t1_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,kda_moe_t8_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,kda_moe_t64_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,gqa_moe_t1_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,gqa_moe_t8_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,gqa_moe_t64_s2k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,gqa_moe_t1_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
+layer,solar_open2,gqa_moe_t8_s32k,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
 layer,solar_open2,moe_t256,Upstage,layer,layer,1,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
 layer,solar_open2,moe_ep4_t256,Upstage,layer,layer,4,upstage/Solar-Open2-250B,9190fbe63a2a,needs a tensor contract
-layer,hy3_preview,layer_t1_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
-layer,hy3_preview,layer_t8_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
-layer,hy3_preview,layer_t64_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
-layer,hy3_preview,layer_t1_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
-layer,hy3_preview,layer_t8_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
-layer,hy3_preview,attn_t64_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,gqa_moe_t1_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,gqa_moe_t8_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,gqa_moe_t64_s2k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,gqa_moe_t1_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
+layer,hy3_preview,gqa_moe_t8_s32k,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
 layer,hy3_preview,moe_t256,Tencent,layer,layer,1,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
 layer,hy3_preview,moe_ep4_t256,Tencent,layer,layer,4,tencent/Hy3-preview,549c2b3a0fd5,needs a tensor contract
-layer,motif3_beta,layer_t1_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
-layer,motif3_beta,layer_t8_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
-layer,motif3_beta,layer_t64_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
-layer,motif3_beta,layer_t1_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
-layer,motif3_beta,layer_t8_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
-layer,motif3_beta,attn_t64_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,swa_diff_moe_t1_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,swa_diff_moe_t8_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,swa_diff_moe_t64_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,swa_diff_moe_t1_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,swa_diff_moe_t8_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,full_diff_moe_t1_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,full_diff_moe_t8_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,full_diff_moe_t64_s2k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,full_diff_moe_t1_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
+layer,motif3_beta,full_diff_moe_t8_s32k,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
 layer,motif3_beta,moe_t256,Motif,layer,layer,1,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
 layer,motif3_beta,moe_ep4_t256,Motif,layer,layer,4,Motif-Technologies/Motif-3-Beta,ad36ceadd3ca,needs a tensor contract
-layer,dots_llm1,layer_t1_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
-layer,dots_llm1,layer_t8_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
-layer,dots_llm1,layer_t64_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
-layer,dots_llm1,layer_t1_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
-layer,dots_llm1,layer_t8_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
-layer,dots_llm1,attn_t64_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,mha_moe_t1_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,mha_moe_t8_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,mha_moe_t64_s2k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,mha_moe_t1_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
+layer,dots_llm1,mha_moe_t8_s32k,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
 layer,dots_llm1,moe_t256,rednote,layer,layer,1,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
 layer,dots_llm1,moe_ep4_t256,rednote,layer,layer,4,rednote-hilab/dots.llm1.inst,d18d3ecfbb3c,needs a tensor contract
-layer,command_a_plus,layer_t1_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
-layer,command_a_plus,layer_t8_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
-layer,command_a_plus,layer_t64_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
-layer,command_a_plus,layer_t1_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
-layer,command_a_plus,layer_t8_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
-layer,command_a_plus,attn_t64_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,swa_parallel_moe_t1_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,swa_parallel_moe_t8_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,swa_parallel_moe_t64_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,swa_parallel_moe_t1_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,swa_parallel_moe_t8_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,global_parallel_moe_t1_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,global_parallel_moe_t8_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,global_parallel_moe_t64_s2k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,global_parallel_moe_t1_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
+layer,command_a_plus,global_parallel_moe_t8_s32k,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
 layer,command_a_plus,moe_t256,Cohere,layer,layer,1,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
 layer,command_a_plus,moe_ep4_t256,Cohere,layer,layer,4,CohereLabs/command-a-plus-05-2026-bf16,5fb6fde5fd12,needs a tensor contract
-other,whisper_v3_turbo,"30 s at batch 1/8, 64 tokens",OpenAI,ASR,Speech recognition,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract; open
-other,parakeet_tdt_06b,"5/30/120 s, batch 1",NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
-other,parakeet_ctc_11b,"5 / 30 / 120 s audio, batch 1 / 16",NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
-other,parakeet_rnnt_11b,"5 / 30 / 120 s audio, batch 1 / 16",NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
-other,canary_1b_v2,"5 / 30 / 120 s audio, batch 1 / 16; ASR and AST prompts",NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
-other,canary_qwen_25b,"30 / 120 s, batch 1 / 8",NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/canary-qwen-2.5b,b1469e1bba1c,needs a ASR (speech LLM) contract; open
-other,nemotron35_asr_streaming,"80 / 560 / 1120 ms chunks, 1 / 64 streams",NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
-other,parakeet_eou_120m,"160 ms chunks, 1 / 64 streams",NVIDIA,Streaming ASR + turn-taking,Speech recognition,1,nvidia/parakeet_realtime_eou_120m-v1,a7e2b4629593,needs a Streaming ASR + turn-taking contract; open
-other,multitalker_parakeet,"2 / 4 speakers, streaming",NVIDIA,Multi-talker ASR,Speech recognition,1,nvidia/multitalker-parakeet-streaming-0.6b-v1,8749fc71fd6e,needs a Multi-talker ASR contract; open
-other,nemotron35_transcribe,"30 s / 10 min, batch 1 / 8",NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,c889ab03f31f,needs a ASR (speech LLM) contract; open
-other,citrinet_1024,"5 / 30 / 120 s audio, batch 1 / 16",NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
-other,qwen3_asr_17b,"5 / 30 s, batch 1 / 8",Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
-other,voxtral_realtime_4b,"live streams, 1 / 16",Mistral,Streaming ASR,Speech recognition,1,mistralai/Voxtral-Mini-4B-Realtime-2602,2769294da956,needs a Streaming ASR contract; open
-other,granite_speech_5,"30 s, batch 1 / 8",IBM,ASR (speech LLM),Speech recognition,1,ibm-granite/granite-speech-5.0-2b,cf467f6cc269,needs a ASR (speech LLM) contract; open
-other,granite_speech_nar,"30 s, batch 1 / 8",IBM,ASR (non-autoregressive),Speech recognition,1,ibm-granite/granite-speech-4.1-2b-nar,2a43cb08122f,needs a ASR (non-autoregressive) contract; open
-other,kyutai_stt_1b,1 / 64 streams,Kyutai,Streaming ASR,Speech recognition,1,kyutai/stt-1b-en_fr,1c34c6b4f7e9,needs a Streaming ASR contract; open
-other,omniasr_ctc_1b,"5 / 30 / 120 s audio, batch 1 / 16",Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
-other,sensevoice_small,"5 / 30 / 120 s audio, batch 1 / 16",Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
-other,moonshine_base,"2 / 10 / 30 s, batch 1",Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
-other,moshiko,"one 80 ms frame, 1 / 8 conversations",Kyutai,Full-duplex speech,Full-duplex and speech-to-speech,1,kyutai/moshiko-pytorch-bf16,2bfc9ae6e890,needs a Full-duplex speech contract; open
-other,personaplex_7b,"one 80 ms frame, 1 / 8 conversations",NVIDIA,Full-duplex speech,Full-duplex and speech-to-speech,1,nvidia/personaplex-7b-v1,fdaf4090a61c,needs a Full-duplex speech contract; gated
-other,hibiki_zero_3b,"one 80 ms frame, 1 / 8 streams",Kyutai,Simultaneous speech translation,Full-duplex and speech-to-speech,1,kyutai/hibiki-zero-3b-pytorch-bf16,73175ce6243f,needs a Simultaneous speech translation contract; open
-other,minicpm_o_45,"1 s chunks, audio + video in, speech out",OpenBMB,Full-duplex omni,Full-duplex and speech-to-speech,1,openbmb/MiniCPM-o-4_5,fb09628e98b1,needs a Full-duplex omni contract; open
-other,kyutai_tts_16b,1 / 8 streams,Kyutai,TTS (streaming),Text-to-speech,1,kyutai/tts-1.6b-en_fr,f65439609986,needs a TTS (streaming) contract; open
-other,cosyvoice3,"10 / 30 s, batch 1 / 8",Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
-other,spark_tts,"10 s, batch 1 / 8",SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
-other,llasa_1b,"10 s, batch 1 / 8",HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
-other,dia2_2b,"20 s dialogue, batch 1",Nari Labs,TTS (dialogue),Text-to-speech,1,nari-labs/Dia2-2B,7abae125471a,needs a TTS (dialogue) contract; open
-other,higgs_tts3,"10 / 60 s, batch 1 / 8",Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
-other,vibevoice_15b,"1 / 10 min, up to 4 speakers",Microsoft,TTS (long-form),Text-to-speech,1,microsoft/VibeVoice-1.5B,c00898d257e6,needs a TTS (long-form) contract; open
-other,indextts25,"10 s, batch 1 / 8",bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
-other,chatterbox,"10 s, batch 1 / 8",Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
-other,kani_tts2,"10 s, batch 1 / 32",nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
-other,zonos3_mini,"10 s, batch 1 / 32",Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
-other,fish_s2_pro,"10 s, batch 1 / 8",Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
-other,parler_mini,"10 s, batch 1 / 8",Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
-other,xtts_v2,"10 s, batch 1",Coqui,TTS,Text-to-speech,1,coqui/XTTS-v2,6c2b0d75eae4,needs a TTS contract; NC
-other,maskgct,"10 s, 25 / 50 steps",Amphion,TTS (non-AR),Text-to-speech,1,amphion/MaskGCT,265c6cef0762,needs a TTS (non-AR) contract; NC
-other,magpie_tts,"10 s, batch 1 / 32",NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
-other,fastpitch_hifigan,"20 / 200 phonemes, batch 1 / 32",NVIDIA,TTS (parallel),Text-to-speech,1,nvidia/tts_en_fastpitch,2c8305b7b41b,needs a TTS (parallel) contract; open
-other,f5_tts,"10 s, batch 1 / 8",SWivid,TTS (flow matching),Text-to-speech,1,SWivid/F5-TTS,84e5a410d9ce,needs a TTS (flow matching) contract; NC
-other,melotts,"short / long sentences, batch 1",MyShell,TTS (VITS),Text-to-speech,1,myshell-ai/MeloTTS-English,bb4fb7346d56,needs a TTS (VITS) contract; open
-other,csm_1b,"10 s with context, batch 1",Sesame,TTS (conversational),Text-to-speech,1,sesame/csm-1b,c92a71e1c419,needs a TTS (conversational) contract; gated
-other,qwen3_tts_06b,"1 s and 10 s, batch 1/4",Alibaba,TTS,Text-to-speech,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract; open
-other,orpheus_3b,1/8 streams,Canopy Labs,TTS,Text-to-speech,1,canopylabs/orpheus-3b-0.1-ft,4206a56e5a68,needs a TTS contract; gated
-other,kokoro_82m,20/100/400 phonemes,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
-other,dac_44k,"1 / 10 s, encode and decode",Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
-other,encodec_24k,"1 / 10 s, encode and decode",Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
-other,snac_24k,1 / 10 s,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
-other,xcodec2,1 / 10 s,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
-other,nano_codec,"1 / 10 s, streaming decode",NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
-other,mimi,1 / 12 / 120 frames,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
-other,vibevoice_tokenizer,10 s / 10 min,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
-other,pyannote_community1,1 / 10 / 60 min,pyannote,Speaker diarization,Other speech and audio,1,pyannote/speaker-diarization-community-1,3533c8cf8e36,needs a Speaker diarization contract; gated
-other,nemotron3_diarization,streaming chunks; 10 / 60 min,NVIDIA,Speaker diarization,Other speech and audio,1,nvidia/Nemotron-3-Diarization,52a432672732,needs a Speaker diarization contract; open
-other,titanet_large,"3 / 10 s, batch 1 / 256",NVIDIA,Speaker embedding,Other speech and audio,1,nvidia/speakerverification_en_titanet_large,0dc382f40121,needs a Speaker embedding contract; open
-other,ecapa_voxceleb,"3 / 10 s, batch 1 / 256",SpeechBrain,Speaker embedding,Other speech and audio,1,speechbrain/spkrec-ecapa-voxceleb,0f99f2d0ebe8,needs a Speaker embedding contract; open
-other,silero_vad,"1 / 1,000 streams",Silero,VAD,Other speech and audio,1,onnx-community/silero-vad,e71cae966052,needs a VAD contract; open
-other,marblenet_vad,"1 / 1,000 streams",NVIDIA,VAD,Other speech and audio,1,nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0,9d25eb877d9e,needs a VAD contract; open
-other,wavlm_large,"5 / 30 s, batch 1 / 32",Microsoft,Speech SSL encoder,Other speech and audio,1,microsoft/wavlm-large,c1423ed94bb0,needs a Speech SSL encoder contract; open
-other,clap_htsat,"10 s, batch 1 / 64",LAION,Audio-text embedding,Other speech and audio,1,laion/clap-htsat-fused,365dea6ef167,needs a Audio-text embedding contract; open
-other,ast_audioset,"10 s, batch 1 / 64",MIT,Audio classification,Other speech and audio,1,MIT/ast-finetuned-audioset-10-10-0.4593,f826b80d2822,needs a Audio classification contract; open
-other,sepformer,"4 / 30 s, 2 speakers",SpeechBrain,Speech separation,Other speech and audio,1,speechbrain/sepformer-wsj02mix,3a2826343a10,needs a Speech separation contract; open
-other,se_den_sb,"4 / 30 s, 10 / 50 steps",NVIDIA,Speech enhancement,Other speech and audio,1,nvidia/se_den_sb_16k_small,fe9725b1ae90,needs a Speech enhancement contract; NC
-other,musicgen_small,"10 s, batch 1/4",Meta,Music,Other speech and audio,1,facebook/musicgen-small,4c8334b02c6e,needs a Music contract; NC
-other,qwen25_omni_3b,"speech in / speech out, batch 1",Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen2.5-Omni-3B,f75b40e3da20,needs a Omni contract; open
-other,qwen3_omni_30b,"speech in / speech out, 10 s and 60 s, batch 1/4",Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
-other,nemotron3_nano_omni,"audio / image / video prompts, batch 1/8",NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
-other,kimi_audio_7b,"speech in / speech out, batch 1",Moonshot,Omni,Omni and unified generation,1,moonshotai/Kimi-Audio-7B-Instruct,9a82a84c37ad,needs a Omni contract; open
-other,lfm3_omni_2b,"speech in / speech out, batch 1/8",Liquid AI,Omni,Omni and unified generation,1,LiquidAI/LFM3-Omni-2B,8a1db8d1217a,needs a Omni contract; open
-other,bagel_7b_mot,"understand: image+text; generate: 512² / 1024², 50 steps",ByteDance,Unified generation,Omni and unified generation,1,ByteDance-Seed/BAGEL-7B-MoT,5019f57d168e,needs a Unified generation contract; open
-other,janus_pro_7b,"384² image, batch 1/8",DeepSeek,Unified generation,Omni and unified generation,1,deepseek-ai/Janus-Pro-7B,5c3eb3fb2a3b,needs a Unified generation contract; open
-other,ming_lite_omni,"image / speech generation, batch 1",Ant Group,Omni,Omni and unified generation,1,inclusionAI/Ming-Lite-Omni-1.5,a1085e848350,needs a Omni contract; open
-other,ming_flash_omni_2,"image / speech generation, batch 1 (2 GPUs)",Ant Group,Omni,Omni and unified generation,1,inclusionAI/Ming-flash-omni-2.0,c1ed5565e64e,needs a Omni contract; open
-other,qwen3_embedding_06b,"(B,L) = (1,32) (1,512) (32,128) (8,4096); bf16 / fp8",Alibaba,Embedding,Embedding and retrieval,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract; open
-other,bge_m3,"(1,64) (32,256) (4,8192)",BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
-other,gte_modernbert,"(1,128) (64,512) (8,8192)",Alibaba,Embedding,Embedding and retrieval,1,Alibaba-NLP/gte-modernbert-base,e7f32e3c00f9,needs a Embedding contract; open
-other,minilm_l6,"(1,32) (256,128)",sentence-transformers,Embedding,Embedding and retrieval,1,sentence-transformers/all-MiniLM-L6-v2,1110a243fdf4,needs a Embedding contract; open
-other,qwen3_reranker_06b,"(1,1024) (32,1024) pairs",Alibaba,Reranker,Embedding and retrieval,1,Qwen/Qwen3-Reranker-0.6B,e61197ed4502,needs a Reranker contract; open
-other,qwen3_vl_2b,"448² / 1344² image, 8-frame video, batch 1/8",Alibaba,VLM,Vision-language and OCR,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract; open
-other,smolvlm2_22b,"1/4 images, batch 1/8",Hugging Face,VLM,Vision-language and OCR,1,HuggingFaceTB/SmolVLM2-2.2B-Instruct,be92141c8d0c,needs a VLM contract; open
-other,gemma3n_e4b,"text, image, audio prompts, batch 1",Google,VLM / audio,Vision-language and OCR,1,google/gemma-3n-E4B-it,c1221e9c62e3,needs a VLM / audio contract; gated
-other,florence2_large,"768², caption / OCR / detection prompts",Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
-other,deepseek_ocr,"base and tiled, 1,000 tokens",DeepSeek,OCR,Vision-language and OCR,1,deepseek-ai/DeepSeek-OCR,9f30c71f441d,needs a OCR contract; open
-other,siglip2_so400m,batch 1/32/256,Google,Vision encoder,Vision encoders and perception,1,google/siglip2-so400m-patch14-384,e8e487298228,needs a Vision encoder contract; open
-other,dinov2_large,"224² / 518², batch 1/64",Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
-other,vjepa2_vitl,"16/64 frames, batch 1/8",Meta,Video encoder,Vision encoders and perception,1,facebook/vjepa2-vitl-fpc64-256,b3c1679b7c34,needs a Video encoder contract; open
-other,sam21_large,1/4/16 prompts; 100-frame video,Meta,Segmentation,Vision encoders and perception,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract; open
-other,depth_anything_v2_s,"518², batch 1/16",Depth Anything,Depth,Vision encoders and perception,1,depth-anything/Depth-Anything-V2-Small-hf,5426e4f0f365,needs a Depth contract; open
-other,rtdetr_v2_r50,"640², batch 1/16",Baidu,Detection,Vision encoders and perception,1,PekingU/rtdetr_v2_r50vd,282494075698,needs a Detection contract; open
-other,self_forcing,"480×832, 81 frames streamed chunk by chunk",Self-Forcing,Video generation (AR),Image and video generation,1,gdhe17/Self-Forcing,2f8b779212da,needs a Video generation (AR) contract; open
-other,skyreels_v2_df,"540p, 97 / 257 frames",Skywork,Video generation (AR),Image and video generation,1,Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers,958acd63685c,needs a Video generation (AR) contract; open
-other,magi1_45b,"24-frame chunks, 480p / 720p",Sand AI,Video generation (AR),Image and video generation,1,sand-ai/MAGI-1,ca8bdfb28b1d,needs a Video generation (AR) contract; open
-other,hunyuanvideo_15,"480p / 720p, 121 frames, 50 / 8 steps",Tencent,Video generation,Image and video generation,1,tencent/HunyuanVideo-1.5,9b49404b3f5d,needs a Video generation contract; open
-other,cogvideox15_5b,"768×1360, 81 frames",Zhipu,Video generation,Image and video generation,1,zai-org/CogVideoX1.5-5B,fdc5267c90b5,needs a Video generation contract; open
-other,wan22_ti2v_5b,"720p, 121 frames, text or image conditioned",Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.2-TI2V-5B-Diffusers,b8fff7315c76,needs a Video generation contract; open
-other,ltx25,"720p / 1080p, 5 s / 10 s with audio",Lightricks,Video + audio generation,Image and video generation,1,Lightricks/LTX-2.5,69ecadd49325,needs a Video + audio generation contract; gated
-other,mochi_1,"480p, 85 / 163 frames",Genmo,Video generation,Image and video generation,1,Comfy-Org/Mochi-Preview,ed4b8585dc4d,needs a Video generation contract; open
-other,longcat_video,"720p, 93 frames; continuation",Meituan,Video generation,Image and video generation,1,meituan-longcat/LongCat-Video,03b55529b1d1,needs a Video generation contract; open
-other,kandinsky6_lite,5 s at 512p / 768p,Kandinsky Lab,Video + audio generation,Image and video generation,1,kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers,4c487e8b4aee,needs a Video + audio generation contract; open
-other,mova_360p,"360p, 5 s",OpenMOSS,Video + audio generation,Image and video generation,1,OpenMOSS-Team/MOVA-360p,eab4aa91d6d5,needs a Video + audio generation contract; open
-other,minimax_h3,"720p, 5 s (133 GB: tight on one GPU)",MiniMax,Video + audio generation,Image and video generation,1,MiniMaxAI/MiniMax-H3,12253298adb8,needs a Video + audio generation contract; open
-other,magi2_preview,"720p chunks, with audio (2 GPUs)",Sand AI,Video + audio generation,Image and video generation,1,sand-ai/MAGI-2-preview,2dea51b64db4,needs a Video + audio generation contract; open
-other,qwen_image_edit,"1024² edit, 1 / 3 reference images",Alibaba,Image editing,Image and video generation,1,Qwen/Qwen-Image-Edit-2511,6f3ccc0b56e4,needs a Image editing contract; open
-other,flux2_klein_4b,"512² / 1024² batch 1, 1024² batch 4, 4-step loop",Black Forest Labs,Image generation,Image and video generation,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract; open
-other,sana_sprint_16b,"1024², 1/2/4 steps, batch 1/8",NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
-other,sdxl_turbo,"512², batch 1/8",Stability AI,Image generation,Image and video generation,1,stabilityai/sdxl-turbo,71153311d3db,needs a Image generation contract; open
-other,pixart_sigma,"1024², 20 steps",PixArt,Image generation,Image and video generation,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract; open
-other,wan21_13b,"480×832 at 33/81 frames, CFG on/off",Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
-other,pi05,"1/2/3 cameras, 10 and 5 steps",Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
-other,pi0fast,1/2 cameras,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
-other,smolvla,2/3 cameras,Hugging Face,Robotics VLA,Robotics,1,lerobot/smolvla_base,5e8d12a6e297,needs a Robotics VLA contract; open
-other,gr00t_n15,1/2 cameras,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
-other,openvla_7b,"1 camera, batch 1/8",OpenVLA,Robotics VLA,Robotics,1,openvla/openvla-7b,47a0ec7fc4ec,needs a Robotics VLA contract; open
-other,act_aloha,batch 1,Hugging Face,Robotics policy,Robotics,1,lerobot/act_aloha_sim_transfer_cube_human,27aff44aa5fd,needs a Robotics policy contract; open
-other,diffusion_pusht,"batch 1, 100/10 steps",Hugging Face,Robotics policy,Robotics,1,lerobot/diffusion_pusht,046fc281b07d,needs a Robotics policy contract; open
-other,esmfold_v1,N = 128 / 384 / 1024 residues,Meta / Biohub,Protein structure,Biology,1,facebook/esmfold_v1,75a3841ee059,needs a Protein structure contract; open
-other,esmfold21,N = 256 / 1024 residues,Biohub,Protein structure,Biology,1,biohub/ESMFold2.1,af73f4eb996c,needs a Protein structure contract; open
-other,boltz2,"N = 256 / 768 tokens, 200 diffusion steps",Boltz,Protein structure,Biology,1,boltz-community/boltz-2,6fdef46d763f,needs a Protein structure contract; open
-other,rfdiffusion,100 / 300 residues,IPD,Protein design,Biology,1,github:RosettaCommons/RFdiffusion,,needs a Protein design contract; open
-other,esm3_open,"L = 256 / 1024, iterative unmasking",EvolutionaryScale,Protein generative,Biology,1,EvolutionaryScale/esm3-sm-open-v1,8a058b3477b2,needs a Protein generative contract; open
-other,evo2_7b,8k / 131k bp prefill + decode,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
-other,hyenadna_1m,32k / 1M bp,Hazy Research,DNA LM,Biology,1,LongSafari/hyenadna-large-1m-seqlen-hf,0a629abf9c7f,needs a DNA LM contract; open
-other,caduceus_ps,"131k bp, batch 1/16",Kuleshov group,DNA LM,Biology,1,kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16,d89eeb853136,needs a DNA LM contract; open
-other,borzoi,"524 kb, batch 1/4",Calico,Genomics,Biology,1,johahi/borzoi-replicate-0,521db1033727,needs a Genomics contract; open
-other,aurora,"0.25° global, 1 and 40 rollout steps",Microsoft,Weather,"Weather, physics and other science",1,microsoft/aurora,a96afd7ee6d6,needs a Weather contract; open
-other,fourcastnet3,"0.25° global, 1 / 60 steps",NVIDIA,Weather,"Weather, physics and other science",1,nvidia/fourcastnet3,df5d8d005f23,needs a Weather contract; open
-other,aifs_single_2,"N320 grid, 1 / 40 steps",ECMWF,Weather,"Weather, physics and other science",1,ecmwf/aifs-single-2.0,df8ae3e270e2,needs a Weather contract; open
-other,corrdiff,"CONUS 3 km, batch 1 / 8 ensembles",NVIDIA,Weather downscaling,"Weather, physics and other science",1,nvidia/corrdiff-era5-hrrr,4534aa2d3d7a,needs a Weather downscaling contract; open
-other,mace_mpa_0,"64 / 1k / 10k atoms, MD step",MACE,Materials,"Weather, physics and other science",1,mace-foundations/mace-mpa-0,066a0b68ddd0,needs a Materials contract; open
-other,mattergen,batch 64 crystals × 1000 steps,Microsoft,Materials,"Weather, physics and other science",1,microsoft/mattergen,5244495dd9a9,needs a Materials contract; open
-other,fno_active_matter,"256² grid, 1 / 100 rollout steps",Polymathic AI,PDE surrogate,"Weather, physics and other science",1,polymathic-ai/FNO-active_matter,8efefd7b4240,needs a PDE surrogate contract; open
-other,domino_drivaerml,100k / 1M surface points,NVIDIA,CFD surrogate,"Weather, physics and other science",1,nvidia/domino_drivaerml,35b1bf1edafd,needs a CFD surrogate contract; open
-other,aion_base,image + spectrum + catalog inputs,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
-other,chronos2,"context 512/2048/8192, 1 or 1,024 series",Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
-other,timesfm25,"context 512/16k, batch 1/1024",Google,Time series,Time series,1,google/timesfm-2.5-200m-pytorch,1d952420fba8,needs a Time series contract; open
+other,whisper_v3_turbo,a30s_b1,OpenAI,ASR,Speech recognition,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract; open
+other,whisper_v3_turbo,a30s_b8,OpenAI,ASR,Speech recognition,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract; open
+other,whisper_v3_turbo,a30s_b64,OpenAI,ASR,Speech recognition,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract; open
+other,whisper_v3_turbo,decstep_b1,OpenAI,ASR,Speech recognition,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract; open
+other,whisper_v3_turbo,decstep_b64,OpenAI,ASR,Speech recognition,1,openai/whisper-large-v3-turbo,41f01f3fe87f,needs a ASR contract; open
+other,parakeet_tdt_06b,a5s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
+other,parakeet_tdt_06b,a5s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
+other,parakeet_tdt_06b,a30s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
+other,parakeet_tdt_06b,a30s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
+other,parakeet_tdt_06b,a120s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
+other,parakeet_tdt_06b,a120s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-tdt-0.6b-v3,541d1f99c6b0,needs a ASR contract; open
+other,parakeet_ctc_11b,a5s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
+other,parakeet_ctc_11b,a5s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
+other,parakeet_ctc_11b,a30s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
+other,parakeet_ctc_11b,a30s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
+other,parakeet_ctc_11b,a120s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
+other,parakeet_ctc_11b,a120s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-ctc-1.1b,20e63a0fed6a,needs a ASR contract; open
+other,parakeet_rnnt_11b,a5s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
+other,parakeet_rnnt_11b,a5s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
+other,parakeet_rnnt_11b,a30s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
+other,parakeet_rnnt_11b,a30s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
+other,parakeet_rnnt_11b,a120s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
+other,parakeet_rnnt_11b,a120s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/parakeet-rnnt-1.1b,2acc4c61eede,needs a ASR contract; open
+other,canary_1b_v2,taskasr_a5s_b1,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskasr_a5s_b16,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskasr_a30s_b1,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskasr_a30s_b16,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskast_a5s_b1,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskast_a5s_b16,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskast_a30s_b1,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_1b_v2,taskast_a30s_b16,NVIDIA,ASR / translation,Speech recognition,1,nvidia/canary-1b-v2,d455706339a6,needs a ASR / translation contract; open
+other,canary_qwen_25b,a30s_b1,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/canary-qwen-2.5b,b1469e1bba1c,needs a ASR (speech LLM) contract; open
+other,canary_qwen_25b,a30s_b8,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/canary-qwen-2.5b,b1469e1bba1c,needs a ASR (speech LLM) contract; open
+other,canary_qwen_25b,a10min_b1,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/canary-qwen-2.5b,b1469e1bba1c,needs a ASR (speech LLM) contract; open
+other,nemotron35_asr_streaming,chunk160ms_st1,NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
+other,nemotron35_asr_streaming,chunk160ms_st64,NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
+other,nemotron35_asr_streaming,chunk560ms_st1,NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
+other,nemotron35_asr_streaming,chunk560ms_st64,NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
+other,nemotron35_asr_streaming,chunk1120ms_st1,NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
+other,nemotron35_asr_streaming,chunk1120ms_st64,NVIDIA,Streaming ASR,Speech recognition,1,nvidia/nemotron-3.5-asr-streaming-0.6b,ea30d66debe3,needs a Streaming ASR contract; open
+other,parakeet_eou_120m,chunk160ms_st1,NVIDIA,Streaming ASR + turn-taking,Speech recognition,1,nvidia/parakeet_realtime_eou_120m-v1,a7e2b4629593,needs a Streaming ASR + turn-taking contract; open
+other,parakeet_eou_120m,chunk160ms_st64,NVIDIA,Streaming ASR + turn-taking,Speech recognition,1,nvidia/parakeet_realtime_eou_120m-v1,a7e2b4629593,needs a Streaming ASR + turn-taking contract; open
+other,parakeet_eou_120m,chunk160ms_st256,NVIDIA,Streaming ASR + turn-taking,Speech recognition,1,nvidia/parakeet_realtime_eou_120m-v1,a7e2b4629593,needs a Streaming ASR + turn-taking contract; open
+other,multitalker_parakeet,spk2_st1,NVIDIA,Multi-talker ASR,Speech recognition,1,nvidia/multitalker-parakeet-streaming-0.6b-v1,8749fc71fd6e,needs a Multi-talker ASR contract; open
+other,multitalker_parakeet,spk2_st16,NVIDIA,Multi-talker ASR,Speech recognition,1,nvidia/multitalker-parakeet-streaming-0.6b-v1,8749fc71fd6e,needs a Multi-talker ASR contract; open
+other,multitalker_parakeet,spk4_st1,NVIDIA,Multi-talker ASR,Speech recognition,1,nvidia/multitalker-parakeet-streaming-0.6b-v1,8749fc71fd6e,needs a Multi-talker ASR contract; open
+other,multitalker_parakeet,spk4_st16,NVIDIA,Multi-talker ASR,Speech recognition,1,nvidia/multitalker-parakeet-streaming-0.6b-v1,8749fc71fd6e,needs a Multi-talker ASR contract; open
+other,nemotron35_transcribe,a30s_b1,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,c889ab03f31f,needs a ASR (speech LLM) contract; open
+other,nemotron35_transcribe,a30s_b8,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,c889ab03f31f,needs a ASR (speech LLM) contract; open
+other,nemotron35_transcribe,a10min_b1,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,c889ab03f31f,needs a ASR (speech LLM) contract; open
+other,nemotron35_transcribe,precfp8_a30s_b8,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,c889ab03f31f,needs a ASR (speech LLM) contract; open
+other,nemotron35_transcribe,precnvfp4_a30s_b8,NVIDIA,ASR (speech LLM),Speech recognition,1,nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B,c889ab03f31f,needs a ASR (speech LLM) contract; open
+other,citrinet_1024,a5s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
+other,citrinet_1024,a5s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
+other,citrinet_1024,a30s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
+other,citrinet_1024,a30s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
+other,citrinet_1024,a120s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
+other,citrinet_1024,a120s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
+other,qwen3_asr_17b,a30s_b1,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
+other,qwen3_asr_17b,a30s_b8,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
+other,qwen3_asr_17b,a10min_b1,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
+other,voxtral_realtime_4b,chunk480ms_st1,Mistral,Streaming ASR,Speech recognition,1,mistralai/Voxtral-Mini-4B-Realtime-2602,2769294da956,needs a Streaming ASR contract; open
+other,voxtral_realtime_4b,chunk480ms_st16,Mistral,Streaming ASR,Speech recognition,1,mistralai/Voxtral-Mini-4B-Realtime-2602,2769294da956,needs a Streaming ASR contract; open
+other,granite_speech_5,a30s_b1,IBM,ASR (speech LLM),Speech recognition,1,ibm-granite/granite-speech-5.0-2b,cf467f6cc269,needs a ASR (speech LLM) contract; open
+other,granite_speech_5,a30s_b8,IBM,ASR (speech LLM),Speech recognition,1,ibm-granite/granite-speech-5.0-2b,cf467f6cc269,needs a ASR (speech LLM) contract; open
+other,granite_speech_5,a10min_b1,IBM,ASR (speech LLM),Speech recognition,1,ibm-granite/granite-speech-5.0-2b,cf467f6cc269,needs a ASR (speech LLM) contract; open
+other,granite_speech_nar,a5s_b1,IBM,ASR (non-autoregressive),Speech recognition,1,ibm-granite/granite-speech-4.1-2b-nar,2a43cb08122f,needs a ASR (non-autoregressive) contract; open
+other,granite_speech_nar,a5s_b8,IBM,ASR (non-autoregressive),Speech recognition,1,ibm-granite/granite-speech-4.1-2b-nar,2a43cb08122f,needs a ASR (non-autoregressive) contract; open
+other,granite_speech_nar,a30s_b1,IBM,ASR (non-autoregressive),Speech recognition,1,ibm-granite/granite-speech-4.1-2b-nar,2a43cb08122f,needs a ASR (non-autoregressive) contract; open
+other,granite_speech_nar,a30s_b8,IBM,ASR (non-autoregressive),Speech recognition,1,ibm-granite/granite-speech-4.1-2b-nar,2a43cb08122f,needs a ASR (non-autoregressive) contract; open
+other,kyutai_stt_1b,frame80ms_st1,Kyutai,Streaming ASR,Speech recognition,1,kyutai/stt-1b-en_fr,1c34c6b4f7e9,needs a Streaming ASR contract; open
+other,kyutai_stt_1b,frame80ms_st64,Kyutai,Streaming ASR,Speech recognition,1,kyutai/stt-1b-en_fr,1c34c6b4f7e9,needs a Streaming ASR contract; open
+other,omniasr_ctc_1b,a5s_b1,Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
+other,omniasr_ctc_1b,a5s_b16,Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
+other,omniasr_ctc_1b,a30s_b1,Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
+other,omniasr_ctc_1b,a30s_b16,Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
+other,omniasr_ctc_1b,a120s_b1,Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
+other,omniasr_ctc_1b,a120s_b16,Meta,ASR (1600+ languages),Speech recognition,1,hf-audio/omniasr-ctc-1b-v2,9e5b822cfca5,needs a ASR (1600+ languages) contract; open
+other,sensevoice_small,a5s_b1,Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
+other,sensevoice_small,a5s_b16,Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
+other,sensevoice_small,a30s_b1,Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
+other,sensevoice_small,a30s_b16,Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
+other,sensevoice_small,a120s_b1,Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
+other,sensevoice_small,a120s_b16,Alibaba,ASR + tagging,Speech recognition,1,FunAudioLLM/SenseVoiceSmall,3847d57b6bdf,needs a ASR + tagging contract; open
+other,moonshine_base,a2s_b1,Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
+other,moonshine_base,a2s_b16,Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
+other,moonshine_base,a10s_b1,Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
+other,moonshine_base,a10s_b16,Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
+other,moonshine_base,a30s_b1,Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
+other,moonshine_base,a30s_b16,Useful Sensors,ASR (edge),Speech recognition,1,UsefulSensors/moonshine-base,7a73d8d55ac0,needs a ASR (edge) contract; open
+other,moshiko,frame80ms_conv1,Kyutai,Full-duplex speech,Full-duplex and speech-to-speech,1,kyutai/moshiko-pytorch-bf16,2bfc9ae6e890,needs a Full-duplex speech contract; open
+other,moshiko,frame80ms_conv8,Kyutai,Full-duplex speech,Full-duplex and speech-to-speech,1,kyutai/moshiko-pytorch-bf16,2bfc9ae6e890,needs a Full-duplex speech contract; open
+other,moshiko,frame80ms_conv32,Kyutai,Full-duplex speech,Full-duplex and speech-to-speech,1,kyutai/moshiko-pytorch-bf16,2bfc9ae6e890,needs a Full-duplex speech contract; open
+other,personaplex_7b,frame80ms_conv1,NVIDIA,Full-duplex speech,Full-duplex and speech-to-speech,1,nvidia/personaplex-7b-v1,fdaf4090a61c,needs a Full-duplex speech contract; gated
+other,personaplex_7b,frame80ms_conv8,NVIDIA,Full-duplex speech,Full-duplex and speech-to-speech,1,nvidia/personaplex-7b-v1,fdaf4090a61c,needs a Full-duplex speech contract; gated
+other,personaplex_7b,frame80ms_conv32,NVIDIA,Full-duplex speech,Full-duplex and speech-to-speech,1,nvidia/personaplex-7b-v1,fdaf4090a61c,needs a Full-duplex speech contract; gated
+other,hibiki_zero_3b,frame80ms_conv1,Kyutai,Simultaneous speech translation,Full-duplex and speech-to-speech,1,kyutai/hibiki-zero-3b-pytorch-bf16,73175ce6243f,needs a Simultaneous speech translation contract; open
+other,hibiki_zero_3b,frame80ms_conv8,Kyutai,Simultaneous speech translation,Full-duplex and speech-to-speech,1,kyutai/hibiki-zero-3b-pytorch-bf16,73175ce6243f,needs a Simultaneous speech translation contract; open
+other,hibiki_zero_3b,frame80ms_conv32,Kyutai,Simultaneous speech translation,Full-duplex and speech-to-speech,1,kyutai/hibiki-zero-3b-pytorch-bf16,73175ce6243f,needs a Simultaneous speech translation contract; open
+other,minicpm_o_45,chunk1s_inpaudio_conv1,OpenBMB,Full-duplex omni,Full-duplex and speech-to-speech,1,openbmb/MiniCPM-o-4_5,fb09628e98b1,needs a Full-duplex omni contract; open
+other,minicpm_o_45,chunk1s_inpaudio_conv4,OpenBMB,Full-duplex omni,Full-duplex and speech-to-speech,1,openbmb/MiniCPM-o-4_5,fb09628e98b1,needs a Full-duplex omni contract; open
+other,minicpm_o_45,chunk1s_inpaudio_video_conv1,OpenBMB,Full-duplex omni,Full-duplex and speech-to-speech,1,openbmb/MiniCPM-o-4_5,fb09628e98b1,needs a Full-duplex omni contract; open
+other,minicpm_o_45,chunk1s_inpaudio_video_conv4,OpenBMB,Full-duplex omni,Full-duplex and speech-to-speech,1,openbmb/MiniCPM-o-4_5,fb09628e98b1,needs a Full-duplex omni contract; open
+other,kyutai_tts_16b,frame_st1,Kyutai,TTS (streaming),Text-to-speech,1,kyutai/tts-1.6b-en_fr,f65439609986,needs a TTS (streaming) contract; open
+other,kyutai_tts_16b,frame_st8,Kyutai,TTS (streaming),Text-to-speech,1,kyutai/tts-1.6b-en_fr,f65439609986,needs a TTS (streaming) contract; open
+other,kyutai_tts_16b,frame_st32,Kyutai,TTS (streaming),Text-to-speech,1,kyutai/tts-1.6b-en_fr,f65439609986,needs a TTS (streaming) contract; open
+other,cosyvoice3,t10s_b1,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,t10s_b8,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,t10s_b32,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,t60s_b1,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,t60s_b8,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,t60s_b32,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,flowstep_t10s_b1,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,cosyvoice3,flowstep_t10s_b8,Alibaba,TTS,Text-to-speech,1,FunAudioLLM/Fun-CosyVoice3-0.5B-2512,29e01c4e8d00,needs a TTS contract; open
+other,spark_tts,t10s_b1,SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
+other,spark_tts,t10s_b8,SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
+other,spark_tts,t10s_b32,SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
+other,spark_tts,t60s_b1,SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
+other,spark_tts,t60s_b8,SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
+other,spark_tts,t60s_b32,SparkAudio,TTS,Text-to-speech,1,SparkAudio/Spark-TTS-0.5B,642071559bfc,needs a TTS contract; NC
+other,llasa_1b,t10s_b1,HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
+other,llasa_1b,t10s_b8,HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
+other,llasa_1b,t10s_b32,HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
+other,llasa_1b,t60s_b1,HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
+other,llasa_1b,t60s_b8,HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
+other,llasa_1b,t60s_b32,HKUST,TTS,Text-to-speech,1,HKUSTAudio/Llasa-1B,cef8ce6a6eea,needs a TTS contract; NC
+other,dia2_2b,t20s_b1,Nari Labs,TTS (dialogue),Text-to-speech,1,nari-labs/Dia2-2B,7abae125471a,needs a TTS (dialogue) contract; open
+other,dia2_2b,t20s_b4,Nari Labs,TTS (dialogue),Text-to-speech,1,nari-labs/Dia2-2B,7abae125471a,needs a TTS (dialogue) contract; open
+other,dia2_2b,t60s_b1,Nari Labs,TTS (dialogue),Text-to-speech,1,nari-labs/Dia2-2B,7abae125471a,needs a TTS (dialogue) contract; open
+other,dia2_2b,t60s_b4,Nari Labs,TTS (dialogue),Text-to-speech,1,nari-labs/Dia2-2B,7abae125471a,needs a TTS (dialogue) contract; open
+other,higgs_tts3,t10s_b1,Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
+other,higgs_tts3,t10s_b8,Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
+other,higgs_tts3,t10s_b32,Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
+other,higgs_tts3,t60s_b1,Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
+other,higgs_tts3,t60s_b8,Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
+other,higgs_tts3,t60s_b32,Boson AI,TTS,Text-to-speech,1,bosonai/higgs-tts-3-4b,239f63fb7b02,needs a TTS contract; NC
+other,vibevoice_15b,t60s_spk1,Microsoft,TTS (long-form),Text-to-speech,1,microsoft/VibeVoice-1.5B,c00898d257e6,needs a TTS (long-form) contract; open
+other,vibevoice_15b,t60s_spk4,Microsoft,TTS (long-form),Text-to-speech,1,microsoft/VibeVoice-1.5B,c00898d257e6,needs a TTS (long-form) contract; open
+other,vibevoice_15b,t10min_spk1,Microsoft,TTS (long-form),Text-to-speech,1,microsoft/VibeVoice-1.5B,c00898d257e6,needs a TTS (long-form) contract; open
+other,vibevoice_15b,t10min_spk4,Microsoft,TTS (long-form),Text-to-speech,1,microsoft/VibeVoice-1.5B,c00898d257e6,needs a TTS (long-form) contract; open
+other,indextts25,t10s_b1,bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
+other,indextts25,t10s_b8,bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
+other,indextts25,t10s_b32,bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
+other,indextts25,t60s_b1,bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
+other,indextts25,t60s_b8,bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
+other,indextts25,t60s_b32,bilibili,TTS,Text-to-speech,1,IndexTeam/IndexTTS-2.5,c39ce5ba9815,needs a TTS contract; open
+other,chatterbox,t10s_b1,Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
+other,chatterbox,t10s_b8,Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
+other,chatterbox,t10s_b32,Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
+other,chatterbox,t60s_b1,Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
+other,chatterbox,t60s_b8,Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
+other,chatterbox,t60s_b32,Resemble AI,TTS,Text-to-speech,1,ResembleAI/chatterbox,5bb1f6ee58e5,needs a TTS contract; open
+other,kani_tts2,t10s_b1,nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
+other,kani_tts2,t10s_b8,nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
+other,kani_tts2,t10s_b32,nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
+other,kani_tts2,t60s_b1,nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
+other,kani_tts2,t60s_b8,nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
+other,kani_tts2,t60s_b32,nineninesix,TTS,Text-to-speech,1,nineninesix/kani-tts-2-en,733435d9229f,needs a TTS contract; open
+other,zonos3_mini,t10s_b1,Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
+other,zonos3_mini,t10s_b8,Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
+other,zonos3_mini,t10s_b32,Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
+other,zonos3_mini,t60s_b1,Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
+other,zonos3_mini,t60s_b8,Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
+other,zonos3_mini,t60s_b32,Zyphra,TTS,Text-to-speech,1,Zyphra/ZONOS3-Mini,2921b8821772,needs a TTS contract; open
+other,fish_s2_pro,t10s_b1,Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
+other,fish_s2_pro,t10s_b8,Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
+other,fish_s2_pro,t10s_b32,Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
+other,fish_s2_pro,t60s_b1,Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
+other,fish_s2_pro,t60s_b8,Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
+other,fish_s2_pro,t60s_b32,Fish Audio,TTS,Text-to-speech,1,fishaudio/s2-pro,1de9996b6be3,needs a TTS contract; NC
+other,parler_mini,t10s_b1,Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
+other,parler_mini,t10s_b8,Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
+other,parler_mini,t10s_b32,Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
+other,parler_mini,t60s_b1,Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
+other,parler_mini,t60s_b8,Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
+other,parler_mini,t60s_b32,Hugging Face,TTS,Text-to-speech,1,parler-tts/parler-tts-mini-v1,0392b9451a60,needs a TTS contract; open
+other,xtts_v2,t10s_b1,Coqui,TTS,Text-to-speech,1,coqui/XTTS-v2,6c2b0d75eae4,needs a TTS contract; NC
+other,xtts_v2,t10s_b8,Coqui,TTS,Text-to-speech,1,coqui/XTTS-v2,6c2b0d75eae4,needs a TTS contract; NC
+other,maskgct,t10s_steps25_b1,Amphion,TTS (non-AR),Text-to-speech,1,amphion/MaskGCT,265c6cef0762,needs a TTS (non-AR) contract; NC
+other,maskgct,t10s_steps25_b8,Amphion,TTS (non-AR),Text-to-speech,1,amphion/MaskGCT,265c6cef0762,needs a TTS (non-AR) contract; NC
+other,maskgct,t10s_steps50_b1,Amphion,TTS (non-AR),Text-to-speech,1,amphion/MaskGCT,265c6cef0762,needs a TTS (non-AR) contract; NC
+other,maskgct,t10s_steps50_b8,Amphion,TTS (non-AR),Text-to-speech,1,amphion/MaskGCT,265c6cef0762,needs a TTS (non-AR) contract; NC
+other,magpie_tts,t10s_b1,NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
+other,magpie_tts,t10s_b8,NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
+other,magpie_tts,t10s_b32,NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
+other,magpie_tts,t60s_b1,NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
+other,magpie_tts,t60s_b8,NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
+other,magpie_tts,t60s_b32,NVIDIA,TTS,Text-to-speech,1,nvidia/magpie_tts_multilingual_357m,446bff55e1fe,needs a TTS contract; open
+other,fastpitch_hifigan,ph20_b1,NVIDIA,TTS (parallel),Text-to-speech,1,nvidia/tts_en_fastpitch,2c8305b7b41b,needs a TTS (parallel) contract; open
+other,fastpitch_hifigan,ph20_b32,NVIDIA,TTS (parallel),Text-to-speech,1,nvidia/tts_en_fastpitch,2c8305b7b41b,needs a TTS (parallel) contract; open
+other,fastpitch_hifigan,ph200_b1,NVIDIA,TTS (parallel),Text-to-speech,1,nvidia/tts_en_fastpitch,2c8305b7b41b,needs a TTS (parallel) contract; open
+other,fastpitch_hifigan,ph200_b32,NVIDIA,TTS (parallel),Text-to-speech,1,nvidia/tts_en_fastpitch,2c8305b7b41b,needs a TTS (parallel) contract; open
+other,f5_tts,t10s_nfe16_b1,SWivid,TTS (flow matching),Text-to-speech,1,SWivid/F5-TTS,84e5a410d9ce,needs a TTS (flow matching) contract; NC
+other,f5_tts,t10s_nfe16_b8,SWivid,TTS (flow matching),Text-to-speech,1,SWivid/F5-TTS,84e5a410d9ce,needs a TTS (flow matching) contract; NC
+other,f5_tts,t10s_nfe32_b1,SWivid,TTS (flow matching),Text-to-speech,1,SWivid/F5-TTS,84e5a410d9ce,needs a TTS (flow matching) contract; NC
+other,f5_tts,t10s_nfe32_b8,SWivid,TTS (flow matching),Text-to-speech,1,SWivid/F5-TTS,84e5a410d9ce,needs a TTS (flow matching) contract; NC
+other,melotts,ph20_b1,MyShell,TTS (VITS),Text-to-speech,1,myshell-ai/MeloTTS-English,bb4fb7346d56,needs a TTS (VITS) contract; open
+other,melotts,ph20_b32,MyShell,TTS (VITS),Text-to-speech,1,myshell-ai/MeloTTS-English,bb4fb7346d56,needs a TTS (VITS) contract; open
+other,melotts,ph200_b1,MyShell,TTS (VITS),Text-to-speech,1,myshell-ai/MeloTTS-English,bb4fb7346d56,needs a TTS (VITS) contract; open
+other,melotts,ph200_b32,MyShell,TTS (VITS),Text-to-speech,1,myshell-ai/MeloTTS-English,bb4fb7346d56,needs a TTS (VITS) contract; open
+other,csm_1b,frame_st1,Sesame,TTS (conversational),Text-to-speech,1,sesame/csm-1b,c92a71e1c419,needs a TTS (conversational) contract; gated
+other,csm_1b,frame_st8,Sesame,TTS (conversational),Text-to-speech,1,sesame/csm-1b,c92a71e1c419,needs a TTS (conversational) contract; gated
+other,csm_1b,frame_st32,Sesame,TTS (conversational),Text-to-speech,1,sesame/csm-1b,c92a71e1c419,needs a TTS (conversational) contract; gated
+other,qwen3_tts_06b,frame_st1,Alibaba,TTS,Text-to-speech,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract; open
+other,qwen3_tts_06b,frame_st8,Alibaba,TTS,Text-to-speech,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract; open
+other,qwen3_tts_06b,frame_st32,Alibaba,TTS,Text-to-speech,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract; open
+other,qwen3_tts_06b,t10s_b1,Alibaba,TTS,Text-to-speech,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract; open
+other,qwen3_tts_06b,t10s_b4,Alibaba,TTS,Text-to-speech,1,Qwen/Qwen3-TTS-12Hz-0.6B-Base,5d83992436ea,needs a TTS contract; open
+other,orpheus_3b,frame_st1,Canopy Labs,TTS,Text-to-speech,1,canopylabs/orpheus-3b-0.1-ft,4206a56e5a68,needs a TTS contract; gated
+other,orpheus_3b,frame_st8,Canopy Labs,TTS,Text-to-speech,1,canopylabs/orpheus-3b-0.1-ft,4206a56e5a68,needs a TTS contract; gated
+other,orpheus_3b,frame_st32,Canopy Labs,TTS,Text-to-speech,1,canopylabs/orpheus-3b-0.1-ft,4206a56e5a68,needs a TTS contract; gated
+other,kokoro_82m,ph20_b1,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
+other,kokoro_82m,ph20_b32,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
+other,kokoro_82m,ph100_b1,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
+other,kokoro_82m,ph100_b32,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
+other,kokoro_82m,ph400_b1,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
+other,kokoro_82m,ph400_b32,hexgrad,TTS,Text-to-speech,1,hexgrad/Kokoro-82M,f3ff3571791e,needs a TTS contract; open
+other,dac_44k,enc_a1s_b1,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,enc_a1s_b32,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,enc_a10s_b1,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,enc_a10s_b32,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,dec_a1s_b1,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,dec_a1s_b32,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,dec_a10s_b1,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,dac_44k,dec_a10s_b32,Descript,Audio codec,Audio codecs,1,descript/dac_44khz,c1bc521685ad,needs a Audio codec contract; open
+other,encodec_24k,enc_a1s_b1,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,enc_a1s_b32,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,enc_a10s_b1,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,enc_a10s_b32,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,dec_a1s_b1,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,dec_a1s_b32,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,dec_a10s_b1,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,encodec_24k,dec_a10s_b32,Meta,Audio codec,Audio codecs,1,facebook/encodec_24khz,c1dbe2ae3f1d,needs a Audio codec contract; open
+other,snac_24k,enc_a1s_b1,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,enc_a1s_b32,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,enc_a10s_b1,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,enc_a10s_b32,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,dec_a1s_b1,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,dec_a1s_b32,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,dec_a10s_b1,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,snac_24k,dec_a10s_b32,hubertsiuzdak,Audio codec,Audio codecs,1,hubertsiuzdak/snac_24khz,d73ad176a121,needs a Audio codec contract; open
+other,xcodec2,enc_a1s_b1,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,enc_a1s_b32,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,enc_a10s_b1,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,enc_a10s_b32,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,dec_a1s_b1,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,dec_a1s_b32,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,dec_a10s_b1,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,xcodec2,dec_a10s_b32,HKUST,Audio codec,Audio codecs,1,HKUSTAudio/xcodec2-hf,64bd034d12d4,needs a Audio codec contract; NC
+other,nano_codec,enc_a1s_b1,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,enc_a1s_b32,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,enc_a10s_b1,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,enc_a10s_b32,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,dec_a1s_b1,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,dec_a1s_b32,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,dec_a10s_b1,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,dec_a10s_b32,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,decframe_st1,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,nano_codec,decframe_st64,NVIDIA,Audio codec,Audio codecs,1,nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps,5c8e22ed763c,needs a Audio codec contract; open
+other,mimi,enc_a1s_b1,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,enc_a1s_b32,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,enc_a10s_b1,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,enc_a10s_b32,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,dec_a1s_b1,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,dec_a1s_b32,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,dec_a10s_b1,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,dec_a10s_b32,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,decframe_st1,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,mimi,decframe_st64,Kyutai,Audio codec,Audio codecs,1,kyutai/mimi,89091b3e466e,needs a Audio codec contract; open
+other,vibevoice_tokenizer,enc_a1s_b1,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,enc_a1s_b32,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,enc_a10s_b1,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,enc_a10s_b32,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,dec_a1s_b1,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,dec_a1s_b32,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,dec_a10s_b1,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,vibevoice_tokenizer,dec_a10s_b32,Microsoft,Audio codec (continuous),Audio codecs,1,microsoft/VibeVoice-AcousticTokenizer,f0643be7cab5,needs a Audio codec (continuous) contract; open
+other,pyannote_community1,a1min,pyannote,Speaker diarization,Other speech and audio,1,pyannote/speaker-diarization-community-1,3533c8cf8e36,needs a Speaker diarization contract; gated
+other,pyannote_community1,a10min,pyannote,Speaker diarization,Other speech and audio,1,pyannote/speaker-diarization-community-1,3533c8cf8e36,needs a Speaker diarization contract; gated
+other,pyannote_community1,a60min,pyannote,Speaker diarization,Other speech and audio,1,pyannote/speaker-diarization-community-1,3533c8cf8e36,needs a Speaker diarization contract; gated
+other,nemotron3_diarization,a10min,NVIDIA,Speaker diarization,Other speech and audio,1,nvidia/Nemotron-3-Diarization,52a432672732,needs a Speaker diarization contract; open
+other,nemotron3_diarization,a60min,NVIDIA,Speaker diarization,Other speech and audio,1,nvidia/Nemotron-3-Diarization,52a432672732,needs a Speaker diarization contract; open
+other,nemotron3_diarization,chunk1s_st1,NVIDIA,Speaker diarization,Other speech and audio,1,nvidia/Nemotron-3-Diarization,52a432672732,needs a Speaker diarization contract; open
+other,nemotron3_diarization,chunk1s_st16,NVIDIA,Speaker diarization,Other speech and audio,1,nvidia/Nemotron-3-Diarization,52a432672732,needs a Speaker diarization contract; open
+other,titanet_large,a3s_b1,NVIDIA,Speaker embedding,Other speech and audio,1,nvidia/speakerverification_en_titanet_large,0dc382f40121,needs a Speaker embedding contract; open
+other,titanet_large,a3s_b256,NVIDIA,Speaker embedding,Other speech and audio,1,nvidia/speakerverification_en_titanet_large,0dc382f40121,needs a Speaker embedding contract; open
+other,titanet_large,a10s_b1,NVIDIA,Speaker embedding,Other speech and audio,1,nvidia/speakerverification_en_titanet_large,0dc382f40121,needs a Speaker embedding contract; open
+other,titanet_large,a10s_b256,NVIDIA,Speaker embedding,Other speech and audio,1,nvidia/speakerverification_en_titanet_large,0dc382f40121,needs a Speaker embedding contract; open
+other,ecapa_voxceleb,a3s_b1,SpeechBrain,Speaker embedding,Other speech and audio,1,speechbrain/spkrec-ecapa-voxceleb,0f99f2d0ebe8,needs a Speaker embedding contract; open
+other,ecapa_voxceleb,a3s_b256,SpeechBrain,Speaker embedding,Other speech and audio,1,speechbrain/spkrec-ecapa-voxceleb,0f99f2d0ebe8,needs a Speaker embedding contract; open
+other,ecapa_voxceleb,a10s_b1,SpeechBrain,Speaker embedding,Other speech and audio,1,speechbrain/spkrec-ecapa-voxceleb,0f99f2d0ebe8,needs a Speaker embedding contract; open
+other,ecapa_voxceleb,a10s_b256,SpeechBrain,Speaker embedding,Other speech and audio,1,speechbrain/spkrec-ecapa-voxceleb,0f99f2d0ebe8,needs a Speaker embedding contract; open
+other,silero_vad,frame_st1,Silero,VAD,Other speech and audio,1,onnx-community/silero-vad,e71cae966052,needs a VAD contract; open
+other,silero_vad,frame_st64,Silero,VAD,Other speech and audio,1,onnx-community/silero-vad,e71cae966052,needs a VAD contract; open
+other,silero_vad,frame_st1024,Silero,VAD,Other speech and audio,1,onnx-community/silero-vad,e71cae966052,needs a VAD contract; open
+other,marblenet_vad,frame_st1,NVIDIA,VAD,Other speech and audio,1,nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0,9d25eb877d9e,needs a VAD contract; open
+other,marblenet_vad,frame_st64,NVIDIA,VAD,Other speech and audio,1,nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0,9d25eb877d9e,needs a VAD contract; open
+other,marblenet_vad,frame_st1024,NVIDIA,VAD,Other speech and audio,1,nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0,9d25eb877d9e,needs a VAD contract; open
+other,wavlm_large,a10s_b1,Microsoft,Speech SSL encoder,Other speech and audio,1,microsoft/wavlm-large,c1423ed94bb0,needs a Speech SSL encoder contract; open
+other,wavlm_large,a10s_b64,Microsoft,Speech SSL encoder,Other speech and audio,1,microsoft/wavlm-large,c1423ed94bb0,needs a Speech SSL encoder contract; open
+other,wavlm_large,a30s_b1,Microsoft,Speech SSL encoder,Other speech and audio,1,microsoft/wavlm-large,c1423ed94bb0,needs a Speech SSL encoder contract; open
+other,wavlm_large,a30s_b64,Microsoft,Speech SSL encoder,Other speech and audio,1,microsoft/wavlm-large,c1423ed94bb0,needs a Speech SSL encoder contract; open
+other,clap_htsat,a10s_b1,LAION,Audio-text embedding,Other speech and audio,1,laion/clap-htsat-fused,365dea6ef167,needs a Audio-text embedding contract; open
+other,clap_htsat,a10s_b64,LAION,Audio-text embedding,Other speech and audio,1,laion/clap-htsat-fused,365dea6ef167,needs a Audio-text embedding contract; open
+other,clap_htsat,a30s_b1,LAION,Audio-text embedding,Other speech and audio,1,laion/clap-htsat-fused,365dea6ef167,needs a Audio-text embedding contract; open
+other,clap_htsat,a30s_b64,LAION,Audio-text embedding,Other speech and audio,1,laion/clap-htsat-fused,365dea6ef167,needs a Audio-text embedding contract; open
+other,ast_audioset,a10s_b1,MIT,Audio classification,Other speech and audio,1,MIT/ast-finetuned-audioset-10-10-0.4593,f826b80d2822,needs a Audio classification contract; open
+other,ast_audioset,a10s_b64,MIT,Audio classification,Other speech and audio,1,MIT/ast-finetuned-audioset-10-10-0.4593,f826b80d2822,needs a Audio classification contract; open
+other,ast_audioset,a30s_b1,MIT,Audio classification,Other speech and audio,1,MIT/ast-finetuned-audioset-10-10-0.4593,f826b80d2822,needs a Audio classification contract; open
+other,ast_audioset,a30s_b64,MIT,Audio classification,Other speech and audio,1,MIT/ast-finetuned-audioset-10-10-0.4593,f826b80d2822,needs a Audio classification contract; open
+other,sepformer,a4s_spk2_b1,SpeechBrain,Speech separation,Other speech and audio,1,speechbrain/sepformer-wsj02mix,3a2826343a10,needs a Speech separation contract; open
+other,sepformer,a4s_spk2_b8,SpeechBrain,Speech separation,Other speech and audio,1,speechbrain/sepformer-wsj02mix,3a2826343a10,needs a Speech separation contract; open
+other,sepformer,a30s_spk2_b1,SpeechBrain,Speech separation,Other speech and audio,1,speechbrain/sepformer-wsj02mix,3a2826343a10,needs a Speech separation contract; open
+other,sepformer,a30s_spk2_b8,SpeechBrain,Speech separation,Other speech and audio,1,speechbrain/sepformer-wsj02mix,3a2826343a10,needs a Speech separation contract; open
+other,se_den_sb,a4s_steps10,NVIDIA,Speech enhancement,Other speech and audio,1,nvidia/se_den_sb_16k_small,fe9725b1ae90,needs a Speech enhancement contract; NC
+other,se_den_sb,a4s_steps50,NVIDIA,Speech enhancement,Other speech and audio,1,nvidia/se_den_sb_16k_small,fe9725b1ae90,needs a Speech enhancement contract; NC
+other,se_den_sb,a30s_steps10,NVIDIA,Speech enhancement,Other speech and audio,1,nvidia/se_den_sb_16k_small,fe9725b1ae90,needs a Speech enhancement contract; NC
+other,se_den_sb,a30s_steps50,NVIDIA,Speech enhancement,Other speech and audio,1,nvidia/se_den_sb_16k_small,fe9725b1ae90,needs a Speech enhancement contract; NC
+other,musicgen_small,t10s_b1,Meta,Music,Other speech and audio,1,facebook/musicgen-small,4c8334b02c6e,needs a Music contract; NC
+other,musicgen_small,t10s_b4,Meta,Music,Other speech and audio,1,facebook/musicgen-small,4c8334b02c6e,needs a Music contract; NC
+other,musicgen_small,t30s_b1,Meta,Music,Other speech and audio,1,facebook/musicgen-small,4c8334b02c6e,needs a Music contract; NC
+other,musicgen_small,t30s_b4,Meta,Music,Other speech and audio,1,facebook/musicgen-small,4c8334b02c6e,needs a Music contract; NC
+other,qwen25_omni_3b,inpspeech10s_b1,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen2.5-Omni-3B,f75b40e3da20,needs a Omni contract; open
+other,qwen25_omni_3b,inpspeech10s_b4,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen2.5-Omni-3B,f75b40e3da20,needs a Omni contract; open
+other,qwen25_omni_3b,inpspeech60s_b1,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen2.5-Omni-3B,f75b40e3da20,needs a Omni contract; open
+other,qwen25_omni_3b,inpspeech60s_b4,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen2.5-Omni-3B,f75b40e3da20,needs a Omni contract; open
+other,qwen3_omni_30b,inpspeech10s_b1,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
+other,qwen3_omni_30b,inpspeech10s_b4,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
+other,qwen3_omni_30b,inpspeech60s_b1,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
+other,qwen3_omni_30b,inpspeech60s_b4,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
+other,qwen3_omni_30b,inpvideo30s_b1,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
+other,qwen3_omni_30b,inpvideo30s_b4,Alibaba,Omni,Omni and unified generation,1,Qwen/Qwen3-Omni-30B-A3B-Instruct,26291f793822,needs a Omni contract; open
+other,nemotron3_nano_omni,inpaudio30s_b1,NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
+other,nemotron3_nano_omni,inpaudio30s_b8,NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
+other,nemotron3_nano_omni,inpimage_b1,NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
+other,nemotron3_nano_omni,inpimage_b8,NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
+other,nemotron3_nano_omni,inpvideo30s_b1,NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
+other,nemotron3_nano_omni,inpvideo30s_b8,NVIDIA,Omni,Omni and unified generation,1,nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16,e5e9932441de,needs a Omni contract; open
+other,kimi_audio_7b,inpspeech10s_b1,Moonshot,Omni,Omni and unified generation,1,moonshotai/Kimi-Audio-7B-Instruct,9a82a84c37ad,needs a Omni contract; open
+other,kimi_audio_7b,inpspeech60s_b1,Moonshot,Omni,Omni and unified generation,1,moonshotai/Kimi-Audio-7B-Instruct,9a82a84c37ad,needs a Omni contract; open
+other,lfm3_omni_2b,inpspeech10s_b1,Liquid AI,Omni,Omni and unified generation,1,LiquidAI/LFM3-Omni-2B,8a1db8d1217a,needs a Omni contract; open
+other,lfm3_omni_2b,inpspeech10s_b8,Liquid AI,Omni,Omni and unified generation,1,LiquidAI/LFM3-Omni-2B,8a1db8d1217a,needs a Omni contract; open
+other,lfm3_omni_2b,inpspeech10s_b32,Liquid AI,Omni,Omni and unified generation,1,LiquidAI/LFM3-Omni-2B,8a1db8d1217a,needs a Omni contract; open
+other,bagel_7b_mot,understand_b1,ByteDance,Unified generation,Omni and unified generation,1,ByteDance-Seed/BAGEL-7B-MoT,5019f57d168e,needs a Unified generation contract; open
+other,bagel_7b_mot,understand_b8,ByteDance,Unified generation,Omni and unified generation,1,ByteDance-Seed/BAGEL-7B-MoT,5019f57d168e,needs a Unified generation contract; open
+other,bagel_7b_mot,genstep_r512_b1,ByteDance,Unified generation,Omni and unified generation,1,ByteDance-Seed/BAGEL-7B-MoT,5019f57d168e,needs a Unified generation contract; open
+other,bagel_7b_mot,genstep_r1024_b1,ByteDance,Unified generation,Omni and unified generation,1,ByteDance-Seed/BAGEL-7B-MoT,5019f57d168e,needs a Unified generation contract; open
+other,janus_pro_7b,genimg384_cfgon_b1,DeepSeek,Unified generation,Omni and unified generation,1,deepseek-ai/Janus-Pro-7B,5c3eb3fb2a3b,needs a Unified generation contract; open
+other,janus_pro_7b,genimg384_cfgon_b8,DeepSeek,Unified generation,Omni and unified generation,1,deepseek-ai/Janus-Pro-7B,5c3eb3fb2a3b,needs a Unified generation contract; open
+other,janus_pro_7b,understand_b1,DeepSeek,Unified generation,Omni and unified generation,1,deepseek-ai/Janus-Pro-7B,5c3eb3fb2a3b,needs a Unified generation contract; open
+other,ming_lite_omni,speechout_b1,Ant Group,Omni,Omni and unified generation,1,inclusionAI/Ming-Lite-Omni-1.5,a1085e848350,needs a Omni contract; open
+other,ming_lite_omni,imagegen_b1,Ant Group,Omni,Omni and unified generation,1,inclusionAI/Ming-Lite-Omni-1.5,a1085e848350,needs a Omni contract; open
+other,ming_flash_omni_2,speechout_b1_gpus2,Ant Group,Omni,Omni and unified generation,2,inclusionAI/Ming-flash-omni-2.0,c1ed5565e64e,needs a Omni contract; open
+other,ming_flash_omni_2,imagegen_b1_gpus2,Ant Group,Omni,Omni and unified generation,2,inclusionAI/Ming-flash-omni-2.0,c1ed5565e64e,needs a Omni contract; open
+other,qwen3_embedding_06b,bl1x32,Alibaba,Embedding,Embedding and retrieval,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract; open
+other,qwen3_embedding_06b,bl1x512,Alibaba,Embedding,Embedding and retrieval,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract; open
+other,qwen3_embedding_06b,bl32x128,Alibaba,Embedding,Embedding and retrieval,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract; open
+other,qwen3_embedding_06b,bl8x4096,Alibaba,Embedding,Embedding and retrieval,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract; open
+other,qwen3_embedding_06b,precfp8_bl32x128,Alibaba,Embedding,Embedding and retrieval,1,Qwen/Qwen3-Embedding-0.6B,97b0c614be4d,needs a Embedding contract; open
+other,bge_m3,bl1x64_headsdense,BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
+other,bge_m3,bl1x64_headsall,BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
+other,bge_m3,bl32x256_headsdense,BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
+other,bge_m3,bl32x256_headsall,BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
+other,bge_m3,bl4x8192_headsdense,BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
+other,bge_m3,bl4x8192_headsall,BAAI,Embedding,Embedding and retrieval,1,BAAI/bge-m3,5617a9f61b02,needs a Embedding contract; open
+other,gte_modernbert,bl1x128,Alibaba,Embedding,Embedding and retrieval,1,Alibaba-NLP/gte-modernbert-base,e7f32e3c00f9,needs a Embedding contract; open
+other,gte_modernbert,bl64x512,Alibaba,Embedding,Embedding and retrieval,1,Alibaba-NLP/gte-modernbert-base,e7f32e3c00f9,needs a Embedding contract; open
+other,gte_modernbert,bl8x8192,Alibaba,Embedding,Embedding and retrieval,1,Alibaba-NLP/gte-modernbert-base,e7f32e3c00f9,needs a Embedding contract; open
+other,minilm_l6,bl1x32,sentence-transformers,Embedding,Embedding and retrieval,1,sentence-transformers/all-MiniLM-L6-v2,1110a243fdf4,needs a Embedding contract; open
+other,minilm_l6,bl256x128,sentence-transformers,Embedding,Embedding and retrieval,1,sentence-transformers/all-MiniLM-L6-v2,1110a243fdf4,needs a Embedding contract; open
+other,qwen3_reranker_06b,pairs1x1024,Alibaba,Reranker,Embedding and retrieval,1,Qwen/Qwen3-Reranker-0.6B,e61197ed4502,needs a Reranker contract; open
+other,qwen3_reranker_06b,pairs32x1024,Alibaba,Reranker,Embedding and retrieval,1,Qwen/Qwen3-Reranker-0.6B,e61197ed4502,needs a Reranker contract; open
+other,qwen3_vl_2b,img448_b1,Alibaba,VLM,Vision-language and OCR,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract; open
+other,qwen3_vl_2b,img448_b8,Alibaba,VLM,Vision-language and OCR,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract; open
+other,qwen3_vl_2b,img1344_b1,Alibaba,VLM,Vision-language and OCR,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract; open
+other,qwen3_vl_2b,img1344_b8,Alibaba,VLM,Vision-language and OCR,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract; open
+other,qwen3_vl_2b,vid8f_b1,Alibaba,VLM,Vision-language and OCR,1,Qwen/Qwen3-VL-2B-Instruct,89644892e4d8,needs a VLM contract; open
+other,smolvlm2_22b,imgs1_b1,Hugging Face,VLM,Vision-language and OCR,1,HuggingFaceTB/SmolVLM2-2.2B-Instruct,be92141c8d0c,needs a VLM contract; open
+other,smolvlm2_22b,imgs1_b8,Hugging Face,VLM,Vision-language and OCR,1,HuggingFaceTB/SmolVLM2-2.2B-Instruct,be92141c8d0c,needs a VLM contract; open
+other,smolvlm2_22b,imgs4_b1,Hugging Face,VLM,Vision-language and OCR,1,HuggingFaceTB/SmolVLM2-2.2B-Instruct,be92141c8d0c,needs a VLM contract; open
+other,smolvlm2_22b,imgs4_b8,Hugging Face,VLM,Vision-language and OCR,1,HuggingFaceTB/SmolVLM2-2.2B-Instruct,be92141c8d0c,needs a VLM contract; open
+other,gemma3n_e4b,inptext_b1,Google,VLM / audio,Vision-language and OCR,1,google/gemma-3n-E4B-it,c1221e9c62e3,needs a VLM / audio contract; gated
+other,gemma3n_e4b,inpimage_b1,Google,VLM / audio,Vision-language and OCR,1,google/gemma-3n-E4B-it,c1221e9c62e3,needs a VLM / audio contract; gated
+other,gemma3n_e4b,inpaudio30s_b1,Google,VLM / audio,Vision-language and OCR,1,google/gemma-3n-E4B-it,c1221e9c62e3,needs a VLM / audio contract; gated
+other,florence2_large,taskcaption_b1,Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
+other,florence2_large,taskcaption_b16,Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
+other,florence2_large,taskocr_b1,Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
+other,florence2_large,taskocr_b16,Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
+other,florence2_large,taskdetect_b1,Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
+other,florence2_large,taskdetect_b16,Microsoft,OCR / vision,Vision-language and OCR,1,microsoft/Florence-2-large,21a599d414c4,needs a OCR / vision contract; open
+other,deepseek_ocr,base_b1,DeepSeek,OCR,Vision-language and OCR,1,deepseek-ai/DeepSeek-OCR,9f30c71f441d,needs a OCR contract; open
+other,deepseek_ocr,base_b8,DeepSeek,OCR,Vision-language and OCR,1,deepseek-ai/DeepSeek-OCR,9f30c71f441d,needs a OCR contract; open
+other,deepseek_ocr,tiled_b1,DeepSeek,OCR,Vision-language and OCR,1,deepseek-ai/DeepSeek-OCR,9f30c71f441d,needs a OCR contract; open
+other,deepseek_ocr,tiled_b8,DeepSeek,OCR,Vision-language and OCR,1,deepseek-ai/DeepSeek-OCR,9f30c71f441d,needs a OCR contract; open
+other,siglip2_so400m,r384_b1,Google,Vision encoder,Vision encoders and perception,1,google/siglip2-so400m-patch14-384,e8e487298228,needs a Vision encoder contract; open
+other,siglip2_so400m,r384_b64,Google,Vision encoder,Vision encoders and perception,1,google/siglip2-so400m-patch14-384,e8e487298228,needs a Vision encoder contract; open
+other,siglip2_so400m,r384_b256,Google,Vision encoder,Vision encoders and perception,1,google/siglip2-so400m-patch14-384,e8e487298228,needs a Vision encoder contract; open
+other,dinov2_large,r224_b1,Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
+other,dinov2_large,r224_b64,Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
+other,dinov2_large,r224_b256,Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
+other,dinov2_large,r518_b1,Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
+other,dinov2_large,r518_b64,Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
+other,dinov2_large,r518_b256,Meta,Vision encoder,Vision encoders and perception,1,facebook/dinov2-large,47b73eefe95e,needs a Vision encoder contract; open
+other,vjepa2_vitl,f16_b1,Meta,Video encoder,Vision encoders and perception,1,facebook/vjepa2-vitl-fpc64-256,b3c1679b7c34,needs a Video encoder contract; open
+other,vjepa2_vitl,f16_b8,Meta,Video encoder,Vision encoders and perception,1,facebook/vjepa2-vitl-fpc64-256,b3c1679b7c34,needs a Video encoder contract; open
+other,vjepa2_vitl,f64_b1,Meta,Video encoder,Vision encoders and perception,1,facebook/vjepa2-vitl-fpc64-256,b3c1679b7c34,needs a Video encoder contract; open
+other,vjepa2_vitl,f64_b8,Meta,Video encoder,Vision encoders and perception,1,facebook/vjepa2-vitl-fpc64-256,b3c1679b7c34,needs a Video encoder contract; open
+other,sam21_large,mask_prompts1,Meta,Segmentation,Vision encoders and perception,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract; open
+other,sam21_large,mask_prompts4,Meta,Segmentation,Vision encoders and perception,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract; open
+other,sam21_large,mask_prompts16,Meta,Segmentation,Vision encoders and perception,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract; open
+other,sam21_large,trackframe_objs1,Meta,Segmentation,Vision encoders and perception,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract; open
+other,sam21_large,trackframe_objs8,Meta,Segmentation,Vision encoders and perception,1,facebook/sam2.1-hiera-large,665f8e2ad61c,needs a Segmentation contract; open
+other,depth_anything_v2_s,r518_b1,Depth Anything,Depth,Vision encoders and perception,1,depth-anything/Depth-Anything-V2-Small-hf,5426e4f0f365,needs a Depth contract; open
+other,depth_anything_v2_s,r518_b16,Depth Anything,Depth,Vision encoders and perception,1,depth-anything/Depth-Anything-V2-Small-hf,5426e4f0f365,needs a Depth contract; open
+other,rtdetr_v2_r50,r640_b1,Baidu,Detection,Vision encoders and perception,1,PekingU/rtdetr_v2_r50vd,282494075698,needs a Detection contract; open
+other,rtdetr_v2_r50,r640_b16,Baidu,Detection,Vision encoders and perception,1,PekingU/rtdetr_v2_r50vd,282494075698,needs a Detection contract; open
+other,self_forcing,chunk_res480p_kv0_b1,Self-Forcing,Video generation (AR),Image and video generation,1,gdhe17/Self-Forcing,2f8b779212da,needs a Video generation (AR) contract; open
+other,self_forcing,chunk_res480p_kv0_b4,Self-Forcing,Video generation (AR),Image and video generation,1,gdhe17/Self-Forcing,2f8b779212da,needs a Video generation (AR) contract; open
+other,self_forcing,chunk_res480p_kvfull_b1,Self-Forcing,Video generation (AR),Image and video generation,1,gdhe17/Self-Forcing,2f8b779212da,needs a Video generation (AR) contract; open
+other,self_forcing,chunk_res480p_kvfull_b4,Self-Forcing,Video generation (AR),Image and video generation,1,gdhe17/Self-Forcing,2f8b779212da,needs a Video generation (AR) contract; open
+other,skyreels_v2_df,chunk_res540p_f97,Skywork,Video generation (AR),Image and video generation,1,Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers,958acd63685c,needs a Video generation (AR) contract; open
+other,skyreels_v2_df,chunk_res540p_f257,Skywork,Video generation (AR),Image and video generation,1,Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers,958acd63685c,needs a Video generation (AR) contract; open
+other,magi1_45b,chunk_res480p_kv0_b1,Sand AI,Video generation (AR),Image and video generation,1,sand-ai/MAGI-1,ca8bdfb28b1d,needs a Video generation (AR) contract; open
+other,magi1_45b,chunk_res480p_kv0_b4,Sand AI,Video generation (AR),Image and video generation,1,sand-ai/MAGI-1,ca8bdfb28b1d,needs a Video generation (AR) contract; open
+other,magi1_45b,chunk_res480p_kvfull_b1,Sand AI,Video generation (AR),Image and video generation,1,sand-ai/MAGI-1,ca8bdfb28b1d,needs a Video generation (AR) contract; open
+other,magi1_45b,chunk_res480p_kvfull_b4,Sand AI,Video generation (AR),Image and video generation,1,sand-ai/MAGI-1,ca8bdfb28b1d,needs a Video generation (AR) contract; open
+other,magi1_45b,precfp8_chunk_res720p,Sand AI,Video generation (AR),Image and video generation,1,sand-ai/MAGI-1,ca8bdfb28b1d,needs a Video generation (AR) contract; open
+other,hunyuanvideo_15,step_res480p_f121_attndense,Tencent,Video generation,Image and video generation,1,tencent/HunyuanVideo-1.5,9b49404b3f5d,needs a Video generation contract; open
+other,hunyuanvideo_15,step_res480p_f121_attnssta,Tencent,Video generation,Image and video generation,1,tencent/HunyuanVideo-1.5,9b49404b3f5d,needs a Video generation contract; open
+other,hunyuanvideo_15,step_res720p_f121_attndense,Tencent,Video generation,Image and video generation,1,tencent/HunyuanVideo-1.5,9b49404b3f5d,needs a Video generation contract; open
+other,hunyuanvideo_15,step_res720p_f121_attnssta,Tencent,Video generation,Image and video generation,1,tencent/HunyuanVideo-1.5,9b49404b3f5d,needs a Video generation contract; open
+other,cogvideox15_5b,step_res768x1360_f81,Zhipu,Video generation,Image and video generation,1,zai-org/CogVideoX1.5-5B,fdc5267c90b5,needs a Video generation contract; open
+other,wan22_ti2v_5b,step_res720p_f121_condtext,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.2-TI2V-5B-Diffusers,b8fff7315c76,needs a Video generation contract; open
+other,wan22_ti2v_5b,step_res720p_f121_condimage,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.2-TI2V-5B-Diffusers,b8fff7315c76,needs a Video generation contract; open
+other,ltx25,step_res720p_dur5s,Lightricks,Video + audio generation,Image and video generation,1,Lightricks/LTX-2.5,69ecadd49325,needs a Video + audio generation contract; gated
+other,ltx25,step_res720p_dur10s,Lightricks,Video + audio generation,Image and video generation,1,Lightricks/LTX-2.5,69ecadd49325,needs a Video + audio generation contract; gated
+other,ltx25,step_res1080p_dur5s,Lightricks,Video + audio generation,Image and video generation,1,Lightricks/LTX-2.5,69ecadd49325,needs a Video + audio generation contract; gated
+other,ltx25,step_res1080p_dur10s,Lightricks,Video + audio generation,Image and video generation,1,Lightricks/LTX-2.5,69ecadd49325,needs a Video + audio generation contract; gated
+other,mochi_1,step_res480p_f85,Genmo,Video generation,Image and video generation,1,Comfy-Org/Mochi-Preview,ed4b8585dc4d,needs a Video generation contract; open
+other,mochi_1,step_res480p_f163,Genmo,Video generation,Image and video generation,1,Comfy-Org/Mochi-Preview,ed4b8585dc4d,needs a Video generation contract; open
+other,longcat_video,step_res720p_f93_t2v,Meituan,Video generation,Image and video generation,1,meituan-longcat/LongCat-Video,03b55529b1d1,needs a Video generation contract; open
+other,longcat_video,step_res720p_f93_continue,Meituan,Video generation,Image and video generation,1,meituan-longcat/LongCat-Video,03b55529b1d1,needs a Video generation contract; open
+other,kandinsky6_lite,step_res512p_dur5s,Kandinsky Lab,Video + audio generation,Image and video generation,1,kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers,4c487e8b4aee,needs a Video + audio generation contract; open
+other,kandinsky6_lite,step_res768p_dur5s,Kandinsky Lab,Video + audio generation,Image and video generation,1,kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers,4c487e8b4aee,needs a Video + audio generation contract; open
+other,mova_360p,step_res360p_dur5s,OpenMOSS,Video + audio generation,Image and video generation,1,OpenMOSS-Team/MOVA-360p,eab4aa91d6d5,needs a Video + audio generation contract; open
+other,minimax_h3,step_res720p_dur5s,MiniMax,Video + audio generation,Image and video generation,1,MiniMaxAI/MiniMax-H3,12253298adb8,needs a Video + audio generation contract; open
+other,magi2_preview,chunk_res720p_gpus2,Sand AI,Video + audio generation,Image and video generation,2,sand-ai/MAGI-2-preview,2dea51b64db4,needs a Video + audio generation contract; open
+other,qwen_image_edit,step_r1024_refs1,Alibaba,Image editing,Image and video generation,1,Qwen/Qwen-Image-Edit-2511,6f3ccc0b56e4,needs a Image editing contract; open
+other,qwen_image_edit,step_r1024_refs3,Alibaba,Image editing,Image and video generation,1,Qwen/Qwen-Image-Edit-2511,6f3ccc0b56e4,needs a Image editing contract; open
+other,flux2_klein_4b,step_r512_b1,Black Forest Labs,Image generation,Image and video generation,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract; open
+other,flux2_klein_4b,step_r512_b4,Black Forest Labs,Image generation,Image and video generation,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract; open
+other,flux2_klein_4b,step_r1024_b1,Black Forest Labs,Image generation,Image and video generation,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract; open
+other,flux2_klein_4b,step_r1024_b4,Black Forest Labs,Image generation,Image and video generation,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract; open
+other,flux2_klein_4b,loop_r1024_b1,Black Forest Labs,Image generation,Image and video generation,1,black-forest-labs/FLUX.2-klein-4B,e7b7dc27f91d,needs a Image generation contract; open
+other,sana_sprint_16b,loop_r1024_steps1_b1,NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
+other,sana_sprint_16b,loop_r1024_steps1_b8,NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
+other,sana_sprint_16b,loop_r1024_steps2_b1,NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
+other,sana_sprint_16b,loop_r1024_steps2_b8,NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
+other,sana_sprint_16b,loop_r1024_steps4_b1,NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
+other,sana_sprint_16b,loop_r1024_steps4_b8,NVIDIA,Image generation,Image and video generation,1,Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers,19683c58b7ea,needs a Image generation contract; open
+other,sdxl_turbo,loop_r512_steps1_b1,Stability AI,Image generation,Image and video generation,1,stabilityai/sdxl-turbo,71153311d3db,needs a Image generation contract; open
+other,sdxl_turbo,loop_r512_steps1_b8,Stability AI,Image generation,Image and video generation,1,stabilityai/sdxl-turbo,71153311d3db,needs a Image generation contract; open
+other,sdxl_turbo,loop_r512_steps4_b1,Stability AI,Image generation,Image and video generation,1,stabilityai/sdxl-turbo,71153311d3db,needs a Image generation contract; open
+other,sdxl_turbo,loop_r512_steps4_b8,Stability AI,Image generation,Image and video generation,1,stabilityai/sdxl-turbo,71153311d3db,needs a Image generation contract; open
+other,pixart_sigma,step_r512_b1,PixArt,Image generation,Image and video generation,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract; open
+other,pixart_sigma,step_r512_b4,PixArt,Image generation,Image and video generation,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract; open
+other,pixart_sigma,step_r1024_b1,PixArt,Image generation,Image and video generation,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract; open
+other,pixart_sigma,step_r1024_b4,PixArt,Image generation,Image and video generation,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract; open
+other,pixart_sigma,loop_r1024_b1,PixArt,Image generation,Image and video generation,1,PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,e102b3591cc8,needs a Image generation contract; open
+other,wan21_13b,step_res480p_f33,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
+other,wan21_13b,step_res480p_f81,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
+other,wan21_13b,step_res720p_f33,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
+other,wan21_13b,step_res720p_f81,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
+other,wan21_13b,loop_res480p_f81,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
+other,wan21_13b,step_res480p_f81_cfgoff,Alibaba,Video generation,Image and video generation,1,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,0fad780a534b,needs a Video generation contract; open
+other,pi05,cam1_steps5_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam1_steps5_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam1_steps10_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam1_steps10_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam2_steps5_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam2_steps5_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam2_steps10_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam2_steps10_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam3_steps5_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam3_steps5_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam3_steps10_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi05,cam3_steps10_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi05_base,22c30e5b34f9,needs a Robotics VLA contract; open
+other,pi0fast,cam1_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
+other,pi0fast,cam1_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
+other,pi0fast,cam2_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
+other,pi0fast,cam2_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
+other,pi0fast,cam3_b1,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
+other,pi0fast,cam3_b8,Physical Intelligence,Robotics VLA,Robotics,1,lerobot/pi0fast-base,308eb844dabd,needs a Robotics VLA contract; open
+other,smolvla,cam2_b1,Hugging Face,Robotics VLA,Robotics,1,lerobot/smolvla_base,5e8d12a6e297,needs a Robotics VLA contract; open
+other,smolvla,cam2_b8,Hugging Face,Robotics VLA,Robotics,1,lerobot/smolvla_base,5e8d12a6e297,needs a Robotics VLA contract; open
+other,smolvla,cam3_b1,Hugging Face,Robotics VLA,Robotics,1,lerobot/smolvla_base,5e8d12a6e297,needs a Robotics VLA contract; open
+other,smolvla,cam3_b8,Hugging Face,Robotics VLA,Robotics,1,lerobot/smolvla_base,5e8d12a6e297,needs a Robotics VLA contract; open
+other,gr00t_n15,cam1_b1,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
+other,gr00t_n15,cam1_b8,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
+other,gr00t_n15,cam2_b1,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
+other,gr00t_n15,cam2_b8,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
+other,gr00t_n15,cam3_b1,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
+other,gr00t_n15,cam3_b8,NVIDIA,Robotics VLA,Robotics,1,nvidia/GR00T-N1.5-3B,869830fc749c,needs a Robotics VLA contract; open
+other,openvla_7b,cam1_b1,OpenVLA,Robotics VLA,Robotics,1,openvla/openvla-7b,47a0ec7fc4ec,needs a Robotics VLA contract; open
+other,openvla_7b,cam1_b8,OpenVLA,Robotics VLA,Robotics,1,openvla/openvla-7b,47a0ec7fc4ec,needs a Robotics VLA contract; open
+other,act_aloha,cam1_b1,Hugging Face,Robotics policy,Robotics,1,lerobot/act_aloha_sim_transfer_cube_human,27aff44aa5fd,needs a Robotics policy contract; open
+other,act_aloha,cam4_b1,Hugging Face,Robotics policy,Robotics,1,lerobot/act_aloha_sim_transfer_cube_human,27aff44aa5fd,needs a Robotics policy contract; open
+other,diffusion_pusht,steps10_b1,Hugging Face,Robotics policy,Robotics,1,lerobot/diffusion_pusht,046fc281b07d,needs a Robotics policy contract; open
+other,diffusion_pusht,steps10_b8,Hugging Face,Robotics policy,Robotics,1,lerobot/diffusion_pusht,046fc281b07d,needs a Robotics policy contract; open
+other,diffusion_pusht,steps100_b1,Hugging Face,Robotics policy,Robotics,1,lerobot/diffusion_pusht,046fc281b07d,needs a Robotics policy contract; open
+other,diffusion_pusht,steps100_b8,Hugging Face,Robotics policy,Robotics,1,lerobot/diffusion_pusht,046fc281b07d,needs a Robotics policy contract; open
+other,esmfold_v1,n128,Meta / Biohub,Protein structure,Biology,1,facebook/esmfold_v1,75a3841ee059,needs a Protein structure contract; open
+other,esmfold_v1,n384,Meta / Biohub,Protein structure,Biology,1,facebook/esmfold_v1,75a3841ee059,needs a Protein structure contract; open
+other,esmfold_v1,n1024,Meta / Biohub,Protein structure,Biology,1,facebook/esmfold_v1,75a3841ee059,needs a Protein structure contract; open
+other,esmfold21,n256,Biohub,Protein structure,Biology,1,biohub/ESMFold2.1,af73f4eb996c,needs a Protein structure contract; open
+other,esmfold21,n1024,Biohub,Protein structure,Biology,1,biohub/ESMFold2.1,af73f4eb996c,needs a Protein structure contract; open
+other,boltz2,n256_trunk,Boltz,Protein structure,Biology,1,boltz-community/boltz-2,6fdef46d763f,needs a Protein structure contract; open
+other,boltz2,n256_diffstep,Boltz,Protein structure,Biology,1,boltz-community/boltz-2,6fdef46d763f,needs a Protein structure contract; open
+other,boltz2,n768_trunk,Boltz,Protein structure,Biology,1,boltz-community/boltz-2,6fdef46d763f,needs a Protein structure contract; open
+other,boltz2,n768_diffstep,Boltz,Protein structure,Biology,1,boltz-community/boltz-2,6fdef46d763f,needs a Protein structure contract; open
+other,rfdiffusion,n100_denoisestep,IPD,Protein design,Biology,1,github:RosettaCommons/RFdiffusion,,needs a Protein design contract; open
+other,rfdiffusion,n300_denoisestep,IPD,Protein design,Biology,1,github:RosettaCommons/RFdiffusion,,needs a Protein design contract; open
+other,esm3_open,len256_forward,EvolutionaryScale,Protein generative,Biology,1,EvolutionaryScale/esm3-sm-open-v1,8a058b3477b2,needs a Protein generative contract; open
+other,esm3_open,len256_unmask8,EvolutionaryScale,Protein generative,Biology,1,EvolutionaryScale/esm3-sm-open-v1,8a058b3477b2,needs a Protein generative contract; open
+other,esm3_open,len1024_forward,EvolutionaryScale,Protein generative,Biology,1,EvolutionaryScale/esm3-sm-open-v1,8a058b3477b2,needs a Protein generative contract; open
+other,esm3_open,len1024_unmask8,EvolutionaryScale,Protein generative,Biology,1,EvolutionaryScale/esm3-sm-open-v1,8a058b3477b2,needs a Protein generative contract; open
+other,evo2_7b,prefill_len8k,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
+other,evo2_7b,prefill_len131k,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
+other,evo2_7b,decode_len8k_b1,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
+other,evo2_7b,decode_len8k_b8,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
+other,evo2_7b,decode_len131k_b1,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
+other,evo2_7b,decode_len131k_b8,Arc Institute,DNA LM,Biology,1,arcinstitute/evo2_7b,bda0089f9258,needs a DNA LM contract; open
+other,hyenadna_1m,len32k_b1,Hazy Research,DNA LM,Biology,1,LongSafari/hyenadna-large-1m-seqlen-hf,0a629abf9c7f,needs a DNA LM contract; open
+other,hyenadna_1m,len1m_b1,Hazy Research,DNA LM,Biology,1,LongSafari/hyenadna-large-1m-seqlen-hf,0a629abf9c7f,needs a DNA LM contract; open
+other,caduceus_ps,len131k_b1,Kuleshov group,DNA LM,Biology,1,kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16,d89eeb853136,needs a DNA LM contract; open
+other,caduceus_ps,len131k_b16,Kuleshov group,DNA LM,Biology,1,kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16,d89eeb853136,needs a DNA LM contract; open
+other,borzoi,len524k_b1,Calico,Genomics,Biology,1,johahi/borzoi-replicate-0,521db1033727,needs a Genomics contract; open
+other,borzoi,len524k_b4,Calico,Genomics,Biology,1,johahi/borzoi-replicate-0,521db1033727,needs a Genomics contract; open
+other,aurora,step_ens1,Microsoft,Weather,"Weather, physics and other science",1,microsoft/aurora,a96afd7ee6d6,needs a Weather contract; open
+other,aurora,step_ens8,Microsoft,Weather,"Weather, physics and other science",1,microsoft/aurora,a96afd7ee6d6,needs a Weather contract; open
+other,aurora,rollout40_ens1,Microsoft,Weather,"Weather, physics and other science",1,microsoft/aurora,a96afd7ee6d6,needs a Weather contract; open
+other,aurora,rollout40_ens8,Microsoft,Weather,"Weather, physics and other science",1,microsoft/aurora,a96afd7ee6d6,needs a Weather contract; open
+other,fourcastnet3,step_ens1,NVIDIA,Weather,"Weather, physics and other science",1,nvidia/fourcastnet3,df5d8d005f23,needs a Weather contract; open
+other,fourcastnet3,step_ens16,NVIDIA,Weather,"Weather, physics and other science",1,nvidia/fourcastnet3,df5d8d005f23,needs a Weather contract; open
+other,fourcastnet3,rollout60_ens1,NVIDIA,Weather,"Weather, physics and other science",1,nvidia/fourcastnet3,df5d8d005f23,needs a Weather contract; open
+other,fourcastnet3,rollout60_ens16,NVIDIA,Weather,"Weather, physics and other science",1,nvidia/fourcastnet3,df5d8d005f23,needs a Weather contract; open
+other,aifs_single_2,step,ECMWF,Weather,"Weather, physics and other science",1,ecmwf/aifs-single-2.0,df8ae3e270e2,needs a Weather contract; open
+other,aifs_single_2,rollout40,ECMWF,Weather,"Weather, physics and other science",1,ecmwf/aifs-single-2.0,df8ae3e270e2,needs a Weather contract; open
+other,corrdiff,step_ens1,NVIDIA,Weather downscaling,"Weather, physics and other science",1,nvidia/corrdiff-era5-hrrr,4534aa2d3d7a,needs a Weather downscaling contract; open
+other,corrdiff,step_ens8,NVIDIA,Weather downscaling,"Weather, physics and other science",1,nvidia/corrdiff-era5-hrrr,4534aa2d3d7a,needs a Weather downscaling contract; open
+other,corrdiff,loop18_ens1,NVIDIA,Weather downscaling,"Weather, physics and other science",1,nvidia/corrdiff-era5-hrrr,4534aa2d3d7a,needs a Weather downscaling contract; open
+other,corrdiff,loop18_ens8,NVIDIA,Weather downscaling,"Weather, physics and other science",1,nvidia/corrdiff-era5-hrrr,4534aa2d3d7a,needs a Weather downscaling contract; open
+other,mace_mpa_0,atoms64_mdstep,MACE,Materials,"Weather, physics and other science",1,mace-foundations/mace-mpa-0,066a0b68ddd0,needs a Materials contract; open
+other,mace_mpa_0,atoms1k_mdstep,MACE,Materials,"Weather, physics and other science",1,mace-foundations/mace-mpa-0,066a0b68ddd0,needs a Materials contract; open
+other,mace_mpa_0,atoms10k_mdstep,MACE,Materials,"Weather, physics and other science",1,mace-foundations/mace-mpa-0,066a0b68ddd0,needs a Materials contract; open
+other,mattergen,b64_step,Microsoft,Materials,"Weather, physics and other science",1,microsoft/mattergen,5244495dd9a9,needs a Materials contract; open
+other,mattergen,b64_loop1000,Microsoft,Materials,"Weather, physics and other science",1,microsoft/mattergen,5244495dd9a9,needs a Materials contract; open
+other,fno_active_matter,grid256_step_b1,Polymathic AI,PDE surrogate,"Weather, physics and other science",1,polymathic-ai/FNO-active_matter,8efefd7b4240,needs a PDE surrogate contract; open
+other,fno_active_matter,grid256_step_b16,Polymathic AI,PDE surrogate,"Weather, physics and other science",1,polymathic-ai/FNO-active_matter,8efefd7b4240,needs a PDE surrogate contract; open
+other,fno_active_matter,grid256_rollout100_b1,Polymathic AI,PDE surrogate,"Weather, physics and other science",1,polymathic-ai/FNO-active_matter,8efefd7b4240,needs a PDE surrogate contract; open
+other,fno_active_matter,grid256_rollout100_b16,Polymathic AI,PDE surrogate,"Weather, physics and other science",1,polymathic-ai/FNO-active_matter,8efefd7b4240,needs a PDE surrogate contract; open
+other,domino_drivaerml,pts100k,NVIDIA,CFD surrogate,"Weather, physics and other science",1,nvidia/domino_drivaerml,35b1bf1edafd,needs a CFD surrogate contract; open
+other,domino_drivaerml,pts1m,NVIDIA,CFD surrogate,"Weather, physics and other science",1,nvidia/domino_drivaerml,35b1bf1edafd,needs a CFD surrogate contract; open
+other,aion_base,inpimage_b1,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
+other,aion_base,inpimage_b32,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
+other,aion_base,inpimage_spectrum_b1,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
+other,aion_base,inpimage_spectrum_b32,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
+other,aion_base,inpall_b1,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
+other,aion_base,inpall_b32,Polymathic AI,Astronomy,"Weather, physics and other science",1,polymathic-ai/aion-base,40541618104b,needs a Astronomy contract; open
+other,chronos2,ctx512_series1,Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
+other,chronos2,ctx512_series1024,Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
+other,chronos2,ctx2048_series1,Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
+other,chronos2,ctx2048_series1024,Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
+other,chronos2,ctx8192_series1,Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
+other,chronos2,ctx8192_series1024,Amazon,Time series,Time series,1,amazon/chronos-2,29ec3766d36d,needs a Time series contract; open
+other,timesfm25,ctx512_series1,Google,Time series,Time series,1,google/timesfm-2.5-200m-pytorch,1d952420fba8,needs a Time series contract; open
+other,timesfm25,ctx512_series1024,Google,Time series,Time series,1,google/timesfm-2.5-200m-pytorch,1d952420fba8,needs a Time series contract; open
+other,timesfm25,ctx16k_series1,Google,Time series,Time series,1,google/timesfm-2.5-200m-pytorch,1d952420fba8,needs a Time series contract; open
+other,timesfm25,ctx16k_series1024,Google,Time series,Time series,1,google/timesfm-2.5-200m-pytorch,1d952420fba8,needs a Time series contract; open

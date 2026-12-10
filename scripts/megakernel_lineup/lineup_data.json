@@ -1,0 +1,3122 @@
+{
+"doc_shas": {
+"BAAI/bge-m3": "5617a9f61b02",
+"Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers": "19683c58b7ea",
+"GSAI-ML/LLaDA-8B-Instruct": "08b83a6feb34",
+"LiquidAI/LFM3-1.7B": "f382538cba9c",
+"MiniMaxAI/MiniMax-H3": "12253298adb8",
+"PowerInfer/TurboSparse-Mistral-Instruct": "12ded95c3270",
+"Qwen/Qwen3-ASR-1.7B": "7278e1e70fe2",
+"Qwen/Qwen3-Embedding-0.6B": "97b0c614be4d",
+"Qwen/Qwen3-Omni-30B-A3B-Instruct": "26291f793822",
+"Qwen/Qwen3-TTS-12Hz-0.6B-Base": "5d83992436ea",
+"Qwen/Qwen3-VL-2B-Instruct": "89644892e4d8",
+"Qwen/Qwen3.5-397B-A17B": "8472618112ab",
+"Qwen/Qwen3.8-Flash-Next": "812d96e10a0d",
+"Qwen/Qwen4-35B-A3B": "c93e56b88723",
+"RedHatAI/Qwen3-8B-speculator.eagle3": "08610ffa01dd",
+"RedHatAI/Qwen3.6-35B-A3B-NVFP4": "9b478f8aa61e",
+"Wan-AI/Wan2.1-T2V-1.3B-Diffusers": "0fad780a534b",
+"XiaomiMiMo/MiMo-7B-RL": "732bc55e9159",
+"amazon/chronos-2": "29ec3766d36d",
+"black-forest-labs/FLUX.2-klein-4B": "e7b7dc27f91d",
+"deepseek-ai/DeepSeek-OCR": "9f30c71f441d",
+"deepseek-ai/DeepSeek-V3.2": "a7e62ac04ecb",
+"deepseek-ai/DeepSeek-V4-Flash": "60d8d70770c6",
+"deepseek-ai/DeepSeek-V4.1-Flash": "314113f8a7da",
+"facebook/sam2.1-hiera-large": "665f8e2ad61c",
+"google/diffusiongemma-26B-A4B-it": "cd40195554d3",
+"hexgrad/Kokoro-82M": "f3ff3571791e",
+"kyutai/mimi": "89091b3e466e",
+"kyutai/tts-1.6b-en_fr": "f65439609986",
+"lerobot/pi05_base": "22c30e5b34f9",
+"lerobot/smolvla_base": "5e8d12a6e297",
+"meta-llama/Llama-4-Scout-17B-16E-Instruct": "92f3b1597a19",
+"microsoft/bitnet-b1.58-2B-4T": "04c3b9ad9361",
+"moonshotai/Kimi-K2.7-Code": "74797c9c6237",
+"moonshotai/Kimi-K3": "0352df43ab9a",
+"moonshotai/Kimi-Linear-48B-A3B-Instruct": "e1df551a4471",
+"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": "ee517dd388a9",
+"nvidia/parakeet-tdt-0.6b-v3": "541d1f99c6b0",
+"openai/whisper-large-v3-turbo": "41f01f3fe87f",
+"z-lab/Qwen3-8B-DFlash-b16": "9b41424b7109",
+"zai-org/GLM-5.3-Flash": "46a050bec130"
+},
+"extra": {
+"Aleph-Alpha/Kolibri-1": {
+"arch": "Kolibri1ForCausalLM",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 262144,
+"notes": "searched 'Kolibri'; official id via mirrors' base_model; Kolibri-1.1 exists; NOTE: repo redirects to Aleph-Alpha/Bienenelfe-1 (renamed)",
+"quantization_config": "{\"quant_method\": \"fp8\", \"weight_block_size\": [128, 128]}",
+"repo": "Aleph-Alpha/Kolibri-1",
+"sha": "89dc958db810bb8d6371403b129b246d88095ddb",
+"transformers_version": "5.20.0",
+"trust_remote_code": false
+},
+"Alibaba-NLP/gte-modernbert-base": {
+"arch": "ModernBertModel",
+"dtype": "F16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 8192,
+"repo": "Alibaba-NLP/gte-modernbert-base",
+"sha": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+"transformers_version": "4.48.0.dev0"
+},
+"ByteDance-Seed/BAGEL-7B-MoT": {
+"arch": "Mixture-of-Transformers: und vs gen expert weights per token type sharing self-attention over one sequence (Qwen2.5-7B 28L, qk_norm); SigLIP ViT; FLUX VAE latents, rectified-flow image gen",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "Distinct unified und+gen MoT; good diversity pick.",
+"repo": "ByteDance-Seed/BAGEL-7B-MoT",
+"sha": "5019f57d168e5816e8f3f701b17cc816bb7cf24b"
+},
+"ByteDance/Ouro-2.6B-Thinking": {
+"arch": "OuroForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 65536,
+"repo": "ByteDance/Ouro-2.6B-Thinking",
+"sha": "f1edd81e7ac41355db670500ceaf204e0f73af68",
+"transformers_version": "4.55.0",
+"trust_remote_code": true
+},
+"CohereLabs/North-Mini-Code-1.0": {
+"arch": "Cohere2MoeForCausalLM",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 500000,
+"repo": "CohereLabs/North-Mini-Code-1.0",
+"sha": "d11e61a842617a22dc328552fa5bb86231ee4f37",
+"transformers_version": "5.8.0",
+"trust_remote_code": false
+},
+"CohereLabs/c4ai-command-r7b-12-2024": {
+"arch": "Cohere2ForCausalLM",
+"dtype": "BF16",
+"gated": "auto",
+"license": "cc-by-nc-4.0",
+"max_position_embeddings": 132096,
+"notes": "['gated (auto): official config 401 anonymously; config read from public mirror saidutta69/c4ai-command-r7b-12-2024-heretic (public finetune; same arch)']",
+"repo": "CohereLabs/c4ai-command-r7b-12-2024",
+"sha": "4f3d0aa6856e322f2f4480fe65420d5d53d297b8",
+"transformers_version": "5.14.1"
+},
+"CohereLabs/command-a-plus-05-2026-bf16": {
+"arch": "Cohere2VisionForConditionalGeneration",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 200000,
+"notes": "['ADDED: newest Command A (2026-05); added alongside command-a-reasoning-08-2025', 'newer Command A is a MoE VLM (219B) and ungated apache-2.0, unlike earlier CC-BY-NC Command A']",
+"repo": "CohereLabs/command-a-plus-05-2026-bf16",
+"sha": "5fb6fde5fd12ff89356aae552e11883bc49f069b",
+"transformers_version": "5.8.0.dev0"
+},
+"CohereLabs/command-a-plus-05-2026-w4a4": {
+"arch": "Cohere2VisionForConditionalGeneration",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 200000,
+"quantization_config": "{\"format\": \"nvfp4-pack-quantized\", \"quant_method\": \"compressed-tensors\"}",
+"repo": "CohereLabs/command-a-plus-05-2026-w4a4",
+"sha": "ebd2d72c0f9a84389c6b057136d38c435aea2700",
+"transformers_version": "4.56.2.4",
+"trust_remote_code": false
+},
+"CohereLabs/tiny-aya-global": {
+"arch": "Cohere2ForCausalLM",
+"gated": "auto",
+"license": "cc-by-nc-4.0",
+"max_position_embeddings": 500000,
+"notes": "searched 'tiny-aya'; picked global (instruct) over base; gated (auto); config from mirror 1-800-LLMs/tiny-aya-global",
+"repo": "CohereLabs/tiny-aya-global",
+"sha": "4694bd755a1e47bc65376ea9bc8d822d6911f4c1",
+"transformers_version": "4.51.3",
+"trust_remote_code": false
+},
+"Comfy-Org/Mochi-Preview": {
+"arch": "[knowledge] AsymmDiT 48L: visual stream 3072 wide, text stream 1536, joint attention with separate QKV/MLP per stream; T5-XXL; AsymmVAE 8x8x6 12ch",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "mirror (genmo repo 401); genmo/mochi-1-preview returns 401 (gone). Mirror is Comfy single-file, not diffusers layout; 2024 model, low priority.",
+"repo": "Comfy-Org/Mochi-Preview",
+"sha": "ed4b8585dc4d3204397291c35e100884686178d6"
+},
+"EvolutionaryScale/esm3-sm-open-v1": {
+"arch": "Multi-track (sequence / structure tokens / function / SASA) transformer whose first block uses geometric attention over residue frames (rotation-invariant query-key on 3D coordinates) rather than plain dot-product attention.",
+"gated": false,
+"license": "MIT (per model card; no license field in metadata)",
+"notes": "Repo now aliases biohub/esm3-sm-open-v1 (same sha). Geometric attention is the distinctive piece; the rest is a standard transformer.",
+"repo": "EvolutionaryScale/esm3-sm-open-v1",
+"sha": "8a058b3477b2e03f5871cad06a8ead1c66077441"
+},
+"FunAudioLLM/Fun-CosyVoice3-0.5B-2512": {
+"arch": "text->speech-token LM + conditional flow-matching DiT + HiFT (iSTFT HiFiGAN); 3 heterogenous stages",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Dec 2025",
+"repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+"sha": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18"
+},
+"FunAudioLLM/SenseVoiceSmall": {
+"arch": "non-autoregressive SAN-M encoder-only CTC; multitask (ASR+LID+SER+AED)",
+"gated": false,
+"license": "other",
+"notes": "model-license (custom, commercial OK w/ attribution)",
+"repo": "FunAudioLLM/SenseVoiceSmall",
+"sha": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+},
+"HKUSTAudio/Llasa-1B": {
+"arch": "plain Llama LM over single-codebook 50 Hz XCodec2 FSQ tokens",
+"gated": false,
+"license": "cc-by-nc-4.0",
+"notes": "cc-by-nc-4.0; arch close to Orpheus (have) but single codebook",
+"repo": "HKUSTAudio/Llasa-1B",
+"sha": "cef8ce6a6eea3b593c5b28868d2391ec15eb9058"
+},
+"HKUSTAudio/xcodec2-hf": {
+"arch": "XCodec2 (Llasa codec) HF port",
+"gated": false,
+"license": "cc-by-nc-4.0",
+"notes": "Jun 2026; cc-by-nc-4.0",
+"repo": "HKUSTAudio/xcodec2-hf",
+"sha": "64bd034d12d441299cdd535b15c33efd6ccdf252"
+},
+"HuggingFaceTB/SmolLM2-360M-Instruct": {
+"arch": "LlamaForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 8192,
+"repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+"sha": "a10cc1512eabd3dde888204e902eca88bddb4951",
+"transformers_version": "4.42.3"
+},
+"HuggingFaceTB/SmolVLM2-2.2B-Instruct": {
+"arch": "SmolVLMForConditionalGeneration",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 8192,
+"notes": "['heads not in text_config; llama default 32/32']",
+"repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+"sha": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+"transformers_version": "4.47.1"
+},
+"IndexTeam/IndexTTS-2.5": {
+"arch": "AR GPT TTS with explicit duration control + disentangled emotion (Qwen0.6B emo module) + flow-matching + BigVGAN",
+"gated": false,
+"license": "other",
+"notes": "Aug 2026; bilibili Model Use License",
+"repo": "IndexTeam/IndexTTS-2.5",
+"sha": "c39ce5ba981572cb187443877ff559dfb246ce63"
+},
+"JetBrains/Mellum2-12B-A2.5B-Thinking": {
+"arch": "MellumForCausalLM",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 131072,
+"notes": "Mellum2.1-12B-A2.5B-Thinking also exists (newer)",
+"repo": "JetBrains/Mellum2-12B-A2.5B-Thinking",
+"sha": "a7311550557e93cc706ab5dd3d879c1a11703ab4",
+"transformers_version": "5.8.1",
+"trust_remote_code": false
+},
+"LGAI-EXAONE/EXAONE-4.0-32B": {
+"arch": "Exaone4ForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 131072,
+"repo": "LGAI-EXAONE/EXAONE-4.0-32B",
+"sha": "a1d54d1c148c30881ed27e035b650da489b51b92",
+"transformers_version": "4.54.0"
+},
+"Lightricks/LTX-2.5": {
+"arch": "[card/knowledge] asymmetric dual-stream audio-video DiT (video+audio streams w/ cross-modal attn), Gemma-4-12B TE w/ projections, video VAE + audio VAE + vocoder, spatial/temporal latent upscalers; distilled = fixed 8 steps CFG=1",
+"gated": "auto",
+"gated_license": "gated=auto (click-through) / ltx-2.x community license",
+"license": "other",
+"notes": "newest LTX (2026-07), audio+video; Newest LTX (2026-07), 3.2M downloads. Configs not readable anonymously (401). Diffusers mirror Lightricks/LTX-2.5-Diffusers also gated; reports 18.99B safetensors pa",
+"repo": "Lightricks/LTX-2.5",
+"sha": "69ecadd4932572caf956135d41cbcdbd697aa442"
+},
+"LiquidAI/LFM2.5-350M": {
+"arch": "Lfm2ForCausalLM",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 128000,
+"repo": "LiquidAI/LFM2.5-350M",
+"sha": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+"transformers_version": "5.0.0rc1",
+"trust_remote_code": false
+},
+"LiquidAI/LFM3-Omni-2B": {
+"arch": "LFM3-1.7B hybrid backbone 24L (13 short-conv + 6 full GQA + 5 SWA-256); LFM3 vision enc (conv+attn); causal audio enc; 3L depth transformer emits 12 audio codebooks via MaskGIT [4,4,4] schedule",
+"gated": false,
+"gated_license": "no / lfm1.0 (other)",
+"license": "other",
+"notes": "2026 any-to-any omni; 2026-10; edge-size omni, conv hybrid; small enough for a single-SM-count stress test.",
+"repo": "LiquidAI/LFM3-Omni-2B",
+"sha": "8a1db8d1217a2d50931d2b2e65038c9b362e2a83"
+},
+"LongSafari/hyenadna-large-1m-seqlen-hf": {
+"arch": "Pure Hyena: implicit long convolution filters generated by a small MLP of positional features (filter_order 64, hyena_order 2) with gating; no attention at all.",
+"gated": false,
+"license": "bsd-3-clause",
+"notes": "Smallest clean long-convolution target; fully attention-free, so it isolates the FFT/implicit-filter kernel.",
+"repo": "LongSafari/hyenadna-large-1m-seqlen-hf",
+"sha": "0a629abf9c7f85b4ec9aa6a1aefa3adcf1907446"
+},
+"MIT/ast-finetuned-audioset-10-10-0.4593": {
+"arch": "Audio Spectrogram Transformer",
+"gated": false,
+"license": "bsd-3-clause",
+"notes": "bsd-3-clause",
+"repo": "MIT/ast-finetuned-audioset-10-10-0.4593",
+"sha": "f826b80d28226b62986cc218e5cec390b1096902"
+},
+"MiniMaxAI/MiniMax-H3": {
+"arch": "Dense single-stream joint audio+video DiT 50L h5376 56x128 ffn14336 + 2 refiner layers; encoder = Qwen3-VL-32B layer-50 hidden states; causal VAE f16t4d24 with 36L ViT decoder; stereo 32 kHz audio VAE",
+"gated": false,
+"gated_license": "no / minimax-h3-community-license",
+"license": "other",
+"notes": "top 2026 open video model by downloads; Most-downloaded 2026 open video model (5.6M). Pika-Labs/Pika-H3-Flex = same 33B arch (6-step fine-tune), skip as duplicate.",
+"repo": "MiniMaxAI/MiniMax-H3",
+"sha": "12253298adb81e36757eabebb81d2ba1c0cc70cc"
+},
+"MiniMaxAI/MiniMax-M3": {
+"arch": "MiniMaxM3SparseForConditionalGeneration",
+"auto_map": true,
+"gated": false,
+"license": "other",
+"max_position_embeddings": 1048576,
+"repo": "MiniMaxAI/MiniMax-M3",
+"sha": "8f11016727d9e05be3ca12d45ce8ad88ccb2bafe",
+"transformers_version": "4.52.4",
+"trust_remote_code": true
+},
+"Motif-Technologies/Motif-2.6B": {
+"arch": "MotifForCausalLM",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 16384,
+"repo": "Motif-Technologies/Motif-2.6B",
+"sha": "5b901f07cdecaa3a3f55ad1a1a89ef78bf2beb4d",
+"transformers_version": "4.46.3"
+},
+"Motif-Technologies/Motif-3-Beta": {
+"arch": "MotifForCausalLM",
+"auto_map": true,
+"gated": false,
+"max_position_embeddings": 262144,
+"notes": "Motif-3 (final) also exists",
+"repo": "Motif-Technologies/Motif-3-Beta",
+"sha": "ad36ceadd3cadb3629e5d91da4ee85c1650f37ac",
+"transformers_version": "5.7.0",
+"trust_remote_code": true
+},
+"NX-AI/xLSTM-7b": {
+"arch": "xLSTMForCausalLM",
+"gated": false,
+"license": "other",
+"repo": "NX-AI/xLSTM-7b",
+"sha": "9dc507bd0939cf372a4a4f667335651d8e49dddb",
+"transformers_version": "4.48.0.dev0",
+"trust_remote_code": false
+},
+"Nanbeige/Nanbeige4.2-3B": {
+"arch": "NanbeigeForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 262144,
+"repo": "Nanbeige/Nanbeige4.2-3B",
+"sha": "b82e54bd609793562a75cbf9337970a93369eab5",
+"transformers_version": "4.42.4",
+"trust_remote_code": true
+},
+"OVHaiLLM/Olala-v1.0-mini-7A1B": {
+"arch": "OlalaForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 100000,
+"notes": "searched 'Olala'; org is OVHaiLLM",
+"repo": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+"sha": "8528ab5107fb64fd5f8e74d57cfa9d8dfa81d1d7",
+"transformers_version": "5.8.0",
+"trust_remote_code": true
+},
+"OpenMOSS-Team/MOVA-360p": {
+"arch": "Asymmetric dual-tower A/V: two Wan-14B video DiTs (high/low-noise experts, 40L dim5120, switch at boundary 0.9) + 1.3B Wan audio DiT (30L dim1536) joined by bidirectional cross-attn bridge every layer; umT5; Wan VAE + DAC audio VAE",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "2026 joint audio-video; 2026-01; 237k downloads. Distinct cross-tower coupling.",
+"repo": "OpenMOSS-Team/MOVA-360p",
+"sha": "eab4aa91d6d5eb515e259a0c8533c90062b117a5"
+},
+"PekingU/rtdetr_v2_r50vd": {
+"arch": "RtDetrV2ForObjectDetection",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"repo": "PekingU/rtdetr_v2_r50vd",
+"sha": "282494075698cab9faa1096ae26856890030c817",
+"transformers_version": "4.49.0.dev0"
+},
+"PixArt-alpha/PixArt-Sigma-XL-2-1024-MS": {
+"dtype": "F32",
+"gated": false,
+"license": "openrail++",
+"repo": "PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+"sha": "e102b3591cc82e97071b8b4cb90d834d0c487207"
+},
+"Qwen/Qwen-Image-Edit-2511": {
+"arch": "MMDiT 60L 24x128 (h3072), MSRoPE [16,56,56]; Qwen2.5-VL-7B encodes prompt + input image (semantic), VAE latent of input image concatenated in sequence (appearance); Wan-style 16ch VAE",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "requested Qwen-Image-Edit; 2511 newest edit; Newest Qwen edit (2025-12); Qwen-Image-2.1 (2026-09) exists for T2I.",
+"repo": "Qwen/Qwen-Image-Edit-2511",
+"sha": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9"
+},
+"Qwen/Qwen2.5-Omni-3B": {
+"arch": "Qwen2_5OmniModel",
+"dtype": "BF16",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 32768,
+"repo": "Qwen/Qwen2.5-Omni-3B",
+"sha": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+"transformers_version": "4.51.0.dev0"
+},
+"Qwen/Qwen3-ASR-1.7B": {
+"arch": "AuT attention encoder + projector + Qwen3-1.7B LLM; 52 langs/dialects, LID",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Transformers-native port Qwen/Qwen3-ASR-1.7B-hf (Jun 2026) recommended for references",
+"repo": "Qwen/Qwen3-ASR-1.7B",
+"sha": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+},
+"Qwen/Qwen3-Omni-30B-A3B-Instruct": {
+"arch": "Thinker-Talker: thinker MoE 48L h2048 128e top8 GQA 32/4, MRoPE interleaved; talker MoE 20L h1024 128e top6 + shared; 5L MTP code predictor (16 RVQ codebooks); 8L conv/SWA code2wav; AuT audio enc 32L; ViT 27L",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "other",
+"notes": "Newest Qwen omni (no Qwen3.5-Omni found on HF 2026-12-09). Also -Thinking and -Captioner variants.",
+"repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+"sha": "26291f793822fb6be9555850f06dfe95f2d7e695"
+},
+"Qwen/Qwen3-Reranker-0.6B": {
+"arch": "Qwen3ForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 40960,
+"repo": "Qwen/Qwen3-Reranker-0.6B",
+"sha": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+"transformers_version": "4.51.3"
+},
+"RecursiveSI/flint": {
+"arch": "FlintForCausalLM",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 262144,
+"notes": "searched 'Flint'; org RecursiveSI; flint-v1.1 (2026-12-02) also exists",
+"repo": "RecursiveSI/flint",
+"sha": "2a247be0c0aec895ccb0ac7ca92229ec6df37288",
+"transformers_version": "5.12.1",
+"trust_remote_code": false
+},
+"ResembleAI/chatterbox": {
+"gated": false,
+"license": "mit",
+"notes": "['no config.json / safetensors index in HF format; multi-component .safetensors/.pt files']",
+"repo": "ResembleAI/chatterbox",
+"sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+},
+"SWivid/F5-TTS": {
+"arch": "non-AR flow-matching DiT, filler-token text alignment",
+"gated": false,
+"license": "cc-by-nc-4.0",
+"notes": "Weights cc-by-nc-4.0 (Emilia data); code MIT",
+"repo": "SWivid/F5-TTS",
+"sha": "84e5a410d9cead4de2f847e7c9369a6440bdfaca"
+},
+"ServiceNow-AI/SuperApriel-15B-Instruct": {
+"arch": "Apriel2ForConditionalGeneration",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 120000,
+"notes": "['ADDED: newest Apriel text release (2026-04)']",
+"repo": "ServiceNow-AI/SuperApriel-15B-Instruct",
+"sha": "7012e860ae4f8d49d2482f3ce32e4a2befa56127",
+"transformers_version": "4.57.3"
+},
+"Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers": {
+"arch": "Wan2.1-1.3B arch (30L h1536 12x128) trained with diffusion forcing: per-frame noise levels, causal/AR chunked generation with overlap for infinite length",
+"gated": false,
+"gated_license": "no / skywork-license",
+"license": "other",
+"notes": "diffusion forcing; 14B-720P variant (Skywork/SkyReels-V2-DF-14B-720P, 14.29B, WanModel 40L dim5120). V3 (2026-01) are A2V/R2V not DF.",
+"repo": "Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers",
+"sha": "958acd63685c7e632e4b194549f2a703e34bd98b"
+},
+"SparkAudio/Spark-TTS-0.5B": {
+"arch": "single-stream LLM TTS; BiCodec = fixed-length global speaker tokens + 50 Hz single-codebook semantic tokens",
+"gated": false,
+"license": "cc-by-nc-sa-4.0",
+"notes": "cc-by-nc-sa-4.0 (non-commercial); ships wav2vec2-xlsr-53 for encoding",
+"repo": "SparkAudio/Spark-TTS-0.5B",
+"sha": "642071559bfc6346c2359d19dcb6be3f9dd8a05d"
+},
+"UsefulSensors/moonshine-base": {
+"arch": "RoPE encoder-decoder, conv stem on 16 kHz waveform, compute ~ audio length",
+"gated": false,
+"license": "mit",
+"repo": "UsefulSensors/moonshine-base",
+"sha": "7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf"
+},
+"Wan-AI/Wan2.2-TI2V-5B-Diffusers": {
+"arch": "Wan DiT 30L h3072 24x128, self-attn + cross-attn to umT5-XXL, qk-RMSnorm, 3D RoPE; Wan2.2 VAE 16x16x4 z48 (+ DiT patch 1x2x2 -> 32x32x4 total), T2V+I2V in one model",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "High-compression VAE; same block as Wan2.1-1.3B already listed (diff: dims + VAE).",
+"repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+"sha": "b8fff7315c768468a5333511427288870b2e9635"
+},
+"Zyphra/ZAYA1-8B": {
+"arch": "ZayaForCausalLM",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 131072,
+"repo": "Zyphra/ZAYA1-8B",
+"sha": "67d34da515b30409ee8daa67c3605c4402d03f6f",
+"transformers_version": "5.10.0.dev0",
+"trust_remote_code": false
+},
+"Zyphra/ZONOS3-Mini": {
+"arch": "linear-attention (GDN) + global attention latent-MoE TTS over ZAC-1 dual codec 44.1 kHz",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Nov 2026; apache-2.0; most novel TTS backbone in list",
+"repo": "Zyphra/ZONOS3-Mini",
+"sha": "2921b8821772b0bd10a04456863d21abf9d2f283"
+},
+"allenai/olmicro-2.7b-base": {
+"arch": "OlmicroForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 65536,
+"notes": "searched 'Olmicro'; no official instruct (only base) exists",
+"repo": "allenai/olmicro-2.7b-base",
+"sha": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+"transformers_version": "5.12.1",
+"trust_remote_code": true
+},
+"amd/Instella-MoE-16B-A3B-Think": {
+"arch": "InstellaMoEForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "other",
+"max_position_embeddings": 32768,
+"notes": "requested -Base; substituted -Think (instruct/thinking)",
+"repo": "amd/Instella-MoE-16B-A3B-Think",
+"sha": "74d28c1a8425583d7805b58e2caa9c13d6b62929",
+"transformers_version": "4.57.1",
+"trust_remote_code": true
+},
+"amphion/MaskGCT": {
+"arch": "fully non-autoregressive masked generative codec TTS (semantic w2v-BERT tokens -> acoustic RVQ)",
+"gated": false,
+"license": "cc-by-nc-4.0",
+"notes": "cc-by-nc-4.0; canonical id Amphion/MaskGCT",
+"repo": "amphion/MaskGCT",
+"sha": "265c6cef07625665d0c28d2faafb1415562379dc"
+},
+"arcee-ai/AFM-4.5B": {
+"arch": "ArceeForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 65536,
+"repo": "arcee-ai/AFM-4.5B",
+"sha": "e84d19711eca5817c1608cb344d931bf05c966dd",
+"transformers_version": "4.53.3"
+},
+"arcee-ai/Trinity-Large-Thinking": {
+"arch": "AfmoeForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 262144,
+"notes": "['ADDED: newest Trinity (2026-04); added alongside Trinity-Mini']",
+"repo": "arcee-ai/Trinity-Large-Thinking",
+"sha": "6d0ca02131d134c9a94d8964ed57b6d088e9e655",
+"transformers_version": "4.57.1"
+},
+"arcee-ai/Trinity-Mini": {
+"arch": "AfmoeForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 131072,
+"notes": "['newer arcee-ai/Trinity-Large-Thinking also recorded']",
+"repo": "arcee-ai/Trinity-Mini",
+"sha": "e7fa016763d03089ab547c9ee19044980073669b",
+"transformers_version": "4.57.3"
+},
+"arcinstitute/evo2_7b": {
+"arch": "StripedHyena 2: interleaves three Hyena variants (short explicit conv, medium regularized, long implicit FFT convolution with gating) with a minority of attention layers; 1M-token context, byte tokenizer.",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Strongest non-transformer sequence-model candidate. Heavy dependency stack (vortex/TE); evo2_40b sha available too (84k downloads).",
+"repo": "arcinstitute/evo2_7b",
+"sha": "bda0089f92582d5baabf0f22d9fc85f3588f6b58"
+},
+"badtheorylabs/BTL-3": {
+"gated": false,
+"license": "apache-2.0",
+"notes": "LoRA adapter",
+"repo": "badtheorylabs/BTL-3",
+"sha": "f76b519995d69090b754f22b7f45d0d406076c42"
+},
+"bigcode/starcoder2-7b": {
+"arch": "Starcoder2ForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "bigcode-openrail-m",
+"max_position_embeddings": 16384,
+"repo": "bigcode/starcoder2-7b",
+"sha": "bb9afde76d7945da5745592525db122d4d729eb1",
+"transformers_version": "4.37.0.dev0"
+},
+"biohub/ESMFold2.1": {
+"arch": "All-atom successor: 48-layer folding trunk with sliding_window=128 and 20 loops over a 256-d pair rep, atom encoder with spatial RoPE, and a 12-layer diffusion structure head (sigma_data 16).",
+"gated": false,
+"license": "mit",
+"notes": "Released 2026-12-07; ESMFold2.1 retrains confidence head vs ESMFold2 (8f063b19d188). ESMFold2.1-Fast (7ccf7ba3d0b8) drops MSA conditioning. Needs a dev transformers build.",
+"repo": "biohub/ESMFold2.1",
+"sha": "af73f4eb996c88c0ffdfab1e20a7e7488fc53ec2"
+},
+"boltz-community/boltz-2": {
+"arch": "AF3-style: MSA module + Pairformer stack doing triangular multiplicative updates and triangular self-attention over an NxN pair representation, then an atom-level diffusion transformer with an affinity head.",
+"gated": false,
+"license": "mit",
+"notes": "jwohlwend/boltz-2 returns HTTP 401 (not public); boltz-community is the mirror the package pulls. Related: boltzgen/boltzgen-1 (sha c1be29e1f82f, MIT, 230k downloads) is the design-oriented successor ",
+"repo": "boltz-community/boltz-2",
+"sha": "6fdef46d763fee7fbb83ca5501ccceff43b85607"
+},
+"bosonai/higgs-tts-3-4b": {
+"arch": "Qwen3-based multimodal LM with audio encoder + RVQ audio-token generation; 100+ langs, inline control",
+"gated": false,
+"license": "other",
+"notes": "Jun 2026; research + non-commercial license (commercial requires separate license)",
+"repo": "bosonai/higgs-tts-3-4b",
+"sha": "239f63fb7b02b1aa085f98d9efae5e35cc5523e8"
+},
+"canopylabs/orpheus-3b-0.1-ft": {
+"arch": "LlamaForCausalLM",
+"dtype": "F32",
+"gated": "auto",
+"license": "apache-2.0",
+"max_position_embeddings": 131072,
+"notes": "['gated auto; config read from unsloth/orpheus-3b-0.1-ft']",
+"repo": "canopylabs/orpheus-3b-0.1-ft",
+"sha": "4206a56e5a68cf6cf96900a8a78acd3370c02eb6",
+"transformers_version": "4.53.1"
+},
+"coqui/XTTS-v2": {
+"arch": "GPT2 + DVAE + HiFiGAN (latent-to-wave) w/ speaker embedding",
+"gated": false,
+"license": "other",
+"notes": "Coqui Public Model License (non-commercial); company shut down 2024",
+"repo": "coqui/XTTS-v2",
+"sha": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77"
+},
+"deepseek-ai/DeepSeek-V4.1-Flash": {
+"arch": "DeepseekV41ForCausalLM",
+"quant": "fp8 + int4 experts",
+"repo": "deepseek-ai/DeepSeek-V4.1-Flash",
+"sha": "314113f8a7dadb388215396ba5fbee2c610a04d6",
+"transformers_version": "5.6.0"
+},
+"deepseek-ai/Janus-Pro-7B": {
+"arch": "DeepSeek-LLM-7B (llama 30L) with decoupled encoders: SigLIP-L for understanding, VQ-16 (16384 codes) for gen; AR image gen 576 tokens w/ CFG (2 streams)",
+"gated": false,
+"gated_license": "no / mit (code) + deepseek model license",
+"license": "mit",
+"notes": "2025-01; .bin needs conversion.",
+"repo": "deepseek-ai/Janus-Pro-7B",
+"sha": "5c3eb3fb2a3b61094328465ba61fcd4272090d67"
+},
+"depth-anything/Depth-Anything-V2-Small-hf": {
+"arch": "DepthAnythingForDepthEstimation",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"repo": "depth-anything/Depth-Anything-V2-Small-hf",
+"sha": "5426e4f0f36572d16453bbda7a8389317b1bef99"
+},
+"descript/dac_44khz": {
+"arch": "SEANet-style conv + snake activations, 9x1024 RVQ at 86 Hz",
+"gated": false,
+"notes": "license not in card (code MIT)",
+"repo": "descript/dac_44khz",
+"sha": "c1bc521685adf9cfe247bc39a5ca58917eda1ac4"
+},
+"domyn/Domyn-Edge-SFT": {
+"arch": "DomynEdgeForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 262144,
+"notes": "searched 'domyn'; picked SFT (instruct) over Edge-Base; Teacher-* variants also exist",
+"repo": "domyn/Domyn-Edge-SFT",
+"sha": "d4b028edf7fc895a7e2e41df7d46cdafb40fb56e",
+"transformers_version": "5.8.1",
+"trust_remote_code": true
+},
+"ecmwf/aifs-single-2.0": {
+"arch": "Encoder-processor-decoder on graphs: GNN encoder maps the O96/N320 reduced-Gaussian grid onto a hidden icosahedral mesh, a transformer processor with sliding-window attention over mesh nodes, GNN decoder back to the grid.",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "Best mesh-GNN candidate with real PyTorch weights. GraphCast/GenCast are JAX-only on HF via third-party mirrors (shermansiu/dm_graphcast, .npz params, cc-by-nc-sa) - note only. Older ecmwf/aifs-single",
+"repo": "ecmwf/aifs-single-2.0",
+"sha": "df8ae3e270e273fa6ebadaab31b489d855dcb332"
+},
+"facebook/dinov2-large": {
+"arch": "Dinov2Model",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"repo": "facebook/dinov2-large",
+"sha": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+"transformers_version": "4.31.0.dev0"
+},
+"facebook/encodec_24khz": {
+"arch": "SEANet conv + 2L LSTM + RVQ (up to 32 cb, 75 Hz)",
+"gated": false,
+"notes": "LSTM makes it distinct; license not in card (MIT)",
+"repo": "facebook/encodec_24khz",
+"sha": "c1dbe2ae3f1de713481a3b3e7c47f357092ee040"
+},
+"facebook/esmfold_v1": {
+"arch": "EsmForProteinFolding",
+"dtype": "float32",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 1026,
+"notes": "['no safetensors metadata (pytorch_model.bin); ESM-2 3B LM + folding trunk => ~3.5B (estimate, unverified)', 'no safetensors metadata in API (pytorch_model.bin)']",
+"repo": "facebook/esmfold_v1",
+"sha": "75a3841ee059df2bf4d56688166c8fb459ddd97a",
+"transformers_version": "4.25.0.dev0"
+},
+"facebook/musicgen-small": {
+"arch": "MusicgenForConditionalGeneration",
+"dtype": "F32",
+"gated": false,
+"license": "cc-by-nc-4.0",
+"max_position_embeddings": 2048,
+"repo": "facebook/musicgen-small",
+"sha": "4c8334b02c6ec4e8664a91979669a501ec497792"
+},
+"facebook/vjepa2-vitl-fpc64-256": {
+"arch": "VJEPA2Model",
+"dtype": "F32",
+"gated": false,
+"license": "mit",
+"repo": "facebook/vjepa2-vitl-fpc64-256",
+"sha": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+"transformers_version": "4.53.0.dev0"
+},
+"fishaudio/s2-pro": {
+"arch": "Dual-AR over 10-codebook RVQ codec at ~21 Hz",
+"gated": false,
+"license": "other",
+"notes": "Mar 2026; license other (Fish Audio research license, NC)",
+"repo": "fishaudio/s2-pro",
+"sha": "1de9996b6be38b745688de084d87a5633f714e4e"
+},
+"gdhe17/Self-Forcing": {
+"arch": "Wan2.1-1.3B converted to causal chunk-wise AR (3 latent frames/chunk), KV-cache rollout, 4-step DMD-distilled; needs Wan2.1-T2V-1.3B TE/VAE",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "Best AR-video pick: same weights family as listed Wan2.1-1.3B but different unit (chunk + KV cache).",
+"repo": "gdhe17/Self-Forcing",
+"sha": "2f8b779212da279d212c22a509b66ad6552f350e"
+},
+"google/gemma-3-270m-it": {
+"arch": "Gemma3ForCausalLM",
+"gated": "manual",
+"license": "gemma",
+"max_position_embeddings": 32768,
+"repo": "google/gemma-3-270m-it",
+"sha": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3",
+"transformers_version": "4.55.2",
+"trust_remote_code": false
+},
+"google/gemma-3n-E4B-it": {
+"arch": "Gemma3nForConditionalGeneration",
+"dtype": "BF16",
+"gated": "manual",
+"license": "gemma",
+"max_position_embeddings": 32768,
+"notes": "['gated manual (Gemma license); config read from unsloth/gemma-3n-E4B-it; intermediate_size is per-layer list (all 16384)']",
+"repo": "google/gemma-3n-E4B-it",
+"sha": "c1221e9c62e34a43ab7ffacd1be0ea71f126ef10",
+"transformers_version": "4.53.1"
+},
+"google/siglip2-so400m-patch14-384": {
+"arch": "SiglipModel",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"notes": "[\"config has no 'architectures' key; model_type siglip -> SiglipModel; dims shown are text tower (vision tower also 1152/27L)\"]",
+"repo": "google/siglip2-so400m-patch14-384",
+"sha": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+"transformers_version": "4.49.0.dev0"
+},
+"google/timesfm-2.5-200m-pytorch": {
+"arch": "TimesFmModelForPrediction",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"repo": "google/timesfm-2.5-200m-pytorch",
+"sha": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
+},
+"hf-audio/omniasr-ctc-1b-v2": {
+"arch": "Omnilingual ASR v2 CTC (w2v2 CNN frontend + transformer)",
+"gated": false,
+"license": "apache-2.0",
+"notes": "HF-org port of Meta omniASR v2 (Nov 2026); not a facebook/ repo",
+"repo": "hf-audio/omniasr-ctc-1b-v2",
+"sha": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2"
+},
+"hubertsiuzdak/snac_24khz": {
+"arch": "multi-scale RVQ codec (Orpheus codec)",
+"gated": false,
+"license": "mit",
+"notes": "MIT",
+"repo": "hubertsiuzdak/snac_24khz",
+"sha": "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec"
+},
+"ibm-granite/granite-4.0-h-1b": {
+"arch": "GraniteMoeHybridForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 131072,
+"repo": "ibm-granite/granite-4.0-h-1b",
+"sha": "d18cca4c121edb87d022116d281ce212c9136f57",
+"transformers_version": "4.56.0"
+},
+"ibm-granite/granite-speech-4.1-2b-nar": {
+"arch": "NLE: non-autoregressive LLM-based transcript editing; encoder + CTC + bidirectional granite LLM",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Architecturally unique: LLM-sized but single-pass",
+"repo": "ibm-granite/granite-speech-4.1-2b-nar",
+"sha": "2a43cb08122f9ec35ecfa12f67dc7d8a242dae6d"
+},
+"ibm-granite/granite-speech-5.0-2b": {
+"arch": "conformer CTC-pretrained encoder + window Q-former projector + Granite-4.0-1B LLM; ASR + AST",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Oct 2026",
+"repo": "ibm-granite/granite-speech-5.0-2b",
+"sha": "cf467f6cc2698739019113bc71739c4663b81d80"
+},
+"inclusionAI/Ling-3.0-flash": {
+"arch": "BailingMoeV3ForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 262144,
+"notes": "Ling-3.1-flash / 3.2-flash also exist",
+"repo": "inclusionAI/Ling-3.0-flash",
+"sha": "fcc60a52b34c69c6271d0ac8a8cb0815020b6a43",
+"transformers_version": "4.45.0",
+"trust_remote_code": true
+},
+"inclusionAI/Ming-Lite-Omni-1.5": {
+"arch": "BailingMoe 28L h2048 64e top6, 3D RoPE; Qwen2.5-ViT; SD3Transformer2D (24L) image head; Qwen2-0.5B talker",
+"gated": false,
+"gated_license": "no / mit",
+"license": "mit",
+"notes": "smaller Ming omni alternative; 1-GPU fallback for Ming family (2025-07).",
+"repo": "inclusionAI/Ming-Lite-Omni-1.5",
+"sha": "a1085e8483509daf34024b434591b09205d0a384"
+},
+"inclusionAI/Ming-flash-omni-2.0": {
+"arch": "BailingMoeV2 32L h4096 256e top8 GQA 32/4 video-RoPE; Qwen3-MoE ViT; image gen via Qwen2-1.5B connector -> ZImage DiT 30L dim3840; talker Qwen2-0.5B + flow-matching audio head",
+"gated": false,
+"gated_license": "no / mit",
+"license": "mit",
+"notes": "requested Ming-Lite-Omni; newest Ming omni; Requested Ming-Lite-Omni -> newest Ming omni is flash-omni-2.0 (2026-02). Ming-Lite-Omni-1.5 (18.9B, BailingMoe 64e top6 + SD3-style DiT 24L) is the 1-GPU o",
+"repo": "inclusionAI/Ming-flash-omni-2.0",
+"sha": "c1ed5565e64e85a76826255c000b66a20d4634c3"
+},
+"johahi/borzoi-replicate-0": {
+"arch": "U-Net-shaped 1D genomic CNN: deep conv tower downsampling 524kb of DNA, 8 transformer layers with relative positional basis at the bottleneck, then an upsampling/unet decoder producing RNA-seq coverage tracks.",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "Newer than Enformer (EleutherAI/enformer-official-rough, sha affe5713ae90, 1.0GB, 20k dl) and the mixed conv+attention shape is more distinctive. AlphaGenome weights (google/alphagenome-all-folds, sha",
+"repo": "johahi/borzoi-replicate-0",
+"sha": "521db103372769581b8d1d616e6a3b496da490c5"
+},
+"kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers": {
+"arch": "Dual-stream visual (32 blocks dim1792) + audio (dim896) with gated cross-modal attention, 2 text blocks; Qwen2.5-VL-7B + CLIP-L TEs; HunyuanVideo VAE 8x8x4 16ch; MMAudio VAE+vocoder",
+"gated": false,
+"gated_license": "no / mit",
+"license": "mit",
+"notes": "2026 video; 2026-09. Small A/V model; Pro 29B also 1-GPU.",
+"repo": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+"sha": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81"
+},
+"kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16": {
+"arch": "BiMamba: each layer runs a Mamba SSM scan forward and on the reversed sequence with tied weights, plus reverse-complement equivariance (channel-wise complement map) - a bidirectional selective-scan, not causal decode.",
+"gated": false,
+"license": "apache-2.0",
+"notes": "-ph variant (2389 dl) also exists; -ps (4545 dl) is the parameter-sharing/RC-equivariant one. Tiny weights, long sequence -> compute is all in the scan, ideal megakernel shape.",
+"repo": "kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16",
+"sha": "d89eeb853136ea64da7feb3d0c8e909771b17ae6"
+},
+"kyutai/hibiki-zero-3b-pytorch-bf16": {
+"arch": "simultaneous speech-to-speech translation (fr/es/pt/de->en) w/ voice transfer; Moshi-style multistream, no word alignment",
+"gated": false,
+"notes": "Feb 2026; license not set in card metadata -> check GitHub (likely CC-BY-4.0)",
+"repo": "kyutai/hibiki-zero-3b-pytorch-bf16",
+"sha": "73175ce6243f8ad66b2138b0264a80044b35c1bd"
+},
+"kyutai/moshiko-pytorch-bf16": {
+"arch": "full-duplex multistream (user+Moshi audio + inner-monologue text) over Mimi 12.5 Hz RVQ; Helium-7B + depformer",
+"gated": false,
+"license": "cc-by-4.0",
+"repo": "kyutai/moshiko-pytorch-bf16",
+"sha": "2bfc9ae6e89079a5cc7ed2a68436010d91a3d289"
+},
+"kyutai/stt-1b-en_fr": {
+"arch": "delayed-streams modeling: decoder-only over 12.5 Hz Mimi tokens; text stream delayed; semantic VAD",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "HF reports 0 downloads (served via -trfs / candle repos); kyutai/stt-2.6b-en is the 2.5 s-delay English variant",
+"repo": "kyutai/stt-1b-en_fr",
+"sha": "1c34c6b4f7e9299bb61985f145052ff131005dde"
+},
+"laion/clap-htsat-fused": {
+"arch": "contrastive audio-text (CLAP)",
+"gated": false,
+"license": "apache-2.0",
+"notes": "apache-2.0",
+"repo": "laion/clap-htsat-fused",
+"sha": "365dea6ef167def6676140ed93bbc43f84dabb28"
+},
+"lerobot/act_aloha_sim_transfer_cube_human": {
+"arch": "lerobot:act",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"repo": "lerobot/act_aloha_sim_transfer_cube_human",
+"sha": "27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f"
+},
+"lerobot/diffusion_pusht": {
+"arch": "lerobot:diffusion",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"repo": "lerobot/diffusion_pusht",
+"sha": "046fc281b07dcb97b191aaf3d48b457347f3dabe"
+},
+"lerobot/pi05_base": {
+"arch": "lerobot:pi05",
+"dtype": "F32",
+"gated": false,
+"license": "gemma",
+"notes": "['ADDED: pi0.5 base (newer PI policy)']",
+"repo": "lerobot/pi05_base",
+"sha": "22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0"
+},
+"lerobot/pi0fast-base": {
+"arch": "lerobot:pi0_fast",
+"dtype": "F32",
+"gated": false,
+"license": "gemma",
+"notes": "['SUBSTITUTION: requested id missing; lerobot/pi0fast-base (2026-01) is the current pi0-FAST checkpoint', \"license tag 'gemma' (PaliGemma weights)\"]",
+"repo": "lerobot/pi0fast-base",
+"sha": "308eb844dabdf46cd9dcd5138c1988b7a234f1d9"
+},
+"mace-foundations/mace-mpa-0": {
+"arch": "MACE: higher-body-order equivariant message passing - spherical-harmonic edge features contracted via Clebsch-Gordan tensor products into many-body (up to 4-body) symmetric basis functions, 2 layers.",
+"gated": false,
+"license": "mit",
+"notes": "Ungated MIT stand-in for UMA. Also mace-foundations/mace-mp-0 (sha e291ace2bfae, 0b2/0b3 small/medium/large) and newer mace-mh-1 (sha 95fc198fe533, license 'other', mace-mh-1.model 59MB, ungated). Ten",
+"repo": "mace-foundations/mace-mpa-0",
+"sha": "066a0b68ddd0154110b065c3c64a564b60f368fc"
+},
+"meituan-longcat/LongCat-Flash-Lite": {
+"arch": "LongcatFlashNgramForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 327680,
+"notes": "['smallest LongCat text LLM; 69B total incl. large N-gram embedding table']",
+"repo": "meituan-longcat/LongCat-Flash-Lite",
+"sha": "b62b68827ead0b7fef3ba98b57f18484acaaec06",
+"transformers_version": "4.57.6"
+},
+"meituan-longcat/LongCat-Flash-Lite-Sparse": {
+"arch": "LongcatCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 983040,
+"notes": "['ADDED: LongCat Flash Lite sparse variant (2026-07)']",
+"repo": "meituan-longcat/LongCat-Flash-Lite-Sparse",
+"sha": "35de83a18b5838ec1657edb3f885a59bbdd7888f"
+},
+"meituan-longcat/LongCat-Video": {
+"arch": "DiT 48L h4096 32 heads, block-sparse attention (BSA, 3D 4x4x4 chunks, 93.75% sparsity) for refinement stage; T2V/I2V/video-continuation in one model; Wan VAE + umT5",
+"gated": false,
+"gated_license": "no / mit",
+"license": "mit",
+"notes": "2025-10; video-continuation is AR-like.",
+"repo": "meituan-longcat/LongCat-Video",
+"sha": "03b55529b1d1d4045f5fbe14d65c8c6e8116b278"
+},
+"meta-models/Muse-Glimmer-30B": {
+"arch": "MuseGlimmerForConditionalGeneration",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 131072,
+"repo": "meta-models/Muse-Glimmer-30B",
+"sha": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+"transformers_version": "5.15.0.dev0",
+"trust_remote_code": false
+},
+"microsoft/Florence-2-large": {
+"arch": "Florence2ForConditionalGeneration",
+"dtype": "F16",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 4096,
+"repo": "microsoft/Florence-2-large",
+"sha": "21a599d414c4d928c9032694c424fb94458e3594",
+"transformers_version": "4.41.0.dev0"
+},
+"microsoft/Phi-4-mini-flash-reasoning": {
+"arch": "Phi4FlashForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 262144,
+"repo": "microsoft/Phi-4-mini-flash-reasoning",
+"sha": "1dff8163d28ec880ca2411c474ddc0a927792810",
+"transformers_version": "4.46.1"
+},
+"microsoft/VibeVoice-1.5B": {
+"arch": "next-token diffusion over continuous acoustic (sigma-VAE) + semantic tokenizers; up to 90 min, 4 speakers",
+"gated": false,
+"license": "mit",
+"notes": "MIT; Microsoft pulled TTS inference code from GitHub in 2025 for misuse; weights still on HF",
+"repo": "microsoft/VibeVoice-1.5B",
+"sha": "c00898d257e6b46004e3e2866a47534085fb685a"
+},
+"microsoft/VibeVoice-AcousticTokenizer": {
+"arch": "continuous sigma-VAE tokenizer (no quantizer)",
+"gated": false,
+"license": "mit",
+"notes": "Only continuous-latent codec in list; MIT",
+"repo": "microsoft/VibeVoice-AcousticTokenizer",
+"sha": "f0643be7cab5b9c91c6f0038e3b8dde13e3e107e"
+},
+"microsoft/aurora": {
+"arch": "Perceiver-style 3D encoder that maps heterogeneous pressure levels onto a latent height axis, a 3D Swin-Transformer U-Net backbone (shifted windows over lat/lon/level), and a Perceiver decoder back to surface+atmospheric variables.",
+"gated": false,
+"license": "mit",
+"notes": "Top weather pick: pure PyTorch reference, one autoregressive step is a natural megakernel unit, and 3D shifted-window attention is unlike anything in the current lineup. Variants: -pretrained, -finetu",
+"repo": "microsoft/aurora",
+"sha": "a96afd7ee6d65e3bd2d476f3be798a25a56f2296"
+},
+"microsoft/mattergen": {
+"arch": "Joint diffusion over crystal structures: an equivariant GemNet-style GNN denoises atom types (discrete), fractional coordinates (periodic/wrapped) and the lattice matrix simultaneously, under periodic boundary conditions.",
+"gated": false,
+"license": "mit",
+"notes": "Distinct from MACE: periodic equivariant GNN inside a generative loop with batched tiny graphs - a strong fused-graph-megakernel case. Variants: base, chemical_system, space_group, dft_mag_density, en",
+"repo": "microsoft/mattergen",
+"sha": "5244495dd9a979ff71abc7548a0b14b9deb0069a"
+},
+"microsoft/wavlm-large": {
+"arch": "SSL encoder (gated rel-pos bias differs from wav2vec2)",
+"gated": false,
+"notes": "license not in card (MIT)",
+"repo": "microsoft/wavlm-large",
+"sha": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c"
+},
+"mistralai/Devstral-Small-2-24B-Instruct-2512": {
+"arch": "Mistral3ForConditionalGeneration",
+"dtype": "F8_E4M3",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 393216,
+"notes": "['ADDED: newest Devstral Small (2025-12); added alongside Devstral-Small-2507']",
+"quant": {
+"quant_method": "fp8"
+},
+"repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+"sha": "d9ff3a2e073c5593f4d4fef4513eb067e862839f",
+"transformers_version": "5.0.0.dev0"
+},
+"mistralai/Voxtral-Mini-4B-Realtime-2602": {
+"arch": "realtime streaming LLM-ASR: causal encoder interleaved with decoder at fixed delay; 13 langs",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Jan 2026; most-downloaded speech model in list (1.26M)",
+"repo": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+"sha": "2769294da9567371363522aac9bbcfdd19447add"
+},
+"moonshotai/Kimi-Audio-7B-Instruct": {
+"arch": "Qwen2.5-7B-derived 28L shared trunk, 6-layer MIMO branch from layer 21 emitting parallel text + audio (16.9k semantic vocab, 12.5 Hz) tokens; Whisper-large-v3 continuous features; flow-matching DiT detokenizer + BigVGAN vocoder",
+"gated": false,
+"gated_license": "no / mit",
+"license": "mit",
+"notes": "Detokenizer 19 GB is .pt (non-safetensors).",
+"repo": "moonshotai/Kimi-Audio-7B-Instruct",
+"sha": "9a82a84c37ad9eb1307fb6ed8d7b397862ef9e6b"
+},
+"moonshotai/Kimi-K2.7-Code": {
+"arch": "KimiK25ForConditionalGeneration",
+"auto_map": true,
+"quant": "int4 w4a16",
+"repo": "moonshotai/Kimi-K2.7-Code",
+"sha": "74797c9c6237"
+},
+"moonshotai/Kimi-K3": {
+"arch": "KimiK3ForConditionalGeneration",
+"repo": "moonshotai/Kimi-K3",
+"sha": "0352df43ab9a"
+},
+"myshell-ai/MeloTTS-English": {
+"arch": "VITS2-based w/ BERT conditioning",
+"gated": false,
+"license": "mit",
+"notes": "Pick over piper for VITS slot (PyTorch weights)",
+"repo": "myshell-ai/MeloTTS-English",
+"sha": "bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef"
+},
+"nari-labs/Dia2-2B": {
+"arch": "streaming dialogue TTS (starts from partial text); multi-codebook delayed streams",
+"gated": false,
+"license": "apache-2.0",
+"notes": "Nov 2025; verify exact codec from dia2_assets.json",
+"repo": "nari-labs/Dia2-2B",
+"sha": "7abae125471a73b0fc6b9d413cb15f4ae1e771d8"
+},
+"naver-hyperclovax/HyperCLOVAX-SEED-Think-14B": {
+"arch": "HyperCLOVAXForCausalLM",
+"dtype": "F32",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 131072,
+"repo": "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+"sha": "9b74e35d4c7e4ffec489f4171273caca8948a2b9",
+"transformers_version": "4.52.4"
+},
+"nineninesix/kani-tts-2-en": {
+"arch": "LiquidAI LFM2 hybrid conv/attention backbone + NVIDIA NanoCodec 12.5 fps",
+"gated": false,
+"license": "other",
+"notes": "Feb 2026; license other; repo also contains optimizer.pt / rng states (training dump)",
+"repo": "nineninesix/kani-tts-2-en",
+"sha": "733435d9229fb6d5d2cdf23a44399a155ca2ab78"
+},
+"nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0": {
+"arch": "MarbleNet frame VAD",
+"gated": false,
+"license": "other",
+"notes": "license other; extremely tiny",
+"repo": "nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0",
+"sha": "9d25eb877d9edab5101ccc843edd04787a6c72c4"
+},
+"nvidia/GR00T-N1.5-3B": {
+"arch": "GR00T_N1_5",
+"dtype": "BF16",
+"gated": false,
+"repo": "nvidia/GR00T-N1.5-3B",
+"sha": "869830fc749c35f34771aa5209f923ac57e4564e",
+"transformers_version": "4.51.3"
+},
+"nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4": {
+"arch": "NemotronHForCausalLM",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 262144,
+"quantization_config": "{\"quant_algo\": \"MIXED_PRECISION\", \"quant_method\": \"modelopt\"}",
+"repo": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+"sha": "02462641f13d3af838b904f48195b9bb8a1e4ebc",
+"transformers_version": "5.3.0",
+"trust_remote_code": false
+},
+"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": {
+"arch": "audio encoder + projector + Nemotron-H hybrid Mamba-Transformer MoE decoder; 40 langs",
+"gated": false,
+"license": "other",
+"notes": "Newest NVIDIA ASR (Dec 2026); FP8 and NVFP4 sibling repos; MoE+SSM decode makes it the heaviest megakernel target",
+"repo": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+"sha": "c889ab03f31f12d73b74227bc56f3d3b22ac1fa6"
+},
+"nvidia/Nemotron-3-Diarization": {
+"arch": "Sortformer-family end-to-end diarization, up to 8 speakers, streaming+offline in one ckpt",
+"gated": false,
+"license": "openmdw-1.1",
+"notes": "Sep 2026; openmdw-1.1; newest NVIDIA diarizer",
+"repo": "nvidia/Nemotron-3-Diarization",
+"sha": "52a432672732425e4c19765b9fec9b5810e6f4ba"
+},
+"nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16": {
+"arch": "Nemotron-H hybrid 52L: 23 Mamba-2 + 23 MoE (128e top6 + 1 shared) + 6 GQA attn (32/2); Parakeet 24L FastConformer audio enc; text output only",
+"gated": false,
+"gated_license": "no / nvidia-open-model-agreement",
+"license": "other",
+"notes": "nvidia omni search top hit (2026-04); Search 'nvidia omni' top hit (2026-04). Only omni with Mamba hybrid. OmniVinci (Qwen2.5-7B + SigLIP + Qwen2-Audio, ~8.7B, text-out) is the older option.",
+"repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+"sha": "e5e9932441de940c9a62185c870ea5bcd4cd24e2"
+},
+"nvidia/canary-1b-v2": {
+"arch": "FastConformer-32L encoder + 8L Transformer decoder (AED), multitask ASR/AST 25 langs, prompt tokens",
+"gated": false,
+"license": "cc-by-4.0",
+"repo": "nvidia/canary-1b-v2",
+"sha": "d455706339a6b32e1aa40f82c713a482a0c938e2"
+},
+"nvidia/canary-qwen-2.5b": {
+"arch": "SALM: FastConformer encoder (from canary-1b-flash) -> linear projector -> Qwen3-1.7B w/ LoRA",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "English only; transcripts w/ punctuation; LLM-only mode for post-processing",
+"repo": "nvidia/canary-qwen-2.5b",
+"sha": "b1469e1bba1cfe140205529c79c434ca47180960"
+},
+"nvidia/corrdiff-era5-hrrr": {
+"arch": "Two-stage: a UNet regression of the conditional mean, then an EDM diffusion residual model (SongUNet with attention at low resolution) sampled over ~18 steps to add km-scale structure.",
+"gated": false,
+"license": "openmdw-1.1",
+"notes": "Covers 'diffusion over fields'. Sibling nvidia/stormcast-v1-era5-hrrr (sha 0889757b89ca, apache-2.0, EDMPrecond + StormCastUNet) is the autoregressive-nowcast variant. .mdlus format requires physicsne",
+"repo": "nvidia/corrdiff-era5-hrrr",
+"sha": "4534aa2d3d7a32157a10a54ee540d60693fab1b0"
+},
+"nvidia/domino_drivaerml": {
+"arch": "DoMINO: multiscale local point-cloud operator - samples a neighbourhood of surface/volume points around each query, encodes geometry into a multi-resolution latent grid, and decodes pressure/wall-shear/velocity fields; no global attention.",
+"gated": false,
+"license": "other (NVIDIA)",
+"notes": "Covers irregular point-cloud/mesh gather-scatter without being a message-passing GNN. MeshGraphNet checkpoints are not published as an official NVIDIA HF repo (only ketiswp/meshgraphnet-hf, unofficial",
+"repo": "nvidia/domino_drivaerml",
+"sha": "35b1bf1edafdaa2600d16182825890cd51c07427"
+},
+"nvidia/fourcastnet3": {
+"arch": "Probabilistic spherical neural operator: SFNO-style blocks applying spherical harmonic transforms (forward/inverse SHT) to do global convolution on the sphere, with local-conv and noise-conditioning paths for ensemble generation.",
+"gated": false,
+"license": "apache-2.0",
+"notes": "SHT is the single most unusual primitive on this list (Legendre transform + FFT). nvidia/fourcastnet1 (sha probed, 1129 dl) is the plain AFNO version if FCN3 is too heavy. No standalone HF SFNO repo; ",
+"repo": "nvidia/fourcastnet3",
+"sha": "df5d8d005f2334c16502581abf0a510c634c295a"
+},
+"nvidia/magpie_tts_multilingual_357m": {
+"arch": "encoder-decoder transformer TTS with CTC alignment prior + NanoCodec 21.5 fps",
+"gated": false,
+"license": "other",
+"notes": "NVIDIA Open Model License; Oct 2026 update",
+"repo": "nvidia/magpie_tts_multilingual_357m",
+"sha": "446bff55e1fe3d3aa29c771574e7d2b0fa322990"
+},
+"nvidia/multitalker-parakeet-streaming-0.6b-v1": {
+"arch": "FastConformer(NEST) RNN-T with speaker-kernel injection; one instance per speaker, needs Sortformer outputs",
+"gated": false,
+"license": "other",
+"notes": "Distinct batched multi-instance workload; depends on diarizer",
+"repo": "nvidia/multitalker-parakeet-streaming-0.6b-v1",
+"sha": "8749fc71fd6e2d88ef230159bbf2aea69b524ee1"
+},
+"nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps": {
+"arch": "NanoCodec low-frame-rate FSQ codec (kani-tts codec)",
+"gated": false,
+"license": "other",
+"notes": "NVIDIA open model license; 1.89kbps-21.5fps variant = Magpie codec",
+"repo": "nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps",
+"sha": "5c8e22ed763c14d81337fbe6ca74062f3d10f7e5"
+},
+"nvidia/nemotron-3.5-asr-streaming-0.6b": {
+"arch": "cache-aware FastConformer-24L RNN-T with language-ID prompt conditioning, 36 langs; no recompute of left context",
+"gated": false,
+"license": "other",
+"notes": "openmdw-1.1 license. Supersedes nemotron-speech-streaming-en-0.6b (May 2026)",
+"repo": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+"sha": "ea30d66debe3740a08b573244286791d423d6b3e"
+},
+"nvidia/parakeet-ctc-1.1b": {
+"arch": "FastConformer-42L encoder, CTC head; purely encoder-bound, no decode loop",
+"gated": false,
+"license": "cc-by-4.0",
+"repo": "nvidia/parakeet-ctc-1.1b",
+"sha": "20e63a0fed6aedba145b74b826dbd41df0941730"
+},
+"nvidia/parakeet-rnnt-1.1b": {
+"arch": "FastConformer-42L + RNN-T (no duration head); classic transducer control flow",
+"gated": false,
+"license": "cc-by-4.0",
+"repo": "nvidia/parakeet-rnnt-1.1b",
+"sha": "2acc4c61eede2f52ddefe74935de1930a9064d4a"
+},
+"nvidia/parakeet-tdt-0.6b-v3": {
+"arch": "FastConformer-24L encoder; TDT transducer (duration head lets decoder skip frames); 25 EU languages",
+"gated": false,
+"license": "cc-by-4.0",
+"repo": "nvidia/parakeet-tdt-0.6b-v3",
+"sha": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b"
+},
+"nvidia/parakeet_realtime_eou_120m-v1": {
+"arch": "cache-aware FastConformer-RNNT with end-of-utterance token; voice-agent turn detection",
+"gated": false,
+"license": "other",
+"notes": "NVIDIA Open Model License; tiny per-step latency case",
+"repo": "nvidia/parakeet_realtime_eou_120m-v1",
+"sha": "a7e2b4629593dce0ec19f600e00e9904353fda2d"
+},
+"nvidia/personaplex-7b-v1": {
+"arch": "Moshi architecture fine-tuned with text role + voice prompts (persona control)",
+"gated": "auto",
+"license": "other",
+"notes": "GATED (auto-approve); NVIDIA Open Model License; arch duplicate of Moshi -> include only as NVIDIA duplex rep",
+"repo": "nvidia/personaplex-7b-v1",
+"sha": "fdaf4090a61cb315c138a1faee287ffd6c716309"
+},
+"nvidia/se_den_sb_16k_small": {
+"arch": "generative speech enhancement (denoising) via Schrodinger bridge; iterative",
+"gated": false,
+"license": "cc-by-nc-sa-4.0",
+"notes": "cc-by-nc-sa-4.0; 0 downloads. DeepFilterNet has no official HF repo (GitHub Rikorose; only community ONNX/CoreML ports)",
+"repo": "nvidia/se_den_sb_16k_small",
+"sha": "fe9725b1ae90f7f6b11d9b95c5f9ccec736a211f"
+},
+"nvidia/speakerverification_en_titanet_large": {
+"arch": "TitaNet (ContextNet-style 1D conv)",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "cc-by-4.0",
+"repo": "nvidia/speakerverification_en_titanet_large",
+"sha": "0dc382f40121a5fbd34db10a2bb04d826c2be6a8"
+},
+"nvidia/stt_en_citrinet_1024_gamma_0_25": {
+"arch": "Citrinet: pure 1D-conv squeeze-excite CTC, no attention",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "Only attention-free ASR in the list; legacy 2021 arch",
+"repo": "nvidia/stt_en_citrinet_1024_gamma_0_25",
+"sha": "f7258b4b268353e88e1c3b3d853cc45c4cc9697a"
+},
+"nvidia/tts_en_fastpitch": {
+"arch": "non-autoregressive FastPitch (pair w/ HiFiGAN)",
+"gated": false,
+"license": "cc-by-4.0",
+"notes": "2022; cc-by-4.0",
+"repo": "nvidia/tts_en_fastpitch",
+"sha": "2c8305b7b41b33fd6367f0635796dc3a7a33cbf9"
+},
+"onnx-community/silero-vad": {
+"arch": "tiny streaming VAD with recurrent state",
+"gated": false,
+"license": "mit",
+"notes": "Official release is GitHub snakers4/silero-vad (not on HF); this is a community ONNX mirror (v5); MIT",
+"repo": "onnx-community/silero-vad",
+"sha": "e71cae966052b992a7eca6b17738916ce0eca4ec"
+},
+"openai/whisper-large-v3-turbo": {
+"arch": "Whisper AED, 30 s padded log-mel, pruned 4-layer decoder",
+"gated": false,
+"license": "mit",
+"repo": "openai/whisper-large-v3-turbo",
+"sha": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+},
+"openbmb/MiniCPM-o-4_5": {
+"arch": "Qwen3-8B-style dense LLM 36L h4096 GQA 32/8 + SigLIP 27L + Whisper-medium enc 24L + 20L 768 TTS AR head (streaming full-duplex)",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "requested MiniCPM-o-2_6; 4_5 is newest MiniCPM-o (2026-02); Substituted for MiniCPM-o-2_6 (4_5 = newest MiniCPM-o, 2026-02). Dense; close to Qwen3-8B so lower arch novelty.",
+"repo": "openbmb/MiniCPM-o-4_5",
+"sha": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+},
+"openvla/openvla-7b": {
+"arch": "OpenVLAForActionPrediction",
+"dtype": "BF16",
+"gated": false,
+"license": "mit",
+"repo": "openvla/openvla-7b",
+"sha": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+"transformers_version": "4.40.1"
+},
+"parler-tts/parler-tts-mini-v1": {
+"arch": "T5 encoder (style description) + cross-attn decoder over DAC 44 kHz",
+"gated": false,
+"license": "apache-2.0",
+"notes": "v1.1 exists (tokenizer fix)",
+"repo": "parler-tts/parler-tts-mini-v1",
+"sha": "0392b9451a601e528fd863bbb0598431fee810d9"
+},
+"polymathic-ai/FNO-active_matter": {
+"arch": "Fourier Neural Operator: per-layer FFT of the field, truncation to the lowest 16 modes per axis, learned complex per-mode weight multiplication, inverse FFT, plus a pointwise residual.",
+"gated": false,
+"license": "not stated on repo",
+"notes": "Clean, small, fully specified spectral kernel. Bigger sibling: polymathic-ai/walrus (sha f8fd578e7d8a, MIT, 5.1GB, arXiv 2511.15684) - the newer general PDE foundation model, a stronger headline pick ",
+"repo": "polymathic-ai/FNO-active_matter",
+"sha": "8efefd7b424064cc3c4860f1e226217531b09218"
+},
+"polymathic-ai/aion-base": {
+"arch": "4M-style any-to-any masked multimodal model: ~40 modalities (images, spectra, photometry, catalog scalars) each VQ-tokenized by its own codec, then a shared encoder-decoder that reconstructs any held-out modality.",
+"gated": false,
+"license": "mit",
+"notes": "The transformer core is standard; the distinctive part is the many small codecs run per call (a real kernel-launch-count problem, which suits the megakernel launch budget). aion-large/xlarge also exis",
+"repo": "polymathic-ai/aion-base",
+"sha": "40541618104bab0fa85c8af68daeb867a720bb8c"
+},
+"poolside/Laguna-XS.2": {
+"arch": "LagunaForCausalLM",
+"auto_map": true,
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 262144,
+"repo": "poolside/Laguna-XS.2",
+"sha": "a397bde04501591d0ac3d74a5d9d0a4ec298ffb8",
+"trust_remote_code": true
+},
+"pyannote/speaker-diarization-community-1": {
+"arch": "classic modular diarization (LSTM seg + CNN embed + VBx/PLDA)",
+"gated": "auto",
+"license": "cc-by-4.0",
+"notes": "GATED (auto); cc-by-4.0",
+"repo": "pyannote/speaker-diarization-community-1",
+"sha": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee"
+},
+"rednote-hilab/dots.llm1.inst": {
+"arch": "Dots1ForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 32768,
+"repo": "rednote-hilab/dots.llm1.inst",
+"sha": "d18d3ecfbb3c030d4be5fd911521d2d714bf7718",
+"transformers_version": "4.46.3"
+},
+"sand-ai/MAGI-1": {
+"arch": "Chunk-wise autoregressive video DiT: 24-frame chunks, block-causal attention over earlier chunks (MagiAttention), pipelined denoising of several chunks at different noise levels; parallel self+cross attn (qx), sandwich norms; transformer ViT-VAE; T5-XXL",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "Configs live in repo code, not HF. MAGI-2-preview (2026-08) supersedes it but is 114B.",
+"repo": "sand-ai/MAGI-1",
+"sha": "ca8bdfb28b1d88a29ec2a3ea423029f801a891bd"
+},
+"sand-ai/MAGI-2-preview": {
+"arch": "Single-stream unified audio-video MagiMoE: h9216, 24 heads x 384, attention sinks + gated attention, mHC 4-stream hyper-connections; Qwen3.5-27B text/VL encoder; stable-audio-open VAE; refiner",
+"gated": false,
+"gated_license": "no / apache-2.0",
+"license": "apache-2.0",
+"notes": "newer MAGI; Exotic (mHC, sinks, MoE DiT) but needs multi-GPU; list as TP/EP case.",
+"repo": "sand-ai/MAGI-2-preview",
+"sha": "2dea51b64db47ee5b4402d36fd90829a0c58913b"
+},
+"sentence-transformers/all-MiniLM-L6-v2": {
+"arch": "BertModel",
+"dtype": "F32",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 512,
+"repo": "sentence-transformers/all-MiniLM-L6-v2",
+"sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+"transformers_version": "4.8.2"
+},
+"sesame/csm-1b": {
+"arch": "conversational speech model: Llama backbone + depth decoder over 32-cb Mimi",
+"gated": "auto",
+"license": "apache-2.0",
+"notes": "GATED (auto); apache-2.0; arch ~ Moshi depformer w/o duplex",
+"repo": "sesame/csm-1b",
+"sha": "c92a71e1c419772e25be7dc14d952c2521a740ab"
+},
+"speechbrain/sepformer-wsj02mix": {
+"arch": "SepFormer source separation",
+"gated": false,
+"license": "apache-2.0",
+"notes": "apache-2.0",
+"repo": "speechbrain/sepformer-wsj02mix",
+"sha": "3a2826343a10e2d2e8a75f79aeab5ff3a2473531"
+},
+"speechbrain/spkrec-ecapa-voxceleb": {
+"arch": "ECAPA-TDNN",
+"gated": false,
+"license": "apache-2.0",
+"notes": "apache-2.0",
+"repo": "speechbrain/spkrec-ecapa-voxceleb",
+"sha": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286"
+},
+"stabilityai/sdxl-turbo": {
+"dtype": "F32",
+"gated": false,
+"license": "other",
+"repo": "stabilityai/sdxl-turbo",
+"sha": "71153311d3dbb46851df1931d3ca6e939de83304"
+},
+"stepfun-ai/Step-3.7-Flash": {
+"arch": "Step3p7ForConditionalGeneration",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 262144,
+"notes": "['ADDED: newest StepFun text MoE (2026-05)']",
+"repo": "stepfun-ai/Step-3.7-Flash",
+"sha": "5f6244077ac62e04eec3f320501ff8c2b293373a"
+},
+"swiss-ai/Apertus-8B-Instruct-2509": {
+"arch": "ApertusForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "apache-2.0",
+"max_position_embeddings": 65536,
+"repo": "swiss-ai/Apertus-8B-Instruct-2509",
+"sha": "b946d40447b2b597999b9c86d44bee0b452c919f",
+"transformers_version": "4.56.0.dev0"
+},
+"tencent/HunyuanVideo-1.5": {
+"arch": "MMDiT 54 dual-stream-style blocks h2048 16x128, 3D RoPE [16,56,56], qk-RMSnorm; Qwen2.5-VL-7B TE + byT5 glyph enc; causal Conv3D VAE 16x16x4 32ch; SSTA sparse-tile attention variant (720p distilled_sparse); step-distilled + SR variants",
+"gated": false,
+"gated_license": "no / tencent-hunyuan-community (excludes EU/UK/KR)",
+"license": "other",
+"notes": "Use hunyuanvideo-community/HunyuanVideo-1.5-Diffusers-480p_t2v (sha 286be7ce7227) for diffusers. SSTA sparse attention is a distinctive kernel target.",
+"repo": "tencent/HunyuanVideo-1.5",
+"sha": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038"
+},
+"tencent/Hy3-preview": {
+"arch": "HYV3ForCausalLM",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 262144,
+"notes": "tencent/Hy3 (final) also exists",
+"repo": "tencent/Hy3-preview",
+"sha": "549c2b3a0fd5b9a6c6059a9935bf0d59ab69d75a",
+"transformers_version": "5.6.0",
+"trust_remote_code": false
+},
+"thinkingmachines/Inkling-2-Mini": {
+"arch": "Inkling2LoopForConditionalGeneration",
+"gated": false,
+"license": "apache-2.0",
+"notes": "searched 'Inkling'",
+"quantization_config": "{\"quant_algo\": \"NVFP4\", \"quant_method\": \"modelopt\"}",
+"repo": "thinkingmachines/Inkling-2-Mini",
+"sha": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+"trust_remote_code": false
+},
+"upstage/Solar-Open2-250B": {
+"arch": "SolarOpen2ForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "other",
+"max_position_embeddings": 1048576,
+"notes": "['ADDED: newest Upstage Solar release (2026-07)', 'very large 250B']",
+"repo": "upstage/Solar-Open2-250B",
+"sha": "9190fbe63a2ad8e17fc766ccceb36de7c66f004b",
+"transformers_version": "5.5.4"
+},
+"upstage/solar-pro-preview-instruct": {
+"arch": "SolarForCausalLM",
+"dtype": "BF16",
+"gated": false,
+"license": "mit",
+"max_position_embeddings": 4096,
+"notes": "['ADDED: Solar Pro (only public Solar Pro checkpoint)']",
+"repo": "upstage/solar-pro-preview-instruct",
+"sha": "dd4bcf7006df9b1ce3f87711e702e4063832aae3",
+"transformers_version": "4.44.2"
+},
+"xai-org/grok-2": {
+"arch": "Grok1ForCausalLM",
+"dtype": "bfloat16",
+"gated": false,
+"max_position_embeddings": 131072,
+"notes": "['no safetensors metadata (custom sharded format); ~270B total (estimate from geometry, unverified)', 'very large (~270B); license is Grok 2 Community License (cardData.license missing)']",
+"repo": "xai-org/grok-2",
+"sha": "daf4395a80ad177386cfe39641b64fc12b1d70ed"
+},
+"zai-org/CogVideoX1.5-5B": {
+"arch": "Expert-transformer: text+video tokens concatenated in one full-3D-attention sequence w/ expert adaLN, 42L 48x64 heads (h3072), patch 2x2x2; T5-XXL; VAE 8x8x4 16ch (3D causal conv)",
+"gated": false,
+"gated_license": "no / other (CogVideoX license)",
+"license": "other",
+"notes": "CogVideoX-5b (sha 8fc5b281006c) is the 49-frame original; 1.5 adds temporal patching.",
+"repo": "zai-org/CogVideoX1.5-5B",
+"sha": "fdc5267c90b5c06492985b966e43aae984e189e0"
+}
+},
+"survey": {
+"GSAI-ML/LLaDA-8B-Instruct": {
+"arch": "LLaDAModelLM",
+"precision": "BF16",
+"repo": "GSAI-ML/LLaDA-8B-Instruct",
+"sha": "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+},
+"HuggingFaceTB/SmolLM3-3B": {
+"arch": "SmolLM3ForCausalLM",
+"max_pos": 65536,
+"precision": "BF16",
+"repo": "HuggingFaceTB/SmolLM3-3B",
+"sha": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+"tf_min": "v4.53.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"LiquidAI/LFM2.5-8B-A1B": {
+"arch": "Lfm2MoeForCausalLM",
+"max_pos": 128000,
+"precision": "BF16",
+"repo": "LiquidAI/LFM2.5-8B-A1B",
+"sha": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3",
+"tf_min": "v5.0.0",
+"vllm": [
+"text_generation"
+]
+},
+"LiquidAI/LFM3-1.7B": {
+"arch": "Lfm3ForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "LiquidAI/LFM3-1.7B",
+"sha": "f382538cba9c99c6706a608e91c567c7b530b751",
+"tf_min": "v5.23.0",
+"vllm": [
+"text_generation"
+]
+},
+"MiniMaxAI/MiniMax-M2": {
+"arch": "MiniMaxM2ForCausalLM",
+"max_pos": 196608,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "MiniMaxAI/MiniMax-M2",
+"sha": "2a6104622dd83ee7e424e7d218736021a56745bd",
+"tf_min": "v5.0.0",
+"vllm": [
+"text_generation"
+]
+},
+"PowerInfer/SmallThinker-4BA0.6B-Instruct": {
+"arch": "SmallThinkerForCausalLM",
+"max_pos": 32768,
+"precision": "BF16",
+"repo": "PowerInfer/SmallThinker-4BA0.6B-Instruct",
+"sha": "a24932bb880c85c04c794283202a9194b1b42709"
+},
+"PowerInfer/TurboSparse-Mistral-Instruct": {
+"arch": "BambooForCausalLM",
+"max_pos": 32768,
+"precision": "BF16",
+"repo": "PowerInfer/TurboSparse-Mistral-Instruct",
+"sha": "12ded95c3270be3433eaf109c62ddb338d897a3d"
+},
+"Qwen/Qwen3-0.6B": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "BF16",
+"repo": "Qwen/Qwen3-0.6B",
+"sha": "c1899de289a04d12100db370d81485cdf75e47ca",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-235B-A22B-Instruct-2507-FP8": {
+"arch": "Qwen3MoeForCausalLM",
+"max_pos": 262144,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+"sha": "e156cb4efae43fbee1a1ab073f946a1377e6b969",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-30B-A3B-Instruct-2507": {
+"arch": "Qwen3MoeForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+"sha": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-30B-A3B-Instruct-2507-FP8": {
+"arch": "Qwen3MoeForCausalLM",
+"max_pos": 262144,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+"sha": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-32B": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "BF16",
+"repo": "Qwen/Qwen3-32B",
+"sha": "9216db5781bf21249d130ec9da846c4624c16137",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-32B-AWQ": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "INT4 AWQ g128",
+"repo": "Qwen/Qwen3-32B-AWQ",
+"sha": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-8B": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "BF16",
+"repo": "Qwen/Qwen3-8B",
+"sha": "b968826d9c46dd6066d109eabc6255188de91218",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-8B-AWQ": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "INT4 AWQ g128",
+"repo": "Qwen/Qwen3-8B-AWQ",
+"sha": "4da05a8edb55c6046cce958586c33b61da07bb79",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3-8B-FP8": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "Qwen/Qwen3-8B-FP8",
+"sha": "220b46e3b2180893580a4454f21f22d3ebb187d3",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"Qwen/Qwen3.5-0.8B": {
+"arch": "Qwen3_5ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "Qwen/Qwen3.5-0.8B",
+"sha": "2fc06364715b967f1860aea9cf38778875588b17",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen3.6-35B-A3B": {
+"arch": "Qwen3_5MoeForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "Qwen/Qwen3.6-35B-A3B",
+"sha": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen3.6-35B-A3B-FP8": {
+"arch": "Qwen3_5MoeForConditionalGeneration",
+"max_pos": 262144,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "Qwen/Qwen3.6-35B-A3B-FP8",
+"sha": "c653bba46dfa06e9658dcc0b0dc87fe4685f14a2",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen3.8-27B": {
+"arch": "Qwen3_5ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "Qwen/Qwen3.8-27B",
+"sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen3.8-27B-FP8": {
+"arch": "Qwen3_5ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "Qwen/Qwen3.8-27B-FP8",
+"sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen3.8-Flash-Next": {
+"arch": "Qwen4ExpForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "Qwen/Qwen3.8-Flash-Next",
+"sha": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+"tf_min": "v5.17.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen4-35B-A3B": {
+"arch": "Qwen4MoeForConditionalGeneration",
+"max_pos": 1048576,
+"precision": "BF16",
+"repo": "Qwen/Qwen4-35B-A3B",
+"sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+"tf_min": "v5.26.0",
+"vllm": [
+"multimodal"
+]
+},
+"Qwen/Qwen4-35B-A3B-FP8": {
+"arch": "Qwen4MoeForConditionalGeneration",
+"max_pos": 1048576,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "Qwen/Qwen4-35B-A3B-FP8",
+"sha": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+"tf_min": "v5.26.0",
+"vllm": [
+"multimodal"
+]
+},
+"RWKV/RWKV7-G1m-7.2B-20261130": {
+"arch": "RwkvForCausalLM",
+"max_pos": 65536,
+"precision": "BF16",
+"repo": "RWKV/RWKV7-G1m-7.2B-20261130",
+"sha": "1343a51e93577b1e3772d614d464a8f12ed7886b",
+"tf_min": "v4.29.0"
+},
+"RedHatAI/Llama-3.1-8B-Instruct-NVFP4": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "NVFP4 (compressed-tensors)",
+"repo": "RedHatAI/Llama-3.1-8B-Instruct-NVFP4",
+"sha": "90eb8b3e756a5496603463ef718bf0b5857b8e9d",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3": {
+"arch": "Eagle3Speculator",
+"precision": "BF16",
+"repo": "RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3",
+"sha": "f4fa34a8f803a0ba75d048d6b3dbc1ad5149e9ac"
+},
+"RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "FP8 tensor (compressed-tensors)",
+"repo": "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8",
+"sha": "5bbe28ab517619a8766527ab71c5df1f6f162f1d",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "INT4 GPTQ g128",
+"repo": "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16",
+"sha": "8e252ec5229790873b4f1d3ab3ded9acc97a5513",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "INT8 W8A8 (compressed-tensors)",
+"repo": "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8",
+"sha": "f937fe8153dd376629a3685a1193e98e8b860e2b",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"RedHatAI/Qwen3-30B-A3B-Instruct-2507-quantized.w4a16": {
+"arch": "Qwen3MoeForCausalLM",
+"max_pos": 262144,
+"precision": "INT4 W4A16 g128 (compressed-tensors)",
+"repo": "RedHatAI/Qwen3-30B-A3B-Instruct-2507-quantized.w4a16",
+"sha": "d8d259e48f49eebc5edf6e2bb02b079fa451e4d6",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"RedHatAI/Qwen3-8B-speculator.eagle3": {
+"arch": "Eagle3Speculator",
+"precision": "BF16",
+"repo": "RedHatAI/Qwen3-8B-speculator.eagle3",
+"sha": "08610ffa01dd9f16731fe8f627b85905b6aa51c4"
+},
+"RedHatAI/Qwen3.6-35B-A3B-NVFP4": {
+"arch": "Qwen3_5MoeForConditionalGeneration",
+"max_pos": 262144,
+"precision": "NVFP4 (compressed-tensors)",
+"repo": "RedHatAI/Qwen3.6-35B-A3B-NVFP4",
+"sha": "9b478f8aa61ef26aadb72a337403eacbc545649b",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"RedHatAI/Qwen3.8-27B-INT4": {
+"arch": "Qwen3_5ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "INT4 W4A16 g128 (compressed-tensors)",
+"repo": "RedHatAI/Qwen3.8-27B-INT4",
+"sha": "23af0959d2c3a48290e57392f450dfcdce98246f",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"RedHatAI/Sparse-Llama-3.1-8B-2of4": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "RedHatAI/Sparse-Llama-3.1-8B-2of4",
+"sha": "c28c229cb0b8b8dab0e3419f489046fddd1eb8d2",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"RedHatAI/Sparse-Llama-3.1-8B-gsm8k-2of4-FP8-dynamic": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "FP8 channel (compressed-tensors) + 2:4 sparse",
+"repo": "RedHatAI/Sparse-Llama-3.1-8B-gsm8k-2of4-FP8-dynamic",
+"sha": "23483e2367af37a97de869e206b5366768f527e8",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"RedHatAI/gemma-4-26B-A4B-it-NVFP4": {
+"arch": "Gemma4ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "NVFP4 (compressed-tensors)",
+"repo": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+"sha": "3915921bd348e2f4007df67d52eda3fc942f4bc9",
+"tf_min": "v5.6.0",
+"vllm": [
+"multimodal"
+]
+},
+"RedHatAI/gemma-4-31B-it-FP8-block": {
+"arch": "Gemma4ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "FP8 block (compressed-tensors)",
+"repo": "RedHatAI/gemma-4-31B-it-FP8-block",
+"sha": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+"tf_min": "v5.6.0",
+"vllm": [
+"multimodal"
+]
+},
+"XiaomiMiMo/MiMo-7B-RL": {
+"arch": "MiMoForCausalLM",
+"max_pos": 32768,
+"precision": "BF16",
+"repo": "XiaomiMiMo/MiMo-7B-RL",
+"sha": "732bc55e9159c2f11dd049a700af0a3dbf916668",
+"vllm": [
+"text_generation"
+]
+},
+"XiaomiMiMo/MiMo-V2-Flash": {
+"arch": "MiMoV2FlashForCausalLM",
+"max_pos": 262144,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "XiaomiMiMo/MiMo-V2-Flash",
+"sha": "7bcd25152243a37043045e8196144c8b65e11494",
+"tf_min": "v5.13.0",
+"vllm": [
+"text_generation"
+]
+},
+"Zyphra/Zamba2-7B-Instruct": {
+"arch": "Zamba2ForCausalLM",
+"max_pos": 4096,
+"precision": "BF16",
+"repo": "Zyphra/Zamba2-7B-Instruct",
+"sha": "3146688c5286a3d1ac54ac287bc276b6803e193e",
+"tf_min": "v4.49.0",
+"vllm": [
+"text_generation"
+]
+},
+"ai21labs/AI21-Jamba-Reasoning-3B": {
+"arch": "JambaForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "ai21labs/AI21-Jamba-Reasoning-3B",
+"sha": "7524370414253301341370beba35e3d549cbf5f3",
+"tf_min": "v4.40.0",
+"vllm": [
+"previously_supported"
+]
+},
+"baidu/ERNIE-4.5-0.3B-PT": {
+"arch": "Ernie4_5ForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "baidu/ERNIE-4.5-0.3B-PT",
+"sha": "b565cf6caebdb7a1eadf00100857b1ed5e044f12",
+"tf_min": "v4.54.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"deepseek-ai/DeepSeek-V2-Lite-Chat": {
+"arch": "DeepseekV2ForCausalLM",
+"max_pos": 163840,
+"precision": "BF16",
+"repo": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+"sha": "85864749cd611b4353ce1decdb286193298f64c7",
+"tf_min": "v4.54.0",
+"vllm": [
+"text_generation"
+]
+},
+"deepseek-ai/DeepSeek-V3.2": {
+"arch": "DeepseekV32ForCausalLM",
+"max_pos": 163840,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "deepseek-ai/DeepSeek-V3.2",
+"sha": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+"tf_min": "v5.11.0",
+"vllm": [
+"text_generation"
+]
+},
+"deepseek-ai/DeepSeek-V4-Flash": {
+"arch": "DeepseekV4ForCausalLM",
+"max_pos": 1048576,
+"precision": "FP4 experts + FP8 block[128, 128] rest",
+"repo": "deepseek-ai/DeepSeek-V4-Flash",
+"sha": "60d8d70770c6776ff598c94bb586a859a38244f1",
+"tf_min": "v5.8.0",
+"vllm": [
+"text_generation"
+]
+},
+"deepseek-ai/dspark_qwen3_8b_block7": {
+"arch": "Qwen3DSparkModel",
+"max_pos": 40960,
+"precision": "BF16",
+"repo": "deepseek-ai/dspark_qwen3_8b_block7",
+"sha": "03326e5043815da1f81b109078b2889737c26017",
+"tf_min": "v4.51.0",
+"vllm": [
+"speculative_decoding"
+]
+},
+"facebook/nllb-200-distilled-600M": {
+"arch": "M2M100ForConditionalGeneration",
+"max_pos": 1024,
+"precision": "BF16",
+"repo": "facebook/nllb-200-distilled-600M",
+"sha": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+"tf_min": "v4.4.0"
+},
+"google/diffusiongemma-26B-A4B-it": {
+"arch": "DiffusionGemmaForBlockDiffusion",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "google/diffusiongemma-26B-A4B-it",
+"sha": "cd40195554d3cfcb56f34b9adfb66efc790ed5b6",
+"tf_min": "v5.11.0",
+"vllm": [
+"multimodal"
+]
+},
+"google/gemma-2-9b-it": {
+"arch": "Gemma2ForCausalLM",
+"max_pos": 8192,
+"precision": "BF16",
+"repo": "google/gemma-2-9b-it",
+"sha": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+"tf_min": "v4.43.0",
+"vllm": [
+"text_generation"
+]
+},
+"google/gemma-4-26B-A4B-it": {
+"arch": "Gemma4ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "google/gemma-4-26B-A4B-it",
+"sha": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+"tf_min": "v5.6.0",
+"vllm": [
+"multimodal"
+]
+},
+"google/gemma-4-26B-A4B-it-assistant": {
+"arch": "Gemma4AssistantForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "google/gemma-4-26B-A4B-it-assistant",
+"sha": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c",
+"tf_min": "v5.6.0"
+},
+"google/gemma-4-31B-it": {
+"arch": "Gemma4ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "google/gemma-4-31B-it",
+"sha": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+"tf_min": "v5.6.0",
+"vllm": [
+"multimodal"
+]
+},
+"google/gemma-4-31B-it-assistant": {
+"arch": "Gemma4AssistantForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "google/gemma-4-31B-it-assistant",
+"sha": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1",
+"tf_min": "v5.6.0"
+},
+"google/gemma-4-E4B-it": {
+"arch": "Gemma4ForConditionalGeneration",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "google/gemma-4-E4B-it",
+"sha": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+"tf_min": "v5.6.0",
+"vllm": [
+"multimodal"
+]
+},
+"ibm-granite/granite-3.1-1b-a400m-instruct": {
+"arch": "GraniteMoeForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "ibm-granite/granite-3.1-1b-a400m-instruct",
+"sha": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+"tf_min": "v4.45.0",
+"vllm": [
+"text_generation"
+]
+},
+"ibm-granite/granite-4.0-h-tiny": {
+"arch": "GraniteMoeHybridForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "ibm-granite/granite-4.0-h-tiny",
+"sha": "791e0d3d28c86e106c9b6e0b4cecdee0375b6124",
+"tf_min": "v4.52.0",
+"vllm": [
+"text_generation"
+]
+},
+"inclusionAI/Ling-mini-2.0": {
+"arch": "BailingMoeV2ForCausalLM",
+"max_pos": 32768,
+"precision": "BF16",
+"repo": "inclusionAI/Ling-mini-2.0",
+"sha": "a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab",
+"vllm": [
+"text_generation"
+]
+},
+"inclusionAI/Ring-mini-linear-2.0": {
+"arch": "BailingMoeLinearV2ForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "inclusionAI/Ring-mini-linear-2.0",
+"sha": "01e368418a49a712bc1558ff302f0e97a714c0f5"
+},
+"meta-llama/Llama-3.1-8B-Instruct": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "meta-llama/Llama-3.1-8B-Instruct",
+"sha": "0e9e39f249a16976918f6564b8830bc894c89659",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"meta-llama/Llama-3.2-1B-Instruct": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "meta-llama/Llama-3.2-1B-Instruct",
+"sha": "9213176726f574b556790deb65791e0c5aa438b6",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"meta-llama/Llama-3.3-70B-Instruct": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "meta-llama/Llama-3.3-70B-Instruct",
+"sha": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8": {
+"arch": "Llama4ForConditionalGeneration",
+"max_pos": 1048576,
+"precision": "FP8 channel (compressed-tensors)",
+"repo": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+"sha": "94125d2bd83076b21eed33119525e29eaf3894f4",
+"tf_min": "v4.51.0",
+"vllm": [
+"multimodal"
+]
+},
+"meta-llama/Llama-4-Scout-17B-16E-Instruct": {
+"arch": "Llama4ForConditionalGeneration",
+"max_pos": 10485760,
+"precision": "BF16",
+"repo": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+"sha": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+"tf_min": "v4.51.0",
+"vllm": [
+"multimodal"
+]
+},
+"microsoft/Phi-4-mini-instruct": {
+"arch": "Phi3ForCausalLM",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "microsoft/Phi-4-mini-instruct",
+"sha": "cfbefacb99257ffa30c83adab238a50856ac3083",
+"tf_min": "v4.41.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"microsoft/bitnet-b1.58-2B-4T": {
+"arch": "BitNetForCausalLM",
+"max_pos": 4096,
+"precision": "BitNet ternary 1.58b (2-bit packed)",
+"repo": "microsoft/bitnet-b1.58-2B-4T",
+"sha": "04c3b9ad9361b824064a1f25ea60a8be9599b127",
+"tf_min": "v4.52.0"
+},
+"microsoft/phi-4": {
+"arch": "Phi3ForCausalLM",
+"max_pos": 16384,
+"precision": "BF16",
+"repo": "microsoft/phi-4",
+"sha": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+"tf_min": "v4.41.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"mistralai/Mamba-Codestral-7B-v0.1": {
+"arch": "Mamba2ForCausalLM",
+"precision": "BF16",
+"repo": "mistralai/Mamba-Codestral-7B-v0.1",
+"sha": "4f086c08c1e0f07bdc50ca25125dbbf7475d21da",
+"tf_min": "v4.44.0",
+"vllm": [
+"text_generation"
+]
+},
+"mistralai/Ministral-3-8B-Instruct-2512-BF16": {
+"arch": "Mistral3ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+"sha": "fb3313d27dd71163eb24636a1845883489b542f2",
+"tf_min": "v5.0.0",
+"vllm": [
+"multimodal"
+]
+},
+"mistralai/Mistral-Small-4-119B-2603": {
+"arch": "Mistral3ForConditionalGeneration",
+"max_pos": 1048576,
+"precision": "FP8 e4m3 per-tensor",
+"repo": "mistralai/Mistral-Small-4-119B-2603",
+"sha": "7ecb947bde3885a67436a956c76681660eb32456",
+"tf_min": "v5.4.0",
+"vllm": [
+"multimodal"
+]
+},
+"moonshotai/Kimi-Linear-48B-A3B-Instruct": {
+"arch": "KimiLinearForCausalLM",
+"max_pos": 1048576,
+"precision": "BF16",
+"repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+"sha": "e1df551a447157d4658b573f9a695d57658590e9",
+"tf_min": "v5.17.0",
+"vllm": [
+"text_generation"
+]
+},
+"moonshotai/Moonlight-16B-A3B-Instruct": {
+"arch": "DeepseekV3ForCausalLM",
+"max_pos": 8192,
+"precision": "BF16",
+"repo": "moonshotai/Moonlight-16B-A3B-Instruct",
+"sha": "4e735b07a89f73647dfab71ab91b840f362ede5b",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/Llama-3.3-70B-Instruct-FP4": {
+"arch": "LlamaForCausalLM",
+"max_pos": 131072,
+"precision": "NVFP4 (ModelOpt, fp8 scale/16)",
+"repo": "nvidia/Llama-3.3-70B-Instruct-FP4",
+"sha": "f792b707002f2c613e0729c6b37bbcedc4efa94e",
+"tf_min": "v4.28.0",
+"vllm": [
+"transformers_supported"
+]
+},
+"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": {
+"arch": "NemotronHForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+"sha": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606",
+"tf_min": "v5.3.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8": {
+"arch": "NemotronHForCausalLM",
+"max_pos": 262144,
+"precision": "FP8 per-tensor (ModelOpt)",
+"repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+"sha": "9bee19446c0dfd01f356e10979d225b2a6621944",
+"tf_min": "v5.3.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4": {
+"arch": "NemotronHForCausalLM",
+"max_pos": 262144,
+"precision": "NVFP4 (ModelOpt, fp8 scale/16)",
+"repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+"sha": "6efb4a2a1c1fa277ce7b3df7a1416255011b1c99",
+"tf_min": "v5.3.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4": {
+"arch": "NemotronHForCausalLM",
+"max_pos": 262144,
+"precision": "NVFP4 experts/MLP + FP8 attn (ModelOpt mixed)",
+"repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+"sha": "ff433f5493e25d631c9f12b5d55c674229923d02",
+"tf_min": "v5.3.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
+"arch": "DoryForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+"sha": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+"tf_min": "v5.24.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4": {
+"arch": "DoryForCausalLM",
+"max_pos": 262144,
+"precision": "NVFP4 (ModelOpt, fp8 scale/16)",
+"repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4",
+"sha": "17065a6849266dd478221735be7747689a0a4331",
+"tf_min": "v5.24.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/Qwen3-30B-A3B-NVFP4": {
+"arch": "Qwen3MoeForCausalLM",
+"max_pos": 40960,
+"precision": "NVFP4 (ModelOpt, fp8 scale/16)",
+"repo": "nvidia/Qwen3-30B-A3B-NVFP4",
+"sha": "2538ded2a4edb247b4d2b4a8ba24e44bd4c017c3",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/Qwen3-32B-FP4": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "NVFP4 (ModelOpt, fp8 scale/16)",
+"repo": "nvidia/Qwen3-32B-FP4",
+"sha": "16426c6eb87be9e27c14cc9fb318f9c7a5f8588c",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/Qwen3-8B-NVFP4": {
+"arch": "Qwen3ForCausalLM",
+"max_pos": 40960,
+"precision": "NVFP4 (ModelOpt, fp8 scale/16)",
+"repo": "nvidia/Qwen3-8B-NVFP4",
+"sha": "ccd10a893cbca613259517c3efe08e151ddf2b8e",
+"tf_min": "v4.51.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft": {
+"arch": "Qwen3_5ForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+"sha": "a283f85adef35b560fc95f3f50185a8784b9ff0c",
+"tf_min": "v5.2.0",
+"vllm": [
+"text_generation"
+]
+},
+"nvidia/Qwen3.8-27B-NVFP4": {
+"arch": "Qwen3_5ForConditionalGeneration",
+"max_pos": 262144,
+"precision": "NVFP4 experts/MLP + FP8 attn (ModelOpt mixed)",
+"repo": "nvidia/Qwen3.8-27B-NVFP4",
+"sha": "482ca0f3832238542f8f5295dde86b5f22711d80",
+"tf_min": "v5.2.0",
+"vllm": [
+"multimodal"
+]
+},
+"nvidia/gpt-oss-120b-Eagle3-short-context": {
+"arch": "LlamaForCausalLMEagle3",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "nvidia/gpt-oss-120b-Eagle3-short-context",
+"sha": "9a8aea401c61817ccf474a54449fee1da66035c8",
+"tf_min": "v4.28.0",
+"vllm": [
+"speculative_decoding"
+]
+},
+"openai/gpt-oss-120b": {
+"arch": "GptOssForCausalLM",
+"max_pos": 131072,
+"precision": "MXFP4 experts + BF16 rest",
+"repo": "openai/gpt-oss-120b",
+"sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+"tf_min": "v4.55.0",
+"vllm": [
+"text_generation"
+]
+},
+"openai/gpt-oss-20b": {
+"arch": "GptOssForCausalLM",
+"max_pos": 131072,
+"precision": "MXFP4 experts + BF16 rest",
+"repo": "openai/gpt-oss-20b",
+"sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+"tf_min": "v4.55.0",
+"vllm": [
+"text_generation"
+]
+},
+"openbmb/MiniCPM4-8B": {
+"arch": "MiniCPMForCausalLM",
+"max_pos": 32768,
+"precision": "BF16",
+"repo": "openbmb/MiniCPM4-8B",
+"sha": "bb2ae14cf59d4ca769c4e42ece54cc3b82a58ef7",
+"vllm": [
+"text_generation"
+]
+},
+"tiiuae/Falcon-H1-7B-Instruct": {
+"arch": "FalconH1ForCausalLM",
+"max_pos": 262144,
+"precision": "BF16",
+"repo": "tiiuae/Falcon-H1-7B-Instruct",
+"sha": "41e72f27effbab80cd45b6e884688452253a3686",
+"tf_min": "v4.53.0",
+"vllm": [
+"text_generation"
+]
+},
+"tiiuae/falcon-mamba-7b-instruct": {
+"arch": "FalconMambaForCausalLM",
+"precision": "BF16",
+"repo": "tiiuae/falcon-mamba-7b-instruct",
+"sha": "b250fc9399d14f56aca18e9ea70bbfb1f73479eb",
+"tf_min": "v4.45.0",
+"vllm": [
+"previously_supported"
+]
+},
+"z-lab/Qwen3-8B-DFlash-b16": {
+"arch": "DFlashDraftModel",
+"max_pos": 40960,
+"precision": "BF16",
+"repo": "z-lab/Qwen3-8B-DFlash-b16",
+"sha": "9b41424b7109f9c5413454f481b09a82b85333f4",
+"tf_min": "v4.51.0",
+"vllm": [
+"speculative_decoding"
+]
+},
+"z-lab/gpt-oss-20b-DFlash": {
+"arch": "DFlashDraftModel",
+"max_pos": 131072,
+"precision": "BF16",
+"repo": "z-lab/gpt-oss-20b-DFlash",
+"sha": "d53f6551543204c859e8bbaaddbd15d11b447af9",
+"tf_min": "v4.51.0",
+"vllm": [
+"speculative_decoding"
+]
+},
+"zai-org/GLM-4.5-Air-FP8": {
+"arch": "Glm4MoeForCausalLM",
+"max_pos": 131072,
+"precision": "FP8 channel (compressed-tensors)",
+"repo": "zai-org/GLM-4.5-Air-FP8",
+"sha": "f9a9c5acf5e543cd24d659a056c5dbcda78ffcfc",
+"tf_min": "v4.54.0",
+"vllm": [
+"text_generation"
+]
+},
+"zai-org/GLM-4.7-Flash": {
+"arch": "Glm4MoeLiteForCausalLM",
+"max_pos": 202752,
+"precision": "BF16",
+"repo": "zai-org/GLM-4.7-Flash",
+"sha": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+"tf_min": "v5.0.0",
+"vllm": [
+"text_generation"
+]
+},
+"zai-org/GLM-5.3-Flash": {
+"arch": "Glm5NextForConditionalGeneration",
+"max_pos": 1048576,
+"precision": "FP8 e4m3 block[128, 128]",
+"repo": "zai-org/GLM-5.3-Flash",
+"sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+"tf_min": "v5.17.0",
+"vllm": [
+"multimodal"
+]
+}
+},
+"vllm_main_archs": [
+"AXK1ForCausalLM",
+"AfmoeForCausalLM",
+"AliceAIForCausalLM",
+"ApertusForCausalLM",
+"AquilaForCausalLM",
+"AquilaModel",
+"ArceeForCausalLM",
+"ArcticForCausalLM",
+"AriaForConditionalGeneration",
+"AudioFlamingo3ForConditionalGeneration",
+"AyaVisionForConditionalGeneration",
+"BagelForConditionalGeneration",
+"BaiChuanForCausalLM",
+"BaichuanForCausalLM",
+"BailingMoeForCausalLM",
+"BailingMoeV25MTPModel",
+"BailingMoeV2ForCausalLM",
+"BailingMoeV2_5ForCausalLM",
+"BailingMoeV3ForCausalLM",
+"BailingMoeV3MTPModel",
+"BailingMoeV3VLForConditionalGeneration",
+"BambaForCausalLM",
+"BartForConditionalGeneration",
+"BartModel",
+"BeamForCausalLM",
+"BeeForConditionalGeneration",
+"BertForMaskedLM",
+"BertForSequenceClassification",
+"BertForTokenClassification",
+"BertModel",
+"BertSpladeSparseEmbeddingModel",
+"BgeM3EmbeddingModel",
+"Blip2ForConditionalGeneration",
+"BloomForCausalLM",
+"CLIPModel",
+"CanaryForConditionalGeneration",
+"ChameleonForConditionalGeneration",
+"ChatGLMForConditionalGeneration",
+"ChatGLMModel",
+"CheersForConditionalGeneration",
+"ClefFlashForJointSchema",
+"ClefOmniForJointSchema",
+"Cohere2ForCausalLM",
+"Cohere2MoeForCausalLM",
+"Cohere2VisionForConditionalGeneration",
+"CohereAsrForConditionalGeneration",
+"CohereAsrV2ForConditionalGeneration",
+"CohereCompassForConditionalGeneration",
+"CohereForCausalLM",
+"ColBERTJinaRobertaModel",
+"ColBERTLfm2Model",
+"ColBERTModernBertModel",
+"ColModernVBertForRetrieval",
+"ColPaliForRetrieval",
+"ColUltraVBertForRetrieval",
+"Cosmos3EdgeForConditionalGeneration",
+"Cosmos3ForConditionalGeneration",
+"CwmForCausalLM",
+"D3ForSequenceClassification",
+"DFlash2BeamDraftModel",
+"DFlash2DraftModel",
+"DFlash2RicursiveDraftModel",
+"DFlashDraftModel",
+"DFlashLagunaForCausalLM",
+"DFlashMuseGlimmerAssistantModel",
+"DFlashQwen3XPressModel",
+"DSparkDraftModel",
+"DSparkMiniMaxDraftModel",
+"DSparkV41DraftModel",
+"DSpineDraftModel",
+"DbrxForCausalLM",
+"DeciLMForCausalLM",
+"DeepSeekMTPModel",
+"DeepSeekV4MTPModel",
+"DeepseekForCausalLM",
+"DeepseekOCR2ForCausalLM",
+"DeepseekOCRForCausalLM",
+"DeepseekV2ForCausalLM",
+"DeepseekV32ForCausalLM",
+"DeepseekV32MTPModel",
+"DeepseekV3BidirectionalModel",
+"DeepseekV3ForCausalLM",
+"DeepseekV41ForCausalLM",
+"DeepseekV4ForCausalLM",
+"DeepseekV4ForConditionalGeneration",
+"DeepseekVLV2ForCausalLM",
+"DiffusionGemmaForBlockDiffusion",
+"DomynEdgeForCausalLM",
+"DonutForConditionalGeneration",
+"DoryForCausalLM",
+"Dots1ForCausalLM",
+"Dots3NoteForCausalLM",
+"Dots3NoteMTPModel",
+"DotsOCRForCausalLM",
+"Eagle2_5_VLForConditionalGeneration",
+"Eagle3DeepseekV2ForCausalLM",
+"Eagle3DeepseekV3ForCausalLM",
+"Eagle3LlamaForCausalLM",
+"Eagle3MiniMaxM2ForCausalLM",
+"Eagle3Qwen2_5vlForCausalLM",
+"Eagle3Qwen3ForCausalLM",
+"Eagle3Qwen3vlForCausalLM",
+"EagleCohereForCausalLM",
+"EagleDeepSeekMTPModel",
+"EagleLlama4ForCausalLM",
+"EagleLlamaForCausalLM",
+"EagleMiniCPMForCausalLM",
+"EagleMistralForCausalLM",
+"EagleMistralLarge3ForCausalLM",
+"EmbeddingGemma2Model",
+"Emu3ForConditionalGeneration",
+"ErgoForCausalLM",
+"Ernie4_5ForCausalLM",
+"Ernie4_5_MoeForCausalLM",
+"Ernie4_5_VLMoeForConditionalGeneration",
+"ErnieForSequenceClassification",
+"ErnieForTokenClassification",
+"ErnieMTPModel",
+"ErnieModel",
+"Exaone4ForCausalLM",
+"Exaone4_5_ForConditionalGeneration",
+"ExaoneForCausalLM",
+"ExaoneMoEForCausalLM",
+"ExaoneMoeForCausalLM",
+"ExtractHiddenStatesModel",
+"Fairseq2LlamaForCausalLM",
+"FalconForCausalLM",
+"FalconH1ForCausalLM",
+"FalconMambaForCausalLM",
+"FireRedASR2ForConditionalGeneration",
+"FireRedLIDForConditionalGeneration",
+"FlexOlmoForCausalLM",
+"FlintForCausalLM",
+"Florence2ForConditionalGeneration",
+"FunASRForConditionalGeneration",
+"FunAudioChatForConditionalGeneration",
+"FuyuForCausalLM",
+"GLM4VForCausalLM",
+"GPT2ForSequenceClassification",
+"GPT2LMHeadModel",
+"GPTBigCodeForCausalLM",
+"GPTJForCausalLM",
+"GPTNeoXForCausalLM",
+"Gemma2ForCausalLM",
+"Gemma2Model",
+"Gemma3ForCausalLM",
+"Gemma3ForConditionalGeneration",
+"Gemma3TextModel",
+"Gemma3nForCausalLM",
+"Gemma3nForConditionalGeneration",
+"Gemma4DSparkModel",
+"Gemma4ForCausalLM",
+"Gemma4ForConditionalGeneration",
+"Gemma4ForSlotDecision",
+"Gemma4MTPModel",
+"Gemma4UnifiedForConditionalGeneration",
+"GemmaForCausalLM",
+"Glm4ForCausalLM",
+"Glm4MoeForCausalLM",
+"Glm4MoeLiteForCausalLM",
+"Glm4MoeLiteMTPModel",
+"Glm4MoeMTPModel",
+"Glm4vForConditionalGeneration",
+"Glm4vMoeForConditionalGeneration",
+"Glm5NextForCausalLM",
+"Glm5NextForConditionalGeneration",
+"Glm5NextMTPModel",
+"GlmAsrForConditionalGeneration",
+"GlmForCausalLM",
+"GlmMoeDsaForCausalLM",
+"GlmOcrForConditionalGeneration",
+"GlmOcrMTPModel",
+"GptOssForCausalLM",
+"Granite4VisionForConditionalGeneration",
+"GraniteDoclingForConditionalGeneration",
+"GraniteForCausalLM",
+"GraniteMoeForCausalLM",
+"GraniteMoeHybridForCausalLM",
+"GraniteMoeSWAForCausalLM",
+"GraniteMoeSharedForCausalLM",
+"GraniteSWAForCausalLM",
+"GraniteSpeechForConditionalGeneration",
+"GraniteSpeechPlusForConditionalGeneration",
+"GritLM",
+"Grok1ForCausalLM",
+"Grok1ModelForCausalLM",
+"GteForSequenceClassification",
+"GteModel",
+"GteNewForSequenceClassification",
+"GteNewModel",
+"H2OVLChatModel",
+"HCXVisionForCausalLM",
+"HCXVisionV2ForCausalLM",
+"HYV3ForCausalLM",
+"HYV3MTPModel",
+"HYV4DFlyModel",
+"HYV4FlashForCausalLM",
+"HYV4FlashVLForConditionalGeneration",
+"HYV4ForCausalLM",
+"HYV4MTPModel",
+"HYV4VLForConditionalGeneration",
+"HrmTextForCausalLM",
+"HunYuanDenseV1ForCausalLM",
+"HunYuanMoEV1ForCausalLM",
+"HunYuanVLForConditionalGeneration",
+"HybridAsrForConditionalGeneration",
+"HyperCLOVAXForCausalLM",
+"IQuestCoderForCausalLM",
+"IQuestLoopCoderForCausalLM",
+"Idefics3ForConditionalGeneration",
+"Inkling2DSparkModel",
+"Inkling2ForConditionalGeneration",
+"Inkling2LoopForConditionalGeneration",
+"InklingForCausalLM",
+"InklingForConditionalGeneration",
+"InklingMTPModel",
+"InternLM2ForCausalLM",
+"InternLM2ForRewardModel",
+"InternLM2VEForCausalLM",
+"InternLM3ForCausalLM",
+"InternLMForCausalLM",
+"InternS1ForConditionalGeneration",
+"InternS1ProForConditionalGeneration",
+"InternS2MobiusForConditionalGeneration",
+"InternS2PreviewForConditionalGeneration",
+"InternVLChatModel",
+"InternVLForConditionalGeneration",
+"IsaacForConditionalGeneration",
+"JAISLMHeadModel",
+"Jais2ForCausalLM",
+"JambaForCausalLM",
+"JambaForSequenceClassification",
+"JinaEmbeddingsV3Model",
+"JinaForRanking",
+"JinaVLForRanking",
+"K2HorizonForCausalLM",
+"K3DSparkModel",
+"KananaVForConditionalGeneration",
+"KeyeForConditionalGeneration",
+"KeyeVL1_5ForConditionalGeneration",
+"KimiK25ForConditionalGeneration",
+"KimiK31ForConditionalGeneration",
+"KimiK3ForConditionalGeneration",
+"KimiK3MTPModel",
+"KimiLinearForCausalLM",
+"KimiVLForConditionalGeneration",
+"Kolibri1ForCausalLM",
+"LagunaForCausalLM",
+"Lfm2BidirectionalModel",
+"Lfm2ForCausalLM",
+"Lfm2MoeForCausalLM",
+"Lfm2VlForConditionalGeneration",
+"Lfm3AudioForConditionalGeneration",
+"Lfm3ForCausalLM",
+"Lfm3OmniForConditionalGeneration",
+"Lfm3VlForConditionalGeneration",
+"LiLiCorrDraftModel",
+"LightOnOCRForConditionalGeneration",
+"Llama4ForCausalLM",
+"Llama4ForConditionalGeneration",
+"LlamaBidirectionalForSequenceClassification",
+"LlamaBidirectionalModel",
+"LlamaForCausalLM",
+"LlamaModel",
+"LlamaNemotronVLForSequenceClassification",
+"LlamaNemotronVLModel",
+"LlavaForConditionalGeneration",
+"LlavaNextForConditionalGeneration",
+"LlavaNextVideoForConditionalGeneration",
+"LlavaOnevision2ForConditionalGeneration",
+"LlavaOnevisionForConditionalGeneration",
+"LongCatFlashMTPModel",
+"LongcatFlashForCausalLM",
+"LongcatFlashNgramForCausalLM",
+"MBartForConditionalGeneration",
+"MPTForCausalLM",
+"Mamba2ForCausalLM",
+"MambaForCausalLM",
+"MantisForConditionalGeneration",
+"MellumForCausalLM",
+"MiDashengLMModel",
+"MiMoForCausalLM",
+"MiMoMTPModel",
+"MiMoV2FlashForCausalLM",
+"MiMoV2ForCausalLM",
+"MiMoV2MTPModel",
+"MiMoV2OmniForCausalLM",
+"MiMoV2OmniMTPModel",
+"MingV3ASRForConditionalGeneration",
+"MiniCPM3ForCausalLM",
+"MiniCPM5MoEForCausalLM",
+"MiniCPMForCausalLM",
+"MiniCPMOcrForConditionalGeneration",
+"MiniCPMV4_6ForConditionalGeneration",
+"MiniCPMV4_7ForConditionalGeneration",
+"MiniMaxForCausalLM",
+"MiniMaxM1ForCausalLM",
+"MiniMaxM2ForCausalLM",
+"MiniMaxM3SparseForCausalLM",
+"MiniMaxM3SparseForConditionalGeneration",
+"MiniMaxText01ForCausalLM",
+"MiniMaxVL01ForConditionalGeneration",
+"Ministral3ForCausalLM",
+"Mistral3ForConditionalGeneration",
+"MistralForCausalLM",
+"MistralLarge3ForCausalLM",
+"MistralLarge4DSparkModel",
+"MistralLarge4ForCausalLM",
+"MistralModel",
+"MixtralForCausalLM",
+"MllamaForConditionalGeneration",
+"ModernBertDecoderForCausalLM",
+"ModernBertForSequenceClassification",
+"ModernBertForTokenClassification",
+"ModernBertModel",
+"ModernVBertModel",
+"Molmo2ForConditionalGeneration",
+"MolmoForCausalLM",
+"Moondream3ForCausalLM",
+"MoonshotKimiaForCausalLM",
+"MossAudioModel",
+"MossTranscribeDiarizeForConditionalGeneration",
+"MotifForCausalLM",
+"MptForCausalLM",
+"MuseGlimmerAssistantModel",
+"MuseGlimmerForCausalLM",
+"MuseGlimmerForConditionalGeneration",
+"MuseSparkDSparkModel",
+"MuseSparkForConditionalGeneration",
+"MusicFlamingoForConditionalGeneration",
+"NanbeigeForCausalLM",
+"Nemotron3_5AsrForRNNT",
+"Nemotron3_5TranscribeForConditionalGeneration",
+"Nemotron3_5TranscribeMTPModel",
+"Nemotron4ForConditionalGeneration",
+"NemotronForCausalLM",
+"NemotronForDecision",
+"NemotronHForCausalLM",
+"NemotronHMTPModel",
+"NemotronHPuzzleForCausalLM",
+"NemotronLabsDiffusionForCausalLM",
+"NemotronLabsDiffusionModel",
+"NemotronParseForConditionalGeneration",
+"NemotronShortcutMTPModel",
+"NomicBertModel",
+"OPTForCausalLM",
+"Olmo2ForCausalLM",
+"Olmo3ForCausalLM",
+"OlmoForCausalLM",
+"OlmoHybridForCausalLM",
+"OlmoeForCausalLM",
+"OmniASRForConditionalGeneration",
+"OpenAIPrivacyFilterForTokenClassification",
+"OpenCUAForConditionalGeneration",
+"OpenPanguMTPModel",
+"OpenPanguVLForConditionalGeneration",
+"OpenVLAForActionPrediction",
+"OpsColQwen3Model",
+"OrionForCausalLM",
+"OuroForCausalLM",
+"Ovis2_6ForCausalLM",
+"Ovis2_6_MoeForCausalLM",
+"PaddleOCRVLForConditionalGeneration",
+"PaliGemmaForConditionalGeneration",
+"PanguEmbeddedForCausalLM",
+"PanguProMoEV2ForCausalLM",
+"PanguUltraMoEForCausalLM",
+"Param2MoEForCausalLM",
+"ParseAuxMTPModel",
+"PersimmonForCausalLM",
+"Phi3ForCausalLM",
+"Phi3SmallForCausalLM",
+"Phi3VForCausalLM",
+"Phi4FlashForCausalLM",
+"Phi4ForCausalLMV",
+"Phi4MMForCausalLM",
+"Phi4MultimodalForCausalLM",
+"PhiForCausalLM",
+"PhiMoEForCausalLM",
+"PixtralForConditionalGeneration",
+"Plamo2ForCausalLM",
+"Plamo3ForCausalLM",
+"QWenLMHeadModel",
+"QianfanOCRForConditionalGeneration",
+"Qwen2AudioForConditionalGeneration",
+"Qwen2ForCausalLM",
+"Qwen2ForProcessRewardModel",
+"Qwen2ForRewardModel",
+"Qwen2Model",
+"Qwen2MoeForCausalLM",
+"Qwen2VLForConditionalGeneration",
+"Qwen2_5OmniThinkerForConditionalGeneration",
+"Qwen2_5_VLForConditionalGeneration",
+"Qwen3ASRForConditionalGeneration",
+"Qwen3ASRForcedAlignerForTokenClassification",
+"Qwen3DSparkModel",
+"Qwen3ForCausalLM",
+"Qwen3MoeForCausalLM",
+"Qwen3NextForCausalLM",
+"Qwen3OmniDSparkModel",
+"Qwen3OmniMoeThinkerForConditionalGeneration",
+"Qwen3VLForConditionalGeneration",
+"Qwen3VLMoeForConditionalGeneration",
+"Qwen3VLNemotronEmbedModel",
+"Qwen3XPressModel",
+"Qwen3_5ForCausalLM",
+"Qwen3_5ForConditionalGeneration",
+"Qwen3_5ForSlotDecision",
+"Qwen3_5MoeForCausalLM",
+"Qwen3_5MoeForConditionalGeneration",
+"Qwen4ExpForCausalLM",
+"Qwen4ExpForConditionalGeneration",
+"Qwen4MoeForConditionalGeneration",
+"QwenVLForConditionalGeneration",
+"RForConditionalGeneration",
+"RWForCausalLM",
+"RadioMBartPrefixForCausalLM",
+"RicursiveForCausalLM",
+"Rnj1ForCausalLM",
+"RobertaForMaskedLM",
+"RobertaForSequenceClassification",
+"RobertaForTokenClassification",
+"RobertaModel",
+"SarvamMLAForCausalLM",
+"SarvamMoEForCausalLM",
+"SeedOssForCausalLM",
+"ShieldGemma2ForImageClassification",
+"SiglipModel",
+"SkyworkR1VChatModel",
+"SmolLM3ForCausalLM",
+"SmolVLMForConditionalGeneration",
+"SolarForCausalLM",
+"StableLMEpochForCausalLM",
+"StableLmForCausalLM",
+"Starcoder2ForCausalLM",
+"Step1ForCausalLM",
+"Step3TextForCausalLM",
+"Step3VLForConditionalGeneration",
+"Step3p5ForCausalLM",
+"Step3p7ForConditionalGeneration",
+"Step5ForCausalLM",
+"Step5ForConditionalGeneration",
+"StepVLForConditionalGeneration",
+"Tarsier2ForConditionalGeneration",
+"TarsierForConditionalGeneration",
+"TeleChat2ForCausalLM",
+"TeleChat3ForCausalLM",
+"TeleChatForCausalLM",
+"TeleFLMForCausalLM",
+"TransformersEmbeddingModel",
+"TransformersForCausalLM",
+"TransformersForMTP",
+"TransformersForSequenceClassification",
+"TransformersMoEEmbeddingModel",
+"TransformersMoEForCausalLM",
+"TransformersMoEForMTP",
+"TransformersMoEForSequenceClassification",
+"TransformersMultiModalEmbeddingModel",
+"TransformersMultiModalForCausalLM",
+"TransformersMultiModalForSequenceClassification",
+"TransformersMultiModalForTranscription",
+"TransformersMultiModalMoEForCausalLM",
+"UltraVBertModel",
+"UltravoxModel",
+"UnlimitedOCR2TextForCausalLM",
+"UnlimitedOCRForCausalLM",
+"VaultGemmaForCausalLM",
+"VibeVoiceAsrForConditionalGeneration",
+"VoxtralForConditionalGeneration",
+"VoyageQwen3BidirectionalEmbedModel",
+"WhisperForConditionalGeneration",
+"XLMRobertaForSequenceClassification",
+"XLMRobertaForTokenClassification",
+"XLMRobertaModel",
+"XverseForCausalLM",
+"YoutuForCausalLM",
+"Zamba2ForCausalLM",
+"ZayaForCausalLM"
+],
+"vllm_pinned_archs": [
+"BailingMoeForCausalLM",
+"BailingMoeV2ForCausalLM",
+"BailingMoeV3ForCausalLM",
+"DFlashDraftModel",
+"DeepseekV2ForCausalLM",
+"DeepseekV32ForCausalLM",
+"DeepseekV3ForCausalLM",
+"DeepseekV4ForCausalLM",
+"DiffusionGemmaForBlockDiffusion",
+"DoryForCausalLM",
+"ErgoForCausalLM",
+"Ernie4_5ForCausalLM",
+"Ernie4_5_MoeForCausalLM",
+"FalconH1ForCausalLM",
+"Gemma2ForCausalLM",
+"Gemma3ForCausalLM",
+"Gemma3ForConditionalGeneration",
+"Gemma4ForConditionalGeneration",
+"Gemma4UnifiedForConditionalGeneration",
+"Glm4ForCausalLM",
+"Glm4MoeForCausalLM",
+"Glm4MoeLiteForCausalLM",
+"Glm5NextForConditionalGeneration",
+"GptOssForCausalLM",
+"GraniteForCausalLM",
+"GraniteMoeForCausalLM",
+"GraniteMoeHybridForCausalLM",
+"HYV3ForCausalLM",
+"HunYuanMoEV1ForCausalLM",
+"InternLM3ForCausalLM",
+"KimiK25ForConditionalGeneration",
+"KimiLinearForCausalLM",
+"Lfm2ForCausalLM",
+"Lfm2MoeForCausalLM",
+"Lfm3ForCausalLM",
+"Llama4ForConditionalGeneration",
+"LlamaForCausalLM",
+"LlamaForCausalLMEagle3",
+"Mamba2ForCausalLM",
+"MiMoForCausalLM",
+"MiMoV2FlashForCausalLM",
+"MiniCPM5MoEForCausalLM",
+"MiniCPMForCausalLM",
+"MiniMaxM2ForCausalLM",
+"MiniMaxM3SparseForConditionalGeneration",
+"Mistral3ForConditionalGeneration",
+"MistralForCausalLM",
+"MixtralForCausalLM",
+"NemotronHForCausalLM",
+"NemotronLabsDiffusionModel",
+"Olmo2ForCausalLM",
+"Olmo3ForCausalLM",
+"OlmoeForCausalLM",
+"Phi3ForCausalLM",
+"Qwen2ForCausalLM",
+"Qwen3DSparkModel",
+"Qwen3ForCausalLM",
+"Qwen3MoeForCausalLM",
+"Qwen3NextForCausalLM",
+"Qwen3_5ForCausalLM",
+"Qwen3_5ForConditionalGeneration",
+"Qwen3_5MoeForConditionalGeneration",
+"Qwen4ExpForConditionalGeneration",
+"Qwen4MoeForConditionalGeneration",
+"SeedOssForCausalLM",
+"SmolLM3ForCausalLM",
+"Step3p5ForCausalLM",
+"Zamba2ForCausalLM"
+]
+}
