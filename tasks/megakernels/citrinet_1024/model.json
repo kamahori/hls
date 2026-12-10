@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- ASR: pure 1D separable convolutions with squeeze-excite, CTC, no attention.\n- Reference: NeMo. Correctness: exact greedy tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 483819120,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "nvidia/stt_en_citrinet_1024_gamma_0_25",
@@ -15,7 +15,9 @@
  "correctness": "exact greedy tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "nemo"
+ },
  "family": "ASR",
  "key": "citrinet_1024",
  "kv_bytes_per_token": 0,

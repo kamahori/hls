@@ -5,14 +5,13 @@
   "prec": "nvfp4"
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "nemo_server",
   "contract": "audio_transcription",
-  "dataset": "asr_audio",
-  "images": "domain_stack",
+  "dataset": "asr_clips",
+  "images": "megakernels_quant",
   "scorer": "slo_latency",
   "verifiers": [
-   "exact_tokens",
-   "wer_vs_reference"
+   "wer_vs_domain_reference"
   ]
  },
  "config": "precnvfp4_a30s_b8",
@@ -30,12 +29,9 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract audio_transcription: a reference wrapper and baseline server for this model (HLS's ASR contract exists)",
-   "dataset asr_audio: a clip-length dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "verifier wer_vs_reference: a WER metric over the ASR rollout",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "verifier wer_vs_domain_reference: a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)",
+   "baseline nemo_server: a baseline image with NeMo",
+   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
   ]
  },
  "task_id": "megakernel-nemotron35-transcribe-precnvfp4-a30s-b8",

@@ -4,7 +4,7 @@
  "baseline": "vLLM (Kimia)",
  "brief": "- Omni: shared trunk splitting into parallel text and audio heads at layer 21 + flow-matching detokenizer.\n- Reference: vLLM (Kimia). Correctness: teacher-forced tokens + mel rtol.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 22619856864,
   "gated": "none",
   "license": "mit",
   "repo": "moonshotai/Kimi-Audio-7B-Instruct",
@@ -15,7 +15,12 @@
  "correctness": "teacher-forced tokens + mel rtol",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "MoonshotKimiaForCausalLM"
+  ],
+  "library": "kimi-audio"
+ },
  "family": "Omni",
  "key": "kimi_audio_7b",
  "kv_bytes_per_token": 0,

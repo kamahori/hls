@@ -4,7 +4,7 @@
  "baseline": "repo",
  "brief": "- TTS (long-form): next-token diffusion: LM hidden state \u2192 small diffusion head \u2192 continuous 7.5 Hz latents.\n- Reference: repo. Correctness: latent rtol at fixed noise.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 5408202454,
   "gated": "none",
   "license": "mit",
   "repo": "microsoft/VibeVoice-1.5B",
@@ -15,7 +15,13 @@
  "correctness": "latent rtol at fixed noise",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "VibeVoiceForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "vibevoice"
+ },
  "family": "TTS (long-form)",
  "key": "vibevoice_15b",
  "kv_bytes_per_token": 0,

@@ -4,7 +4,7 @@
  "baseline": "kokoro",
  "brief": "- TTS: whole non-autoregressive utterance + iSTFTNet vocoder.\n- Reference: kokoro. Correctness: waveform SNR.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 327212226,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "hexgrad/Kokoro-82M",

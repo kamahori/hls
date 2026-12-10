@@ -4,18 +4,23 @@
  "baseline": "vLLM",
  "brief": "- ASR (speech LLM): AuT audio encoder + Qwen3-1.7B decode.\n- Reference: vLLM. Correctness: teacher-forced tokens + WER.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 4076193080,
   "gated": "none",
   "license": "apache-2.0",
-  "repo": "Qwen/Qwen3-ASR-1.7B",
-  "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+  "repo": "Qwen/Qwen3-ASR-1.7B-hf",
+  "revision": "bcd2b5b7f32b480ab5790554cfa8347f246a14f3",
   "source": null
  },
  "context": 0,
  "correctness": "teacher-forced tokens + WER",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Qwen3ASRForConditionalGeneration"
+  ],
+  "model_type": "qwen3_asr"
+ },
  "family": "ASR (speech LLM)",
  "key": "qwen3_asr_17b",
  "kv_bytes_per_token": 0,

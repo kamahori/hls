@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- ASR: 42-layer FastConformer encoder + CTC head: one pass.\n- Reference: NeMo. Correctness: exact greedy tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 8502223724,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "nvidia/parakeet-ctc-1.1b",
@@ -15,7 +15,13 @@
  "correctness": "exact greedy tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "ParakeetForCTC"
+  ],
+  "library": "nemo",
+  "model_type": "parakeet_ctc"
+ },
  "family": "ASR",
  "key": "parakeet_ctc_11b",
  "kv_bytes_per_token": 0,

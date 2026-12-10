@@ -4,7 +4,7 @@
  "baseline": "transformers (remote code)",
  "brief": "- ASR (non-autoregressive): LLM edits a CTC hypothesis in a single non-autoregressive pass.\n- Reference: transformers (remote code). Correctness: exact tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 4509382472,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "ibm-granite/granite-speech-4.1-2b-nar",
@@ -15,7 +15,13 @@
  "correctness": "exact tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "GraniteSpeechNarForASR"
+  ],
+  "library": "transformers",
+  "model_type": "granite_speech_nar"
+ },
  "family": "ASR (non-autoregressive)",
  "key": "granite_speech_nar",
  "kv_bytes_per_token": 0,

@@ -4,7 +4,7 @@
  "baseline": "Amphion",
  "brief": "- TTS (non-AR): masked generative transformers: text\u2192semantic then semantic\u2192acoustic, iterative unmasking.\n- Reference: Amphion. Correctness: exact codes at fixed seed.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 6581015656,
   "gated": "none",
   "license": "cc-by-nc-4.0",
   "repo": "amphion/MaskGCT",

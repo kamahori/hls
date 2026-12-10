@@ -5,12 +5,12 @@
  },
  "blocks": {
   "baseline": "domain_server",
-  "contract": "chat_vision",
-  "dataset": "image_prompts",
+  "contract": "omni_chat",
+  "dataset": "multimodal_prompts",
   "images": "domain_stack",
   "scorer": "slo_latency",
   "verifiers": [
-   "token_faithfulness"
+   "answer_vs_domain_reference"
   ]
  },
  "config": "taskocr_b16",
@@ -21,15 +21,15 @@
   "memory_gb": 180
  },
  "key": "megakernels.florence2_large.taskocr_b16",
- "kind": "vlm",
+ "kind": "chat",
  "launch_per_request": 8,
  "launch_per_token": 1.0,
  "model": "florence2_large",
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract chat_vision: a vision-language reference wrapper for the token gate",
-   "dataset image_prompts: a VLM prompt dataset",
+   "dataset multimodal_prompts: a multimodal prompt dataset",
+   "verifier answer_vs_domain_reference: a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)",
    "baseline domain_server: a baseline image for the domain's serving stack",
    "images domain_stack: a lock directory for the domain's stack"
   ]

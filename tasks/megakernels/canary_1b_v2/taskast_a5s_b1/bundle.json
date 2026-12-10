@@ -5,14 +5,13 @@
   "task": "ast"
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "hf_asr",
   "contract": "audio_transcription",
-  "dataset": "asr_audio",
-  "images": "domain_stack",
+  "dataset": "ast_audio",
+  "images": "media",
   "scorer": "slo_latency",
   "verifiers": [
-   "exact_tokens",
-   "wer_vs_reference"
+   "bleu_vs_reference"
   ]
  },
  "config": "taskast_a5s_b1",
@@ -30,12 +29,8 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract audio_transcription: a reference wrapper and baseline server for this model (HLS's ASR contract exists)",
-   "dataset asr_audio: a clip-length dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "verifier wer_vs_reference: a WER metric over the ASR rollout",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "dataset ast_audio: a speech-translation dataset at clip lengths",
+   "verifier bleu_vs_reference: a translation metric and dataset"
   ]
  },
  "task_id": "megakernel-canary-1b-v2-taskast-a5s-b1",

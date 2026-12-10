@@ -11,8 +11,12 @@ instead of timing one step.
 ```
 tasks/megakernels/
   __init__.py
-  common/                manifest.py, blocks.py, assemble.py, serve.py, datasets.py, tests/
-  locks/                 server images every serve task shares (vLLM baseline, HF reference, SGLang)
+  common/                manifest.py, blocks.py, assemble.py, serve.py, asr.py, chat.py,
+                         datasets.py, references.py, tests/
+  servers/               baseline servers and the shared ASR decode (asr_hf.py), copied into images
+  locks/                 server images: the serve tasks' (vLLM 0.22.1 baseline, HF reference, SGLang)
+                         and the media tasks' (media-baseline: vLLM 0.28; media-reference:
+                         transformers 5.17)
   <model>/
     model.json           the model card: checkpoint @ commit, hub gate and licence, architecture facts,
                          stop ids, context, roofline figures, brief paragraph, model-level prerequisites
@@ -29,8 +33,11 @@ by role, and a **kind** that assembles a task from them.
 |---|---|---|
 | Manifests | `common/manifest.py` | `ModelCard`, `Bundle`, `Checkpoint` (repo, commit, gate, licence), `Draft`, `Blocks`, `Status` |
 | Blocks | `common/blocks.py` | contract, dataset, verifier, scorer, baseline and image blocks by name; each is available (a factory) or pending (what it needs) |
-| Kinds | `common/assemble.py` | `serve` assembles today; `layer` and the non-LLM domains have bundles but no assembler yet |
+| Kinds | `common/assemble.py` | `serve`, `asr` and `chat` assemble today; `layer` and the other non-LLM domains have bundles but no assembler yet |
 | Serve kind | `common/serve.py` | prompt bands, provisional budgets, the brief, and the blocks it provides (`openai_completions`, `pg19_decode_band`, `token_faithfulness`, `slo_latency`, `vllm`, `vllm_mtp`, `megakernels_tf_5_13`) |
+| ASR kind | `common/asr.py` | clip lengths and lanes; `audio_transcription` (HLS's ASR contract), `asr_clips`, `wer_vs_reference`, `vllm_asr` / `hf_asr`, `media` |
+| Chat kind | `common/chat.py` | vision-language and omni models on HLS's omni chat wire: `omni_chat`, `chat_inputs`, `answer_vs_reference`, `vllm_chat` |
+| References | `common/references.py` | `HFASRReference` (any ASR model transformers 5.17 loads) and `HFChatReference` (multimodal chat models), the oracles HLS has no class for |
 
 A bundle is ready, and gets a `task.py`, exactly when every block it names is available and its
 model has no prerequisite left. HLS's catalog only sees directories holding a `task.py`, so a
@@ -135,15 +142,17 @@ The injection library builds against any CUDA 12/13 CUPTI.
 
 ## The bundles
 
-1,617 bundles over 244 model directories; 342 are ready (task modules) today, all of kind `serve`, over 42
-models. `uv run python -c "from tasks.megakernels.common.manifest import bundles; ..."` lists them;
+1,617 bundles over 244 model directories; 397 are ready (task modules) today: 342 `serve` over 42
+models, 37 `asr` over 8 and 18 `chat` over 5. `uv run python -c "from tasks.megakernels.common.manifest import bundles; ..."` lists them;
 [megakernel-lineup.md](megakernel-lineup.md) has every model and config.
 
 | Kind | Bundles | Ready | Waiting for |
 |---|---|---|---|
 | `serve` | 823 | 342 | a newer transformers/vLLM stack (237), a baseline other than vLLM (104), remote code (86), a quantization library in the reference image (69), a second checkpoint mount for drafts and LoRA (37), a denoising oracle for diffusion LMs (4) |
 | `layer` | 215 | 0 | the tensor-step contract, a capture of each layer's inputs, a tolerance verifier, a per-call scorer, the vLLM-layer baseline |
-| ASR, TTS, omni, VLM, duplex | 271 | 0 | a reference wrapper and baseline per model on HLS's existing ASR / TTS / omni / chat contracts; a streaming ASR mode; the duplex contract (a stub in HLS) |
+| `asr` | 90 | 37 | a reference for checkpoints transformers does not load (NeMo, FunASR, fairseq2, moshi: 30), a streaming ASR mode (17), a speech-translation dataset and metric (4) |
+| `chat` (VLM, omni) | 54 | 18 | a reference for checkpoints that need remote code or their own package (32), video / text / generation-mode datasets (27) |
+| TTS, duplex | 127 | 0 | a per-model codec reference on HLS's TTS contract (HLS's covers Qwen3-TTS only); the duplex contract (a stub in HLS) |
 | embedding, codec, audio, vision, generation, robotics, biology, science, time series | 308 | 0 | the tensor-step contract (or an embeddings endpoint), each domain's dataset, baseline stack and metric |
 
 Each model card records whether the hub gates its checkpoint. 15 checkpoints are gated: 8 need the
@@ -151,6 +160,31 @@ owner's approval (`manual`: the Llama 3.x / 4 and Gemma 2 / 3 / 3n checkpoints) 
 click-through (`auto`: Command R7B, Tiny Aya, LTX-2.5, Orpheus, PersonaPlex, pyannote community-1,
 CSM-1B). Provisioning those needs an HF token whose account has accepted them; nothing is
 downloaded until a task is provisioned.
+
+### The media kinds
+
+The ASR and chat tasks reuse HLS's own multimodal pieces: `AudioTranscriptionProtocol` and
+`OmniChatProtocol`, `ReferenceRelativeVerifier` over `WERMetric` and `MixedModalityMatchMetric`
+(the floors `tasks/multimodal_asr` and `tasks/multimodal_omni` use), `SloLatencyScorer` on each
+request's latency. What they add:
+
+- **Inputs at one size per config.** `AudioClipDataset` joins consecutive LibriSpeech utterances
+  (both test sets, the commit `tasks/multimodal_asr` reads) into clips of 2 s to 10 min, cut on
+  utterance boundaries so the transcript is exact. `ImageQADataset` serves VQAv2 photos (one, or
+  several distinct ones with the question about the first) or DocVQA pages, at their own
+  resolution. Both serve `lanes` closed-loop sessions, as the serve kind does.
+- **Oracles for any architecture transformers 5.17 loads.** `HFASRReference` decodes through
+  `servers/asr_hf.py` (Whisper, Canary, Qwen3-ASR, Granite Speech, Moonshine, Parakeet CTC /
+  RNN-T / TDT); `HFChatReference` through the checkpoint's own chat template (Qwen3-VL, SmolVLM2,
+  Gemma 3n, Qwen2.5-Omni through its thinker); Qwen3-Omni keeps HLS's `Qwen3OmniReference`.
+  Each was run on its real checkpoint on CPU: transcripts and answers match the datasets', and a
+  batched decode matches a single one.
+- **Baselines.** Stock vLLM 0.28 where it serves the architecture (Whisper and Granite Speech
+  through `servers/server_vllm_asr.py`, copied from `tasks/multimodal_asr`; the VLM and omni models
+  through `vllm serve`); otherwise `servers/server_hf_asr.py`, a batching transformers server that
+  decodes exactly as the oracle does. Qwen3-ASR is served from its transformers-format checkpoint
+  (`Qwen/Qwen3-ASR-1.7B-hf`), whose layout vLLM is not known to load, so it gets the transformers
+  baseline.
 
 ## What is left before a scored run
 
@@ -175,7 +209,15 @@ downloaded until a task is provisioned.
 4. **Validate the gate with controls.** Faithful stacks and independent megakernels (MegaQwen,
    qwen_megakernel, Mirage MPK) must pass. FP8 weights or KV on a bf16 model, INT4, a skipped
    layer and a wrong RoPE must fail.
-5. **Re-lock** `tasks/megakernels/locks`: `hls images lock-pip layer baseline --task megakernels
+5. **A site HLS's substrates run on.** On the development host (one 8x B200 node under Slurm), neither
+   substrate starts yet: `docker` there is rootless Podman, which the Docker substrate refuses
+   (`WrongDaemon`), and the jobs' cgroups lack the `pids` controller; the Slurm substrate needs
+   Apptainer and pasta, which are not installed; and its GPU request (`--gpus=<type>:<n>`) names a
+   gres type the site does not define (its types are per-index, so only `--gpus=<n>` is accepted).
+   A hand reproduction of `tasks/multimodal_asr` there (HLS's dataset, engine, protocol and metric;
+   images from its hashed locks) passed every stage it covers on a B200, and `nvcc`, `nsys` and
+   `ncu` with hardware counters work inside containers.
+6. **Re-lock** `tasks/megakernels/locks`: `hls images lock-pip layer baseline --task megakernels
    --server`, and the same for `reference` and `member-sglang`.
 
 ## Later

@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- VLM: ViT prefill (DeepStack) + LM decode.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 4255140312,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "Qwen/Qwen3-VL-2B-Instruct",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "vision_language_and_ocr",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "qwen3_vl"
+ },
  "family": "VLM",
  "key": "qwen3_vl_2b",
  "kv_bytes_per_token": 0,

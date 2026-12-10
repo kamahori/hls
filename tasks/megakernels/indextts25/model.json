@@ -4,7 +4,7 @@
  "baseline": "indextts",
  "brief": "- TTS: AR GPT with explicit duration control \u2192 flow S2M \u2192 BigVGAN.\n- Reference: indextts. Correctness: exact tokens, mel rtol.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 5474375844,
   "gated": "none",
   "license": "other",
   "repo": "IndexTeam/IndexTTS-2.5",
@@ -15,7 +15,9 @@
  "correctness": "exact tokens, mel rtol",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "indextts"
+ },
  "family": "TTS",
  "key": "indextts25",
  "kv_bytes_per_token": 0,

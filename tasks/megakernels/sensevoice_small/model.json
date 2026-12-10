@@ -4,7 +4,7 @@
  "baseline": "FunASR",
  "brief": "- ASR + tagging: non-autoregressive SAN-M (FSMN memory blocks) + CTC with language/emotion/event tags.\n- Reference: FunASR. Correctness: exact tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 936291369,
   "gated": "none",
   "license": "other",
   "repo": "FunAudioLLM/SenseVoiceSmall",
@@ -15,7 +15,9 @@
  "correctness": "exact tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "funasr"
+ },
  "family": "ASR + tagging",
  "key": "sensevoice_small",
  "kv_bytes_per_token": 0,

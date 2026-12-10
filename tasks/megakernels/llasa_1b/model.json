@@ -4,7 +4,7 @@
  "baseline": "transformers / vLLM",
  "brief": "- TTS: Llama-1B over one 65k-entry FSQ codebook (XCodec2).\n- Reference: transformers / vLLM. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2740113872,
   "gated": "none",
   "license": "cc-by-nc-4.0",
   "repo": "HKUSTAudio/Llasa-1B",
@@ -15,7 +15,12 @@
  "correctness": "exact codes",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "LlamaForCausalLM"
+  ],
+  "model_type": "llama"
+ },
  "family": "TTS",
  "key": "llasa_1b",
  "kv_bytes_per_token": 0,

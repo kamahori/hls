@@ -4,7 +4,7 @@
  "baseline": "moshi",
  "brief": "- Full-duplex speech: Moshi architecture conditioned on persona and voice prompts.\n- Reference: moshi. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 17127518900,
   "gated": "auto",
   "license": "other",
   "repo": "nvidia/personaplex-7b-v1",
@@ -15,7 +15,9 @@
  "correctness": "exact codes",
  "domain": "full_duplex_and_speech_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "moshi"
+ },
  "family": "Full-duplex speech",
  "key": "personaplex_7b",
  "kv_bytes_per_token": 0,

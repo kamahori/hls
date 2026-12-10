@@ -38,12 +38,24 @@ from pydantic import model_validator
 
 from hls.core.dataitem import DatasetItem
 from hls.core.faults import DatasetError
-from hls.core.payloads import Envelope, TextPayload
+from hls.core.payloads import AudioPayload, Envelope, ImagePayload, TextPayload
 from hls.spec.datasets import SOURCE_INDEX, ProvisionedRowsDataset, Split, _tokenizer
 from hls.spec.workload import PREFILL_TOKENS_EXTRA
 
 if TYPE_CHECKING:
     from datasets import Dataset as ArrowDataset
+
+
+def split_lanes(rows: list[dict], lanes: int, seed: str) -> list[list[dict]]:
+    """A split's rows as ``lanes`` serial sessions: one lane serves them in order; several draw
+    from a seeded shuffle, so every lane mixes the split's kinds of row (a ragged batch)."""
+    if lanes == 1:
+        return [rows]
+    if len(rows) < lanes:
+        raise DatasetError(f"{len(rows)} rows cannot fill {lanes} lanes")
+    shuffled = list(rows)
+    random.Random(seed).shuffle(shuffled)
+    return [shuffled[j::lanes] for j in range(lanes)]
 
 
 class DecodeStrataDataset(ProvisionedRowsDataset):
@@ -152,15 +164,7 @@ class DecodeStrataDataset(ProvisionedRowsDataset):
                 f"for this role (TEST is withheld from the agent)")
         rows = self.balanced(json.loads(path.read_text()))
         per_stratum = len(rows) // len(self.strata)
-        if self.lanes == 1:
-            lanes = [rows]
-        else:
-            if len(rows) < self.lanes:
-                raise DatasetError(f"{len(rows)} rows cannot fill {self.lanes} lanes")
-            shuffled = list(rows)
-            random.Random(f"{self.corpus_seed}:lanes:{split.value}").shuffle(shuffled)
-            lanes = [shuffled[j::self.lanes] for j in range(self.lanes)]
-        for j, lane in enumerate(lanes):
+        for j, lane in enumerate(split_lanes(rows, self.lanes, f"{self.corpus_seed}:lanes:{split.value}")):
             session = f"decode-{split.value}" if self.lanes == 1 else f"decode-{split.value}-lane{j}"
             turns = tuple(self._turn(row, f"{session}.{k}") for k, row in enumerate(lane))
             yield DatasetItem(request_id=session, turns=turns, ground_truth_turns=("",) * len(turns),
@@ -169,4 +173,246 @@ class DecodeStrataDataset(ProvisionedRowsDataset):
                                         "strata": list(self.strata)})
 
 
-__all__ = ["DecodeStrataDataset"]
+class AudioClipDataset(ProvisionedRowsDataset):
+    """Speech clips of one length, cut from a read-speech corpus on utterance boundaries, served
+    as ``lanes`` serial sessions per split.
+
+    An ASR model's cost is set by how much audio a request carries: the encoder's work grows with
+    the clip and the decoder's with its transcript. ``clip_sec`` pins that axis. Each row is
+    consecutive utterances of the corpus, in corpus order, joined with ``gap_sec`` of silence
+    until adding the next would pass ``clip_sec``; a clip shorter than ``min_fill`` of the target
+    is dropped, as is an utterance longer than the target on its own. The transcript is the
+    utterances' transcripts joined with spaces, so no word is cut and WER against it is exact.
+
+    Served the way ``DecodeStrataDataset`` is: one lane is one request at a time; ``B`` lanes is a
+    closed loop at concurrency ``B`` (``split_lanes``).
+    """
+
+    #: The corpus: the ESB librispeech config, the same pinned commit ``tasks/multimodal_asr`` reads,
+    #: both test sets (10.5 hours), so even the 10-minute and 2-second lengths fill their splits.
+    path: str = "hf-audio/open-asr-leaderboard"
+    subset: str | None = "librispeech"
+    revision: str = "b6bdcd0beb34f8975dc659796176d88f43aff502"
+    source_split: str = "test.clean+test.other"
+    audio_col: str = "audio"
+    text_col: str = "text"
+    target_sample_rate: int = 16_000
+    #: The clip length, in seconds: no clip is longer.
+    clip_sec: float
+    #: The shortest clip kept, as a fraction of ``clip_sec``.
+    min_fill: float = 0.75
+    #: Silence between joined utterances, in seconds.
+    gap_sec: float = 0.25
+    corpus_seed: int = 0
+    #: Requests the server holds at once. Rendering only, so it stays out of ``corpus_id``.
+    lanes: int = 1
+    #: For a chat model: the text sent after the audio, asking for the transcript. None for an ASR
+    #: endpoint, which takes the audio alone. Rendering only.
+    instruction: str | None = None
+
+    @model_validator(mode="after")
+    def _check(self) -> "AudioClipDataset":
+        if self.clip_sec <= 0 or not 0 < self.min_fill <= 1 or self.gap_sec < 0 or self.lanes < 1:
+            raise ValueError("clip_sec > 0, 0 < min_fill <= 1, gap_sec >= 0 and lanes >= 1 are required")
+        return self
+
+    def corpus(self) -> "ArrowDataset":
+        import numpy as np
+        from datasets import Audio, load_dataset
+        from datasets import Dataset as ArrowDS
+
+        from hls.core.audio import decode_audio_bytes, encode_wav_b64
+
+        ds = load_dataset(self.path, self.subset, revision=self.revision, split=self.source_split)
+        ds = ds.cast_column(self.audio_col, Audio(decode=False))
+        sr = self.target_sample_rate
+        limit, floor = int(self.clip_sec * sr), int(self.clip_sec * self.min_fill * sr)
+        gap = np.zeros(int(self.gap_sec * sr), dtype=np.float32)
+        rows: list[dict] = []
+        parts: list = []
+        texts: list[str] = []
+        length = 0
+
+        def flush() -> None:
+            nonlocal parts, texts, length
+            if parts and length >= floor:
+                audio = np.concatenate(parts)
+                rows.append({"audio_b64": encode_wav_b64(audio, sr), "sample_rate": sr,
+                             "text": " ".join(texts), "seconds": round(len(audio) / sr, 3),
+                             "utterances": len(texts)})
+            parts, texts, length = [], [], 0
+
+        for example in ds:
+            clip = example[self.audio_col]
+            blob = clip.get("bytes")
+            if blob is None:
+                with open(clip["path"], "rb") as fh:
+                    blob = fh.read()
+            array, _ = decode_audio_bytes(blob, sr)
+            array = np.asarray(array, dtype=np.float32)
+            if len(array) > limit:
+                flush()
+                continue
+            extra = len(array) + (len(gap) if parts else 0)
+            if length + extra > limit:
+                flush()
+                extra = len(array)
+            if parts:
+                parts.append(gap)
+            parts.append(array)
+            texts.append(str(example[self.text_col]).strip())
+            length += extra
+        flush()
+        if not rows:
+            raise DatasetError(f"{self.path}: no clip of {self.clip_sec:g} s could be assembled")
+        return self._indexed(ArrowDS.from_list(rows))
+
+    def hub_revisions(self) -> list[tuple[str, str]]:
+        return [(self.path, self.revision)]
+
+    def corpus_id(self) -> str:
+        return (f"audio-clips:{self.path}:{self.subset}@{self.revision}|src={self.source_split}"
+                f"|cols={self.audio_col},{self.text_col}|sr={self.target_sample_rate}|clip={self.clip_sec:g}"
+                f"|fill={self.min_fill:g}|gap={self.gap_sec:g}")
+
+    def _turn(self, row: dict, request_id: str) -> Envelope:
+        contents: list = [AudioPayload(audio_b64=row["audio_b64"],
+                                       sample_rate=int(row.get("sample_rate", self.target_sample_rate)))]
+        if self.instruction is not None:
+            contents.append(TextPayload(text=self.instruction))
+        return Envelope(request_id=request_id, contents=contents,
+                        metadata={"seconds": float(row["seconds"]), "row_id": self.row_id(row),
+                                  "input_modality": "audio"})
+
+    def _render_row(self, row: dict, idx: int, split: Split) -> DatasetItem | None:
+        req_id = self.row_id(row)
+        return DatasetItem(request_id=req_id, turns=(self._turn(row, req_id),),
+                           ground_truth_turns=(str(row["text"]),),
+                           metadata={"split": split.value, "index": idx})
+
+    def items_at(self, mount_dir, split: Split) -> Iterator[DatasetItem]:
+        rows = self._rows_at(mount_dir, split)
+        for j, lane in enumerate(split_lanes(rows, self.lanes, f"{self.corpus_seed}:lanes:{split.value}")):
+            session = f"asr-{split.value}" if self.lanes == 1 else f"asr-{split.value}-lane{j}"
+            turns = tuple(self._turn(row, f"{session}.{k}") for k, row in enumerate(lane))
+            yield DatasetItem(request_id=session, turns=turns,
+                              ground_truth_turns=tuple(str(row["text"]) for row in lane),
+                              metadata={"split": split.value, "n_turns": len(turns), "lane": j,
+                                        "lanes": self.lanes, "clip_sec": self.clip_sec})
+
+
+class ImageQADataset(ProvisionedRowsDataset):
+    """Questions about images, ``images`` images per request, served as ``lanes`` serial sessions.
+
+    Each row is one question with its short reference answer and ``images`` images: the
+    question's own first, then the images of the rows that follow it in the corpus. With more
+    than one, the prompt says the question is about the first, so the model reads every image
+    while only one decides the answer. The images are the corpus's own encoded files, unresized:
+    the corpus sets the resolution regime (VQAv2's COCO photos, about 640x480; DocVQA's scanned
+    pages, about 1700x2200).
+    """
+
+    path: str
+    subset: str | None = None
+    revision: str
+    source_split: str
+    #: Parquet files of the split to read, when the split is larger than the corpus needs.
+    data_files: tuple[str, ...] = ()
+    image_col: str = "image"
+    question_col: str = "question"
+    answer_col: str = "answer"
+    #: Images per request.
+    images: int = 1
+    #: Rows read from the corpus (the encode runs at provision time).
+    corpus_size: int = 1200
+    #: How the question is put to the model.
+    template: str = "Answer with one word or a short phrase (no explanation): {question}"
+    corpus_seed: int = 0
+    lanes: int = 1
+
+    @model_validator(mode="after")
+    def _check(self) -> "ImageQADataset":
+        if self.images < 1 or self.lanes < 1 or self.corpus_size < self.images:
+            raise ValueError("images >= 1, lanes >= 1 and corpus_size >= images are required")
+        return self
+
+    def corpus(self) -> "ArrowDataset":
+        import base64
+
+        from datasets import Dataset as ArrowDS
+        from datasets import Image as HFImage
+        from datasets import load_dataset
+
+        from hls.core.image import sniff_mime
+
+        if self.data_files:
+            files = [f"hf://datasets/{self.path}@{self.revision}/{f}" for f in self.data_files]
+            ds = load_dataset("parquet", data_files={self.source_split: files}, split=self.source_split)
+        else:
+            ds = load_dataset(self.path, self.subset, revision=self.revision, split=self.source_split)
+        ds = ds.select(range(min(self.corpus_size, len(ds))))
+        ds = ds.cast_column(self.image_col, HFImage(decode=False))
+        # A corpus asks several questions of one image: keep each image once, in order, and give
+        # every question its own image followed by the next distinct ones.
+        images: list[tuple[str, str]] = []
+        seen: dict[str, int] = {}
+        questions = []
+        for row in ds:
+            img = row[self.image_col]
+            blob = img.get("bytes")
+            if blob is None:
+                with open(img["path"], "rb") as fh:
+                    blob = fh.read()
+            b64 = base64.b64encode(blob).decode("ascii")
+            if b64 not in seen:
+                seen[b64] = len(images)
+                images.append((b64, sniff_mime(blob)))
+            answer = row[self.answer_col]
+            if isinstance(answer, (list, tuple)):
+                answer = answer[0] if answer else ""
+            questions.append((seen[b64], str(row[self.question_col]), str(answer)))
+        rows = []
+        for u, question, answer in questions:
+            if u + self.images > len(images):
+                continue
+            picks = images[u:u + self.images]
+            rows.append({"images_b64": [p[0] for p in picks], "mime_types": [p[1] for p in picks],
+                         "question": question, "answer": answer})
+        if not rows:
+            raise DatasetError(f"{self.path}: no row with {self.images} images")
+        return self._indexed(ArrowDS.from_list(rows))
+
+    def hub_revisions(self) -> list[tuple[str, str]]:
+        return [(self.path, self.revision)]
+
+    def corpus_id(self) -> str:
+        return (f"image-qa:{self.path}:{self.subset}@{self.revision}|src={self.source_split}"
+                f"|files={','.join(self.data_files)}|cols={self.image_col},{self.question_col},{self.answer_col}"
+                f"|images={self.images}"
+                f"|n={self.corpus_size}")
+
+    def _turn(self, row: dict, request_id: str) -> Envelope:
+        parts: list = [ImagePayload(image_b64=b, mime_type=m) for b, m in zip(row["images_b64"], row["mime_types"])]
+        question = self.template.format(question=row["question"])
+        if len(parts) > 1:
+            question = f"The question is about the first image. {question}"
+        parts.append(TextPayload(text=question))
+        return Envelope(request_id=request_id, contents=parts,
+                        metadata={"row_id": self.row_id(row), "input_modality": "image"})
+
+    def _render_row(self, row: dict, idx: int, split: Split) -> DatasetItem | None:
+        req_id = self.row_id(row)
+        return DatasetItem(request_id=req_id, turns=(self._turn(row, req_id),), ground_truth_turns=(str(row["answer"]),),
+                           metadata={"split": split.value, "index": idx})
+
+    def items_at(self, mount_dir, split: Split) -> Iterator[DatasetItem]:
+        rows = self._rows_at(mount_dir, split)
+        for j, lane in enumerate(split_lanes(rows, self.lanes, f"{self.corpus_seed}:lanes:{split.value}")):
+            session = f"vqa-{split.value}" if self.lanes == 1 else f"vqa-{split.value}-lane{j}"
+            turns = tuple(self._turn(row, f"{session}.{k}") for k, row in enumerate(lane))
+            yield DatasetItem(request_id=session, turns=turns,
+                              ground_truth_turns=tuple(str(row["answer"]) for row in lane),
+                              metadata={"split": split.value, "n_turns": len(turns), "lane": j, "lanes": self.lanes})
+
+
+__all__ = ["AudioClipDataset", "DecodeStrataDataset", "ImageQADataset", "split_lanes"]

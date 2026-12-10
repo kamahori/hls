@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- ASR (speech LLM): FastConformer \u2192 projector \u2192 Qwen3-1.7B with LoRA.\n- Reference: NeMo. Correctness: teacher-forced tokens + WER.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 5119120624,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "nvidia/canary-qwen-2.5b",
@@ -15,7 +15,9 @@
  "correctness": "teacher-forced tokens + WER",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "nemo"
+ },
  "family": "ASR (speech LLM)",
  "key": "canary_qwen_25b",
  "kv_bytes_per_token": 0,

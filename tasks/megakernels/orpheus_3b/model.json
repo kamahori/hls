@@ -4,7 +4,7 @@
  "baseline": "vLLM + SNAC",
  "brief": "- TTS: Llama-3.2-3B emitting SNAC codes + SNAC decode.\n- Reference: vLLM + SNAC. Correctness: exact codes, waveform rtol.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 56671305231,
   "gated": "auto",
   "license": "apache-2.0",
   "repo": "canopylabs/orpheus-3b-0.1-ft",
@@ -15,7 +15,9 @@
  "correctness": "exact codes, waveform rtol",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "transformers"
+ },
  "family": "TTS",
  "key": "orpheus_3b",
  "kv_bytes_per_token": 0,

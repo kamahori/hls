@@ -4,7 +4,7 @@
  "baseline": "transformers",
  "brief": "- Unified generation: Llama-7B decoding 576 VQ image tokens with classifier-free guidance (2 streams).\n- Reference: transformers. Correctness: exact image tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 14841197507,
   "gated": "none",
   "license": "mit",
   "repo": "deepseek-ai/Janus-Pro-7B",
@@ -15,7 +15,10 @@
  "correctness": "exact image tokens",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "transformers",
+  "model_type": "multi_modality"
+ },
  "family": "Unified generation",
  "key": "janus_pro_7b",
  "kv_bytes_per_token": 0,

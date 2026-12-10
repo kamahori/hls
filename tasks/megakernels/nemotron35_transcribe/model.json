@@ -4,7 +4,7 @@
  "baseline": "NeMo / vLLM",
  "brief": "- ASR (speech LLM): audio encoder + Mamba/attention hybrid MoE decoder.\n- Reference: NeMo / vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 67496013734,
   "gated": "none",
   "license": "other",
   "repo": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Nemotron3_5TranscribeForConditionalGeneration"
+  ],
+  "library": "nemo",
+  "model_type": "nemo_speechlm"
+ },
  "family": "ASR (speech LLM)",
  "key": "nemotron35_transcribe",
  "kv_bytes_per_token": 0,

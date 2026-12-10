@@ -4,7 +4,7 @@
  "baseline": "chatterbox",
  "brief": "- TTS: T3 Llama LM \u2192 S3Gen flow matching \u2192 HiFT vocoder.\n- Reference: chatterbox. Correctness: exact tokens, waveform rtol.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 13864117584,
   "gated": "none",
   "license": "mit",
   "repo": "ResembleAI/chatterbox",
@@ -15,7 +15,9 @@
  "correctness": "exact tokens, waveform rtol",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "chatterbox"
+ },
  "family": "TTS",
  "key": "chatterbox",
  "kv_bytes_per_token": 0,

@@ -4,7 +4,7 @@
  "baseline": "dia2",
  "brief": "- TTS (dialogue): streaming two-speaker dialogue over multi-codebook audio.\n- Reference: dia2. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 7678277416,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "nari-labs/Dia2-2B",
@@ -15,7 +15,9 @@
  "correctness": "exact codes",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "dia2"
+ },
  "family": "TTS (dialogue)",
  "key": "dia2_2b",
  "kv_bytes_per_token": 0,

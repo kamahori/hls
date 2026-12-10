@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- ASR / translation: attention encoder-decoder: 32-layer FastConformer + 8-layer transformer decoder.\n- Reference: NeMo. Correctness: exact greedy tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 10275131896,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "nvidia/canary-1b-v2",
@@ -15,7 +15,13 @@
  "correctness": "exact greedy tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "CanaryForConditionalGeneration"
+  ],
+  "library": "nemo",
+  "model_type": "canary"
+ },
  "family": "ASR / translation",
  "key": "canary_1b_v2",
  "kv_bytes_per_token": 0,

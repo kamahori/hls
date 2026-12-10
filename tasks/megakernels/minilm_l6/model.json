@@ -4,7 +4,7 @@
  "baseline": "TEI",
  "brief": "- Embedding: 6-layer 384-wide BERT + mean pool: launch-bound.\n- Reference: TEI. Correctness: cosine \u2265 0.999.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 181757321,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "sentence-transformers/all-MiniLM-L6-v2",
@@ -15,7 +15,13 @@
  "correctness": "cosine \u2265 0.999",
  "domain": "embedding_and_retrieval",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "BertModel"
+  ],
+  "library": "sentence-transformers",
+  "model_type": "bert"
+ },
  "family": "Embedding",
  "key": "minilm_l6",
  "kv_bytes_per_token": 0,

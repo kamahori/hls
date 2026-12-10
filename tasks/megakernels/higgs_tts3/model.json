@@ -4,7 +4,7 @@
  "baseline": "repo / sglang",
  "brief": "- TTS: Qwen3 LM with a delay-pattern RVQ audio head.\n- Reference: repo / sglang. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 9309834930,
   "gated": "none",
   "license": "other",
   "repo": "bosonai/higgs-tts-3-4b",
@@ -15,7 +15,13 @@
  "correctness": "exact codes",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "HiggsMultimodalQwen3ForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "higgs_multimodal_qwen3"
+ },
  "family": "TTS",
  "key": "higgs_tts3",
  "kv_bytes_per_token": 0,

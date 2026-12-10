@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- Omni: Parakeet audio encoder + vision encoder prefill, Mamba-2/MoE hybrid decode.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 66032308536,
   "gated": "none",
   "license": "other",
   "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "NemotronH_Nano_Omni_Reasoning_V3"
+  ],
+  "library": "transformers",
+  "model_type": "NemotronH_Nano_Omni_Reasoning_V3"
+ },
  "family": "Omni",
  "key": "nemotron3_nano_omni",
  "kv_bytes_per_token": 0,

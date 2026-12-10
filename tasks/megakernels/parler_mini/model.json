@@ -4,7 +4,7 @@
  "baseline": "parler-tts",
  "brief": "- TTS: T5 description encoder + cross-attention decoder over DAC codebooks (delay pattern).\n- Reference: parler-tts. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 3511490560,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "parler-tts/parler-tts-mini-v1",
@@ -15,7 +15,13 @@
  "correctness": "exact codes",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "ParlerTTSForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "parler_tts"
+ },
  "family": "TTS",
  "key": "parler_mini",
  "kv_bytes_per_token": 0,

@@ -4,7 +4,7 @@
  "baseline": "TEI",
  "brief": "- Embedding: ModernBERT: alternating local 128 / global, unpadded.\n- Reference: TEI. Correctness: cosine \u2265 0.999.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 596088154,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "Alibaba-NLP/gte-modernbert-base",
@@ -15,7 +15,13 @@
  "correctness": "cosine \u2265 0.999",
  "domain": "embedding_and_retrieval",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "ModernBertModel"
+  ],
+  "library": "transformers",
+  "model_type": "modernbert"
+ },
  "family": "Embedding",
  "key": "gte_modernbert",
  "kv_bytes_per_token": 0,

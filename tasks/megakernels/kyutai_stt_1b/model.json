@@ -4,7 +4,7 @@
  "baseline": "moshi",
  "brief": "- Streaming ASR: delayed-streams decoder-only model over Mimi tokens, one 80 ms step.\n- Reference: moshi. Correctness: exact tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2363068420,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "kyutai/stt-1b-en_fr",
@@ -15,7 +15,10 @@
  "correctness": "exact tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "moshi",
+  "model_type": "stt"
+ },
  "family": "Streaming ASR",
  "key": "kyutai_stt_1b",
  "kv_bytes_per_token": 0,

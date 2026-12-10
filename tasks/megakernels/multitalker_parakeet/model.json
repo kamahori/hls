@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- Multi-talker ASR: speaker-kernel injection: one encoder instance per active speaker.\n- Reference: NeMo. Correctness: exact tokens per speaker.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2489825280,
   "gated": "none",
   "license": "other",
   "repo": "nvidia/multitalker-parakeet-streaming-0.6b-v1",
@@ -15,7 +15,9 @@
  "correctness": "exact tokens per speaker",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "nemo"
+ },
  "family": "Multi-talker ASR",
  "key": "multitalker_parakeet",
  "kv_bytes_per_token": 0,

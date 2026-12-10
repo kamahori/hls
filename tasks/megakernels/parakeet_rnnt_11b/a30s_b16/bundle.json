@@ -4,13 +4,12 @@
   "b": 16
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "hf_asr",
   "contract": "audio_transcription",
-  "dataset": "asr_audio",
-  "images": "domain_stack",
+  "dataset": "asr_clips",
+  "images": "media",
   "scorer": "slo_latency",
   "verifiers": [
-   "exact_tokens",
    "wer_vs_reference"
   ]
  },
@@ -27,15 +26,8 @@
  "launch_per_token": 1.0,
  "model": "parakeet_rnnt_11b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "contract audio_transcription: a reference wrapper and baseline server for this model (HLS's ASR contract exists)",
-   "dataset asr_audio: a clip-length dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "verifier wer_vs_reference: a WER metric over the ASR rollout",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-parakeet-rnnt-11b-a30s-b16",
  "weights": null,

@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- TTS: encoder-decoder + local transformer over NanoCodec frames.\n- Reference: NeMo. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 1470208000,
   "gated": "none",
   "license": "other",
   "repo": "nvidia/magpie_tts_multilingual_357m",
@@ -15,7 +15,9 @@
  "correctness": "exact codes",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "nemo"
+ },
  "family": "TTS",
  "key": "magpie_tts",
  "kv_bytes_per_token": 0,

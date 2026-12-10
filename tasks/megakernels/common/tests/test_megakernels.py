@@ -126,15 +126,23 @@ def test_every_checkpoint_records_its_gate() -> None:
 def test_every_ready_task_module_builds(key: str) -> None:
     m = importlib.import_module(f"tasks.{key}.task")
     bundle = next(b for _, b in READY if b.key == key)
-    assert m.TASK.id == bundle.task_id and m.TASK.contract.transport == "http-sse"
     (tenant,) = m.TASK.tenants
-    assert tenant.data_source.dataset.lanes == bundle.axes["batch"]
+    assert m.TASK.id == bundle.task_id
     assert m.TASK.hardware.accelerator.count == bundle.hardware.count
     assert m.TASK.model.base_checkpoint == (bundle.weights or next(c for c, b in READY if b.key == key).checkpoint).repo
     # The brief names no GPU generation of its own: it reads the task's hardware.
     assert "B200" not in m.ARTIFACT.brief.template_str
+    # Every file an image copies in exists, and the images resolve in HLS's catalog.
     images = catalog.task_images(key)
-    assert {d.name for d in images.decls} >= {"megakernels-baseline", "megakernels-reference"}
+    if bundle.kind == "serve":
+        assert m.TASK.contract.transport == "http-sse"
+        assert tenant.data_source.dataset.lanes == bundle.axes["batch"]
+        assert {d.name for d in images.decls} >= {"megakernels-baseline", "megakernels-reference"}
+    else:
+        assert m.TASK.contract.transport == "http"
+        assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)
+        assert {d.name for d in images.decls} >= {"megakernels-media-baseline", "megakernels-media-reference"}
+        assert "@" not in m.ARTIFACT.brief.template_str.replace("@ ", "")
 
 
 def _card(**overrides) -> ModelCard:
@@ -215,3 +223,67 @@ def test_every_serve_model_has_a_compute_bound_prefill_config() -> None:
     prefill = {c.key for c, b in BUNDLES if b.kind == "serve" and b.axes.get("mode") == "prefill"}
     short_only = {c.key for c, b in BUNDLES if c.family in ("diffusion-lm", "enc-dec")}
     assert served - short_only == prefill
+
+
+# ---------------------------------------------------------------------------------------------
+# media kinds
+# ---------------------------------------------------------------------------------------------
+def test_media_kinds_have_task_modules() -> None:
+    kinds = {b.kind for _, b in READY}
+    assert {"serve", "asr", "chat"} <= kinds
+
+
+def test_clip_lengths_parse() -> None:
+    from tasks.megakernels.common.asr import clip_seconds
+    assert [clip_seconds(x) for x in ("2s", "30s", "120s", "10min")] == [2, 30, 120, 600]
+    with pytest.raises(ValueError):
+        clip_seconds("30")
+
+
+def test_chat_inputs_follow_the_axes() -> None:
+    from tasks.megakernels.common.chat import input_of
+    assert input_of({"img": 448, "b": 1}) == ("photo", 1, 0.0)
+    assert input_of({"img": 1344, "b": 8}) == ("document", 1, 0.0)
+    assert input_of({"imgs": 4, "b": 1}) == ("photo", 4, 0.0)
+    assert input_of({"inp": "speech60s", "b": 4}) == ("speech", 0, 60.0)
+    with pytest.raises(ValueError):
+        input_of({"inp": "video30s"})
+
+
+def test_asr_baseline_follows_what_vllm_serves() -> None:
+    by_model = {c.key: b.blocks.baseline for c, b in READY if b.kind == "asr"}
+    assert by_model["whisper_v3_turbo"] == "vllm_asr" and by_model["parakeet_tdt_06b"] == "hf_asr"
+
+
+def test_audio_lanes_keep_every_row_and_its_transcript(tmp_path: Path) -> None:
+    from tasks.megakernels.common.datasets import AudioClipDataset
+    rows = [{SOURCE_INDEX: i, "audio_b64": "", "sample_rate": 16000, "text": f"t{i}", "seconds": 1.0,
+             "utterances": 1} for i in range(10)]
+    (tmp_path / "test").mkdir()
+    (tmp_path / "test" / "rows.json").write_text(json.dumps(rows))
+    items = list(AudioClipDataset(clip_sec=5, lanes=3, instruction="say it").items_at(tmp_path, Split.TEST))
+    assert len(items) == 3 and sum(len(i.turns) for i in items) == 10
+    texts = sorted(t for i in items for t in i.ground_truth_turns)
+    assert texts == sorted(f"t{i}" for i in range(10))
+    turn = items[0].turns[0]
+    assert turn.metadata["input_modality"] == "audio" and turn.contents[-1].text == "say it"
+
+
+def test_image_requests_ask_about_the_first_of_several_images(tmp_path: Path) -> None:
+    from tasks.megakernels.common.datasets import ImageQADataset
+    rows = [{SOURCE_INDEX: i, "images_b64": ["aa", "bb"], "mime_types": ["image/png"] * 2, "question": "q?",
+             "answer": "a"} for i in range(4)]
+    (tmp_path / "test").mkdir()
+    (tmp_path / "test" / "rows.json").write_text(json.dumps(rows))
+    ds = ImageQADataset(path="p", revision="r", source_split="s", images=2)
+    (item,) = list(ds.items_at(tmp_path, Split.TEST))
+    turn = item.turns[0]
+    assert [p.modality for p in turn.contents] == ["image", "image", "text"]
+    assert turn.contents[-1].text.startswith("The question is about the first image.")
+
+
+def test_the_generator_keeps_the_shared_directories() -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import generate_megakernel_tasks as g
+    assert {"common", "locks", "servers"} <= g.NOT_MODELS
+    assert (FAMILY_DIR / "servers" / "asr_hf.py").is_file()

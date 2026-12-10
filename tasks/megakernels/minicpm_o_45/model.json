@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- Full-duplex omni: Whisper-medium + SigLIP2 + Qwen3-8B + CosyVoice2 speech head, time-division duplex.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 18743737228,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "openbmb/MiniCPM-o-4_5",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "full_duplex_and_speech_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "MiniCPMO"
+  ],
+  "library": "transformers",
+  "model_type": "minicpmo"
+ },
  "family": "Full-duplex omni",
  "key": "minicpm_o_45",
  "kv_bytes_per_token": 0,

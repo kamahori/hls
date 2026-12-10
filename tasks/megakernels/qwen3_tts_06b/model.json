@@ -4,7 +4,7 @@
  "baseline": "vLLM-Omni",
  "brief": "- TTS: talker step + 15 sequential code-predictor steps per 80 ms frame.\n- Reference: vLLM-Omni. Correctness: exact codes under greedy.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2511637364,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
@@ -15,7 +15,12 @@
  "correctness": "exact codes under greedy",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Qwen3TTSForConditionalGeneration"
+  ],
+  "model_type": "qwen3_tts"
+ },
  "family": "TTS",
  "key": "qwen3_tts_06b",
  "kv_bytes_per_token": 0,

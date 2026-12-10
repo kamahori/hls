@@ -4,7 +4,7 @@
  "baseline": "coqui-tts",
  "brief": "- TTS: GPT-2 over DVAE codes + HiFiGAN decoder with speaker conditioning.\n- Reference: coqui-tts. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2086199391,
   "gated": "none",
   "license": "other",
   "repo": "coqui/XTTS-v2",
@@ -15,7 +15,9 @@
  "correctness": "exact codes",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "coqui"
+ },
  "family": "TTS",
  "key": "xtts_v2",
  "kv_bytes_per_token": 0,

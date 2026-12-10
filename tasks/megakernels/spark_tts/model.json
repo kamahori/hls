@@ -4,7 +4,7 @@
  "baseline": "repo",
  "brief": "- TTS: Qwen2.5-0.5B over BiCodec global + 50 Hz semantic tokens.\n- Reference: repo. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2652087724,
   "gated": "none",
   "license": "cc-by-nc-sa-4.0",
   "repo": "SparkAudio/Spark-TTS-0.5B",

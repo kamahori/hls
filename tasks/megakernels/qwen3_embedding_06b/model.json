@@ -4,7 +4,7 @@
  "baseline": "vLLM embed / TEI",
  "brief": "- Embedding: varlen forward + last-token pool + L2.\n- Reference: vLLM embed / TEI. Correctness: cosine \u2265 0.999, same top-10.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 1191586416,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "Qwen/Qwen3-Embedding-0.6B",
@@ -15,7 +15,13 @@
  "correctness": "cosine \u2265 0.999, same top-10",
  "domain": "embedding_and_retrieval",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ],
+  "library": "sentence-transformers",
+  "model_type": "qwen3"
+ },
  "family": "Embedding",
  "key": "qwen3_embedding_06b",
  "kv_bytes_per_token": 0,

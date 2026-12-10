@@ -4,7 +4,7 @@
  "baseline": "NeMo / Riva",
  "brief": "- TTS (parallel): FastPitch parallel mel + HiFiGAN vocoder (nvidia/tts_hifigan).\n- Reference: NeMo / Riva. Correctness: mel rtol, waveform SNR.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 187023360,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "nvidia/tts_en_fastpitch",
@@ -15,7 +15,9 @@
  "correctness": "mel rtol, waveform SNR",
  "domain": "text_to_speech",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "library": "nemo"
+ },
  "family": "TTS (parallel)",
  "key": "fastpitch_hifigan",
  "kv_bytes_per_token": 0,

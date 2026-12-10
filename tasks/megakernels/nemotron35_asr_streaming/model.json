@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- Streaming ASR: cache-aware FastConformer RNN-T: one 80\u20131120 ms chunk with encoder caches.\n- Reference: NeMo. Correctness: exact tokens vs offline-chunked reference.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 4920347445,
   "gated": "none",
   "license": "other",
   "repo": "nvidia/nemotron-3.5-asr-streaming-0.6b",
@@ -15,7 +15,13 @@
  "correctness": "exact tokens vs offline-chunked reference",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Nemotron3_5AsrForRNNT"
+  ],
+  "library": "nemo",
+  "model_type": "nemotron3_5_asr"
+ },
  "family": "Streaming ASR",
  "key": "nemotron35_asr_streaming",
  "kv_bytes_per_token": 0,

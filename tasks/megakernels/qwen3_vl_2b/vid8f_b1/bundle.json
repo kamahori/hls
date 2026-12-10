@@ -4,13 +4,13 @@
   "vid": "8f"
  },
  "blocks": {
-  "baseline": "domain_server",
-  "contract": "chat_vision",
-  "dataset": "image_prompts",
-  "images": "domain_stack",
+  "baseline": "vllm_chat",
+  "contract": "omni_chat",
+  "dataset": "video_prompts",
+  "images": "media",
   "scorer": "slo_latency",
   "verifiers": [
-   "token_faithfulness"
+   "answer_vs_reference"
   ]
  },
  "config": "vid8f_b1",
@@ -21,17 +21,14 @@
   "memory_gb": 180
  },
  "key": "megakernels.qwen3_vl_2b.vid8f_b1",
- "kind": "vlm",
+ "kind": "chat",
  "launch_per_request": 8,
  "launch_per_token": 1.0,
  "model": "qwen3_vl_2b",
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract chat_vision: a vision-language reference wrapper for the token gate",
-   "dataset image_prompts: a VLM prompt dataset",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "dataset video_prompts: a video QA dataset"
   ]
  },
  "task_id": "megakernel-qwen3-vl-2b-vid8f-b1",

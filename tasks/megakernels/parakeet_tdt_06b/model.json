@@ -4,7 +4,7 @@
  "baseline": "NeMo",
  "brief": "- ASR: FastConformer + data-dependent TDT loop.\n- Reference: NeMo. Correctness: exact tokens and durations.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 5017643600,
   "gated": "none",
   "license": "cc-by-4.0",
   "repo": "nvidia/parakeet-tdt-0.6b-v3",
@@ -15,7 +15,13 @@
  "correctness": "exact tokens and durations",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "ParakeetForTDT"
+  ],
+  "library": "transformers",
+  "model_type": "parakeet_tdt"
+ },
  "family": "ASR",
  "key": "parakeet_tdt_06b",
  "kv_bytes_per_token": 0,

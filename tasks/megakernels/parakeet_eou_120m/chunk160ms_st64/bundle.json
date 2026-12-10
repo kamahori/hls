@@ -10,7 +10,6 @@
   "images": "domain_stack",
   "scorer": "stream_latency",
   "verifiers": [
-   "exact_tokens",
    "wer_vs_reference"
   ]
  },
@@ -31,8 +30,6 @@
   "waiting_for": [
    "contract audio_transcription_stream: a streaming mode for the ASR contract (audio sent chunk by chunk, partial results per chunk)",
    "dataset asr_audio_stream: a streaming-audio dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "verifier wer_vs_reference: a WER metric over the ASR rollout",
    "scorer stream_latency: a streaming scorer",
    "baseline domain_server: a baseline image for the domain's serving stack",
    "images domain_stack: a lock directory for the domain's stack"

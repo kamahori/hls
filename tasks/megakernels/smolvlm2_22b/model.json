@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- VLM: SigLIP + pixel shuffle + SmolLM2 decode.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 8987224056,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "vision_language_and_ocr",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "SmolVLMForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "smolvlm"
+ },
  "family": "VLM",
  "key": "smolvlm2_22b",
  "kv_bytes_per_token": 0,

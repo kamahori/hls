@@ -4,7 +4,7 @@
  "baseline": "repo",
  "brief": "- Omni: 64-expert MoE trunk + SD3 DiT image head + talker.\n- Reference: repo. Correctness: teacher-forced tokens, per-step rtol.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 55820985678,
   "gated": "none",
   "license": "mit",
   "repo": "inclusionAI/Ming-Lite-Omni-1.5",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens, per-step rtol",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "BailingMMNativeForConditionalGeneration"
+  ],
+  "library": "diffusers",
+  "model_type": "bailingmm"
+ },
  "family": "Omni",
  "key": "ming_lite_omni",
  "kv_bytes_per_token": 0,

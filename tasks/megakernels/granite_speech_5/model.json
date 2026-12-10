@@ -4,7 +4,7 @@
  "baseline": "transformers / vLLM",
  "brief": "- ASR (speech LLM): conformer + Q-former window projector + Granite-4.0-1B.\n- Reference: transformers / vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 5037975684,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "ibm-granite/granite-speech-5.0-2b",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "GraniteSpeechForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "granite_speech"
+ },
  "family": "ASR (speech LLM)",
  "key": "granite_speech_5",
  "kv_bytes_per_token": 0,

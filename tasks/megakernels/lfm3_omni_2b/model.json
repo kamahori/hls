@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- Omni: conv/attention hybrid step + 3-layer depth transformer over 12 audio codebooks (MaskGIT).\n- Reference: vLLM. Correctness: exact codes.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 4481085180,
   "gated": "none",
   "license": "other",
   "repo": "LiquidAI/LFM3-Omni-2B",
@@ -15,7 +15,13 @@
  "correctness": "exact codes",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Lfm3OmniForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "lfm3_omni"
+ },
  "family": "Omni",
  "key": "lfm3_omni_2b",
  "kv_bytes_per_token": 0,

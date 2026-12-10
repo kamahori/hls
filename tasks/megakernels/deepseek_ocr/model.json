@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- OCR: SAM+CLIP encoder + tiny-MoE decode.\n- Reference: vLLM. Correctness: teacher-forced tokens + edit distance.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 6672547120,
   "gated": "none",
   "license": "mit",
   "repo": "deepseek-ai/DeepSeek-OCR",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens + edit distance",
  "domain": "vision_language_and_ocr",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "DeepseekOCRForCausalLM"
+  ],
+  "library": "transformers",
+  "model_type": "deepseek_vl_v2"
+ },
  "family": "OCR",
  "key": "deepseek_ocr",
  "kv_bytes_per_token": 0,

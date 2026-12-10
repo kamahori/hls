@@ -4,7 +4,7 @@
  "baseline": "vLLM",
  "brief": "- Streaming ASR: streaming speech LLM: causal encoder, 480 ms delay.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 17718909592,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "mistralai/Voxtral-Mini-4B-Realtime-2602",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "VoxtralRealtimeForConditionalGeneration"
+  ],
+  "library": "vllm",
+  "model_type": "voxtral_realtime"
+ },
  "family": "Streaming ASR",
  "key": "voxtral_realtime_4b",
  "kv_bytes_per_token": 0,

@@ -92,12 +92,8 @@ _P("contract", "tensor_step", "a new ArtifactContract: tensors in, tensors out, 
    "tolerance; caches and weights stay resident)")
 _P("contract", "audio_transcription_stream", "AudioTranscriptionProtocol extended with chunked upload",
    "a streaming mode for the ASR contract (audio sent chunk by chunk, partial results per chunk)")
-_P("contract", "audio_transcription", "RequestResponseContract + AudioTranscriptionProtocol (tasks/multimodal_asr)",
-   "a reference wrapper and baseline server for this model (HLS's ASR contract exists)")
 _P("contract", "tts_stream", "RequestResponseContract + TTSStreamProtocol (tasks/multimodal_tts)",
    "a reference wrapper and baseline server for this model (HLS's TTS contract exists)")
-_P("contract", "omni_chat", "RequestResponseContract + OmniChatProtocol (tasks/multimodal_omni)",
-   "a reference wrapper for this model (HLS's omni contract exists)")
 _P("contract", "chat_vision", "RequestResponseContract + OpenAIChatProtocol with image parts",
    "a vision-language reference wrapper for the token gate")
 _P("contract", "embeddings", "an OpenAI /v1/embeddings wire protocol", "an embeddings wire protocol and driver")
@@ -107,7 +103,8 @@ _P("contract", "duplex_session", "DuplexSessionContract", "DuplexSessionContract
 _P("dataset", "captured_layer_io", "a provisioned dataset of one layer's inputs, caches and outputs",
    "a capture run of the full model (multi-GPU) dumping the chosen layer's inputs, KV/recurrent state and "
    "outputs on PG-19 windows, and the layer's weights sliced from the checkpoint")
-_P("dataset", "asr_audio", "speech clips at fixed lengths (e.g. the open-asr-leaderboard sets)", "a clip-length dataset")
+_P("dataset", "ast_audio", "speech with reference translations at fixed lengths (e.g. FLEURS, CoVoST 2)",
+   "a speech-translation dataset at clip lengths")
 _P("dataset", "asr_audio_stream", "speech streams cut into chunks", "a streaming-audio dataset")
 _P("dataset", "tts_text", "text prompts at fixed speech lengths (e.g. LibriTTS)", "a TTS prompt dataset")
 _P("dataset", "duplex_dialogue", "two-sided conversations as audio streams", "a duplex dialogue dataset")
@@ -127,7 +124,13 @@ _P("verifier", "tensor_tolerance", "a Verifier comparing output tensors to the r
    "a tensor-tolerance verifier calibrated across two reference implementations")
 _P("verifier", "exact_tokens", "exact greedy token ids against the reference (CTC/RNN-T/TDT/AED, codec codes)",
    "an exact-token verifier for non-chat outputs")
-_P("verifier", "wer_vs_reference", "ReferenceRelativeVerifier over word error rate", "a WER metric over the ASR rollout")
+_P("verifier", "wer_vs_domain_reference", "ReferenceRelativeVerifier over WER against the model's own toolkit",
+   "a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)")
+_P("verifier", "bleu_vs_reference", "ReferenceRelativeVerifier over BLEU for speech translation", "a translation metric and dataset")
+_P("verifier", "answer_vs_domain_reference", "the omni gate against a reference for this checkpoint",
+   "a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)")
+_P("dataset", "video_prompts", "videos at fixed frame counts with questions", "a video QA dataset")
+_P("dataset", "text_prompts", "text-only questions for a multimodal model's text path", "a text QA dataset for chat models")
 _P("verifier", "codec_fidelity", "CodecFidelityVerifier + TtsReportFaithfulnessVerifier", "a reference for this model")
 _P("verifier", "denoising_oracle", "a verifier for diffusion LMs: the served denoising trajectory replayed through the reference",
    "an oracle for a block-denoising schedule (teacher forcing does not apply to a non-autoregressive model)")
@@ -150,6 +153,7 @@ _P("baseline", "vllm_layer", "the layer's module from vLLM, replayed with CUDA g
 _P("baseline", "vllm_draft", "stock vLLM with --speculative-config naming a draft checkpoint",
    "ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline")
 _P("baseline", "vllm_lora", "stock vLLM with --enable-lora and the adapter", "a second checkpoint mount for the adapter")
+_P("baseline", "nemo_server", "NeMo's own inference for a .nemo checkpoint", "a baseline image with NeMo")
 _P("baseline", "domain_server", "the domain's reference server (NeMo, moshi, diffusers, lerobot, physicsnemo, ...)",
    "a baseline image for the domain's serving stack")
 

@@ -4,7 +4,7 @@
  "baseline": "transformers",
  "brief": "- ASR (edge): RoPE encoder-decoder on raw audio with variable-length input (no 30 s padding).\n- Reference: transformers. Correctness: exact tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 246079928,
   "gated": "none",
   "license": "mit",
   "repo": "UsefulSensors/moonshine-base",
@@ -15,7 +15,13 @@
  "correctness": "exact tokens",
  "domain": "speech_recognition",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "MoonshineForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "moonshine"
+ },
  "family": "ASR (edge)",
  "key": "moonshine_base",
  "kv_bytes_per_token": 0,

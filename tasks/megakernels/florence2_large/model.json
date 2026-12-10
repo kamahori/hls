@@ -4,7 +4,7 @@
  "baseline": "transformers",
  "brief": "- OCR / vision: DaViT + BART encoder-decoder.\n- Reference: transformers. Correctness: exact tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 3109253250,
   "gated": "none",
   "license": "mit",
   "repo": "microsoft/Florence-2-large",
@@ -15,7 +15,13 @@
  "correctness": "exact tokens",
  "domain": "vision_language_and_ocr",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Florence2ForConditionalGeneration"
+  ],
+  "library": "transformers",
+  "model_type": "florence2"
+ },
  "family": "OCR / vision",
  "key": "florence2_large",
  "kv_bytes_per_token": 0,

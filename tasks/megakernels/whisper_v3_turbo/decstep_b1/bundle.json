@@ -5,13 +5,12 @@
  },
  "blocks": {
   "baseline": "domain_server",
-  "contract": "audio_transcription",
-  "dataset": "asr_audio",
+  "contract": "tensor_step",
+  "dataset": "captured_layer_io",
   "images": "domain_stack",
-  "scorer": "slo_latency",
+  "scorer": "call_latency",
   "verifiers": [
-   "exact_tokens",
-   "wer_vs_reference"
+   "tensor_tolerance"
   ]
  },
  "config": "decstep_b1",
@@ -29,10 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract audio_transcription: a reference wrapper and baseline server for this model (HLS's ASR contract exists)",
-   "dataset asr_audio: a clip-length dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "verifier wer_vs_reference: a WER metric over the ASR rollout",
+   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
+   "dataset captured_layer_io: a capture run of the full model (multi-GPU) dumping the chosen layer's inputs, KV/recurrent state and outputs on PG-19 windows, and the layer's weights sliced from the checkpoint",
+   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
+   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
    "baseline domain_server: a baseline image for the domain's serving stack",
    "images domain_stack: a lock directory for the domain's stack"
   ]

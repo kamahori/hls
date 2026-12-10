@@ -4,7 +4,7 @@
  "baseline": "TEI",
  "brief": "- Embedding: bidirectional XLM-R + dense/sparse/ColBERT heads.\n- Reference: TEI. Correctness: cosine + sparse rtol.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 2273250020,
   "gated": "none",
   "license": "mit",
   "repo": "BAAI/bge-m3",
@@ -15,7 +15,13 @@
  "correctness": "cosine + sparse rtol",
  "domain": "embedding_and_retrieval",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "XLMRobertaModel"
+  ],
+  "library": "sentence-transformers",
+  "model_type": "xlm-roberta"
+ },
  "family": "Embedding",
  "key": "bge_m3",
  "kv_bytes_per_token": 0,

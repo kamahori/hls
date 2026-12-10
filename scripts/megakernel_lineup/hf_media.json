@@ -1,0 +1,598 @@
+{
+ "bagel_7b_mot": {
+  "architectures": [
+   "BagelForConditionalGeneration"
+  ],
+  "bytes": 29549989724,
+  "library": "bagel-mot",
+  "model_type": "bagel",
+  "pipeline": "any-to-any",
+  "repo": "ByteDance-Seed/BAGEL-7B-MoT"
+ },
+ "bge_m3": {
+  "architectures": [
+   "XLMRobertaModel"
+  ],
+  "bytes": 2273250020,
+  "library": "sentence-transformers",
+  "model_type": "xlm-roberta",
+  "pipeline": "sentence-similarity",
+  "repo": "BAAI/bge-m3"
+ },
+ "canary_1b_v2": {
+  "architectures": [
+   "CanaryForConditionalGeneration"
+  ],
+  "bytes": 10275131896,
+  "library": "nemo",
+  "model_type": "canary",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/canary-1b-v2"
+ },
+ "canary_qwen_25b": {
+  "architectures": null,
+  "bytes": 5119120624,
+  "library": "nemo",
+  "model_type": null,
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/canary-qwen-2.5b"
+ },
+ "chatterbox": {
+  "architectures": null,
+  "bytes": 13864117584,
+  "library": "chatterbox",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "ResembleAI/chatterbox"
+ },
+ "citrinet_1024": {
+  "architectures": null,
+  "bytes": 483819120,
+  "library": "nemo",
+  "model_type": null,
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/stt_en_citrinet_1024_gamma_0_25"
+ },
+ "cosyvoice3": {
+  "architectures": null,
+  "bytes": 6449768814,
+  "library": null,
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+ },
+ "csm_1b": {
+  "architectures": null,
+  "bytes": 19564306462,
+  "library": "transformers",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "sesame/csm-1b"
+ },
+ "deepseek_ocr": {
+  "architectures": [
+   "DeepseekOCRForCausalLM"
+  ],
+  "bytes": 6672547120,
+  "library": "transformers",
+  "model_type": "deepseek_vl_v2",
+  "pipeline": "image-text-to-text",
+  "repo": "deepseek-ai/DeepSeek-OCR"
+ },
+ "dia2_2b": {
+  "architectures": null,
+  "bytes": 7678277416,
+  "library": "dia2",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "nari-labs/Dia2-2B"
+ },
+ "f5_tts": {
+  "architectures": null,
+  "bytes": 4045516803,
+  "library": "f5-tts",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "SWivid/F5-TTS"
+ },
+ "fastpitch_hifigan": {
+  "architectures": null,
+  "bytes": 187023360,
+  "library": "nemo",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "nvidia/tts_en_fastpitch"
+ },
+ "fish_s2_pro": {
+  "architectures": null,
+  "bytes": 10994848816,
+  "library": null,
+  "model_type": "fish_qwen3_omni",
+  "pipeline": "text-to-speech",
+  "repo": "fishaudio/s2-pro"
+ },
+ "florence2_large": {
+  "architectures": [
+   "Florence2ForConditionalGeneration"
+  ],
+  "bytes": 3109253250,
+  "library": "transformers",
+  "model_type": "florence2",
+  "pipeline": "image-text-to-text",
+  "repo": "microsoft/Florence-2-large"
+ },
+ "gemma3n_e4b": {
+  "architectures": [
+   "Gemma3nForConditionalGeneration"
+  ],
+  "bytes": 15700181712,
+  "library": "transformers",
+  "model_type": "gemma3n",
+  "pipeline": "image-text-to-text",
+  "repo": "google/gemma-3n-E4B-it"
+ },
+ "granite_speech_5": {
+  "architectures": [
+   "GraniteSpeechForConditionalGeneration"
+  ],
+  "bytes": 5037975684,
+  "library": "transformers",
+  "model_type": "granite_speech",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "ibm-granite/granite-speech-5.0-2b"
+ },
+ "granite_speech_nar": {
+  "architectures": [
+   "GraniteSpeechNarForASR"
+  ],
+  "bytes": 4509382472,
+  "library": "transformers",
+  "model_type": "granite_speech_nar",
+  "pipeline": "feature-extraction",
+  "repo": "ibm-granite/granite-speech-4.1-2b-nar"
+ },
+ "gte_modernbert": {
+  "architectures": [
+   "ModernBertModel"
+  ],
+  "bytes": 596088154,
+  "library": "transformers",
+  "model_type": "modernbert",
+  "pipeline": "sentence-similarity",
+  "repo": "Alibaba-NLP/gte-modernbert-base"
+ },
+ "hibiki_zero_3b": {
+  "architectures": null,
+  "bytes": 6648065244,
+  "library": null,
+  "model_type": "hibiki",
+  "pipeline": "audio-to-audio",
+  "repo": "kyutai/hibiki-zero-3b-pytorch-bf16"
+ },
+ "higgs_tts3": {
+  "architectures": [
+   "HiggsMultimodalQwen3ForConditionalGeneration"
+  ],
+  "bytes": 9309834930,
+  "library": "transformers",
+  "model_type": "higgs_multimodal_qwen3",
+  "pipeline": "text-to-speech",
+  "repo": "bosonai/higgs-tts-3-4b"
+ },
+ "indextts25": {
+  "architectures": null,
+  "bytes": 5474375844,
+  "library": "indextts",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "IndexTeam/IndexTTS-2.5"
+ },
+ "janus_pro_7b": {
+  "architectures": null,
+  "bytes": 14841197507,
+  "library": "transformers",
+  "model_type": "multi_modality",
+  "pipeline": "any-to-any",
+  "repo": "deepseek-ai/Janus-Pro-7B"
+ },
+ "kani_tts2": {
+  "architectures": [
+   "KaniTTS2ForCausalLM"
+  ],
+  "bytes": 2220151073,
+  "library": "transformers",
+  "model_type": "lfm2",
+  "pipeline": "text-to-speech",
+  "repo": "nineninesix/kani-tts-2-en"
+ },
+ "kimi_audio_7b": {
+  "architectures": [
+   "MoonshotKimiaForCausalLM"
+  ],
+  "bytes": 22619856864,
+  "library": "kimi-audio",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "moonshotai/Kimi-Audio-7B-Instruct"
+ },
+ "kokoro_82m": {
+  "architectures": null,
+  "bytes": 327212226,
+  "library": null,
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "hexgrad/Kokoro-82M"
+ },
+ "kyutai_stt_1b": {
+  "architectures": null,
+  "bytes": 2363068420,
+  "library": "moshi",
+  "model_type": "stt",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "kyutai/stt-1b-en_fr"
+ },
+ "kyutai_tts_16b": {
+  "architectures": null,
+  "bytes": 4068364612,
+  "library": "moshi",
+  "model_type": "tts",
+  "pipeline": "text-to-speech",
+  "repo": "kyutai/tts-1.6b-en_fr"
+ },
+ "lfm3_omni_2b": {
+  "architectures": [
+   "Lfm3OmniForConditionalGeneration"
+  ],
+  "bytes": 4481085180,
+  "library": "transformers",
+  "model_type": "lfm3_omni",
+  "pipeline": "any-to-any",
+  "repo": "LiquidAI/LFM3-Omni-2B"
+ },
+ "llasa_1b": {
+  "architectures": [
+   "LlamaForCausalLM"
+  ],
+  "bytes": 2740113872,
+  "library": null,
+  "model_type": "llama",
+  "pipeline": "text-to-speech",
+  "repo": "HKUSTAudio/Llasa-1B"
+ },
+ "magpie_tts": {
+  "architectures": null,
+  "bytes": 1470208000,
+  "library": "nemo",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "nvidia/magpie_tts_multilingual_357m"
+ },
+ "maskgct": {
+  "architectures": null,
+  "bytes": 6581015656,
+  "library": null,
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "amphion/MaskGCT"
+ },
+ "melotts": {
+  "architectures": null,
+  "bytes": 207860748,
+  "library": "transformers",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "myshell-ai/MeloTTS-English"
+ },
+ "ming_flash_omni_2": {
+  "architectures": [
+   "BailingMM2NativeForConditionalGeneration"
+  ],
+  "bytes": 230162753582,
+  "library": "diffusers",
+  "model_type": "bailingmm_moe_v2_lite",
+  "pipeline": "any-to-any",
+  "repo": "inclusionAI/Ming-flash-omni-2.0"
+ },
+ "ming_lite_omni": {
+  "architectures": [
+   "BailingMMNativeForConditionalGeneration"
+  ],
+  "bytes": 55820985678,
+  "library": "diffusers",
+  "model_type": "bailingmm",
+  "pipeline": "any-to-any",
+  "repo": "inclusionAI/Ming-Lite-Omni-1.5"
+ },
+ "minicpm_o_45": {
+  "architectures": [
+   "MiniCPMO"
+  ],
+  "bytes": 18743737228,
+  "library": "transformers",
+  "model_type": "minicpmo",
+  "pipeline": "any-to-any",
+  "repo": "openbmb/MiniCPM-o-4_5"
+ },
+ "minilm_l6": {
+  "architectures": [
+   "BertModel"
+  ],
+  "bytes": 181757321,
+  "library": "sentence-transformers",
+  "model_type": "bert",
+  "pipeline": "sentence-similarity",
+  "repo": "sentence-transformers/all-MiniLM-L6-v2"
+ },
+ "moonshine_base": {
+  "architectures": [
+   "MoonshineForConditionalGeneration"
+  ],
+  "bytes": 246079928,
+  "library": "transformers",
+  "model_type": "moonshine",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "UsefulSensors/moonshine-base"
+ },
+ "moshiko": {
+  "architectures": null,
+  "bytes": 15760145036,
+  "library": "moshi",
+  "model_type": null,
+  "pipeline": null,
+  "repo": "kyutai/moshiko-pytorch-bf16"
+ },
+ "multitalker_parakeet": {
+  "architectures": null,
+  "bytes": 2489825280,
+  "library": "nemo",
+  "model_type": null,
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/multitalker-parakeet-streaming-0.6b-v1"
+ },
+ "nemotron35_asr_streaming": {
+  "architectures": [
+   "Nemotron3_5AsrForRNNT"
+  ],
+  "bytes": 4920347445,
+  "library": "nemo",
+  "model_type": "nemotron3_5_asr",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/nemotron-3.5-asr-streaming-0.6b"
+ },
+ "nemotron35_transcribe": {
+  "architectures": [
+   "Nemotron3_5TranscribeForConditionalGeneration"
+  ],
+  "bytes": 67496013734,
+  "library": "nemo",
+  "model_type": "nemo_speechlm",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+ },
+ "nemotron3_nano_omni": {
+  "architectures": [
+   "NemotronH_Nano_Omni_Reasoning_V3"
+  ],
+  "bytes": 66032308536,
+  "library": "transformers",
+  "model_type": "NemotronH_Nano_Omni_Reasoning_V3",
+  "pipeline": "any-to-any",
+  "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+ },
+ "omniasr_ctc_1b": {
+  "architectures": [
+   "OmniASRForCTC"
+  ],
+  "bytes": 3902801784,
+  "library": "transformers",
+  "model_type": "omniasr_ctc",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "hf-audio/omniasr-ctc-1b-v2"
+ },
+ "orpheus_3b": {
+  "architectures": null,
+  "bytes": 56671305231,
+  "library": "transformers",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "canopylabs/orpheus-3b-0.1-ft"
+ },
+ "parakeet_ctc_11b": {
+  "architectures": [
+   "ParakeetForCTC"
+  ],
+  "bytes": 8502223724,
+  "library": "nemo",
+  "model_type": "parakeet_ctc",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/parakeet-ctc-1.1b"
+ },
+ "parakeet_eou_120m": {
+  "architectures": null,
+  "bytes": 460062720,
+  "library": "nemo",
+  "model_type": null,
+  "pipeline": null,
+  "repo": "nvidia/parakeet_realtime_eou_120m-v1"
+ },
+ "parakeet_rnnt_11b": {
+  "architectures": [
+   "ParakeetForRNNT"
+  ],
+  "bytes": 8565375148,
+  "library": "nemo",
+  "model_type": "parakeet_rnnt",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/parakeet-rnnt-1.1b"
+ },
+ "parakeet_tdt_06b": {
+  "architectures": [
+   "ParakeetForTDT"
+  ],
+  "bytes": 5017643600,
+  "library": "transformers",
+  "model_type": "parakeet_tdt",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "nvidia/parakeet-tdt-0.6b-v3"
+ },
+ "parler_mini": {
+  "architectures": [
+   "ParlerTTSForConditionalGeneration"
+  ],
+  "bytes": 3511490560,
+  "library": "transformers",
+  "model_type": "parler_tts",
+  "pipeline": "text-to-speech",
+  "repo": "parler-tts/parler-tts-mini-v1"
+ },
+ "personaplex_7b": {
+  "architectures": null,
+  "bytes": 17127518900,
+  "library": "moshi",
+  "model_type": null,
+  "pipeline": "audio-to-audio",
+  "repo": "nvidia/personaplex-7b-v1"
+ },
+ "qwen25_omni_3b": {
+  "architectures": [
+   "Qwen2_5OmniModel"
+  ],
+  "bytes": 11972922752,
+  "library": "transformers",
+  "model_type": "qwen2_5_omni",
+  "pipeline": "any-to-any",
+  "repo": "Qwen/Qwen2.5-Omni-3B"
+ },
+ "qwen3_asr_17b": {
+  "architectures": [
+   "Qwen3ASRForConditionalGeneration"
+  ],
+  "bytes": 4076193080,
+  "library": null,
+  "model_type": "qwen3_asr",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "Qwen/Qwen3-ASR-1.7B-hf"
+ },
+ "qwen3_embedding_06b": {
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ],
+  "bytes": 1191586416,
+  "library": "sentence-transformers",
+  "model_type": "qwen3",
+  "pipeline": "feature-extraction",
+  "repo": "Qwen/Qwen3-Embedding-0.6B"
+ },
+ "qwen3_omni_30b": {
+  "architectures": [
+   "Qwen3OmniMoeForConditionalGeneration"
+  ],
+  "bytes": 70523299202,
+  "library": "transformers",
+  "model_type": "qwen3_omni_moe",
+  "pipeline": "any-to-any",
+  "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct"
+ },
+ "qwen3_reranker_06b": {
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ],
+  "bytes": 1191588280,
+  "library": "transformers",
+  "model_type": "qwen3",
+  "pipeline": "text-ranking",
+  "repo": "Qwen/Qwen3-Reranker-0.6B"
+ },
+ "qwen3_tts_06b": {
+  "architectures": [
+   "Qwen3TTSForConditionalGeneration"
+  ],
+  "bytes": 2511637364,
+  "library": null,
+  "model_type": "qwen3_tts",
+  "pipeline": "text-to-speech",
+  "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+ },
+ "qwen3_vl_2b": {
+  "architectures": [
+   "Qwen3VLForConditionalGeneration"
+  ],
+  "bytes": 4255140312,
+  "library": "transformers",
+  "model_type": "qwen3_vl",
+  "pipeline": "image-text-to-text",
+  "repo": "Qwen/Qwen3-VL-2B-Instruct"
+ },
+ "sensevoice_small": {
+  "architectures": null,
+  "bytes": 936291369,
+  "library": "funasr",
+  "model_type": null,
+  "pipeline": "automatic-speech-recognition",
+  "repo": "FunAudioLLM/SenseVoiceSmall"
+ },
+ "smolvlm2_22b": {
+  "architectures": [
+   "SmolVLMForConditionalGeneration"
+  ],
+  "bytes": 8987224056,
+  "library": "transformers",
+  "model_type": "smolvlm",
+  "pipeline": "image-text-to-text",
+  "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct"
+ },
+ "spark_tts": {
+  "architectures": null,
+  "bytes": 2652087724,
+  "library": null,
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "SparkAudio/Spark-TTS-0.5B"
+ },
+ "vibevoice_15b": {
+  "architectures": [
+   "VibeVoiceForConditionalGeneration"
+  ],
+  "bytes": 5408202454,
+  "library": "transformers",
+  "model_type": "vibevoice",
+  "pipeline": "text-to-speech",
+  "repo": "microsoft/VibeVoice-1.5B"
+ },
+ "voxtral_realtime_4b": {
+  "architectures": [
+   "VoxtralRealtimeForConditionalGeneration"
+  ],
+  "bytes": 17718909592,
+  "library": "vllm",
+  "model_type": "voxtral_realtime",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "mistralai/Voxtral-Mini-4B-Realtime-2602"
+ },
+ "whisper_v3_turbo": {
+  "architectures": [
+   "WhisperForConditionalGeneration"
+  ],
+  "bytes": 1617824864,
+  "library": "transformers",
+  "model_type": "whisper",
+  "pipeline": "automatic-speech-recognition",
+  "repo": "openai/whisper-large-v3-turbo"
+ },
+ "xtts_v2": {
+  "architectures": null,
+  "bytes": 2086199391,
+  "library": "coqui",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "coqui/XTTS-v2"
+ },
+ "zonos3_mini": {
+  "architectures": null,
+  "bytes": 774162368,
+  "library": "zonos3",
+  "model_type": null,
+  "pipeline": "text-to-speech",
+  "repo": "Zyphra/ZONOS3-Mini"
+ }
+}

@@ -4,7 +4,7 @@
  "baseline": "vLLM score",
  "brief": "- Reranker: query-document prefill + yes/no logit.\n- Reference: vLLM score. Correctness: score rtol, same ranking.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 1191588280,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "Qwen/Qwen3-Reranker-0.6B",
@@ -15,7 +15,13 @@
  "correctness": "score rtol, same ranking",
  "domain": "embedding_and_retrieval",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ],
+  "library": "transformers",
+  "model_type": "qwen3"
+ },
  "family": "Reranker",
  "key": "qwen3_reranker_06b",
  "kv_bytes_per_token": 0,

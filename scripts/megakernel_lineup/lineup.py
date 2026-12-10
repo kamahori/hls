@@ -208,7 +208,7 @@ OTHER = [
  ("multitalker_parakeet","Multi-talker ASR","NVIDIA","nvidia/multitalker-parakeet-streaming-0.6b-v1","speaker-kernel injection: one encoder instance per active speaker","2 / 4 speakers, streaming","NeMo","exact tokens per speaker"),
  ("nemotron35_transcribe","ASR (speech LLM)","NVIDIA","nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B","audio encoder + Mamba/attention hybrid MoE decoder","30 s / 10 min, batch 1 / 8","NeMo / vLLM","teacher-forced tokens"),
  ("citrinet_1024","ASR","NVIDIA","nvidia/stt_en_citrinet_1024_gamma_0_25","pure 1D separable convolutions with squeeze-excite, CTC, no attention","5 / 30 / 120 s audio, batch 1 / 16","NeMo","exact greedy tokens"),
- ("qwen3_asr_17b","ASR (speech LLM)","Alibaba","Qwen/Qwen3-ASR-1.7B","AuT audio encoder + Qwen3-1.7B decode","5 / 30 s, batch 1 / 8","vLLM","teacher-forced tokens + WER"),
+ ("qwen3_asr_17b","ASR (speech LLM)","Alibaba","Qwen/Qwen3-ASR-1.7B-hf","AuT audio encoder + Qwen3-1.7B decode","5 / 30 s, batch 1 / 8","vLLM","teacher-forced tokens + WER"),
  ("voxtral_realtime_4b","Streaming ASR","Mistral","mistralai/Voxtral-Mini-4B-Realtime-2602","streaming speech LLM: causal encoder, 480 ms delay","live streams, 1 / 16","vLLM","teacher-forced tokens"),
  ("granite_speech_5","ASR (speech LLM)","IBM","ibm-granite/granite-speech-5.0-2b","conformer + Q-former window projector + Granite-4.0-1B","30 s, batch 1 / 8","transformers / vLLM","teacher-forced tokens"),
  ("granite_speech_nar","ASR (non-autoregressive)","IBM","ibm-granite/granite-speech-4.1-2b-nar","LLM edits a CTC hypothesis in a single non-autoregressive pass","30 s, batch 1 / 8","transformers (remote code)","exact tokens"),

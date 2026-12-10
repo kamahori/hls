@@ -4,7 +4,7 @@
  "baseline": "repo",
  "brief": "- Omni: 256-expert MoE trunk + 30-layer image DiT + talker (236 GB: 2 GPUs).\n- Reference: repo. Correctness: teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 230162753582,
   "gated": "none",
   "license": "mit",
   "repo": "inclusionAI/Ming-flash-omni-2.0",
@@ -15,7 +15,13 @@
  "correctness": "teacher-forced tokens",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "BailingMM2NativeForConditionalGeneration"
+  ],
+  "library": "diffusers",
+  "model_type": "bailingmm_moe_v2_lite"
+ },
  "family": "Omni",
  "key": "ming_flash_omni_2",
  "kv_bytes_per_token": 0,

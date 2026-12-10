@@ -4,7 +4,7 @@
  "baseline": "cosyvoice",
  "brief": "- TTS: 0.5B LM over speech tokens \u2192 flow-matching DiT \u2192 HiFT vocoder.\n- Reference: cosyvoice. Correctness: exact tokens, mel rtol at fixed noise.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 6449768814,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",

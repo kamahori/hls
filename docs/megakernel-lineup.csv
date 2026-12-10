@@ -1095,9 +1095,9 @@ other,citrinet_1024,a30s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrin
 other,citrinet_1024,a30s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
 other,citrinet_1024,a120s_b1,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
 other,citrinet_1024,a120s_b16,NVIDIA,ASR,Speech recognition,1,nvidia/stt_en_citrinet_1024_gamma_0_25,f7258b4b2683,needs a ASR contract; open
-other,qwen3_asr_17b,a30s_b1,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
-other,qwen3_asr_17b,a30s_b8,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
-other,qwen3_asr_17b,a10min_b1,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B,7278e1e70fe2,needs a ASR (speech LLM) contract; open
+other,qwen3_asr_17b,a30s_b1,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B-hf,,needs a ASR (speech LLM) contract; open
+other,qwen3_asr_17b,a30s_b8,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B-hf,,needs a ASR (speech LLM) contract; open
+other,qwen3_asr_17b,a10min_b1,Alibaba,ASR (speech LLM),Speech recognition,1,Qwen/Qwen3-ASR-1.7B-hf,,needs a ASR (speech LLM) contract; open
 other,voxtral_realtime_4b,chunk480ms_st1,Mistral,Streaming ASR,Speech recognition,1,mistralai/Voxtral-Mini-4B-Realtime-2602,2769294da956,needs a Streaming ASR contract; open
 other,voxtral_realtime_4b,chunk480ms_st16,Mistral,Streaming ASR,Speech recognition,1,mistralai/Voxtral-Mini-4B-Realtime-2602,2769294da956,needs a Streaming ASR contract; open
 other,granite_speech_5,a30s_b1,IBM,ASR (speech LLM),Speech recognition,1,ibm-granite/granite-speech-5.0-2b,cf467f6cc269,needs a ASR (speech LLM) contract; open

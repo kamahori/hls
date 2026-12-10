@@ -35,17 +35,22 @@ import configs as C  # noqa: E402
 import lineup as L  # noqa: E402
 
 from tasks.megakernels.common import assemble  # noqa: E402,F401  (registers the serve blocks)
+from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
+from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
                                                Hardware, ModelCard, Status, write_json)
 
 FAMILY_DIR = ROOT / "tasks" / "megakernels"
 DATA = ROOT / "scripts" / "megakernel_lineup"
 #: Directories of the family that are not models.
-NOT_MODELS = {"common", "locks", "__pycache__"}
+NOT_MODELS = {"common", "locks", "servers", "__pycache__"}
 
 FACTS: dict = json.loads((DATA / "hf_facts.json").read_text())
 ACCESS: dict = json.loads((DATA / "hf_access.json").read_text())
+#: model_type, architectures and library of the media models' checkpoints (their config.json).
+MEDIA: dict = json.loads((DATA / "hf_media.json").read_text())
+MEDIA_BYTES = {m["repo"]: m.get("bytes", 0) for m in MEDIA.values()}
 
 TASK_PY = '''"""{model} / {config} (tasks/megakernels; written by scripts/generate_megakernel_tasks.py from bundle.json)."""
 
@@ -73,7 +78,7 @@ def checkpoint(repo: str) -> Checkpoint:
     lic = a.get("license")
     lic = ", ".join(lic) if isinstance(lic, list) else lic
     return Checkpoint(repo=repo, revision=sha, gated=gate, license=lic,
-                      bytes=int((FACTS.get(repo) or {}).get("bytes") or 0))
+                      bytes=int((FACTS.get(repo) or {}).get("bytes") or MEDIA_BYTES.get(repo) or 0))
 
 
 def _cfg(repo: str) -> dict:
@@ -305,8 +310,8 @@ def layer_bundles(key: str, types: dict) -> list[Bundle]:
 _STEP = dict(contract="tensor_step", verifiers=("tensor_tolerance",), scorer="call_latency", baseline="domain_server",
              images="domain_stack")
 SECTION_KIND = {
-    "Speech recognition": ("asr", dict(contract="audio_transcription", dataset="asr_audio",
-                                       verifiers=("exact_tokens", "wer_vs_reference"), scorer="slo_latency",
+    "Speech recognition": ("asr", dict(contract="audio_transcription", dataset="asr_clips",
+                                       verifiers=("wer_vs_reference",), scorer="slo_latency",
                                        baseline="domain_server", images="domain_stack")),
     "Full-duplex and speech-to-speech": ("duplex", dict(contract="duplex_session", dataset="duplex_dialogue",
                                                         verifiers=("exact_tokens",), scorer="stream_latency",
@@ -335,12 +340,57 @@ _METRIC_SECTIONS = {"Other speech and audio", "Biology", "Weather, physics and o
                     "Robotics", "Vision encoders and perception"}
 
 
-def other_blocks(section: str, axes: dict) -> tuple[str, Blocks]:
+def asr_blocks(key: str, axes: dict, b: dict) -> None:
+    """An offline ASR config's blocks: the transformers oracle and the media images when transformers
+    loads the checkpoint, vLLM as the baseline when vLLM transcribes the architecture."""
+    media = MEDIA.get(key, {})
+    arch = (media.get("architectures") or [""])[0]
+    if media.get("model_type") in FAMILIES:
+        b.update(verifiers=("wer_vs_reference",), images="media",
+                 baseline="vllm_asr" if arch in VLLM_ASR_ARCHS else "hf_asr")
+    else:
+        b.update(verifiers=("wer_vs_domain_reference",),
+                 baseline="nemo_server" if media.get("library") == "nemo" else "domain_server")
+    if axes.get("task") == "ast":
+        b.update(dataset="ast_audio", verifiers=("bleu_vs_reference",))
+    if "prec" in axes:
+        b.update(images="megakernels_quant")
+
+
+#: Model types the chat kind serves: transformers 5.17 loads them (the oracle) and vLLM 0.28 serves them.
+CHAT_MODEL_TYPES = {"qwen3_vl", "smolvlm", "gemma3n", "qwen2_5_omni", "qwen3_omni_moe"}
+
+
+def chat_blocks(key: str, axes: dict, b: dict) -> None:
+    """A vision-language or omni config's blocks: the omni chat wire, the photo / document / speech
+    inputs and the omni gate when transformers and vLLM both serve the model."""
+    b.update(contract="omni_chat", dataset="chat_inputs", verifiers=("answer_vs_reference",), scorer="slo_latency",
+             baseline="vllm_chat", images="media")
+    if MEDIA.get(key, {}).get("model_type") not in CHAT_MODEL_TYPES:
+        b.update(verifiers=("answer_vs_domain_reference",), baseline="domain_server", images="domain_stack")
+    inp = str(axes.get("inp", ""))
+    if "vid" in axes or inp.startswith("video"):
+        b["dataset"] = "video_prompts"
+    elif inp == "text":
+        b["dataset"] = "text_prompts"
+    elif not ({"img", "imgs"} & set(axes) or inp == "image" or inp.startswith(("speech", "audio"))):
+        b["dataset"] = "multimodal_prompts"
+
+
+def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
     kind, b = SECTION_KIND[section]
     b = dict(b)
     streaming = "chunk" in axes or "st" in axes or str(axes.get("op", "")).startswith(("frame", "decframe"))
     if kind == "asr" and streaming:
         b.update(contract="audio_transcription_stream", dataset="asr_audio_stream", scorer="stream_latency")
+    elif kind == "asr" and "op" in axes:
+        b.update(contract="tensor_step", dataset="captured_layer_io", verifiers=("tensor_tolerance",),
+                 scorer="call_latency", baseline="domain_server", images="domain_stack")
+    elif kind == "asr":
+        asr_blocks(key, axes, b)
+    if kind in ("vlm", "omni") and b["contract"] in ("omni_chat", "chat_vision"):
+        chat_blocks(key, axes, b)
+        kind = "chat"
     if kind == "omni" and str(axes.get("op", "")) in ("genstep", "imagegen", "genimg384"):
         b.update(contract="tensor_step", dataset="generation_prompts", verifiers=("tensor_tolerance",),
                  scorer="call_latency")
@@ -351,8 +401,9 @@ def other_blocks(section: str, axes: dict) -> tuple[str, Blocks]:
 
 def other_card(o, section: str) -> ModelCard:
     key, dom, vendor, repo, unit, cfg, base, corr = o
+    media = {k: v for k, v in MEDIA.get(key, {}).items() if k in ("model_type", "architectures", "library") and v}
     return ModelCard(key=key, domain=C.clean(section), vendor=vendor, family=dom, checkpoint=checkpoint(repo),
-                     note=unit, tier="other", arch=dom, unit=unit, baseline=base, correctness=corr,
+                     note=unit, tier="other", arch=dom, unit=unit, baseline=base, correctness=corr, facts=media,
                      brief=f"- {dom}: {unit}.\n- Reference: {base}. Correctness: {corr}.")
 
 
@@ -360,9 +411,9 @@ def other_bundles(o, section: str) -> list[Bundle]:
     key = o[0]
     out = []
     for name, axes in C.expand_axes(C.OTHER_CONFIGS[key]):
-        kind, blocks = other_blocks(section, axes)
+        kind, blocks = other_blocks(section, axes, key)
         waiting = BLOCKS.missing(blocks)
-        token_stream = kind in ("asr", "tts", "omni", "vlm", "duplex")
+        token_stream = kind in ("asr", "chat", "tts", "omni", "vlm", "duplex")
         out.append(Bundle(key=f"megakernels.{key}.{name}", task_id=task_id(key, name), model=key, config=name,
                           kind=kind, axes=axes, blocks=blocks, hardware=Hardware(count=int(axes.get("gpus", 1))),
                           launch_per_request=8 if token_stream else 1, launch_per_token=1.0 if token_stream else 0.0,

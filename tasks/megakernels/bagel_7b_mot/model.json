@@ -4,7 +4,7 @@
  "baseline": "vLLM-Omni / repo",
  "brief": "- Unified generation: mixture of transformers: separate understanding / generation weights with shared attention; rectified-flow image steps.\n- Reference: vLLM-Omni / repo. Correctness: per-step velocity rtol, teacher-forced tokens.",
  "checkpoint": {
-  "bytes": 0,
+  "bytes": 29549989724,
   "gated": "none",
   "license": "apache-2.0",
   "repo": "ByteDance-Seed/BAGEL-7B-MoT",
@@ -15,7 +15,13 @@
  "correctness": "per-step velocity rtol, teacher-forced tokens",
  "domain": "omni_and_unified_generation",
  "estimated": false,
- "facts": {},
+ "facts": {
+  "architectures": [
+   "BagelForConditionalGeneration"
+  ],
+  "library": "bagel-mot",
+  "model_type": "bagel"
+ },
  "family": "Unified generation",
  "key": "bagel_7b_mot",
  "kv_bytes_per_token": 0,
