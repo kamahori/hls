@@ -167,14 +167,17 @@ LAYER_TYPES = {
 }
 
 def layer_configs(key):
+    """Decode steps (t1/t8/t64; attention also at a 32k KV), a prefill chunk (t2048 over a 2k
+    KV: compute-bound), and the MoE block at 256 and 4,096 tokens, alone and expert-parallel."""
     out = []
     for name, kind in LAYER_TYPES[key]:
         if kind == "moe":
-            out += [clean(f"{name}_t{t}") for t in (1, 8, 64, 256)] + [clean(f"{name}_ep4_t256")]
+            out += [clean(f"{name}_t{t}") for t in (1, 8, 64, 256, 4096)]
+            out += [clean(f"{name}_ep4_t{t}") for t in (256, 4096)]
             continue
-        out += [clean(f"{name}_t{t}_s2k") for t in (1, 8, 64)]
+        out += [clean(f"{name}_t{t}_s2k") for t in (1, 8, 64, 2048)]
         if kind == "attn":
             out += [clean(f"{name}_t{t}_s32k") for t in (1, 8)]
     if any(n.endswith("+moe") or k == "moe" for n, k in LAYER_TYPES[key]) and not any(k == "moe" for _, k in LAYER_TYPES[key]):
-        out += ["moe_t256", "moe_ep4_t256"]
+        out += ["moe_t256", "moe_t4096", "moe_ep4_t256", "moe_ep4_t4096"]
     return out

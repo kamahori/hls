@@ -208,27 +208,6 @@ def serve_blocks(reasons: list[str], family: str, draft: Draft | None, weights_q
                   scorer="slo_latency", baseline=baseline, images=images)
 
 
-def serve_configs(m) -> list[dict]:
-    """The model's configs, structured; the names match the lineup's (asserted)."""
-    key, vendor, fam, tier, repo, note, variants = m
-    variants = list(variants) + L.LORA_VARIANTS.get(key, [])
-    base = L.native(repo)
-    grid = L.GRID["mg" if tier.startswith("mg") else tier]
-    if fam in L.SHORT_ONLY:
-        grid = [g for g in grid if g[1] == "s2k" and g[0] <= 8]
-    out = [dict(name=f"{base}_b{b}_{c}", batch=b, band=c, weights=None, draft=None)
-           for b, c in grid if L.CTX[c] <= L.maxpos(repo)]
-    for axis, label, vrepo in variants:
-        for b, c in L.VARIANT_GRID:
-            if axis in (L.SP, L.LORA):
-                out.append(dict(name=f"{base}_{label}_b{b}_{c}", batch=b, band=c, weights=None,
-                                draft=(label, vrepo, axis)))
-            else:
-                out.append(dict(name=f"{label}_b{b}_{c}", batch=b, band=c, weights=(label, vrepo), draft=None))
-    assert [o["name"] for o in out] == L.serve_shapes(m), key
-    return out
-
-
 def draft_of(label: str, repo: str, axis: str) -> Draft:
     if axis == L.LORA:
         return Draft(method="lora", checkpoint=checkpoint(repo))
@@ -260,7 +239,7 @@ def task_id(model: str, config: str) -> str:
 def serve_bundles(m, card: ModelCard) -> list[Bundle]:
     key, vendor, fam, tier, repo, note, variants = m
     out = []
-    for c in serve_configs(m):
+    for c in L.serve_configs(m):
         weights = draft = None
         wlabel, wquant = "", None
         if c["weights"]:
@@ -279,7 +258,7 @@ def serve_bundles(m, card: ModelCard) -> list[Bundle]:
             waiting.append(f"model: no commit id for {card.checkpoint.repo}")
         out.append(Bundle(
             key=f"megakernels.{key}.{c['name']}", task_id=task_id(key, c["name"]), model=key, config=c["name"],
-            kind="serve", axes={"batch": c["batch"], "band": c["band"]}, weights=weights, weights_label=wlabel,
+            kind="serve", axes={"batch": c["batch"], "band": c["band"], "mode": c["mode"]}, weights=weights, weights_label=wlabel,
             draft=draft, blocks=blocks, hardware=Hardware(count=L.gpus(tier)),
             status=Status(ready=not waiting, waiting_for=tuple(waiting))))
     return out

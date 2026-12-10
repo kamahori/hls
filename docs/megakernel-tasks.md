@@ -72,18 +72,30 @@ as `lanes` serial sessions that all start at once:
 Every stratum serves the same number of requests. Each turn carries its prompt length, counted at
 provision time, for the context-linear TTFT budget.
 
-**Serve configs** are `<weights>[_<draft>]_b<B>_s<L>`
+**Serve configs** are `<weights>[_<draft>][_prefill]_b<B>_s<L>`
 ([megakernel-lineup.md](megakernel-lineup.md) has the grammar and every model's set):
-- `b<B>`, requests in flight: 1, 8, 32 or 128. The TPOT budget scales ×1, ×1.5, ×2.5, ×5.
-- `s<L>`, the prompt band: `s2k` serves strata 256 · 512 · 1,024 · 2,048; `s32k` serves 16k · 24k · 32k;
-  `s128k` serves 64k · 96k · 128k. The top stratum is lowered to what the context leaves room for,
-  and long bands serve fewer requests per stratum (64 and 32), since the reference's teacher forcing
-  dominates there.
+- `b<B>`, requests in flight: 1, 8, 32, 128 or 512. The TPOT budget scales ×1, ×1.5, ×2.5, ×5, ×12.
+- `s<L>`, the prompt band: `s2k` serves strata 256 · 512 · 1,024 · 2,048; `s8k` 2k · 4k · 8k; `s32k`
+  16k · 24k · 32k; `s128k` 64k · 96k · 128k. The top stratum is lowered to what the context leaves
+  room for, and long bands serve fewer requests per stratum (64 and 32), since the reference's
+  teacher forcing dominates there.
 - `<weights>`: the model's own precision, or a published variant checkpoint (FP8, W8A8, W4A16, AWQ,
   INT4, NVFP4, 2:4 sparse), served as the task's checkpoint and teacher-forced at its own precision.
 - `<draft>`: `mtp` uses the checkpoint's own MTP head (the baseline runs vLLM with
   `--speculative-config {"method":"mtp"}`). Draft checkpoints (EAGLE-3, DFlash, DSpark, assistant,
-  small drafts) and LoRA adapters wait for a second checkpoint mount.
+  small drafts) and LoRA adapters wait for a second checkpoint mount. Speculative configs also run
+  at b32.
+- `_prefill_`: long prompts, 16 output tokens, scored on TTFT (the TPOT budget is widened to the
+  TTFT budget over 16 tokens, so the few decode steps never decide the score and bursting still
+  never pays).
+
+**Balance of regimes.** Decode at batch ≤ 128 is memory-bound for every model in the lineup (at
+most a third of the BF16 ridge point on a B200), and a larger batch doesn't change that for models
+with a growing KV cache: each request's cache is read for it alone. The compute-bound counterparts
+are the prefill configs (every served model: b1 and b8 over 8k, b1 over 32k; 2k where the context
+is shorter; and one per quantized checkpoint), decode at b512 for the ten models whose decode state
+stays small (state-space, recurrent, mostly-linear hybrids), and the `t2048` / `t4096` layer
+configs. Of the 342 ready tasks, 111 are prefill.
 
 **Correctness: the token-faithfulness gate**, as in `tab_completion`. The server decodes greedily
 and returns its token ids. The HF reference, at the checkpoint's own precision, teacher-forces
@@ -123,14 +135,14 @@ The injection library builds against any CUDA 12/13 CUPTI.
 
 ## The bundles
 
-1,276 bundles over 245 models; 223 are ready (task modules) today, all of kind `serve`, over 42
+1,617 bundles over 244 model directories; 342 are ready (task modules) today, all of kind `serve`, over 42
 models. `uv run python -c "from tasks.megakernels.common.manifest import bundles; ..."` lists them;
 [megakernel-lineup.md](megakernel-lineup.md) has every model and config.
 
 | Kind | Bundles | Ready | Waiting for |
 |---|---|---|---|
-| `serve` | 539 | 223 | a newer transformers/vLLM stack (156), a quantization library in the reference image (47), a baseline other than vLLM (64), remote code (55), a second checkpoint mount for drafts and LoRA (26), a denoising oracle for diffusion LMs (4) |
-| `layer` | 158 | 0 | the tensor-step contract, a capture of each layer's inputs, a tolerance verifier, a per-call scorer, the vLLM-layer baseline |
+| `serve` | 823 | 342 | a newer transformers/vLLM stack (237), a baseline other than vLLM (104), remote code (86), a quantization library in the reference image (69), a second checkpoint mount for drafts and LoRA (37), a denoising oracle for diffusion LMs (4) |
+| `layer` | 215 | 0 | the tensor-step contract, a capture of each layer's inputs, a tolerance verifier, a per-call scorer, the vLLM-layer baseline |
 | ASR, TTS, omni, VLM, duplex | 271 | 0 | a reference wrapper and baseline per model on HLS's existing ASR / TTS / omni / chat contracts; a streaming ASR mode; the duplex contract (a stub in HLS) |
 | embedding, codec, audio, vision, generation, robotics, biology, science, time series | 308 | 0 | the tensor-step contract (or an embeddings endpoint), each domain's dataset, baseline stack and metric |
 

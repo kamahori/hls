@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 512,
+  "mode": "decode"
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_next",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_b512_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.qwen4_35b_a3b.bf16_b512_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "qwen4_35b_a3b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "images megakernels_tf_next: a second lock directory (transformers >= the model's minimum, a vLLM that serves it)"
+  ]
+ },
+ "task_id": "megakernel-qwen4-35b-a3b-bf16-b512-s2k",
+ "weights": null,
+ "weights_label": ""
+}

@@ -1,7 +1,8 @@
 {
  "axes": {
   "band": "s32k",
-  "batch": 8
+  "batch": 8,
+  "mode": "decode"
  },
  "blocks": {
   "baseline": "vllm",

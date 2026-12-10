@@ -1,7 +1,8 @@
 {
  "axes": {
   "band": "s2k",
-  "batch": 1
+  "batch": 1,
+  "mode": "decode"
  },
  "blocks": {
   "baseline": "vllm_mtp",

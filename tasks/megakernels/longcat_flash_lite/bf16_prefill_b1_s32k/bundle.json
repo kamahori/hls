@@ -1,0 +1,39 @@
+{
+ "axes": {
+  "band": "s32k",
+  "batch": 1,
+  "mode": "prefill"
+ },
+ "blocks": {
+  "baseline": "vllm_next",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_next",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_prefill_b1_s32k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.longcat_flash_lite.bf16_prefill_b1_s32k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "longcat_flash_lite",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline vllm_next: a lock stack with a vLLM release that serves this architecture",
+   "images megakernels_tf_next: a second lock directory (transformers >= the model's minimum, a vLLM that serves it)"
+  ]
+ },
+ "task_id": "megakernel-longcat-flash-lite-bf16-prefill-b1-s32k",
+ "weights": null,
+ "weights_label": ""
+}

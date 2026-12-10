@@ -1,0 +1,45 @@
+{
+ "axes": {
+  "band": "s8k",
+  "batch": 1,
+  "mode": "prefill"
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_quant",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "fp8_prefill_b1_s8k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.llama31_8b.fp8_prefill_b1_s8k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "llama31_8b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
+  ]
+ },
+ "task_id": "megakernel-llama31-8b-fp8-prefill-b1-s8k",
+ "weights": {
+  "bytes": 9081287016,
+  "gated": "none",
+  "license": "llama3.1",
+  "repo": "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8",
+  "revision": "5bbe28ab517619a8766527ab71c5df1f6f162f1d",
+  "source": null
+ },
+ "weights_label": "fp8"
+}

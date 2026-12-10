@@ -1,0 +1,36 @@
+{
+ "axes": {
+  "band": "s32k",
+  "batch": 1,
+  "mode": "prefill"
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_prefill_b1_s32k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.gemma4_31b.bf16_prefill_b1_s32k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "gemma4_31b",
+ "status": {
+  "ready": true,
+  "waiting_for": []
+ },
+ "task_id": "megakernel-gemma4-31b-bf16-prefill-b1-s32k",
+ "weights": null,
+ "weights_label": ""
+}

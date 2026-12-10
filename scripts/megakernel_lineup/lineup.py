@@ -323,7 +323,7 @@ OTHER = [
 ]
 
 # ---------------------------------------------------------------- shapes
-CTX = {"s2k": 2048, "s32k": 32768, "s128k": 131072}
+CTX = {"s2k": 2048, "s8k": 8192, "s32k": 32768, "s128k": 131072}
 GRID = {
     "xs": [(1,"s2k"),(8,"s2k"),(32,"s2k"),(128,"s2k"),(1,"s32k"),(8,"s32k"),(1,"s128k")],
     "m":  [(1,"s2k"),(8,"s2k"),(32,"s2k"),(1,"s32k"),(8,"s32k"),(1,"s128k")],
@@ -331,6 +331,24 @@ GRID = {
     "mg": [(1,"s2k"),(8,"s2k")],
 }
 VARIANT_GRID = [(1,"s2k"),(8,"s2k")]
+#: Speculative variants also run at b32, where verifying several tokens per step lifts the
+#: step's arithmetic intensity toward the ridge.
+SPEC_GRID = [(1,"s2k"),(8,"s2k"),(32,"s2k")]
+#: Prefill configs: long prompts and a short output, scored mostly on TTFT. A prefill of
+#: thousands of tokens is compute-bound, the counterweight to the memory-bound decode grid.
+PREFILL_GRID = {
+    "xs": [(1,"s8k"),(8,"s8k"),(1,"s32k")],
+    "m":  [(1,"s8k"),(8,"s8k"),(1,"s32k")],
+    "l":  [(1,"s8k"),(1,"s32k")],
+    "mg": [(1,"s8k")],
+}
+#: Decode at batch 512, only for models whose per-request state stays small (state-space,
+#: recurrent, and hybrids that are mostly linear attention). Everywhere else a large batch's KV
+#: reads grow with it and keep the step memory-bound (each request's cache is read for it alone),
+#: so b512 would not change the regime; here the weight GEMMs dominate and the step reaches the ridge.
+LARGE_BATCH = [(512,"s2k")]
+LARGE_BATCH_MODELS = {"mamba_codestral_7b","falcon_mamba_7b","xlstm_7b","rwkv7_7b","jamba_reasoning_3b",
+                      "nemotron3_nano_30b_a3b","superapriel_15b","granite40_h_tiny","qwen4_35b_a3b","gemma4_e4b"}
 SHORT_ONLY = {"diffusion-lm","enc-dec"}
 
 def rec(repo): return SURVEY.get(repo) or EXTRA.get(repo) or {}
@@ -347,17 +365,43 @@ def maxpos(repo):
     r = rec(repo)
     return r.get("max_pos") or r.get("max_position_embeddings") or 10**9
 
-def serve_shapes(m):
+def serve_configs(m):
+    """Every serve config of model *m*, structured: name, batch, band, mode (decode / prefill),
+    the weights variant (label, repo) and the draft (label, repo, axis), or None."""
     key, vendor, fam, tier, repo, note, variants = m
-    variants = variants + LORA_VARIANTS.get(key, [])
+    variants = list(variants) + LORA_VARIANTS.get(key, [])
     base = native(repo)
-    grid = GRID["mg" if tier.startswith("mg") else tier]
-    if fam in SHORT_ONLY: grid = [g for g in grid if g[1]=="s2k" and g[0]<=8]
-    out = [f"{base}_b{b}_{c}" for b,c in grid if CTX[c] <= maxpos(repo)]
-    for axis,label,_ in variants:
-        for b,c in VARIANT_GRID:
-            out.append(f"{base}_{label}_b{b}_{c}" if axis in (SP, LORA) else f"{label}_b{b}_{c}")
+    t = "mg" if tier.startswith("mg") else tier
+    fits = lambda c: CTX[c] <= maxpos(repo)
+    out = []
+    def add(name, b, c, mode="decode", weights=None, draft=None):
+        out.append(dict(name=name, batch=b, band=c, mode=mode, weights=weights, draft=draft))
+    grid = GRID[t]
+    if fam in SHORT_ONLY:
+        grid = [g for g in grid if g[1]=="s2k" and g[0]<=8]
+    for b, c in grid:
+        if fits(c): add(f"{base}_b{b}_{c}", b, c)
+    if key in LARGE_BATCH_MODELS:
+        for b, c in LARGE_BATCH:
+            add(f"{base}_b{b}_{c}", b, c)
+    if fam not in SHORT_ONLY:
+        prefill = [(b, c) for b, c in PREFILL_GRID[t] if fits(c)]
+        # A context too short for the 8k band prefills at 2k: still ~2,000 tokens per weight read.
+        for b, c in prefill or [(b, "s2k") for b, c in PREFILL_GRID[t] if c == "s8k"]:
+            add(f"{base}_prefill_b{b}_{c}", b, c, mode="prefill")
+    for axis, label, vrepo in variants:
+        for b, c in (SPEC_GRID if axis == SP and t != "mg" else VARIANT_GRID):
+            if axis in (SP, LORA):
+                add(f"{base}_{label}_b{b}_{c}", b, c, draft=(label, vrepo, axis))
+            else:
+                add(f"{label}_b{b}_{c}", b, c, weights=(label, vrepo))
+        if axis == Q:
+            # A quantized checkpoint's prefill runs at the low-precision peak: its own counterpart.
+            add(f"{label}_prefill_b1_s8k", 1, "s8k", mode="prefill", weights=(label, vrepo))
     return out
+
+def serve_shapes(m):
+    return [c["name"] for c in serve_configs(m)]
 
 def status(repo, fam=None):
     if fam == "diffusion-lm": return "denoising oracle (teacher forcing doesn't apply)"
@@ -456,8 +500,10 @@ def main():
       "- `<draft>`: a second checkpoint mounted for speculative decoding (`eagle3`, `dflash`, `dspark`, `mtp`, `assistant`, `draftNb`) or a LoRA adapter (`lora_*`). "
       "Greedy speculation is lossless, so the token gate is unchanged; the draft only changes what is fast.",
       "- `b<B>`: requests in flight (closed loop): 1, 8, 32 or 128.",
-      "- `s<L>`: prompt-length band: `s2k` = 256–2k, `s32k` = 16k–32k, `s128k` = 64k–128k (only where the context allows). "
-      "Every request generates 256 tokens; the band fixes the KV length the decode steps read.", "",
+      "- `s<L>`: prompt-length band: `s2k` = 256–2k, `s8k` = 2k–8k, `s32k` = 16k–32k, `s128k` = 64k–128k (only where the context allows). "
+      "A decode request generates 256 tokens; the band fixes the KV length the decode steps read.",
+      "- `_prefill_`: a prefill config. Prompts in the band, 16 output tokens, scored on TTFT: the compute-bound counterpart of the decode grid "
+      "(a prefill of thousands of tokens reads each weight once for thousands of tokens).", "",
       "In the tables, configs are written compactly: `bf16` b1·8·32 @2k; b1·8 @32k means `bf16_b1_s2k`, `bf16_b8_s2k`, `bf16_b32_s2k`, `bf16_b1_s32k`, `bf16_b8_s32k`. "
       "The CSV has one row per config.", "",
       "What is not a config axis, and why:",
@@ -467,8 +513,14 @@ def main():
       "- **Output length**: fixed at 256 tokens so a task's cost is predictable; the prompt band is what moves the KV length.", "",
       "Grid by tier: launch-bound tiny models (`xs`) get b1–b128 at 2k, b1/b8 at 32k and b1 at 128k. "
       "Mid models (`m`) drop b128. Models that fill most of a GPU (`l`) get b1/b8 at 2k and b1 at 32k. "
-      "Multi-GPU (`mg-N`) gets b1/b8 at 2k. Every variant checkpoint gets b1 and b8 at 2k. "
-      "Diffusion LMs and encoder-decoders get b1/b8 at 2k only.", "",
+      "Multi-GPU (`mg-N`) gets b1/b8 at 2k. Every variant checkpoint gets b1 and b8 at 2k; speculative ones also b32. "
+      "Diffusion LMs and encoder-decoders get b1/b8 at 2k only.",
+      "",
+      "Compute-bound counterparts (decode at batch ≤128 is memory-bound for every model here): "
+      "prefill at b1/b8 over `s8k` and b1 over `s32k` (`l`: b1 only; `mg`: b1 at `s8k`); a prefill per quantized checkpoint (b1 at `s8k`, at that format's peak); "
+      "and decode at b512 over `s2k` for the models whose decode state stays small (state-space, recurrent, mostly-linear hybrids). "
+      "For every other model a larger batch doesn't change the regime: each request's KV cache is read for that request alone, so the KV reads grow with the batch "
+      "and keep decode memory-bound (at b512 they are 50–98% of a dense model's step bytes).", "",
       "Status says what each model waits for in the current HLS image (vLLM 0.22.1, transformers 5.13.1): "
       "`ready`, `transformers ≥ X`, `remote code`, a quantization library, or `vLLM main only` (the architecture is in vLLM's main-branch registry but wasn't checked against the pinned 0.22.1). `no vLLM baseline` needs another baseline server.", "",
       "## Serve tasks", ""]
@@ -504,10 +556,12 @@ def main():
       "The output hidden state (and updated cache) must match the reference layer within a bf16 tolerance; the launch budget is one kernel per call. "
       "This needs a tensor-in/tensor-out contract in HLS: the chat contract and the token gate don't apply.", "",
       "Configs are generated per layer type, because a hybrid model's layers are different kernels:",
-      "- attention layers (KV grows with context): `<type>_t<T>_s<L>` for T = 1, 8, 64 tokens at a 2k KV, and T = 1, 8 at a 32k KV;",
-      "- recurrent layers (KDA, Gated DeltaNet, Mamba-2: constant state): `<type>_t<T>_s2k` for T = 1, 8, 64 only (the KV length doesn't change their cost);",
-      "- MoE: `moe_t256` (the expert GEMMs at a large token count) and `moe_ep4_t256` (the MoE block split expert-parallel over 4 GPUs, dispatch and combine included; optional). "
-      "Nemotron's MoE is its own layer type, so it gets `latent_moe_t1/8/64/256` and `latent_moe_ep4_t256` instead.",
+      "- attention layers (KV grows with context): `<type>_t<T>_s<L>` for T = 1, 8, 64 decode tokens and a 2,048-token prefill chunk at a 2k KV, and T = 1, 8 at a 32k KV;",
+      "- recurrent layers (KDA, Gated DeltaNet, Mamba-2: constant state): `<type>_t<T>_s2k` for T = 1, 8, 64 and 2,048 (the KV length doesn't change their cost);",
+      "- MoE: `moe_t256` and `moe_t4096` (the expert GEMMs at a decode-batch and at a prefill token count: fine-grained experts see ~8 tokens each at 256, real tiles at 4,096), "
+      "and `moe_ep4_t256` / `moe_ep4_t4096` (the MoE block split expert-parallel over 4 GPUs, dispatch and combine included; optional). "
+      "Nemotron's MoE is its own layer type, so it gets `latent_moe_t1/8/64/256/4096` and `latent_moe_ep4_t256/4096` instead.",
+      "- The `t2048` and `t4096` configs are the compute-bound ones: every decode config of a layer is memory-bound (MLA attention at 32k comes close to the ridge).",
       "- `t<T>` is tokens in the decode step (requests in flight). Each config ships the layer's real weights plus captured inputs; the type names say what is fused (e.g. `kda_moe` = KDA mixer plus the MoE FFN).",
       "- Models that are also served end to end on 4 GPUs (`glm53_flash`, `nemotron3_ultra`) appear in both lists.",
       "- The multi-GPU serve list assumes a node of 8×B200 (1.44 TB) at most; `mg-8` models also fit 4×B300 (1.15 TB).",

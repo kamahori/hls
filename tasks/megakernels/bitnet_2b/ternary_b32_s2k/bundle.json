@@ -1,7 +1,8 @@
 {
  "axes": {
   "band": "s2k",
-  "batch": 32
+  "batch": 32,
+  "mode": "decode"
  },
  "blocks": {
   "baseline": "other_server",

@@ -1,0 +1,44 @@
+{
+ "axes": {
+  "expert_parallel": 1,
+  "kv": "2k",
+  "layer_type": "mla_dsa_dense",
+  "tokens": 2048
+ },
+ "blocks": {
+  "baseline": "vllm_layer",
+  "contract": "tensor_step",
+  "dataset": "captured_layer_io",
+  "images": "layer_torch",
+  "scorer": "call_latency",
+  "verifiers": [
+   "tensor_tolerance"
+  ]
+ },
+ "config": "mla_dsa_dense_t2048_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.deepseek_v32.mla_dsa_dense_t2048_s2k",
+ "kind": "layer",
+ "launch_per_request": 1,
+ "launch_per_token": 0.0,
+ "model": "deepseek_v32",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
+   "dataset captured_layer_io: a capture run of the full model (multi-GPU) dumping the chosen layer's inputs, KV/recurrent state and outputs on PG-19 windows, and the layer's weights sliced from the checkpoint",
+   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
+   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
+   "baseline vllm_layer: a harness that runs one vLLM layer module under CUDA graphs",
+   "images layer_torch: a layer image"
+  ]
+ },
+ "task_id": "megakernel-deepseek-v32-mla-dsa-dense-t2048-s2k",
+ "weights": null,
+ "weights_label": ""
+}

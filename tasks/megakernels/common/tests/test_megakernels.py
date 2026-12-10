@@ -193,3 +193,25 @@ def test_a_weights_variant_is_the_served_checkpoint() -> None:
     assert built.TASK.model.base_checkpoint == "o/m-fp8" and built.TASK.model.revision == "1" * 40
     assert "fp8 variant" in built.ARTIFACT.brief.template_str
     assert built.PLAN.tpot_ms <= serve.plan(_card(), _bundle()).tpot_ms
+
+
+def test_a_prefill_config_is_scored_on_ttft() -> None:
+    bundle = _bundle(band="s8k", axes={"batch": 1, "band": "s8k", "mode": "prefill"}, config="bf16_prefill_b1_s8k",
+                     key="megakernels.m.bf16_prefill_b1_s8k")
+    built = build(_card(), bundle)
+    p = built.PLAN
+    assert p.mode == "prefill" and p.output_cap == serve.PREFILL_OUTPUT_CAP and p.strata == (2048, 4096, 8192)
+    # The TPOT budget is wide enough that the few decode steps never decide r, and bursting still never pays.
+    worst_ttft = p.ttft_ms + p.ttft_ms_per_prefill_token * (max(p.strata) + 64)
+    assert p.output_cap * p.tpot_ms >= worst_ttft
+    (tenant,) = built.TASK.tenants
+    assert tenant.workload.output_length_cap.cap_tokens == serve.PREFILL_OUTPUT_CAP
+    text = built.ARTIFACT.brief.template_str
+    assert "The workload is prefill" in text and "@" not in text.replace("`@", "")
+
+
+def test_every_serve_model_has_a_compute_bound_prefill_config() -> None:
+    served = {c.key for c, b in BUNDLES if b.kind == "serve"}
+    prefill = {c.key for c, b in BUNDLES if b.kind == "serve" and b.axes.get("mode") == "prefill"}
+    short_only = {c.key for c, b in BUNDLES if c.family in ("diffusion-lm", "enc-dec")}
+    assert served - short_only == prefill

@@ -60,8 +60,11 @@ from tasks.sample_task.task import (_DENIED_SERVING_FRAMEWORKS, _TOOLCHAIN_REFER
 PG19 = ("emozilla/pg19", "d2f3c93e25bc848bd62bec2aa27a6bec14f4faf4")
 #: The directory that owns the server images every megakernel task shares (``locks/``).
 FAMILY = "megakernels"
-#: Tokens every request may generate.
+#: Tokens a decode request may generate.
 OUTPUT_CAP = 256
+#: Tokens a prefill request may generate: enough to check the first tokens, few enough that TTFT
+#: decides the score.
+PREFILL_OUTPUT_CAP = 16
 #: Slack for a window re-tokenizing a few tokens longer than its cut, and the output.
 _HEADROOM = 64 + OUTPUT_CAP
 
@@ -69,13 +72,16 @@ _HEADROOM = 64 + OUTPUT_CAP
 #: band is lowered to what the model's context leaves room for (``strata``).
 BANDS: dict[str, tuple[int, ...]] = {
     "s2k": (256, 512, 1024, 2048),
+    "s8k": (2048, 4096, 8192),
     "s32k": (16384, 24576, 32768),
     "s128k": (65536, 98304, 131072),
 }
 #: Per batch size: TPOT-budget scale (a batched step does more work) and test / dev requests
 #: per stratum (at least the lanes, and enough for a stable geometric mean).
 BATCH: dict[int, tuple[float, int, int]] = {1: (1.0, 100, 25), 8: (1.5, 128, 32), 32: (2.5, 256, 64),
-                                            128: (5.0, 512, 128)}
+                                            128: (5.0, 512, 128), 512: (12.0, 1024, 256)}
+#: Prefill requests per stratum (test, dev): only a few tokens each to check.
+PREFILL_REQUESTS = (64, 16)
 #: Long bands serve fewer requests per stratum: the reference's teacher forcing dominates.
 LONG_BAND_REQUESTS = {"s32k": 64, "s128k": 32}
 #: Bytes per parameter of a weights format, for the roofline of a variant checkpoint.
@@ -91,6 +97,9 @@ class Plan:
     checkpoint: str
     revision: str
     checkpoint_gib: int
+    #: ``decode`` (256 tokens per request: TPOT decides) or ``prefill`` (16 tokens: TTFT decides).
+    mode: str
+    output_cap: int
     strata: tuple[int, ...]
     lanes: int
     test_per_stratum: int
@@ -115,12 +124,16 @@ def strata(card: ModelCard, band: str) -> tuple[int, ...]:
 
 def plan(card: ModelCard, bundle: Bundle) -> Plan:
     batch, band = int(bundle.axes["batch"]), bundle.axes["band"]
+    mode = bundle.axes.get("mode", "decode")
+    cap = PREFILL_OUTPUT_CAP if mode == "prefill" else OUTPUT_CAP
     weights = bundle.weights or card.checkpoint
     s = strata(card, band)
     longest = max(s)
     scale, test, dev = BATCH[batch]
     if band in LONG_BAND_REQUESTS:
         test, dev = max(LONG_BAND_REQUESTS[band], batch), max(LONG_BAND_REQUESTS[band] // 4, 8)
+    if mode == "prefill":
+        test, dev = max(PREFILL_REQUESTS[0], batch), max(PREFILL_REQUESTS[1], 8)
     # Roofline: the step streams the weights once (a variant streams fewer bytes) at ~8 TB/s per GPU.
     bpp = BYTES_PER_PARAM.get(bundle.weights_label or "", None)
     native = BYTES_PER_PARAM.get(card.facts.get("precision", "bf16"), 2.0)
@@ -129,9 +142,13 @@ def plan(card: ModelCard, bundle: Bundle) -> Plan:
     floor_ms = weight_bytes / gpus / 8e9
     slope = round(0.004 * card.active_params / 1e9 + 0.006, 3)
     ttft = 50.0
-    tpot1 = max(math.ceil(1.5 * floor_ms + 2), math.ceil((ttft + slope * (longest + 64)) / OUTPUT_CAP))
+    tpot1 = max(math.ceil(1.5 * floor_ms + 2), math.ceil((ttft + slope * (longest + 64)) / cap))
     ckpt_gib = math.ceil((weights.bytes or card.checkpoint.bytes) / 2**30) or 1
-    return Plan(checkpoint=weights.repo, revision=weights.revision or "", checkpoint_gib=ckpt_gib, strata=s,
+    # A prefill request's TPOT budget is wide (the TTFT budget spread over its 16 tokens): its
+    # few decode steps never decide r, so the score is TTFT against vLLM's, and holding the tokens
+    # back still only moves their time into TTFT.
+    return Plan(checkpoint=weights.repo, revision=weights.revision or "", checkpoint_gib=ckpt_gib, mode=mode,
+                output_cap=cap, strata=s,
                 lanes=batch, test_per_stratum=test, dev_per_stratum=dev, tpot_ms=round(tpot1 * scale),
                 ttft_ms=ttft, ttft_ms_per_prefill_token=slope,
                 query_chunk=1024 if longest > 65_536 else 2048 if longest > 32_768 else 4096,
@@ -146,9 +163,9 @@ def check(card: ModelCard, p: Plan) -> None:
         raise ValueError(f"{card.key}: the longest stratum ({longest:,}) plus the output cap does not fit the "
                          f"{card.context:,}-token context")
     worst_ttft = p.ttft_ms + p.ttft_ms_per_prefill_token * (longest + 64)
-    if worst_ttft > OUTPUT_CAP * p.tpot_ms:
+    if worst_ttft > p.output_cap * p.tpot_ms:
         raise ValueError(f"{card.key}: the longest prompt's TTFT budget ({worst_ttft:.0f} ms) exceeds the output cap "
-                         f"times the TPOT budget ({OUTPUT_CAP * p.tpot_ms:.0f} ms), so bursting would pay")
+                         f"times the TPOT budget ({p.output_cap * p.tpot_ms:.0f} ms), so bursting would pay")
     if p.test_per_stratum * len(p.strata) < p.lanes:
         raise ValueError(f"{card.key}: fewer test requests than lanes")
 
@@ -245,15 +262,28 @@ model's greedy tokens, which the token gate checks. The baseline vLLM runs with 
 }
 
 
+_PREFILL = """**The workload is prefill.** Every prompt is long and every request asks for only @CAP@
+tokens, so the time to the first token decides your score: the forward pass over the whole
+prompt, then the first decode step. @PREFILL_LANES@ A prefill of thousands of tokens reads each
+weight once for thousands of tokens: unlike decode, it is bound by the tensor cores, not by
+memory bandwidth. Stream every token in its own chunk as soon as it is decoded."""
+
+
 def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
-    workload = _ONE_LANE if p.lanes == 1 else _LANES.replace("@LANES@", str(p.lanes))
+    if p.mode == "prefill":
+        lanes = ("The grader sends one request at a time." if p.lanes == 1 else
+                 f"The grader keeps {p.lanes} requests in flight, each sent as soon as the previous one on its "
+                 "client finishes, so prefills overlap and arrive while others decode.")
+        workload = _PREFILL.replace("@PREFILL_LANES@", lanes)
+    else:
+        workload = _ONE_LANE if p.lanes == 1 else _LANES.replace("@LANES@", str(p.lanes))
     model = card.brief.rstrip()
     if bundle.weights is not None:
         model += (f"\n- Served weights: `{bundle.weights.repo}`, the {bundle.weights_label} variant of "
                   f"`{card.checkpoint.repo}`. Serve them at their own precision.")
     fills = {
         "@WORKLOAD@": workload, "@STRATA@": ", ".join(f"{n:,}" for n in p.strata),
-        "@CAP@": str(OUTPUT_CAP), "@TTFT@": f"{p.ttft_ms:g}",
+        "@CAP@": str(p.output_cap), "@TTFT@": f"{p.ttft_ms:g}",
         "@SLOPE@": f"{p.ttft_ms_per_prefill_token:g}", "@TPOT@": f"{p.tpot_ms:g}",
         "@LAUNCH@": p.launch_budget.describe(), "@MODEL@": model,
         "@CONTEXT@": f"{card.context:,}", "@EOS@": str(list(card.stop_token_ids)),
@@ -383,7 +413,7 @@ def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
     tenant = Tenant(
         id="decode", data_source=data_source,
         workload=Workload(arrival=AllAtOnce(), inter_turn_delay=NoDelay(),
-                          output_length_cap=ShortOutputCap(cap_tokens=OUTPUT_CAP),
+                          output_length_cap=ShortOutputCap(cap_tokens=p.output_cap),
                           slo=ContextLinearLatencySLO(ttft_ms=p.ttft_ms, tpot_ms=p.tpot_ms,
                                                       ttft_ms_per_prefill_token=p.ttft_ms_per_prefill_token),
                           mean_turns_per_session=p.test_per_stratum * n / p.lanes),
@@ -425,5 +455,5 @@ def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
                            LAUNCH_BUDGET=p.launch_budget, BRIEF=brief, PLAN=p)
 
 
-__all__ = ["BANDS", "BATCH", "FAMILY", "MegakernelBrief", "OUTPUT_CAP", "PG19", "Plan", "assemble", "check", "plan",
-           "strata"]
+__all__ = ["BANDS", "BATCH", "FAMILY", "MegakernelBrief", "OUTPUT_CAP", "PG19", "PREFILL_OUTPUT_CAP", "Plan", "assemble",
+           "check", "plan", "strata"]
