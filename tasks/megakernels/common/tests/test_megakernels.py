@@ -1,4 +1,4 @@
-"""The megakernel family: its dataset, builder, registries and generated task directories.
+"""The megakernel family: its dataset, its bundles and blocks, and the generated task directories.
 
     uv run pytest tasks/megakernels/common/tests
 """
@@ -16,12 +16,16 @@ import pytest
 from hls.recipes import catalog
 from hls.spec.datasets import SOURCE_INDEX, Split
 from hls.spec.workload import PREFILL_TOKENS_EXTRA
-from tasks.megakernels.common.builder import MegakernelModel, MegakernelShape, megakernel_task
+from tasks.megakernels.common import serve
+from tasks.megakernels.common.assemble import KINDS, build
+from tasks.megakernels.common.blocks import BLOCKS
 from tasks.megakernels.common.datasets import DecodeStrataDataset
-from tasks.megakernels.common.models import MODELS, TASKS
-from tasks.megakernels.common.shapes import SHAPES
+from tasks.megakernels.common.manifest import (Blocks, Bundle, Checkpoint, Draft, FAMILY_DIR, ModelCard, Status,
+                                               bundles)
 
 ROOT = Path(__file__).resolve().parents[4]
+BUNDLES = bundles()
+READY = [(c, b) for c, b in BUNDLES if b.status.ready]
 
 
 def _dataset(**kw) -> DecodeStrataDataset:
@@ -85,56 +89,107 @@ def test_corpus_id_names_everything_that_changes_the_rows() -> None:
     assert ("t", "r") in a.hub_revisions()
 
 
-def test_generated_task_directories_match_the_registry() -> None:
+def test_generated_bundles_match_the_lineup() -> None:
     result = subprocess.run([sys.executable, "scripts/generate_megakernel_tasks.py", "--check"], cwd=ROOT,
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_catalog_finds_every_registered_task_by_its_nested_key() -> None:
+def test_catalog_sees_exactly_the_ready_bundles() -> None:
     keys = {k for k in catalog.task_keys() if k.startswith("megakernels.")}
-    assert keys == {f"megakernels.{m}.{s}" for m, s in TASKS}
+    assert keys == {b.key for _, b in READY}
     for key in keys:
         module = catalog.task_module(key)
         assert module == f"tasks.{key}.task" and catalog.catalog_task(module) == key
+    for _, b in BUNDLES:
+        bundle_dir = FAMILY_DIR / b.model / b.config
+        assert (bundle_dir / "task.py").is_file() == b.status.ready, b.key
 
 
-@pytest.mark.parametrize("model, shape", TASKS)
-def test_every_task_module_builds(model: str, shape: str) -> None:
-    m = importlib.import_module(f"tasks.megakernels.{model}.{shape}.task")
-    assert m.TASK.contract.transport == "http-sse"
+def test_a_bundle_is_ready_exactly_when_its_blocks_exist() -> None:
+    for card, b in BUNDLES:
+        missing = BLOCKS.missing(b.blocks)
+        assert all(w in b.status.waiting_for for w in missing), b.key
+        if b.status.ready:
+            assert not missing and b.kind in KINDS and not card.waiting_for, b.key
+
+
+def test_every_checkpoint_records_its_gate() -> None:
+    for card, b in BUNDLES:
+        for ck in (card.checkpoint, b.weights, b.draft and b.draft.checkpoint):
+            if ck is not None:
+                assert ck.gated != "unknown" or ck.repo.startswith("github:"), ck.repo
+                assert ck.revision or ck.source, ck.repo
+
+
+@pytest.mark.parametrize("key", [b.key for _, b in READY])
+def test_every_ready_task_module_builds(key: str) -> None:
+    m = importlib.import_module(f"tasks.{key}.task")
+    bundle = next(b for _, b in READY if b.key == key)
+    assert m.TASK.id == bundle.task_id and m.TASK.contract.transport == "http-sse"
     (tenant,) = m.TASK.tenants
-    assert tenant.data_source.dataset.lanes == SHAPES[shape].lanes
-    assert m.TASK.hardware.accelerator.count == MODELS[model].gpu_count
-    assert m.LAUNCH_BUDGET == SHAPES[shape].launch_budget
+    assert tenant.data_source.dataset.lanes == bundle.axes["batch"]
+    assert m.TASK.hardware.accelerator.count == bundle.hardware.count
+    assert m.TASK.model.base_checkpoint == (bundle.weights or next(c for c, b in READY if b.key == key).checkpoint).repo
     # The brief names no GPU generation of its own: it reads the task's hardware.
     assert "B200" not in m.ARTIFACT.brief.template_str
-    images = catalog.task_images(f"megakernels.{model}.{shape}")
+    images = catalog.task_images(key)
     assert {d.name for d in images.decls} >= {"megakernels-baseline", "megakernels-reference"}
 
 
-def _model(**overrides) -> MegakernelModel:
-    base = dict(key="m", checkpoint="c", revision="0" * 40, arch="TX", brief="- m", stop_token_ids=(1,), context=32_768,
-                strata=(512, 4096), tpot_ms=3, ttft_ms=40, ttft_ms_per_prefill_token=0.01, checkpoint_gib=2,
-                weight_bytes_per_step=10**9, kv_bytes_per_token=10**5)
-    return MegakernelModel(**{**base, **overrides})
+def _card(**overrides) -> ModelCard:
+    base = dict(key="m", domain="llm", vendor="v", family="dense", note="n", tier="m", arch="TX",
+                checkpoint=Checkpoint(repo="o/m", revision="0" * 40, gated="none", bytes=2 * 2**30),
+                brief="- m", stop_token_ids=(1,), context=40_960, weight_bytes_per_step=10**9,
+                kv_bytes_per_token=10**5, active_params=10**9, facts={"precision": "bf16"})
+    return ModelCard(**{**base, **overrides})
 
 
-def test_builder_refuses_budgets_that_reward_bursting() -> None:
-    # 40 + 0.5 * 4160 ms of TTFT budget is more than 256 tokens at 3 ms each.
+def _bundle(batch: int = 1, band: str = "s2k", **overrides) -> Bundle:
+    base = dict(key=f"megakernels.m.bf16_b{batch}_{band}", task_id="megakernel-m", model="m",
+                config=f"bf16_b{batch}_{band}", kind="serve", axes={"batch": batch, "band": band},
+                blocks=Blocks(contract="openai_completions", dataset="pg19_decode_band", verifiers=("token_faithfulness",),
+                              scorer="slo_latency", baseline="vllm", images="megakernels_tf_5_13"),
+                status=Status(ready=True))
+    return Bundle(**{**base, **overrides})
+
+
+def test_long_bands_are_lowered_to_fit_the_context() -> None:
+    assert serve.strata(_card(), "s32k") == (16384, 24576, 32768)
+    assert max(serve.strata(_card(context=32_768), "s32k")) == 32_768 - 320 - 192
+    with pytest.raises(ValueError, match="no room"):
+        serve.strata(_card(context=4096), "s32k")
+
+
+def test_plan_refuses_budgets_that_reward_bursting() -> None:
+    p = serve.plan(_card(), _bundle())
     with pytest.raises(ValueError, match="burst"):
-        megakernel_task(_model(ttft_ms_per_prefill_token=0.5), MegakernelShape(key="s"))
+        serve.check(_card(), p.__class__(**{**p.__dict__, "ttft_ms_per_prefill_token": 0.5}))
 
 
-def test_builder_refuses_strata_past_the_context() -> None:
-    with pytest.raises(ValueError, match="does not fit"):
-        megakernel_task(_model(strata=(512, 32_700)), MegakernelShape(key="s"))
+def test_a_pending_bundle_does_not_build() -> None:
+    pending = _bundle(status=Status(ready=False, waiting_for=("contract tensor_step: missing",)))
+    with pytest.raises(ValueError, match="pending"):
+        build(_card(), pending)
 
 
 def test_brief_states_the_numbers_it_is_built_from() -> None:
-    text = megakernel_task(_model(), MegakernelShape(key="s")).ARTIFACT.brief.template_str
-    assert "512, 4,096" in text and "3 ms" in text and "per further decode step" in text
-    assert "batch-1 decode" in text
-    batched = megakernel_task(_model(), MegakernelShape(key="s", lanes=8, tpot_scale=1.5)).ARTIFACT.brief.template_str
-    assert "fixed concurrency of 8" in batched and "/ 4 ms" in batched
+    text = build(_card(), _bundle()).ARTIFACT.brief.template_str
+    p = serve.plan(_card(), _bundle())
+    assert "256, 512, 1,024, 2,048" in text and f"{p.tpot_ms:g} ms" in text and "per further decode step" in text
+    assert "batch-1 decode" in text and "Speculation" not in text
     assert "@" not in text.replace("`@", "")
+    batched = build(_card(), _bundle(batch=8)).ARTIFACT.brief.template_str
+    assert "fixed concurrency of 8" in batched
+    mtp = _bundle(draft=Draft(method="mtp"), blocks=_bundle().blocks.model_copy(update={"baseline": "vllm_mtp"}))
+    built = build(_card(), mtp)
+    assert "multi-token-prediction head" in built.ARTIFACT.brief.template_str
+    assert any('"method":"mtp"' in a for a in built.TASK.baseline.serve_command)
+
+
+def test_a_weights_variant_is_the_served_checkpoint() -> None:
+    variant = Checkpoint(repo="o/m-fp8", revision="1" * 40, gated="none", bytes=2**30)
+    built = build(_card(), _bundle(weights=variant, weights_label="fp8"))
+    assert built.TASK.model.base_checkpoint == "o/m-fp8" and built.TASK.model.revision == "1" * 40
+    assert "fp8 variant" in built.ARTIFACT.brief.template_str
+    assert built.PLAN.tpot_ms <= serve.plan(_card(), _bundle()).tpot_ms

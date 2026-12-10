@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Reranker",
+ "baseline": "vLLM score",
+ "brief": "- Reranker: query-document prefill + yes/no logit.\n- Reference: vLLM score. Correctness: score rtol, same ranking.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-Reranker-0.6B",
+  "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "score rtol, same ranking",
+ "domain": "embedding_and_retrieval",
+ "estimated": false,
+ "facts": {},
+ "family": "Reranker",
+ "key": "qwen3_reranker_06b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "query-document prefill + yes/no logit",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "query-document prefill + yes/no logit",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

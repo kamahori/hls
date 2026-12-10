@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Speaker diarization",
+ "baseline": "NeMo",
+ "brief": "- Speaker diarization: Sortformer: streaming speaker cache + FIFO, up to 8 speakers.\n- Reference: NeMo. Correctness: DER, frame-level rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "openmdw-1.1",
+  "repo": "nvidia/Nemotron-3-Diarization",
+  "revision": "52a432672732425e4c19765b9fec9b5810e6f4ba",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "DER, frame-level rtol",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Speaker diarization",
+ "key": "nemotron3_diarization",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Sortformer: streaming speaker cache + FIFO, up to 8 speakers",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Sortformer: streaming speaker cache + FIFO, up to 8 speakers",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

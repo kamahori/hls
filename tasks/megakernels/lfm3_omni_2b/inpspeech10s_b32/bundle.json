@@ -1,0 +1,41 @@
+{
+ "axes": {
+  "b": 32,
+  "inp": "speech10s"
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "omni_chat",
+  "dataset": "multimodal_prompts",
+  "images": "domain_stack",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "exact_tokens"
+  ]
+ },
+ "config": "inpspeech10s_b32",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.lfm3_omni_2b.inpspeech10s_b32",
+ "kind": "omni",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "lfm3_omni_2b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract omni_chat: a reference wrapper for this model (HLS's omni contract exists)",
+   "dataset multimodal_prompts: a multimodal prompt dataset",
+   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-lfm3-omni-2b-inpspeech10s-b32",
+ "weights": null,
+ "weights_label": ""
+}

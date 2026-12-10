@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Robotics VLA",
+ "baseline": "lerobot",
+ "brief": "- Robotics VLA: VLM prefix + 10 flow-matching steps over 50 action tokens.\n- Reference: lerobot. Correctness: action MSE, per-step rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "gemma",
+  "repo": "lerobot/pi05_base",
+  "revision": "22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "action MSE, per-step rtol",
+ "domain": "robotics",
+ "estimated": false,
+ "facts": {},
+ "family": "Robotics VLA",
+ "key": "pi05",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "VLM prefix + 10 flow-matching steps over 50 action tokens",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "VLM prefix + 10 flow-matching steps over 50 action tokens",
+ "vendor": "Physical Intelligence",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

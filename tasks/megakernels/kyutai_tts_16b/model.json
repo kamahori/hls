@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS (streaming)",
+ "baseline": "moshi",
+ "brief": "- TTS (streaming): streaming frame: temporal LM step + depth transformer over 32 codebooks + Mimi decode.\n- Reference: moshi. Correctness: exact codes + waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "kyutai/tts-1.6b-en_fr",
+  "revision": "f65439609986c392cb12df63938abcc550c3fb15",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes + waveform rtol",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS (streaming)",
+ "key": "kyutai_tts_16b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "streaming frame: temporal LM step + depth transformer over 32 codebooks + Mimi decode",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "streaming frame: temporal LM step + depth transformer over 32 codebooks + Mimi decode",
+ "vendor": "Kyutai",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

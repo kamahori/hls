@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: MLA + DSA indexer.\n- FFN: 256 experts top-8 + shared, FP8.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "deepseek-ai/DeepSeek-V3.2",
+  "revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "MLA + DSA indexer",
+  "ffn": "256 experts top-8 + shared, FP8"
+ },
+ "family": "layer",
+ "key": "deepseek_v32",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "mla_dsa+dense": "attn",
+  "mla_dsa+moe": "attn"
+ },
+ "note": "the reference frontier block",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "DeepSeek",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

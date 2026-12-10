@@ -1,0 +1,59 @@
+{
+ "active_params": 4644441088,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Gemma4ForConditionalGeneration` (dense); 42 layers, hidden 2,560, 8 query and 2 KV heads of dimension 256, layer mix 7x full_attention, 35x sliding_attention, sliding window 512, 262,144-token vocabulary; weights in bf16.\n- What makes it its own problem: per-layer embeddings streamed every token, KV shared across layers.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 15992595884,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "google/gemma-4-E4B-it",
+  "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 256,
+  "hidden_size": 2560,
+  "intermediate_size": 10240,
+  "layer_types": {
+   "full_attention": 7,
+   "sliding_attention": 35
+  },
+  "max_position_embeddings": 131072,
+  "model_type": "gemma4",
+  "num_attention_heads": 8,
+  "num_experts": null,
+  "num_hidden_layers": 42,
+  "num_key_value_heads": 2,
+  "precision": "bf16",
+  "sliding_window": 512,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.5.0.dev0",
+  "vocab_size": 262144
+ },
+ "family": "dense",
+ "key": "gemma4_e4b",
+ "kv_bytes_per_token": 16384,
+ "layer_types": {},
+ "note": "per-layer embeddings streamed every token, KV shared across layers",
+ "stop_token_ids": [
+  1,
+  106,
+  50
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Google",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 9288882176
+}

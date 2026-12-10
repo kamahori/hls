@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Embedding",
+ "baseline": "TEI",
+ "brief": "- Embedding: bidirectional XLM-R + dense/sparse/ColBERT heads.\n- Reference: TEI. Correctness: cosine + sparse rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "cosine + sparse rtol",
+ "domain": "embedding_and_retrieval",
+ "estimated": false,
+ "facts": {},
+ "family": "Embedding",
+ "key": "bge_m3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "bidirectional XLM-R + dense/sparse/ColBERT heads",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "bidirectional XLM-R + dense/sparse/ColBERT heads",
+ "vendor": "BAAI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

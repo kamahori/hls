@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec",
+ "baseline": "transformers",
+ "brief": "- Audio codec: single 65k FSQ codebook at 50 Hz + Vocos decoder.\n- Reference: transformers. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-nc-4.0",
+  "repo": "HKUSTAudio/xcodec2-hf",
+  "revision": "64bd034d12d441299cdd535b15c33efd6ccdf252",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec",
+ "key": "xcodec2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "single 65k FSQ codebook at 50 Hz + Vocos decoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "single 65k FSQ codebook at 50 Hz + Vocos decoder",
+ "vendor": "HKUST",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

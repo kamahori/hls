@@ -4,8 +4,8 @@ The models surveyed for megakernel tasks: what is served now, what is waiting an
 full survey. Figures were read from the Hugging Face API, the checkpoints' `config.json` and a
 meta-device count with transformers 5.27 on 2026-12-09. Commit ids are each repo's `main` that day.
 
-The served tasks are in [megakernel-tasks.md](megakernel-tasks.md); `tasks/megakernels/common/models.py`
-is their registry.
+The served tasks are in [megakernel-tasks.md](megakernel-tasks.md); the lineup
+(`scripts/megakernel_lineup/`) is their registry.
 
 ## Text LLMs waiting on something
 

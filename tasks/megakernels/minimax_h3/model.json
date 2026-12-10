@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video + audio generation",
+ "baseline": "diffusers",
+ "brief": "- Video + audio generation: dense single-stream audio+video DiT (50 layers, hidden 5376) + causal VAE with a ViT decoder.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "MiniMaxAI/MiniMax-H3",
+  "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video + audio generation",
+ "key": "minimax_h3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "dense single-stream audio+video DiT (50 layers, hidden 5376) + causal VAE with a ViT decoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "dense single-stream audio+video DiT (50 layers, hidden 5376) + causal VAE with a ViT decoder",
+ "vendor": "MiniMax",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

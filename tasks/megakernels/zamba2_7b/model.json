@@ -1,0 +1,53 @@
+{
+ "active_params": 7356749648,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Zamba2ForCausalLM` (hybrid); 81 layers, hidden 3,584, 32 query and 32 KV heads of dimension 112, layer mix 13x hybrid, 68x mamba, 32,000-token vocabulary; weights in bf16.\n- What makes it its own problem: Mamba-2 backbone + 2 shared attention blocks with per-use LoRA.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 29763903680,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Zyphra/Zamba2-7B-Instruct",
+  "revision": "3146688c5286a3d1ac54ac287bc276b6803e193e",
+  "source": null
+ },
+ "context": 4096,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Zamba2ForCausalLM"
+  ],
+  "hidden_size": 3584,
+  "intermediate_size": 14336,
+  "layers_block_type": {
+   "hybrid": 13,
+   "mamba": 68
+  },
+  "mamba_d_state": 64,
+  "max_position_embeddings": 4096,
+  "model_type": "zamba2",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 81,
+  "num_key_value_heads": 32,
+  "precision": "bf16",
+  "rope_theta": 10000,
+  "transformers_version": "4.49.0.dev0",
+  "vocab_size": 32000
+ },
+ "family": "hybrid",
+ "key": "zamba2_7b",
+ "kv_bytes_per_token": 186368,
+ "layer_types": {},
+ "note": "Mamba-2 backbone + 2 shared attention blocks with per-use LoRA",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Zyphra",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 14713499296
+}

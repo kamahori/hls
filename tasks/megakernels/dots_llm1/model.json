@@ -1,0 +1,36 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: MHA + QK-norm.\n- FFN: 128 experts top-6 + 2 shared.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "rednote-hilab/dots.llm1.inst",
+  "revision": "d18d3ecfbb3c030d4be5fd911521d2d714bf7718",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "MHA + QK-norm",
+  "ffn": "128 experts top-6 + 2 shared"
+ },
+ "family": "layer",
+ "key": "dots_llm1",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "mha+moe": "attn"
+ },
+ "note": "MHA + QK-norm; 128 experts top-6 + 2 shared",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "rednote",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

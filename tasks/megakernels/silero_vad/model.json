@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "VAD",
+ "baseline": "onnxruntime (official on GitHub)",
+ "brief": "- VAD: STFT conv + LSTM, one 32 ms frame with carried state.\n- Reference: onnxruntime (official on GitHub). Correctness: frame F1 / probability rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "onnx-community/silero-vad",
+  "revision": "e71cae966052b992a7eca6b17738916ce0eca4ec",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "frame F1 / probability rtol",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "VAD",
+ "key": "silero_vad",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "STFT conv + LSTM, one 32 ms frame with carried state",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "STFT conv + LSTM, one 32 ms frame with carried state",
+ "vendor": "Silero",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

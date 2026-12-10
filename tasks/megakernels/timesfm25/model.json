@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Time series",
+ "baseline": "timesfm",
+ "brief": "- Time series: patched decoder, 20 layers.\n- Reference: timesfm. Correctness: forecast rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "google/timesfm-2.5-200m-pytorch",
+  "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "forecast rtol",
+ "domain": "time_series",
+ "estimated": false,
+ "facts": {},
+ "family": "Time series",
+ "key": "timesfm25",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "patched decoder, 20 layers",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "patched decoder, 20 layers",
+ "vendor": "Google",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

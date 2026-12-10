@@ -1,0 +1,41 @@
+{
+ "axes": {
+  "b": 8,
+  "t": "60s"
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "tts_stream",
+  "dataset": "tts_text",
+  "images": "domain_stack",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "codec_fidelity"
+  ]
+ },
+ "config": "t60s_b8",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.kani_tts2.t60s_b8",
+ "kind": "tts",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "kani_tts2",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
+   "dataset tts_text: a TTS prompt dataset",
+   "verifier codec_fidelity: a reference for this model",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-kani-tts2-t60s-b8",
+ "weights": null,
+ "weights_label": ""
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Vision encoder",
+ "baseline": "transformers",
+ "brief": "- Vision encoder: ViT So400m, 729 tokens + MAP head.\n- Reference: transformers. Correctness: embedding cosine.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "google/siglip2-so400m-patch14-384",
+  "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "embedding cosine",
+ "domain": "vision_encoders_and_perception",
+ "estimated": false,
+ "facts": {},
+ "family": "Vision encoder",
+ "key": "siglip2_so400m",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ViT So400m, 729 tokens + MAP head",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ViT So400m, 729 tokens + MAP head",
+ "vendor": "Google",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

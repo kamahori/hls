@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation",
+ "baseline": "diffusers",
+ "brief": "- Video generation: AsymmDiT: separate 3072-wide visual and 1536-wide text streams.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Comfy-Org/Mochi-Preview",
+  "revision": "ed4b8585dc4d3204397291c35e100884686178d6",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation",
+ "key": "mochi_1",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "AsymmDiT: separate 3072-wide visual and 1536-wide text streams",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "AsymmDiT: separate 3072-wide visual and 1536-wide text streams",
+ "vendor": "Genmo",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

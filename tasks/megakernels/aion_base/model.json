@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Astronomy",
+ "baseline": "aion",
+ "brief": "- Astronomy: any-to-any transformer over ~40 VQ-tokenized modalities with ~10 small codecs.\n- Reference: aion. Correctness: per-modality logits rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "polymathic-ai/aion-base",
+  "revision": "40541618104bab0fa85c8af68daeb867a720bb8c",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-modality logits rtol",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Astronomy",
+ "key": "aion_base",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "any-to-any transformer over ~40 VQ-tokenized modalities with ~10 small codecs",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "any-to-any transformer over ~40 VQ-tokenized modalities with ~10 small codecs",
+ "vendor": "Polymathic AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

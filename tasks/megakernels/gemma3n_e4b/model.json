@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "VLM / audio",
+ "baseline": "vLLM",
+ "brief": "- VLM / audio: MatFormer + PLE + AltUp + LAuReL decode.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "manual",
+  "license": "gemma",
+  "repo": "google/gemma-3n-E4B-it",
+  "revision": "c1221e9c62e34a43ab7ffacd1be0ea71f126ef10",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens",
+ "domain": "vision_language_and_ocr",
+ "estimated": false,
+ "facts": {},
+ "family": "VLM / audio",
+ "key": "gemma3n_e4b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "MatFormer + PLE + AltUp + LAuReL decode",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "MatFormer + PLE + AltUp + LAuReL decode",
+ "vendor": "Google",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

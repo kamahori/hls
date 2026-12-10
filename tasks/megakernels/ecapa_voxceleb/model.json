@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Speaker embedding",
+ "baseline": "speechbrain",
+ "brief": "- Speaker embedding: ECAPA-TDNN: SE-Res2Net blocks + attentive pooling.\n- Reference: speechbrain. Correctness: embedding cosine.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "speechbrain/spkrec-ecapa-voxceleb",
+  "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "embedding cosine",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Speaker embedding",
+ "key": "ecapa_voxceleb",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ECAPA-TDNN: SE-Res2Net blocks + attentive pooling",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ECAPA-TDNN: SE-Res2Net blocks + attentive pooling",
+ "vendor": "SpeechBrain",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

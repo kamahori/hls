@@ -1,0 +1,44 @@
+{
+ "axes": {
+  "a": "30s",
+  "b": 1
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "tensor_step",
+  "dataset": "audio_clips",
+  "images": "domain_stack",
+  "scorer": "call_latency",
+  "verifiers": [
+   "tensor_tolerance",
+   "metric_vs_reference"
+  ]
+ },
+ "config": "a30s_b1",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.ast_audioset.a30s_b1",
+ "kind": "audio",
+ "launch_per_request": 1,
+ "launch_per_token": 0.0,
+ "model": "ast_audioset",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
+   "dataset audio_clips: an audio dataset",
+   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
+   "verifier metric_vs_reference: the domain metric",
+   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-ast-audioset-a30s-b1",
+ "weights": null,
+ "weights_label": ""
+}

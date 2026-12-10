@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR + tagging",
+ "baseline": "FunASR",
+ "brief": "- ASR + tagging: non-autoregressive SAN-M (FSMN memory blocks) + CTC with language/emotion/event tags.\n- Reference: FunASR. Correctness: exact tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "FunAudioLLM/SenseVoiceSmall",
+  "revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR + tagging",
+ "key": "sensevoice_small",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "non-autoregressive SAN-M (FSMN memory blocks) + CTC with language/emotion/event tags",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "non-autoregressive SAN-M (FSMN memory blocks) + CTC with language/emotion/event tags",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

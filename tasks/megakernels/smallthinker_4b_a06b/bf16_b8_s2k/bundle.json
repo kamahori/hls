@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 8
+ },
+ "blocks": {
+  "baseline": "other_server",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_remote_code",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_b8_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.smallthinker_4b_a06b.bf16_b8_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "smallthinker_4b_a06b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline other_server: a baseline for an architecture vLLM does not serve",
+   "images megakernels_remote_code: an image policy for trust_remote_code models"
+  ]
+ },
+ "task_id": "megakernel-smallthinker-4b-a06b-bf16-b8-s2k",
+ "weights": null,
+ "weights_label": ""
+}

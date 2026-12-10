@@ -1,0 +1,53 @@
+{
+ "active_params": 14145704960,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Phi3ForCausalLM` (dense); 40 layers, hidden 5,120, 40 query and 10 KV heads of dimension 128, 100,352-token vocabulary; weights in bf16.\n- What makes it its own problem: 14B dense, fused QKV and gate-up.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 29319042992,
+  "gated": "none",
+  "license": "mit",
+  "repo": "microsoft/phi-4",
+  "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+  "source": null
+ },
+ "context": 16384,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Phi3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "hidden_size": 5120,
+  "intermediate_size": 17920,
+  "max_position_embeddings": 16384,
+  "model_type": "phi3",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 10,
+  "precision": "bf16",
+  "rope_theta": 250000,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.47.0",
+  "vocab_size": 100352
+ },
+ "family": "dense",
+ "key": "phi4_14b",
+ "kv_bytes_per_token": 204800,
+ "layer_types": {},
+ "note": "14B dense, fused QKV and gate-up",
+ "stop_token_ids": [
+  100257,
+  100265
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Microsoft",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 28291409920
+}

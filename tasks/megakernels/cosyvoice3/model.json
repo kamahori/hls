@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "cosyvoice",
+ "brief": "- TTS: 0.5B LM over speech tokens \u2192 flow-matching DiT \u2192 HiFT vocoder.\n- Reference: cosyvoice. Correctness: exact tokens, mel rtol at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+  "revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens, mel rtol at fixed noise",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "cosyvoice3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "0.5B LM over speech tokens \u2192 flow-matching DiT \u2192 HiFT vocoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "0.5B LM over speech tokens \u2192 flow-matching DiT \u2192 HiFT vocoder",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

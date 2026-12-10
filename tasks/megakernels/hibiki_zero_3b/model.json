@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Simultaneous speech translation",
+ "baseline": "hibiki",
+ "brief": "- Simultaneous speech translation: multistream decoder translating speech to speech in real time.\n- Reference: hibiki. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "kyutai/hibiki-zero-3b-pytorch-bf16",
+  "revision": "73175ce6243f8ad66b2138b0264a80044b35c1bd",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "full_duplex_and_speech_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "Simultaneous speech translation",
+ "key": "hibiki_zero_3b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "multistream decoder translating speech to speech in real time",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "multistream decoder translating speech to speech in real time",
+ "vendor": "Kyutai",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

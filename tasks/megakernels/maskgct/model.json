@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS (non-AR)",
+ "baseline": "Amphion",
+ "brief": "- TTS (non-AR): masked generative transformers: text\u2192semantic then semantic\u2192acoustic, iterative unmasking.\n- Reference: Amphion. Correctness: exact codes at fixed seed.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-nc-4.0",
+  "repo": "amphion/MaskGCT",
+  "revision": "265c6cef07625665d0c28d2faafb1415562379dc",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes at fixed seed",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS (non-AR)",
+ "key": "maskgct",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "masked generative transformers: text\u2192semantic then semantic\u2192acoustic, iterative unmasking",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "masked generative transformers: text\u2192semantic then semantic\u2192acoustic, iterative unmasking",
+ "vendor": "Amphion",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

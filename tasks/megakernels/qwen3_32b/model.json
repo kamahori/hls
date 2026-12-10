@@ -1,0 +1,54 @@
+{
+ "active_params": 31984210944,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Qwen3ForCausalLM` (dense); 64 layers, hidden 5,120, 64 query and 8 KV heads of dimension 128, 151,936-token vocabulary; weights in bf16.\n- What makes it its own problem: 64 layers; split-K attention at long context.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 65524328560,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-32B",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "source": null
+ },
+ "context": 40960,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "head_dim": 128,
+  "hidden_size": 5120,
+  "intermediate_size": 25600,
+  "max_position_embeddings": 40960,
+  "model_type": "qwen3",
+  "num_attention_heads": 64,
+  "num_hidden_layers": 64,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "rope_theta": 1000000,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.51.0",
+  "vocab_size": 151936
+ },
+ "family": "dense",
+ "key": "qwen3_32b",
+ "kv_bytes_per_token": 262144,
+ "layer_types": {},
+ "note": "64 layers; split-K attention at long context",
+ "stop_token_ids": [
+  151645,
+  151643
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 63968421888
+}

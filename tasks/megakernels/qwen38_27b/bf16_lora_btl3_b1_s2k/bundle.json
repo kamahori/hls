@@ -1,0 +1,47 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 1
+ },
+ "blocks": {
+  "baseline": "vllm_lora",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_lora_btl3_b1_s2k",
+ "draft": {
+  "checkpoint": {
+   "bytes": 933974032,
+   "gated": "none",
+   "license": "apache-2.0",
+   "repo": "badtheorylabs/BTL-3",
+   "revision": "f76b519995d69090b754f22b7f45d0d406076c42",
+   "source": null
+  },
+  "method": "lora"
+ },
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.qwen38_27b.bf16_lora_btl3_b1_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "qwen38_27b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline vllm_lora: a second checkpoint mount for the adapter"
+  ]
+ },
+ "task_id": "megakernel-qwen38-27b-bf16-lora-btl3-b1-s2k",
+ "weights": null,
+ "weights_label": ""
+}

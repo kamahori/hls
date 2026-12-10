@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "chatterbox",
+ "brief": "- TTS: T3 Llama LM \u2192 S3Gen flow matching \u2192 HiFT vocoder.\n- Reference: chatterbox. Correctness: exact tokens, waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "ResembleAI/chatterbox",
+  "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens, waveform rtol",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "chatterbox",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "T3 Llama LM \u2192 S3Gen flow matching \u2192 HiFT vocoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "T3 Llama LM \u2192 S3Gen flow matching \u2192 HiFT vocoder",
+ "vendor": "Resemble AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

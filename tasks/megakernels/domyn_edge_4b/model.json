@@ -1,0 +1,59 @@
+{
+ "active_params": 3629179054,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `DomynEdgeForCausalLM` (dense); 36 layers, hidden 2,560, 32 query and 8 KV heads of dimension 80, layer mix 12x full_attention, 24x sliding_attention, sliding window 1,025, 115,272-token vocabulary; weights in bf16.\n- What makes it its own problem: per-layer head sizes: RoPE SWA 1024 at head dim 64, NoPE global at head dim 256.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 7857630639,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "domyn/Domyn-Edge-SFT",
+  "revision": "d4b028edf7fc895a7e2e41df7d46cdafb40fb56e",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "DomynEdgeForCausalLM"
+  ],
+  "dtype": "bfloat16",
+  "hidden_size": 2560,
+  "intermediate_size": 9728,
+  "layer_types": {
+   "full_attention": 12,
+   "sliding_attention": 24
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "domynedge",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "sliding_window": 1025,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.8.1",
+  "vocab_size": 115272
+ },
+ "family": "dense",
+ "key": "domyn_edge_4b",
+ "kv_bytes_per_token": 30720,
+ "layer_types": {},
+ "note": "per-layer head sizes: RoPE SWA 1024 at head dim 64, NoPE global at head dim 256",
+ "stop_token_ids": [
+  115259
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Domyn",
+ "vllm_flags": [
+  "--trust-remote-code"
+ ],
+ "waiting_for": [
+  "remote code",
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 7258408639
+}

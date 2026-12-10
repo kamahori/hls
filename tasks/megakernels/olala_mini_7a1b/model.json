@@ -1,0 +1,59 @@
+{
+ "active_params": 222390942,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `OlalaForCausalLM` (hybrid); 36 layers, hidden 1,536, 48 query and 48 KV heads of dimension 128, 256 experts, top-6, 151,936-token vocabulary; weights in bf16.\n- What makes it its own problem: Mamba-3 + differential attention + latent MoE (256 experts).\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 13579677592,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+  "revision": "8528ab5107fb64fd5f8e74d57cfa9d8dfa81d1d7",
+  "source": null
+ },
+ "context": 100000,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "OlalaForCausalLM"
+  ],
+  "dtype": "bfloat16",
+  "head_dim": 128,
+  "hidden_size": 1536,
+  "intermediate_size": 3840,
+  "mamba_d_state": 128,
+  "max_position_embeddings": 100000,
+  "model_type": "olala",
+  "num_attention_heads": 48,
+  "num_experts": 256,
+  "num_experts_per_tok": 6,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 0,
+  "precision": "bf16",
+  "rope_theta": 0.0,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.0",
+  "vocab_size": 151936
+ },
+ "family": "hybrid",
+ "key": "olala_mini_7a1b",
+ "kv_bytes_per_token": 884736,
+ "layer_types": {},
+ "note": "Mamba-3 + differential attention + latent MoE (256 experts)",
+ "stop_token_ids": [
+  151645
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "OVHcloud",
+ "vllm_flags": [
+  "--trust-remote-code"
+ ],
+ "waiting_for": [
+  "remote code",
+  "no vLLM baseline"
+ ],
+ "weight_bytes_per_step": 445879513
+}

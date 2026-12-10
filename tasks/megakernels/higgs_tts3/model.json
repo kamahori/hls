@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "repo / sglang",
+ "brief": "- TTS: Qwen3 LM with a delay-pattern RVQ audio head.\n- Reference: repo / sglang. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "bosonai/higgs-tts-3-4b",
+  "revision": "239f63fb7b02b1aa085f98d9efae5e35cc5523e8",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "higgs_tts3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Qwen3 LM with a delay-pattern RVQ audio head",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Qwen3 LM with a delay-pattern RVQ audio head",
+ "vendor": "Boson AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

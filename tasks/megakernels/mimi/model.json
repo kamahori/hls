@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec",
+ "baseline": "transformers",
+ "brief": "- Audio codec: streaming decode of one frame: RVQ + 8-layer windowed transformer + transposed convolutions.\n- Reference: transformers. Correctness: waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "kyutai/mimi",
+  "revision": "89091b3e466eb6a9d11e537bf26b144f194978f7",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "waveform rtol",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec",
+ "key": "mimi",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "streaming decode of one frame: RVQ + 8-layer windowed transformer + transposed convolutions",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "streaming decode of one frame: RVQ + 8-layer windowed transformer + transposed convolutions",
+ "vendor": "Kyutai",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

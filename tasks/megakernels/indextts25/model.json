@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "indextts",
+ "brief": "- TTS: AR GPT with explicit duration control \u2192 flow S2M \u2192 BigVGAN.\n- Reference: indextts. Correctness: exact tokens, mel rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "IndexTeam/IndexTTS-2.5",
+  "revision": "c39ce5ba981572cb187443877ff559dfb246ce63",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens, mel rtol",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "indextts25",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "AR GPT with explicit duration control \u2192 flow S2M \u2192 BigVGAN",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "AR GPT with explicit duration control \u2192 flow S2M \u2192 BigVGAN",
+ "vendor": "bilibili",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

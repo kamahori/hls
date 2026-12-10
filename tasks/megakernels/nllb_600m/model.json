@@ -1,0 +1,46 @@
+{
+ "active_params": 877428736,
+ "arch": "ENCDEC",
+ "baseline": "",
+ "brief": "- Architecture: `M2M100ForConditionalGeneration` (enc-dec); 12 layers, 256,206-token vocabulary; weights in bf16.\n- What makes it its own problem: encoder-decoder: cross-attention every decode step.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 2460457927,
+  "gated": "none",
+  "license": "cc-by-nc-4.0",
+  "repo": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "source": null
+ },
+ "context": 1024,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "M2M100ForConditionalGeneration"
+  ],
+  "max_position_embeddings": 1024,
+  "model_type": "m2m_100",
+  "num_hidden_layers": 12,
+  "precision": "bf16",
+  "torch_dtype": "float32",
+  "transformers_version": "4.21.0.dev0",
+  "vocab_size": 256206
+ },
+ "family": "enc-dec",
+ "key": "nllb_600m",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "encoder-decoder: cross-attention every decode step",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "xs",
+ "unit": "",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [
+  "no vLLM baseline"
+ ],
+ "weight_bytes_per_step": 1754857472
+}

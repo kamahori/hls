@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Robotics VLA",
+ "baseline": "Isaac-GR00T",
+ "brief": "- Robotics VLA: Eagle VLM + 16-layer DiT flow-matching action head.\n- Reference: Isaac-GR00T. Correctness: action MSE.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "nvidia/GR00T-N1.5-3B",
+  "revision": "869830fc749c35f34771aa5209f923ac57e4564e",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "action MSE",
+ "domain": "robotics",
+ "estimated": false,
+ "facts": {},
+ "family": "Robotics VLA",
+ "key": "gr00t_n15",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Eagle VLM + 16-layer DiT flow-matching action head",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Eagle VLM + 16-layer DiT flow-matching action head",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

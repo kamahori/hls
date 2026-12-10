@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Robotics VLA",
+ "baseline": "lerobot",
+ "brief": "- Robotics VLA: PaliGemma autoregressive over FAST DCT action tokens.\n- Reference: lerobot. Correctness: exact action tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "gemma",
+  "repo": "lerobot/pi0fast-base",
+  "revision": "308eb844dabdf46cd9dcd5138c1988b7a234f1d9",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact action tokens",
+ "domain": "robotics",
+ "estimated": false,
+ "facts": {},
+ "family": "Robotics VLA",
+ "key": "pi0fast",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "PaliGemma autoregressive over FAST DCT action tokens",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "PaliGemma autoregressive over FAST DCT action tokens",
+ "vendor": "Physical Intelligence",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,40 @@
+{
+ "axes": {
+  "b": 8,
+  "img": 448
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "chat_vision",
+  "dataset": "image_prompts",
+  "images": "domain_stack",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "img448_b8",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.qwen3_vl_2b.img448_b8",
+ "kind": "vlm",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "qwen3_vl_2b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract chat_vision: a vision-language reference wrapper for the token gate",
+   "dataset image_prompts: a VLM prompt dataset",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-qwen3-vl-2b-img448-b8",
+ "weights": null,
+ "weights_label": ""
+}

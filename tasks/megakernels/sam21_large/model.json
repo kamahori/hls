@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Segmentation",
+ "baseline": "sam2",
+ "brief": "- Segmentation: prompt encoder + mask decoder; per-frame tracking step.\n- Reference: sam2. Correctness: mask IoU \u2265 0.99.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "facebook/sam2.1-hiera-large",
+  "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "mask IoU \u2265 0.99",
+ "domain": "vision_encoders_and_perception",
+ "estimated": false,
+ "facts": {},
+ "family": "Segmentation",
+ "key": "sam21_large",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "prompt encoder + mask decoder; per-frame tracking step",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "prompt encoder + mask decoder; per-frame tracking step",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

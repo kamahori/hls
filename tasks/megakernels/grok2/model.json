@@ -1,0 +1,36 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: GQA, logit soft-capping.\n- FFN: 8 experts top-2 + residual MLP.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "xai-org/grok-2",
+  "revision": "daf4395a80ad177386cfe39641b64fc12b1d70ed",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "GQA, logit soft-capping",
+  "ffn": "8 experts top-2 + residual MLP"
+ },
+ "family": "layer",
+ "key": "grok2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "gqa+moe": "attn"
+ },
+ "note": "coarse experts, 3 soft-caps",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "xAI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,44 @@
+{
+ "active_params": 8015581184,
+ "arch": "DLM",
+ "baseline": "",
+ "brief": "- Architecture: `LLaDAModelLM` (diffusion-lm); 126,464-token vocabulary; weights in bf16.\n- What makes it its own problem: masked diffusion LM: bidirectional block denoising.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 16031197112,
+  "gated": "none",
+  "license": "mit",
+  "repo": "GSAI-ML/LLaDA-8B-Instruct",
+  "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "LLaDAModelLM"
+  ],
+  "model_type": "llada",
+  "precision": "bf16",
+  "rope_theta": 500000.0,
+  "transformers_version": "4.46.3",
+  "vocab_size": 126464
+ },
+ "family": "diffusion-lm",
+ "key": "llada_8b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "masked diffusion LM: bidirectional block denoising",
+ "stop_token_ids": [
+  126081
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "GSAI",
+ "vllm_flags": [],
+ "waiting_for": [
+  "denoising oracle (teacher forcing doesn't apply)"
+ ],
+ "weight_bytes_per_step": 16031197112
+}

@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: MLA-style differential attention, SWA 128.\n- FFN: 384 experts top-8 + shared, PolyNorm.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "Motif-Technologies/Motif-3-Beta",
+  "revision": "ad36ceadd3cadb3629e5d91da4ee85c1650f37ac",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "MLA-style differential attention, SWA 128",
+  "ffn": "384 experts top-8 + shared, PolyNorm"
+ },
+ "family": "layer",
+ "key": "motif3_beta",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "full_diff+moe": "attn",
+  "swa_diff+moe": "attn"
+ },
+ "note": "mHC \u00d74",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "Motif",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

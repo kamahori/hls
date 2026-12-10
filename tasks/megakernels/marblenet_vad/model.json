@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "VAD",
+ "baseline": "NeMo",
+ "brief": "- VAD: 91k-parameter 1D separable conv frame classifier.\n- Reference: NeMo. Correctness: frame F1.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0",
+  "revision": "9d25eb877d9edab5101ccc843edd04787a6c72c4",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "frame F1",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "VAD",
+ "key": "marblenet_vad",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "91k-parameter 1D separable conv frame classifier",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "91k-parameter 1D separable conv frame classifier",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

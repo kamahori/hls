@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Protein design",
+ "baseline": "RFdiffusion repo",
+ "brief": "- Protein design: SE(3)-Transformer over residue frames, 50 denoising steps.\n- Reference: RFdiffusion repo. Correctness: frame RMSD at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "github:RosettaCommons/RFdiffusion",
+  "revision": null,
+  "source": "https://github.com/RosettaCommons/RFdiffusion"
+ },
+ "context": 0,
+ "correctness": "frame RMSD at fixed noise",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "Protein design",
+ "key": "rfdiffusion",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "SE(3)-Transformer over residue frames, 50 denoising steps",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "SE(3)-Transformer over residue frames, 50 denoising steps",
+ "vendor": "IPD",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

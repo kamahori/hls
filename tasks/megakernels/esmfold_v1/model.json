@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Protein structure",
+ "baseline": "transformers (EsmForProteinFolding)",
+ "brief": "- Protein structure: ESM-2 3B + 48 folding-trunk blocks with triangular attention/multiplication on the N\u00d7N pair + IPA structure module.\n- Reference: transformers (EsmForProteinFolding). Correctness: C\u03b1-RMSD / lDDT vs reference, distogram rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "facebook/esmfold_v1",
+  "revision": "75a3841ee059df2bf4d56688166c8fb459ddd97a",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "C\u03b1-RMSD / lDDT vs reference, distogram rtol",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "Protein structure",
+ "key": "esmfold_v1",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ESM-2 3B + 48 folding-trunk blocks with triangular attention/multiplication on the N\u00d7N pair + IPA structure module",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ESM-2 3B + 48 folding-trunk blocks with triangular attention/multiplication on the N\u00d7N pair + IPA structure module",
+ "vendor": "Meta / Biohub",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

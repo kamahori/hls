@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: parallel block, 3:1 SWA / NoPE.\n- FFN: 128 experts top-8 + 4 shared.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "CohereLabs/command-a-plus-05-2026-bf16",
+  "revision": "5fb6fde5fd12ff89356aae552e11883bc49f069b",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "parallel block, 3:1 SWA / NoPE",
+  "ffn": "128 experts top-8 + 4 shared"
+ },
+ "family": "layer",
+ "key": "command_a_plus",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "global_parallel+moe": "attn",
+  "swa_parallel+moe": "attn"
+ },
+ "note": "parallel block, 3:1 SWA / NoPE; 128 experts top-8 + 4 shared",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "Cohere",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

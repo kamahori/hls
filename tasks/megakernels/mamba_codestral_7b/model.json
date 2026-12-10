@@ -1,0 +1,47 @@
+{
+ "active_params": 7151185920,
+ "arch": "SSM",
+ "baseline": "",
+ "brief": "- Architecture: `Mamba2ForCausalLM` (ssm); 64 layers, hidden 4,096, 32,768-token vocabulary; weights in bf16.\n- What makes it its own problem: attention-free Mamba-2.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 29141744968,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "mistralai/Mamba-Codestral-7B-v0.1",
+  "revision": "4f086c08c1e0f07bdc50ca25125dbbf7475d21da",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Mamba2ForCausalLM"
+  ],
+  "head_dim": 64,
+  "hidden_size": 4096,
+  "intermediate_size": 8192,
+  "model_type": "mamba2",
+  "num_hidden_layers": 64,
+  "precision": "bf16",
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.44.0.dev0",
+  "vocab_size": 32768
+ },
+ "family": "ssm",
+ "key": "mamba_codestral_7b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "attention-free Mamba-2",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Mistral",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 14302371840
+}

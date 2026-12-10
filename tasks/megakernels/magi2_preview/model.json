@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video + audio generation",
+ "baseline": "repo",
+ "brief": "- Video + audio generation: 114B MoE DiT (6B active) with 4-stream mHC and attention sinks (228 GB: 2 GPUs).\n- Reference: repo. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "sand-ai/MAGI-2-preview",
+  "revision": "2dea51b64db47ee5b4402d36fd90829a0c58913b",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video + audio generation",
+ "key": "magi2_preview",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "114B MoE DiT (6B active) with 4-stream mHC and attention sinks (228 GB: 2 GPUs)",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "114B MoE DiT (6B active) with 4-stream mHC and attention sinks (228 GB: 2 GPUs)",
+ "vendor": "Sand AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

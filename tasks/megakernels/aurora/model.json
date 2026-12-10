@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Weather",
+ "baseline": "microsoft-aurora",
+ "brief": "- Weather: Perceiver encoder/decoder over pressure levels + 3D Swin U-Net over lat \u00d7 lon \u00d7 level.\n- Reference: microsoft-aurora. Correctness: field RMSE / ACC per step.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "microsoft/aurora",
+  "revision": "a96afd7ee6d65e3bd2d476f3be798a25a56f2296",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "field RMSE / ACC per step",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Weather",
+ "key": "aurora",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Perceiver encoder/decoder over pressure levels + 3D Swin U-Net over lat \u00d7 lon \u00d7 level",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Perceiver encoder/decoder over pressure levels + 3D Swin U-Net over lat \u00d7 lon \u00d7 level",
+ "vendor": "Microsoft",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

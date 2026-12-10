@@ -1,0 +1,48 @@
+{
+ "active_params": 7517650944,
+ "arch": "RNN",
+ "baseline": "",
+ "brief": "- Architecture: `RwkvForCausalLM` (rnn); 32 layers, hidden 4,096, 64 query and 64 KV heads of dimension 64, 65,536-token vocabulary; weights in bf16.\n- What makes it its own problem: RWKV-7 generalized delta rule, no KV cache.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 14398398960,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "RWKV/RWKV7-G1m-7.2B-20261130",
+  "revision": "1343a51e93577b1e3772d614d464a8f12ed7886b",
+  "source": null
+ },
+ "context": 65536,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "RwkvForCausalLM"
+  ],
+  "hidden_size": 4096,
+  "intermediate_size": 16384,
+  "model_type": "rwkv",
+  "num_attention_heads": 64,
+  "num_hidden_layers": 32,
+  "precision": "bf16",
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "vocab_size": 65536
+ },
+ "family": "rnn",
+ "key": "rwkv7_7b",
+ "kv_bytes_per_token": 524288,
+ "layer_types": {},
+ "note": "RWKV-7 generalized delta rule, no KV cache",
+ "stop_token_ids": [
+  0
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "RWKV",
+ "vllm_flags": [],
+ "waiting_for": [
+  "no vLLM baseline"
+ ],
+ "weight_bytes_per_step": 15035301888
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Image generation",
+ "baseline": "diffusers",
+ "brief": "- Image generation: one MMDiT step at 1024\u00b2.\n- Reference: diffusers. Correctness: per-step velocity rtol, PSNR.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "black-forest-labs/FLUX.2-klein-4B",
+  "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol, PSNR",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Image generation",
+ "key": "flux2_klein_4b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "one MMDiT step at 1024\u00b2",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "one MMDiT step at 1024\u00b2",
+ "vendor": "Black Forest Labs",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

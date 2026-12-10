@@ -1,0 +1,47 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 1
+ },
+ "blocks": {
+  "baseline": "vllm_draft",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_dspark_b1_s2k",
+ "draft": {
+  "checkpoint": {
+   "bytes": 4742170330,
+   "gated": "none",
+   "license": null,
+   "repo": "deepseek-ai/dspark_qwen3_8b_block7",
+   "revision": "03326e5043815da1f81b109078b2889737c26017",
+   "source": null
+  },
+  "method": "dspark"
+ },
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.qwen3_8b.bf16_dspark_b1_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "qwen3_8b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
+  ]
+ },
+ "task_id": "megakernel-qwen3-8b-bf16-dspark-b1-s2k",
+ "weights": null,
+ "weights_label": ""
+}

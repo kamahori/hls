@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "PDE surrogate",
+ "baseline": "the_well / neuraloperator",
+ "brief": "- PDE surrogate: Fourier neural operator: FFT \u2192 16\u00b3 mode mixing \u2192 inverse FFT.\n- Reference: the_well / neuraloperator. Correctness: field RMSE.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "polymathic-ai/FNO-active_matter",
+  "revision": "8efefd7b424064cc3c4860f1e226217531b09218",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "field RMSE",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "PDE surrogate",
+ "key": "fno_active_matter",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Fourier neural operator: FFT \u2192 16\u00b3 mode mixing \u2192 inverse FFT",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Fourier neural operator: FFT \u2192 16\u00b3 mode mixing \u2192 inverse FFT",
+ "vendor": "Polymathic AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

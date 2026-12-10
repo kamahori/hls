@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS (conversational)",
+ "baseline": "transformers",
+ "brief": "- TTS (conversational): Llama-1B backbone per frame + depth decoder over 32 Mimi codebooks.\n- Reference: transformers. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "auto",
+  "license": "apache-2.0",
+  "repo": "sesame/csm-1b",
+  "revision": "c92a71e1c419772e25be7dc14d952c2521a740ab",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS (conversational)",
+ "key": "csm_1b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Llama-1B backbone per frame + depth decoder over 32 Mimi codebooks",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Llama-1B backbone per frame + depth decoder over 32 Mimi codebooks",
+ "vendor": "Sesame",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

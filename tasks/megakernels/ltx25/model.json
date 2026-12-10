@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video + audio generation",
+ "baseline": "LTX repo / diffusers",
+ "brief": "- Video + audio generation: ~22B audio+video DiT, 8 distilled steps, latent upscaler.\n- Reference: LTX repo / diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "auto",
+  "license": "other",
+  "repo": "Lightricks/LTX-2.5",
+  "revision": "69ecadd4932572caf956135d41cbcdbd697aa442",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video + audio generation",
+ "key": "ltx25",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "~22B audio+video DiT, 8 distilled steps, latent upscaler",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "~22B audio+video DiT, 8 distilled steps, latent upscaler",
+ "vendor": "Lightricks",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

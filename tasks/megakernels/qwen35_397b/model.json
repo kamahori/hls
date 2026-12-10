@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: Gated DeltaNet / gated attention.\n- FFN: 512 experts top-10 + shared.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3.5-397B-A17B",
+  "revision": "8472618112abcbd45acbcdc58436aff4233c23f7",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "Gated DeltaNet / gated attention",
+  "ffn": "512 experts top-10 + shared"
+ },
+ "family": "layer",
+ "key": "qwen35_397b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "gated_attn+moe": "attn",
+  "gdn+moe": "recurrent"
+ },
+ "note": "hybrid at frontier scale",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

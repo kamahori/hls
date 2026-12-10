@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Streaming ASR + turn-taking",
+ "baseline": "NeMo",
+ "brief": "- Streaming ASR + turn-taking: cache-aware RNN-T that also emits an end-of-utterance token.\n- Reference: NeMo. Correctness: exact tokens incl. EOU.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/parakeet_realtime_eou_120m-v1",
+  "revision": "a7e2b4629593dce0ec19f600e00e9904353fda2d",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens incl. EOU",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "Streaming ASR + turn-taking",
+ "key": "parakeet_eou_120m",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "cache-aware RNN-T that also emits an end-of-utterance token",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "cache-aware RNN-T that also emits an end-of-utterance token",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

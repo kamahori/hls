@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Full-duplex speech",
+ "baseline": "moshi",
+ "brief": "- Full-duplex speech: Helium-7B temporal step + depth transformer over 8 Mimi codebooks, user and model streams together.\n- Reference: moshi. Correctness: exact codes and text tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "kyutai/moshiko-pytorch-bf16",
+  "revision": "2bfc9ae6e89079a5cc7ed2a68436010d91a3d289",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes and text tokens",
+ "domain": "full_duplex_and_speech_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "Full-duplex speech",
+ "key": "moshiko",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Helium-7B temporal step + depth transformer over 8 Mimi codebooks, user and model streams together",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Helium-7B temporal step + depth transformer over 8 Mimi codebooks, user and model streams together",
+ "vendor": "Kyutai",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

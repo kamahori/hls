@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Full-duplex speech",
+ "baseline": "moshi",
+ "brief": "- Full-duplex speech: Moshi architecture conditioned on persona and voice prompts.\n- Reference: moshi. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "auto",
+  "license": "other",
+  "repo": "nvidia/personaplex-7b-v1",
+  "revision": "fdaf4090a61cb315c138a1faee287ffd6c716309",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "full_duplex_and_speech_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "Full-duplex speech",
+ "key": "personaplex_7b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Moshi architecture conditioned on persona and voice prompts",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Moshi architecture conditioned on persona and voice prompts",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

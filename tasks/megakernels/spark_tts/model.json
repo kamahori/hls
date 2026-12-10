@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "repo",
+ "brief": "- TTS: Qwen2.5-0.5B over BiCodec global + 50 Hz semantic tokens.\n- Reference: repo. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-nc-sa-4.0",
+  "repo": "SparkAudio/Spark-TTS-0.5B",
+  "revision": "642071559bfc6346c2359d19dcb6be3f9dd8a05d",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "spark_tts",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Qwen2.5-0.5B over BiCodec global + 50 Hz semantic tokens",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Qwen2.5-0.5B over BiCodec global + 50 Hz semantic tokens",
+ "vendor": "SparkAudio",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

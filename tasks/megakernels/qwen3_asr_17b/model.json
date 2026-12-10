@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR (speech LLM)",
+ "baseline": "vLLM",
+ "brief": "- ASR (speech LLM): AuT audio encoder + Qwen3-1.7B decode.\n- Reference: vLLM. Correctness: teacher-forced tokens + WER.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-ASR-1.7B",
+  "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens + WER",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR (speech LLM)",
+ "key": "qwen3_asr_17b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "AuT audio encoder + Qwen3-1.7B decode",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "AuT audio encoder + Qwen3-1.7B decode",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

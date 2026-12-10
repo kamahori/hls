@@ -1,0 +1,44 @@
+{
+ "axes": {
+  "b": 16,
+  "r": 640
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "tensor_step",
+  "dataset": "vision_inputs",
+  "images": "domain_stack",
+  "scorer": "call_latency",
+  "verifiers": [
+   "tensor_tolerance",
+   "metric_vs_reference"
+  ]
+ },
+ "config": "r640_b16",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.rtdetr_v2_r50.r640_b16",
+ "kind": "vision",
+ "launch_per_request": 1,
+ "launch_per_token": 0.0,
+ "model": "rtdetr_v2_r50",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
+   "dataset vision_inputs: a vision input dataset",
+   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
+   "verifier metric_vs_reference: the domain metric",
+   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-rtdetr-v2-r50-r640-b16",
+ "weights": null,
+ "weights_label": ""
+}

@@ -1,0 +1,59 @@
+{
+ "active_params": 3639554048,
+ "arch": "LOOP",
+ "baseline": "",
+ "brief": "- Architecture: `DoryForCausalLM` (looped); 72 layers, hidden 2,560, 16 query and 4 KV heads of dimension 256, layer mix 9x full_attention, 36x mlp, 27x sliding_attention, sliding window 1,024, 131,072-token vocabulary; weights in bf16.\n- What makes it its own problem: a shared 20-block core run twice per token.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 7950515472,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+  "revision": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "DoryForCausalLM"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 256,
+  "hidden_size": 2560,
+  "intermediate_size": 7168,
+  "layer_types": {
+   "full_attention": 9,
+   "mlp": 36,
+   "sliding_attention": 27
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "dory",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 72,
+  "num_key_value_heads": 4,
+  "precision": "bf16",
+  "sliding_window": 1024,
+  "tie_word_embeddings": false,
+  "vocab_size": 131072
+ },
+ "family": "looped",
+ "key": "nemotron_dory_4b",
+ "kv_bytes_per_token": 36864,
+ "layer_types": {},
+ "note": "a shared 20-block core run twice per token",
+ "stop_token_ids": [
+  2,
+  11
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [
+  "transformers \u2265 5.24.0"
+ ],
+ "weight_bytes_per_step": 7279108096
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video + audio generation",
+ "baseline": "diffusers",
+ "brief": "- Video + audio generation: dual-stream video + audio with gated cross-attention, 10-step PiFlow.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+  "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video + audio generation",
+ "key": "kandinsky6_lite",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "dual-stream video + audio with gated cross-attention, 10-step PiFlow",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "dual-stream video + audio with gated cross-attention, 10-step PiFlow",
+ "vendor": "Kandinsky Lab",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

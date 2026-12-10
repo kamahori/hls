@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Full-duplex omni",
+ "baseline": "vLLM",
+ "brief": "- Full-duplex omni: Whisper-medium + SigLIP2 + Qwen3-8B + CosyVoice2 speech head, time-division duplex.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "openbmb/MiniCPM-o-4_5",
+  "revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens",
+ "domain": "full_duplex_and_speech_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "Full-duplex omni",
+ "key": "minicpm_o_45",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Whisper-medium + SigLIP2 + Qwen3-8B + CosyVoice2 speech head, time-division duplex",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Whisper-medium + SigLIP2 + Qwen3-8B + CosyVoice2 speech head, time-division duplex",
+ "vendor": "OpenBMB",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

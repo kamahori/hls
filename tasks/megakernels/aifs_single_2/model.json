@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Weather",
+ "baseline": "anemoi-inference",
+ "brief": "- Weather: grid \u2192 icosahedral-mesh GNN encoder + sliding-window transformer processor + decoder.\n- Reference: anemoi-inference. Correctness: field RMSE / ACC.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "ecmwf/aifs-single-2.0",
+  "revision": "df8ae3e270e273fa6ebadaab31b489d855dcb332",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "field RMSE / ACC",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Weather",
+ "key": "aifs_single_2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "grid \u2192 icosahedral-mesh GNN encoder + sliding-window transformer processor + decoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "grid \u2192 icosahedral-mesh GNN encoder + sliding-window transformer processor + decoder",
+ "vendor": "ECMWF",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

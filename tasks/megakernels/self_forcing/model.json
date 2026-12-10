@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation (AR)",
+ "baseline": "repo / lightx2v",
+ "brief": "- Video generation (AR): causal Wan-1.3B: 3-latent-frame chunk with KV cache, 4 DMD steps.\n- Reference: repo / lightx2v. Correctness: per-chunk latent rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "gdhe17/Self-Forcing",
+  "revision": "2f8b779212da279d212c22a509b66ad6552f350e",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-chunk latent rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation (AR)",
+ "key": "self_forcing",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "causal Wan-1.3B: 3-latent-frame chunk with KV cache, 4 DMD steps",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "causal Wan-1.3B: 3-latent-frame chunk with KV cache, 4 DMD steps",
+ "vendor": "Self-Forcing",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

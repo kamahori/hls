@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation",
+ "baseline": "repo",
+ "brief": "- Video generation: 48-layer DiT with block-sparse attention (93.75% sparse), video continuation.\n- Reference: repo. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "meituan-longcat/LongCat-Video",
+  "revision": "03b55529b1d1d4045f5fbe14d65c8c6e8116b278",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation",
+ "key": "longcat_video",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "48-layer DiT with block-sparse attention (93.75% sparse), video continuation",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "48-layer DiT with block-sparse attention (93.75% sparse), video continuation",
+ "vendor": "Meituan",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

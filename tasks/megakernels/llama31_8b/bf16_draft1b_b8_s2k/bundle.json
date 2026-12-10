@@ -1,0 +1,47 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 8
+ },
+ "blocks": {
+  "baseline": "vllm_draft",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_draft1b_b8_s2k",
+ "draft": {
+  "checkpoint": {
+   "bytes": 4943322854,
+   "gated": "manual",
+   "license": "llama3.2",
+   "repo": "meta-llama/Llama-3.2-1B-Instruct",
+   "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+   "source": null
+  },
+  "method": "draft"
+ },
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.llama31_8b.bf16_draft1b_b8_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "llama31_8b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
+  ]
+ },
+ "task_id": "megakernel-llama31-8b-bf16-draft1b-b8-s2k",
+ "weights": null,
+ "weights_label": ""
+}

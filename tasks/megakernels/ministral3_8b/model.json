@@ -1,0 +1,51 @@
+{
+ "active_params": 7952683008,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Mistral3ForConditionalGeneration` (dense); 34 layers, hidden 4,096, 32 query and 8 KV heads of dimension 128, 131,072-token vocabulary; weights in bf16.\n- What makes it its own problem: interleaved SWA, 256k context.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 35672239168,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "revision": "fb3313d27dd71163eb24636a1845883489b542f2",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "head_dim": 128,
+  "hidden_size": 4096,
+  "intermediate_size": 14336,
+  "max_position_embeddings": 262144,
+  "model_type": "mistral3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 34,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.0.0.dev0",
+  "vocab_size": 131072
+ },
+ "family": "dense",
+ "key": "ministral3_8b",
+ "kv_bytes_per_token": 139264,
+ "layer_types": {},
+ "note": "interleaved SWA, 256k context",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Mistral",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 15905366016
+}

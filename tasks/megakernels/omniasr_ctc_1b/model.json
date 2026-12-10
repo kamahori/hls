@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR (1600+ languages)",
+ "baseline": "transformers / fairseq2",
+ "brief": "- ASR (1600+ languages): wav2vec2 CNN feature encoder + transformer + CTC.\n- Reference: transformers / fairseq2. Correctness: exact greedy tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "hf-audio/omniasr-ctc-1b-v2",
+  "revision": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact greedy tokens",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR (1600+ languages)",
+ "key": "omniasr_ctc_1b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "wav2vec2 CNN feature encoder + transformer + CTC",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "wav2vec2 CNN feature encoder + transformer + CTC",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

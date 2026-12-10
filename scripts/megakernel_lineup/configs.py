@@ -27,6 +27,20 @@ def expand(spec):
             if name not in out: out.append(name)
     return out
 
+def expand_axes(spec):
+    """``expand``, with each config's axes: ``[(name, {axis: value})]``. Numeric values are ints."""
+    out, seen = [], set()
+    for block in spec:
+        keys = [k for k, _ in block]
+        for combo in product(*[vs for _, vs in block]):
+            name = clean("_".join(f"{'' if k in ('op', 'mode') else k}{v}" for k, v in zip(keys, combo)))
+            if name in seen:
+                continue
+            seen.add(name)
+            out.append((name, {k: (int(v) if v.isdigit() else v) for k, v in zip(keys, combo)}))
+    return out
+
+
 # ---------------------------------------------------------------- domain templates
 ASR_OFFLINE   = [G(a=["5s", "30s", "120s"], b=[1, 16])]
 ASR_LLM       = [G(a=["30s"], b=[1, 8]), G(a=["10min"], b=[1])]

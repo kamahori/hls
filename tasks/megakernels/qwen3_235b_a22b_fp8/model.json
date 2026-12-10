@@ -1,0 +1,58 @@
+{
+ "active_params": 21568433664,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Architecture: `Qwen3MoeForCausalLM` (moe); 94 layers, hidden 4,096, 64 query and 4 KV heads of dimension 128, 128 experts, top-8, 151,936-token vocabulary; weights in fp8.\n- What makes it its own problem: expert-parallel FP8 MoE.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 236426193880,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8",
+  "revision": "e156cb4efae43fbee1a1ab073f946a1377e6b969",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Qwen3MoeForCausalLM"
+  ],
+  "attention_bias": false,
+  "head_dim": 128,
+  "hidden_size": 4096,
+  "intermediate_size": 12288,
+  "max_position_embeddings": 262144,
+  "model_type": "qwen3_moe",
+  "moe_intermediate_size": 1536,
+  "num_attention_heads": 64,
+  "num_experts": 128,
+  "num_experts_per_tok": 8,
+  "num_hidden_layers": 94,
+  "num_key_value_heads": 4,
+  "precision": "fp8",
+  "quant_method": "fp8",
+  "rope_theta": 5000000,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.51.0",
+  "vocab_size": 151936
+ },
+ "family": "moe",
+ "key": "qwen3_235b_a22b_fp8",
+ "kv_bytes_per_token": 192512,
+ "layer_types": {},
+ "note": "expert-parallel FP8 MoE",
+ "stop_token_ids": [
+  151645,
+  151643
+ ],
+ "tier": "mg-4",
+ "unit": "",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 22190763520
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "fish-speech / sglang",
+ "brief": "- TTS: dual AR: 4B slow transformer per frame + 0.4B fast transformer over 10 RVQ codebooks.\n- Reference: fish-speech / sglang. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "fishaudio/s2-pro",
+  "revision": "1de9996b6be38b745688de084d87a5633f714e4e",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "fish_s2_pro",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "dual AR: 4B slow transformer per frame + 0.4B fast transformer over 10 RVQ codebooks",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "dual AR: 4B slow transformer per frame + 0.4B fast transformer over 10 RVQ codebooks",
+ "vendor": "Fish Audio",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

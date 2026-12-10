@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR",
+ "baseline": "vLLM",
+ "brief": "- ASR: 4-layer decoder step with cross-attention over 1,500 frames.\n- Reference: vLLM. Correctness: teacher-forced tokens + WER.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "openai/whisper-large-v3-turbo",
+  "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens + WER",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR",
+ "key": "whisper_v3_turbo",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "4-layer decoder step with cross-attention over 1,500 frames",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "4-layer decoder step with cross-attention over 1,500 frames",
+ "vendor": "OpenAI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

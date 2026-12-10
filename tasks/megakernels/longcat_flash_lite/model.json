@@ -1,0 +1,54 @@
+{
+ "active_params": 34536667776,
+ "arch": "MLA",
+ "baseline": "",
+ "brief": "- Architecture: `LongcatFlashNgramForCausalLM` (mla); hidden 3,072, 32 query and 32 KV heads of dimension 96, latent attention (KV rank 512), 256 experts, top-12, 131,072-token vocabulary; weights in bf16.\n- What makes it its own problem: shortcut MoE with 128 zero-compute experts, 30B n-gram embedding table, 2 MLA per layer.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 138181101448,
+  "gated": "none",
+  "license": "mit",
+  "repo": "meituan-longcat/LongCat-Flash-Lite",
+  "revision": "b62b68827ead0b7fef3ba98b57f18484acaaec06",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "LongcatFlashNgramForCausalLM"
+  ],
+  "attention_bias": false,
+  "hidden_size": 3072,
+  "kv_lora_rank": 512,
+  "max_position_embeddings": 327680,
+  "moe_topk": 12,
+  "n_routed_experts": 256,
+  "num_attention_heads": 32,
+  "precision": "bf16",
+  "qk_nope_head_dim": 128,
+  "qk_rope_head_dim": 64,
+  "rope_theta": 5000000.0,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.57.6",
+  "v_head_dim": 128,
+  "vocab_size": 131072
+ },
+ "family": "mla",
+ "key": "longcat_flash_lite",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "shortcut MoE with 128 zero-compute experts, 30B n-gram embedding table, 2 MLA per layer",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Meituan",
+ "vllm_flags": [],
+ "waiting_for": [
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 69090550724
+}

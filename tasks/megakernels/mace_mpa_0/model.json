@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Materials",
+ "baseline": "mace-torch",
+ "brief": "- Materials: E(3)-equivariant message passing: Clebsch-Gordan tensor products + symmetric contraction.\n- Reference: mace-torch. Correctness: energy / force MAE, irrep rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "mace-foundations/mace-mpa-0",
+  "revision": "066a0b68ddd0154110b065c3c64a564b60f368fc",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "energy / force MAE, irrep rtol",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Materials",
+ "key": "mace_mpa_0",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "E(3)-equivariant message passing: Clebsch-Gordan tensor products + symmetric contraction",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "E(3)-equivariant message passing: Clebsch-Gordan tensor products + symmetric contraction",
+ "vendor": "MACE",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

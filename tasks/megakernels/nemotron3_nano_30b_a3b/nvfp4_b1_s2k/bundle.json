@@ -1,0 +1,42 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 1
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "nvfp4_b1_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.nemotron3_nano_30b_a3b.nvfp4_b1_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "nemotron3_nano_30b_a3b",
+ "status": {
+  "ready": true,
+  "waiting_for": []
+ },
+ "task_id": "megakernel-nemotron3-nano-30b-a3b-nvfp4-b1-s2k",
+ "weights": {
+  "bytes": 19342796520,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
+  "revision": "6efb4a2a1c1fa277ce7b3df7a1416255011b1c99",
+  "source": null
+ },
+ "weights_label": "nvfp4"
+}

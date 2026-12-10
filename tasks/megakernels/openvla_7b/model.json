@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Robotics VLA",
+ "baseline": "vLLM",
+ "brief": "- Robotics VLA: DINOv2+SigLIP + Llama-2 emitting action tokens.\n- Reference: vLLM. Correctness: exact action tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "openvla/openvla-7b",
+  "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact action tokens",
+ "domain": "robotics",
+ "estimated": false,
+ "facts": {},
+ "family": "Robotics VLA",
+ "key": "openvla_7b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "DINOv2+SigLIP + Llama-2 emitting action tokens",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "DINOv2+SigLIP + Llama-2 emitting action tokens",
+ "vendor": "OpenVLA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "NeMo",
+ "brief": "- TTS: encoder-decoder + local transformer over NanoCodec frames.\n- Reference: NeMo. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/magpie_tts_multilingual_357m",
+  "revision": "446bff55e1fe3d3aa29c771574e7d2b0fa322990",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "magpie_tts",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "encoder-decoder + local transformer over NanoCodec frames",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "encoder-decoder + local transformer over NanoCodec frames",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

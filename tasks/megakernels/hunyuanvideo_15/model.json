@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation",
+ "baseline": "diffusers / sglang",
+ "brief": "- Video generation: 54-block DiT with SSTA sparse attention, Qwen2.5-VL + byT5 encoders.\n- Reference: diffusers / sglang. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "tencent/HunyuanVideo-1.5",
+  "revision": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation",
+ "key": "hunyuanvideo_15",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "54-block DiT with SSTA sparse attention, Qwen2.5-VL + byT5 encoders",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "54-block DiT with SSTA sparse attention, Qwen2.5-VL + byT5 encoders",
+ "vendor": "Tencent",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

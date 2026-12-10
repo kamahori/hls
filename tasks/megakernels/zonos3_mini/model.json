@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "zonos3",
+ "brief": "- TTS: Gated DeltaNet + attention latent MoE (100M active) over a 15 Hz codec.\n- Reference: zonos3. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Zyphra/ZONOS3-Mini",
+  "revision": "2921b8821772b0bd10a04456863d21abf9d2f283",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "zonos3_mini",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Gated DeltaNet + attention latent MoE (100M active) over a 15 Hz codec",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Gated DeltaNet + attention latent MoE (100M active) over a 15 Hz codec",
+ "vendor": "Zyphra",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

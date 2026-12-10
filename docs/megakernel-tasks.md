@@ -11,16 +11,44 @@ instead of timing one step.
 ```
 tasks/megakernels/
   __init__.py
-  common/              builder.py, datasets.py, models.py (the model registry), shapes.py, tests/
-  locks/               server images every megakernel task shares (vLLM baseline, HF reference, SGLang)
-  <model>/<shape>/     __init__.py, task.py   (one task each; written by scripts/generate_megakernel_tasks.py)
+  common/                manifest.py, blocks.py, assemble.py, serve.py, datasets.py, tests/
+  locks/                 server images every serve task shares (vLLM baseline, HF reference, SGLang)
+  <model>/
+    model.json           the model card: checkpoint @ commit, hub gate and licence, architecture facts,
+                         stop ids, context, roofline figures, brief paragraph, model-level prerequisites
+    <config>/
+      bundle.json        the config: kind, axes, added checkpoints (variant, draft), the blocks it is
+                         assembled from, the launch budget, and its status (ready, or what it waits for)
+      task.py            only when ready: the same two lines in every bundle (assemble.load)
 ```
+
+Every bundle has the same interface: a model card, a config that names its **building blocks**
+by role, and a **kind** that assembles a task from them.
+
+| Piece | Where | What it is |
+|---|---|---|
+| Manifests | `common/manifest.py` | `ModelCard`, `Bundle`, `Checkpoint` (repo, commit, gate, licence), `Draft`, `Blocks`, `Status` |
+| Blocks | `common/blocks.py` | contract, dataset, verifier, scorer, baseline and image blocks by name; each is available (a factory) or pending (what it needs) |
+| Kinds | `common/assemble.py` | `serve` assembles today; `layer` and the non-LLM domains have bundles but no assembler yet |
+| Serve kind | `common/serve.py` | prompt bands, provisional budgets, the brief, and the blocks it provides (`openai_completions`, `pg19_decode_band`, `token_faithfulness`, `slo_latency`, `vllm`, `vllm_mtp`, `megakernels_tf_5_13`) |
+
+A bundle is ready, and gets a `task.py`, exactly when every block it names is available and its
+model has no prerequisite left. HLS's catalog only sees directories holding a `task.py`, so a
+pending bundle is invisible to HLS until its blocks land; then regenerating gives it a task module
+with no other change. To change how a class of tasks is served or graded, change the block, or
+point the bundles at another block in the generator: no task module changes.
+
+`scripts/generate_megakernel_tasks.py` writes every model card and bundle from the lineup
+(`scripts/megakernel_lineup/`: `lineup.py` lists the models, `configs.py` the config grids) and the
+facts read from the hub (`hf_facts.json`: config.json and stop ids; `hf_access.json`: commit, gate
+and licence of every checkpoint; `lineup_data.json`: the survey). It doesn't touch the network. The
+family tests (`uv run pytest tasks/megakernels/common/tests`) fail if the bundles are out of date.
 
 A task is named by its dotted path under `tasks/`, its module by the same path plus `.task`:
 
 ```sh
-uv run hls run tasks.megakernels.qwen3_06b.decode_b1.task --arm claude
-uv run hls images build megakernels.qwen3_06b.decode_b1
+uv run hls run tasks.megakernels.qwen3_06b.bf16_b1_s2k.task --arm claude
+uv run hls images build megakernels.qwen3_06b.bf16_b1_s2k
 ```
 
 **Nested task directories** are a change to HLS core:
@@ -31,11 +59,6 @@ uv run hls images build megakernels.qwen3_06b.decode_b1
   family shares one set of server images.
 
 Single-segment keys (`sample_task`) behave exactly as before.
-
-`common/models.py` and `common/shapes.py` are the only places a task is described. To add a
-model or a shape, edit them and run `uv run python scripts/generate_megakernel_tasks.py`. The
-family tests (`uv run pytest tasks/megakernels/common/tests`) fail if the task directories are out
-of date.
 
 ## Design
 
@@ -49,20 +72,18 @@ as `lanes` serial sessions that all start at once:
 Every stratum serves the same number of requests. Each turn carries its prompt length, counted at
 provision time, for the context-linear TTFT budget.
 
-**Shapes** (`common/shapes.py`) fix what the server holds at once; every shape serves all of a
-model's strata.
-
-| Shape | Lanes | TPOT budget | What changes |
-|---|---|---|---|
-| `decode_b1` | 1 | ×1 | The classic megakernel regime: the step is a weight stream, lost to launch gaps without fusion |
-| `decode_b8` | 8 | ×1.5 | Small-batch continuous batching: one weight stream against eight queries, ragged attention |
-| `decode_b32` | 32 | ×2.5 | Small models only: the weight stream turns into real GEMMs, and a MoE step touches most experts |
-
-**Strata** follow one rule: 512, a middle point, and the longest window the context allows,
-capped at 64k so the reference's teacher forcing fits one GPU. In terms of ρ = KV bytes / weight
-bytes per step, that spans the roofline from weight-bound to wherever the model's cache reaches.
-For models whose cache barely grows (sliding windows, linear attention, SSMs), the long strata
-check that the kernel exploits it.
+**Serve configs** are `<weights>[_<draft>]_b<B>_s<L>`
+([megakernel-lineup.md](megakernel-lineup.md) has the grammar and every model's set):
+- `b<B>`, requests in flight: 1, 8, 32 or 128. The TPOT budget scales ×1, ×1.5, ×2.5, ×5.
+- `s<L>`, the prompt band: `s2k` serves strata 256 · 512 · 1,024 · 2,048; `s32k` serves 16k · 24k · 32k;
+  `s128k` serves 64k · 96k · 128k. The top stratum is lowered to what the context leaves room for,
+  and long bands serve fewer requests per stratum (64 and 32), since the reference's teacher forcing
+  dominates there.
+- `<weights>`: the model's own precision, or a published variant checkpoint (FP8, W8A8, W4A16, AWQ,
+  INT4, NVFP4, 2:4 sparse), served as the task's checkpoint and teacher-forced at its own precision.
+- `<draft>`: `mtp` uses the checkpoint's own MTP head (the baseline runs vLLM with
+  `--speculative-config {"method":"mtp"}`). Draft checkpoints (EAGLE-3, DFlash, DSpark, assistant,
+  small drafts) and LoRA adapters wait for a second checkpoint mount.
 
 **Correctness: the token-faithfulness gate**, as in `tab_completion`. The server decodes greedily
 and returns its token ids. The HF reference, at the checkpoint's own precision, teacher-forces
@@ -71,8 +92,8 @@ them on the server's own prefix, and the flip rate and gap curve are held to cal
 **Score: `SloLatencyScorer` against stock vLLM at the same concurrency.** Each request gets
 `r = max(TTFT / (ttft_ms + slope * prompt_tokens), TPOT / tpot_budget)`, and the score is
 `exp(mean log(1/r) - B)`. That is the geometric mean over strata of the speedups, weighted
-equally. The builder refuses budgets in which holding a generation back and bursting it would
-pay.
+equally. `serve.check` refuses budgets in which holding a generation back and bursting it would
+pay. The budgets are provisional, from the roofline in the model card, until the baseline is measured.
 
 **The launch budget** (`hls.launch_audit`). A CUPTI injection library loaded into the served
 process (`CUDA_INJECTION64_PATH`) records every kernel that runs, whether launched from the host, a
@@ -100,44 +121,24 @@ brief reads the GPU from the task's hardware, so `--task.hardware.accelerator.ki
 moves a task, and its baseline and calibration are measured per GPU kind, as every HLS task's are.
 The injection library builds against any CUDA 12/13 CUPTI.
 
-## The tasks
+## The bundles
 
-18 models, 39 tasks. 17 models run on one B200; `qwen3_235b_a22b_fp8` is an optional 4-GPU task.
+1,276 bundles over 245 models; 223 are ready (task modules) today, all of kind `serve`, over 42
+models. `uv run python -c "from tasks.megakernels.common.manifest import bundles; ..."` lists them;
+[megakernel-lineup.md](megakernel-lineup.md) has every model and config.
 
-| Model dir | Checkpoint | GPUs | Axes | Weights/step | KV/token | Strata | ρ at longest | Shapes |
-|---|---|---|---|---|---|---|---|---|
-| `qwen3_06b` | `Qwen/Qwen3-0.6B-Base` | 1 | dense-small, launch-bound, gqa, qk-norm, tied-embeddings | 1.2 GB | 112 KiB | 512 · 4k · 16k · 30k | 2.96 | b1, b8, b32 |
-| `qwen3_8b` | `Qwen/Qwen3-8B-Base` | 1 | dense-mid, weight-streaming, gqa, qk-norm | 15.1 GB | 144 KiB | 512 · 4k · 16k · 30k | 0.30 | b1, b8 |
-| `qwen3_32b` | `Qwen/Qwen3-32B` | 1 | dense-large, weight-streaming, split-k-attention | 64.0 GB | 256 KiB | 512 · 4k · 16k · 32k | 0.13 | b1, b8 |
-| `gemma4_31b` | `google/gemma-4-31B-it` | 1 | dense-large, local-global-attention, sliding-window, head-dim-512, softcap, big-vocab | 61.4 GB | 40 KiB | 512 · 8k · 32k · 64k | 0.04 | b1, b8 |
-| `sparse_llama31_8b_2of4` | `RedHatAI/Sparse-Llama-3.1-8B-2of4` | 1 | sparsity-2of4, dense-mid | 15.0 GB | 128 KiB | 512 · 8k · 32k · 64k | 0.57 | b1, b8 |
-| `qwen3_30b_a3b` | `Qwen/Qwen3-30B-A3B-Base` | 1 | moe-fine-grained, gqa, qk-norm | 6.1 GB | 96 KiB | 512 · 4k · 16k · 30k | 0.50 | b1, b8, b32 |
-| `gpt_oss_20b` | `openai/gpt-oss-20b` | 1 | mxfp4, moe, attention-sinks, sliding-window, big-vocab | 3.7 GB | 24 KiB | 512 · 8k · 32k · 64k | 0.43 | b1, b8, b32 |
-| `gpt_oss_120b` | `openai/gpt-oss-120b` | 1 | mxfp4, moe-large-resident, attention-sinks, sliding-window | 5.0 GB | 36 KiB | 512 · 8k · 32k · 64k | 0.48 | b1, b8 |
-| `gemma4_26b_a4b` | `google/gemma-4-26B-A4B-it` | 1 | moe-plus-dense-mlp, local-global-attention, sliding-window, big-vocab | 7.6 GB | 10 KiB | 512 · 8k · 32k · 64k | 0.09 | b1, b8 |
-| `glm47_flash` | `zai-org/GLM-4.7-Flash` | 1 | mla, moe, shared-expert, mtp-head | 7.2 GB | 53 KiB | 512 · 8k · 32k · 64k | 0.50 | b1, b8 |
-| `deepseek_v2_lite` | `deepseek-ai/DeepSeek-V2-Lite-Chat` | 1 | mla, moe, shared-expert | 4.9 GB | 30 KiB | 512 · 8k · 32k · 64k | 0.42 | b1, b8 |
-| `qwen35_08b` | `Qwen/Qwen3.5-0.8B-Base` | 1 | gated-deltanet, hybrid, launch-bound, big-vocab | 1.5 GB | 12 KiB | 512 · 8k · 32k · 64k | 0.54 | b1, b8, b32 |
-| `qwen36_35b_a3b` | `Qwen/Qwen3.6-35B-A3B` | 1 | gated-deltanet, hybrid, moe, shared-expert, mtp-head | 5.9 GB | 20 KiB | 512 · 8k · 32k · 64k | 0.23 | b1, b8 |
-| `nemotron3_nano_30b_a3b` | `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16` | 1 | mamba2, hybrid, moe, relu2 | 6.5 GB | 6 KiB | 512 · 8k · 32k · 64k | 0.06 | b1, b8 |
-| `mamba_codestral_7b` | `mistralai/Mamba-Codestral-7B-v0.1` | 1 | mamba2, attention-free, constant-state | 14.3 GB | 0 KiB | 512 · 8k · 32k · 64k | 0.00 | b1 |
-| `qwen3_8b_fp8` | `Qwen/Qwen3-8B-FP8` | 1 | fp8-block, dense-mid | 8.2 GB | 144 KiB | 512 · 4k · 16k · 32k | 0.59 | b1, b8 |
-| `qwen38_27b_fp8` | `Qwen/Qwen3.8-27B-FP8` | 1 | fp8-block, gated-deltanet, hybrid, dense-large | 26.9 GB | 64 KiB | 512 · 8k · 32k · 64k | 0.16 | b1, b8 |
-| `qwen3_235b_a22b_fp8` | `Qwen/Qwen3-235B-A22B-Instruct-2507-FP8` | 4 | multi-gpu, moe, fp8-block, expert-parallel | 22.2 GB | 188 KiB | 512 · 8k · 32k · 64k | 0.57 | b1, b8 |
+| Kind | Bundles | Ready | Waiting for |
+|---|---|---|---|
+| `serve` | 539 | 223 | a newer transformers/vLLM stack (156), a quantization library in the reference image (47), a baseline other than vLLM (64), remote code (55), a second checkpoint mount for drafts and LoRA (26), a denoising oracle for diffusion LMs (4) |
+| `layer` | 158 | 0 | the tensor-step contract, a capture of each layer's inputs, a tolerance verifier, a per-call scorer, the vLLM-layer baseline |
+| ASR, TTS, omni, VLM, duplex | 271 | 0 | a reference wrapper and baseline per model on HLS's existing ASR / TTS / omni / chat contracts; a streaming ASR mode; the duplex contract (a stub in HLS) |
+| embedding, codec, audio, vision, generation, robotics, biology, science, time series | 308 | 0 | the tensor-step contract (or an embeddings endpoint), each domain's dataset, baseline stack and metric |
 
-Base checkpoints are used where they exist: a base model continues raw document text without
-ending early, so most replies run the full output cap. The instruction-tuned ones are served on
-raw text all the same; the token gate doesn't care which.
-
-Every model here runs on the shared stack (vLLM 0.22.1, transformers 5.13.1). The models waiting
-on something else are in [megakernel-catalog.md](megakernel-catalog.md), with what each needs
-(the proposed full lineup, with configs and per-layer tasks, is [megakernel-lineup.md](megakernel-lineup.md)):
-- a newer transformers (MiniCPM5, Qwen4, Kimi-Linear, LFM3, Dory);
-- a quantization library in the reference image (AWQ, NVFP4);
-- a baseline other than vLLM (BitNet, TurboSparse);
-- a second checkpoint (EAGLE-3 / DFlash drafts);
-- another oracle (diffusion LMs);
-- a new contract (every non-LLM model).
+Each model card records whether the hub gates its checkpoint. 15 checkpoints are gated: 8 need the
+owner's approval (`manual`: the Llama 3.x / 4 and Gemma 2 / 3 / 3n checkpoints) and 7 a
+click-through (`auto`: Command R7B, Tiny Aya, LTX-2.5, Orpheus, PersonaPlex, pyannote community-1,
+CSM-1B). Provisioning those needs an HF token whose account has accepted them; nothing is
+downloaded until a task is provisioned.
 
 ## What is left before a scored run
 
@@ -170,8 +171,9 @@ on something else are in [megakernel-catalog.md](megakernel-catalog.md), with wh
 - **A divergence check.** Logprobs on `/v1/completions` would let the gate compare
   distributions, not only argmaxes.
 - **A second lock set** (`tasks/megakernels/locks-<stack>`) for the models that need a newer
-  transformers or a quantization library. This needs HLS's lock cut-off (`EXCLUDE_NEWER`,
-  2026-10-01) moved.
-- **Non-LLM megakernels** (speech, TTS, vision-language, embeddings, DiTs, robotics). Each needs a
-  new contract and verifier; [megakernel-catalog.md](megakernel-catalog.md) lists the candidates
-  and what each needs.
+  transformers or a quantization library: the `megakernels_tf_next` and `megakernels_quant` image
+  blocks. This needs HLS's lock cut-off (`EXCLUDE_NEWER`, 2026-10-01) moved.
+- **The tensor-step contract**, which most pending bundles name: tensors in, tensors out, weights
+  and caches resident; with a tolerance verifier and a per-call latency scorer it unlocks the
+  per-layer bundles and most non-LLM ones.
+- **A second checkpoint mount** for draft models and LoRA adapters (`vllm_draft`, `vllm_lora`).

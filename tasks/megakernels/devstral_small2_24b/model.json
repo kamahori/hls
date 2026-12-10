@@ -1,0 +1,52 @@
+{
+ "active_params": 23327763805,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Mistral3ForConditionalGeneration` (quant); 40 layers, hidden 5,120, 32 query and 8 KV heads of dimension 128, 131,072-token vocabulary; weights in fp8.\n- What makes it its own problem: 24B dense shipped in FP8.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 51586095296,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+  "revision": "d9ff3a2e073c5593f4d4fef4513eb067e862839f",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "head_dim": 128,
+  "hidden_size": 5120,
+  "intermediate_size": 32768,
+  "max_position_embeddings": 393216,
+  "model_type": "mistral3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "precision": "fp8",
+  "quant_method": "fp8",
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.0.0.dev0",
+  "vocab_size": 131072
+ },
+ "family": "quant",
+ "key": "devstral_small2_24b",
+ "kv_bytes_per_token": 163840,
+ "layer_types": {},
+ "note": "24B dense shipped in FP8",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Mistral",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 50117452013
+}

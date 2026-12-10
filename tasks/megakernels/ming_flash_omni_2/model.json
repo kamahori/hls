@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Omni",
+ "baseline": "repo",
+ "brief": "- Omni: 256-expert MoE trunk + 30-layer image DiT + talker (236 GB: 2 GPUs).\n- Reference: repo. Correctness: teacher-forced tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "inclusionAI/Ming-flash-omni-2.0",
+  "revision": "c1ed5565e64e85a76826255c000b66a20d4634c3",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens",
+ "domain": "omni_and_unified_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Omni",
+ "key": "ming_flash_omni_2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "256-expert MoE trunk + 30-layer image DiT + talker (236 GB: 2 GPUs)",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "256-expert MoE trunk + 30-layer image DiT + talker (236 GB: 2 GPUs)",
+ "vendor": "Ant Group",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

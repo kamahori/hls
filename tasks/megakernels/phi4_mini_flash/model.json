@@ -1,0 +1,53 @@
+{
+ "active_params": 3379393379,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Phi4FlashForCausalLM` (hybrid); 32 layers, hidden 2,560, 40 query and 20 KV heads of dimension 64, sliding window 512, 200,064-token vocabulary; weights in bf16.\n- What makes it its own problem: SambaY: Mamba + SWA 512 + gated memory units sharing one KV cache, differential attention.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 7706656856,
+  "gated": "none",
+  "license": "mit",
+  "repo": "microsoft/Phi-4-mini-flash-reasoning",
+  "revision": "1dff8163d28ec880ca2411c474ddc0a927792810",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "Phi4FlashForCausalLM"
+  ],
+  "hidden_size": 2560,
+  "intermediate_size": 10240,
+  "max_position_embeddings": 262144,
+  "model_type": "phi4flash",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 20,
+  "precision": "bf16",
+  "sliding_window": 512,
+  "tie_word_embeddings": true,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.46.1",
+  "vocab_size": 200064
+ },
+ "family": "hybrid",
+ "key": "phi4_mini_flash",
+ "kv_bytes_per_token": 163840,
+ "layer_types": {},
+ "note": "SambaY: Mamba + SWA 512 + gated memory units sharing one KV cache, differential attention",
+ "stop_token_ids": [
+  200020,
+  199999
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Microsoft",
+ "vllm_flags": [],
+ "waiting_for": [
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 6760129693
+}

@@ -1,0 +1,59 @@
+{
+ "active_params": 30697345280,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Gemma4ForConditionalGeneration` (dense); 60 layers, hidden 5,376, 32 query and 16 KV heads of dimension 256, layer mix 10x full_attention, 50x sliding_attention, sliding window 1,024, 262,144-token vocabulary; weights in bf16.\n- What makes it its own problem: local/global, head dim 512 on global layers.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 62546338248,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "google/gemma-4-31B-it",
+  "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 256,
+  "hidden_size": 5376,
+  "intermediate_size": 21504,
+  "layer_types": {
+   "full_attention": 10,
+   "sliding_attention": 50
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "gemma4",
+  "num_attention_heads": 32,
+  "num_experts": null,
+  "num_hidden_layers": 60,
+  "num_key_value_heads": 16,
+  "precision": "bf16",
+  "sliding_window": 1024,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.5.0.dev0",
+  "vocab_size": 262144
+ },
+ "family": "dense",
+ "key": "gemma4_31b",
+ "kv_bytes_per_token": 40960,
+ "layer_types": {},
+ "note": "local/global, head dim 512 on global layers",
+ "stop_token_ids": [
+  1,
+  106,
+  50
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Google",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 61394690560
+}

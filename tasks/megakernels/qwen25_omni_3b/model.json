@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Omni",
+ "baseline": "vLLM-Omni",
+ "brief": "- Omni: thinker + talker + token2wav DiT.\n- Reference: vLLM-Omni. Correctness: exact tokens, waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "Qwen/Qwen2.5-Omni-3B",
+  "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens, waveform rtol",
+ "domain": "omni_and_unified_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Omni",
+ "key": "qwen25_omni_3b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "thinker + talker + token2wav DiT",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "thinker + talker + token2wav DiT",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

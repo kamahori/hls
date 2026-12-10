@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video encoder",
+ "baseline": "transformers",
+ "brief": "- Video encoder: ViT-L tubelets, 3D RoPE over 64 frames.\n- Reference: transformers. Correctness: feature rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "facebook/vjepa2-vitl-fpc64-256",
+  "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "feature rtol",
+ "domain": "vision_encoders_and_perception",
+ "estimated": false,
+ "facts": {},
+ "family": "Video encoder",
+ "key": "vjepa2_vitl",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ViT-L tubelets, 3D RoPE over 64 frames",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ViT-L tubelets, 3D RoPE over 64 frames",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

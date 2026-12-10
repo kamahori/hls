@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Image generation",
+ "baseline": "diffusers",
+ "brief": "- Image generation: UNet with cross-attention: 1-4 steps.\n- Reference: diffusers. Correctness: latent rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "stabilityai/sdxl-turbo",
+  "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "latent rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Image generation",
+ "key": "sdxl_turbo",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "UNet with cross-attention: 1-4 steps",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "UNet with cross-attention: 1-4 steps",
+ "vendor": "Stability AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

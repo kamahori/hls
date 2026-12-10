@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "vLLM-Omni",
+ "brief": "- TTS: talker step + 15 sequential code-predictor steps per 80 ms frame.\n- Reference: vLLM-Omni. Correctness: exact codes under greedy.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "revision": "5d83992436eae1d760afd27aff78a71d676296fc",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes under greedy",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "qwen3_tts_06b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "talker step + 15 sequential code-predictor steps per 80 ms frame",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "talker step + 15 sequential code-predictor steps per 80 ms frame",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

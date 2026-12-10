@@ -1,0 +1,42 @@
+{
+ "axes": {
+  "conv": 32,
+  "op": "frame80ms"
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "duplex_session",
+  "dataset": "duplex_dialogue",
+  "images": "domain_stack",
+  "scorer": "stream_latency",
+  "verifiers": [
+   "exact_tokens"
+  ]
+ },
+ "config": "frame80ms_conv32",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.personaplex_7b.frame80ms_conv32",
+ "kind": "duplex",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "personaplex_7b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract duplex_session: DuplexSessionContract is a stub in HLS (NotImplementedError)",
+   "dataset duplex_dialogue: a duplex dialogue dataset",
+   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
+   "scorer stream_latency: a streaming scorer",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-personaplex-7b-frame80ms-conv32",
+ "weights": null,
+ "weights_label": ""
+}

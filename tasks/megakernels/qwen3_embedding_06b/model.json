@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Embedding",
+ "baseline": "vLLM embed / TEI",
+ "brief": "- Embedding: varlen forward + last-token pool + L2.\n- Reference: vLLM embed / TEI. Correctness: cosine \u2265 0.999, same top-10.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "cosine \u2265 0.999, same top-10",
+ "domain": "embedding_and_retrieval",
+ "estimated": false,
+ "facts": {},
+ "family": "Embedding",
+ "key": "qwen3_embedding_06b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "varlen forward + last-token pool + L2",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "varlen forward + last-token pool + L2",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

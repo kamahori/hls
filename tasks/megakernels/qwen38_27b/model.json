@@ -1,0 +1,58 @@
+{
+ "active_params": 25624600064,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Qwen3_5ForConditionalGeneration` (hybrid); 64 layers, hidden 5,120, 24 query and 4 KV heads of dimension 256, layer mix 16x full_attention, 48x linear_attention, 248,320-token vocabulary; weights in bf16.\n- What makes it its own problem: 27B dense DeltaNet hybrid.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 55563006776,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "full_attention_interval": 4,
+  "head_dim": 256,
+  "hidden_size": 5120,
+  "intermediate_size": 17408,
+  "layer_types": {
+   "full_attention": 16,
+   "linear_attention": 48
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "qwen3_5",
+  "num_attention_heads": 24,
+  "num_hidden_layers": 64,
+  "num_key_value_heads": 4,
+  "partial_rotary_factor": 0.25,
+  "precision": "bf16",
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.0.dev0",
+  "vocab_size": 248320
+ },
+ "family": "hybrid",
+ "key": "qwen38_27b",
+ "kv_bytes_per_token": 65536,
+ "layer_types": {},
+ "note": "27B dense DeltaNet hybrid",
+ "stop_token_ids": [
+  248046,
+  248044
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 51249200128
+}

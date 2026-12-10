@@ -1,0 +1,46 @@
+{
+ "active_params": 6865424896,
+ "arch": "RNN",
+ "baseline": "",
+ "brief": "- Architecture: `xLSTMForCausalLM` (rnn); 50,304-token vocabulary; weights in bf16.\n- What makes it its own problem: attention-free mLSTM (8 heads, head dim 512), FP32 checkpoint.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 27461756944,
+  "gated": "none",
+  "license": "other",
+  "repo": "NX-AI/xLSTM-7b",
+  "revision": "9dc507bd0939cf372a4a4f667335651d8e49dddb",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "xLSTMForCausalLM"
+  ],
+  "head_dim": 512,
+  "model_type": "xlstm",
+  "precision": "bf16",
+  "tie_word_embeddings": false,
+  "torch_dtype": "float32",
+  "transformers_version": "4.48.0.dev0",
+  "vocab_size": 50304
+ },
+ "family": "rnn",
+ "key": "xlstm_7b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "attention-free mLSTM (8 heads, head dim 512), FP32 checkpoint",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "NX-AI",
+ "vllm_flags": [],
+ "waiting_for": [
+  "no vLLM baseline"
+ ],
+ "weight_bytes_per_step": 27461756944
+}

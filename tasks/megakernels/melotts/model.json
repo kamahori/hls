@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS (VITS)",
+ "baseline": "melo",
+ "brief": "- TTS (VITS): VITS2 with BERT features: flow + stochastic duration + GAN decoder.\n- Reference: melo. Correctness: waveform SNR at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "myshell-ai/MeloTTS-English",
+  "revision": "bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "waveform SNR at fixed noise",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS (VITS)",
+ "key": "melotts",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "VITS2 with BERT features: flow + stochastic duration + GAN decoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "VITS2 with BERT features: flow + stochastic duration + GAN decoder",
+ "vendor": "MyShell",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,35 @@
+{
+ "axes": {
+  "band": "s32k",
+  "batch": 8
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_b8_s32k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.falcon_h1_7b.bf16_b8_s32k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "falcon_h1_7b",
+ "status": {
+  "ready": true,
+  "waiting_for": []
+ },
+ "task_id": "megakernel-falcon-h1-7b-bf16-b8-s32k",
+ "weights": null,
+ "weights_label": ""
+}

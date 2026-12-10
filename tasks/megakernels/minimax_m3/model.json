@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: block-sparse attention (top-16 of 128-token blocks).\n- FFN: 128 experts top-4 + shared.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "MiniMaxAI/MiniMax-M3",
+  "revision": "8f11016727d9e05be3ca12d45ce8ad88ccb2bafe",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "block-sparse attention (top-16 of 128-token blocks)",
+  "ffn": "128 experts top-4 + shared"
+ },
+ "family": "layer",
+ "key": "minimax_m3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "gqa+moe": "attn",
+  "sparse_attn+moe": "attn"
+ },
+ "note": "sparse attention at every layer",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "MiniMax",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

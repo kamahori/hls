@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Protein structure",
+ "baseline": "esm / transformers 5.16-dev",
+ "brief": "- Protein structure: all-atom: sliding-window trunk looped 20\u00d7 + 12-layer diffusion head.\n- Reference: esm / transformers 5.16-dev. Correctness: RMSD / lDDT.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "biohub/ESMFold2.1",
+  "revision": "af73f4eb996c88c0ffdfab1e20a7e7488fc53ec2",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "RMSD / lDDT",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "Protein structure",
+ "key": "esmfold21",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "all-atom: sliding-window trunk looped 20\u00d7 + 12-layer diffusion head",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "all-atom: sliding-window trunk looped 20\u00d7 + 12-layer diffusion head",
+ "vendor": "Biohub",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

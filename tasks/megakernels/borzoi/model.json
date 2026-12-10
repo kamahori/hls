@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Genomics",
+ "baseline": "borzoi-pytorch",
+ "brief": "- Genomics: 1D conv U-Net over 524 kb + attention at the bottleneck.\n- Reference: borzoi-pytorch. Correctness: track RMSE / Pearson.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "johahi/borzoi-replicate-0",
+  "revision": "521db103372769581b8d1d616e6a3b496da490c5",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "track RMSE / Pearson",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "Genomics",
+ "key": "borzoi",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "1D conv U-Net over 524 kb + attention at the bottleneck",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "1D conv U-Net over 524 kb + attention at the bottleneck",
+ "vendor": "Calico",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

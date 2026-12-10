@@ -1,0 +1,41 @@
+{
+ "axes": {
+  "b": 1,
+  "inp": "speech60s"
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "omni_chat",
+  "dataset": "multimodal_prompts",
+  "images": "domain_stack",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "exact_tokens"
+  ]
+ },
+ "config": "inpspeech60s_b1",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.qwen3_omni_30b.inpspeech60s_b1",
+ "kind": "omni",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "qwen3_omni_30b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract omni_chat: a reference wrapper for this model (HLS's omni contract exists)",
+   "dataset multimodal_prompts: a multimodal prompt dataset",
+   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-qwen3-omni-30b-inpspeech60s-b1",
+ "weights": null,
+ "weights_label": ""
+}

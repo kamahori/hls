@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Protein structure",
+ "baseline": "boltz",
+ "brief": "- Protein structure: MSA module + Pairformer (triangle mult + attention) + atom-level diffusion steps + affinity head.\n- Reference: boltz. Correctness: pair rtol at fixed noise, RMSD / lDDT.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "boltz-community/boltz-2",
+  "revision": "6fdef46d763fee7fbb83ca5501ccceff43b85607",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "pair rtol at fixed noise, RMSD / lDDT",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "Protein structure",
+ "key": "boltz2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "MSA module + Pairformer (triangle mult + attention) + atom-level diffusion steps + affinity head",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "MSA module + Pairformer (triangle mult + attention) + atom-level diffusion steps + affinity head",
+ "vendor": "Boltz",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

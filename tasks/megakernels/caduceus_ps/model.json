@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "DNA LM",
+ "baseline": "transformers (remote code)",
+ "brief": "- DNA LM: bidirectional Mamba with reverse-complement equivariance (7.7M params: all scan).\n- Reference: transformers (remote code). Correctness: logits rtol + RC equivariance.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16",
+  "revision": "d89eeb853136ea64da7feb3d0c8e909771b17ae6",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "logits rtol + RC equivariance",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "DNA LM",
+ "key": "caduceus_ps",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "bidirectional Mamba with reverse-complement equivariance (7.7M params: all scan)",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "bidirectional Mamba with reverse-complement equivariance (7.7M params: all scan)",
+ "vendor": "Kuleshov group",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

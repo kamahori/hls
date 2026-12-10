@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Weather",
+ "baseline": "earth2studio + torch-harmonics",
+ "brief": "- Weather: spherical neural operator: forward / inverse spherical-harmonic transforms in every block.\n- Reference: earth2studio + torch-harmonics. Correctness: field RMSE, spectral rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "nvidia/fourcastnet3",
+  "revision": "df5d8d005f2334c16502581abf0a510c634c295a",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "field RMSE, spectral rtol",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Weather",
+ "key": "fourcastnet3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "spherical neural operator: forward / inverse spherical-harmonic transforms in every block",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "spherical neural operator: forward / inverse spherical-harmonic transforms in every block",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

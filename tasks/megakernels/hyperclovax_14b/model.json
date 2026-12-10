@@ -1,0 +1,54 @@
+{
+ "active_params": 14068592335,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `HyperCLOVAXForCausalLM` (dense); 38 layers, hidden 6,144, 48 query and 8 KV heads of dimension 128, 110,592-token vocabulary; weights in fp32.\n- What makes it its own problem: Peri-LN (norms before and after each sublayer), muP multipliers.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 58992499680,
+  "gated": "none",
+  "license": "other",
+  "repo": "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+  "revision": "9b74e35d4c7e4ffec489f4171273caca8948a2b9",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "HyperCLOVAXForCausalLM"
+  ],
+  "attention_bias": false,
+  "head_dim": 128,
+  "hidden_size": 6144,
+  "intermediate_size": 14336,
+  "max_position_embeddings": 131072,
+  "model_type": "hyperclovax",
+  "num_attention_heads": 48,
+  "num_hidden_layers": 38,
+  "num_key_value_heads": 8,
+  "precision": "fp32",
+  "rope_theta": 100000000,
+  "tie_word_embeddings": false,
+  "torch_dtype": "float32",
+  "transformers_version": "4.52.4",
+  "vocab_size": 110592
+ },
+ "family": "dense",
+ "key": "hyperclovax_14b",
+ "kv_bytes_per_token": 155648,
+ "layer_types": {},
+ "note": "Peri-LN (norms before and after each sublayer), muP multipliers",
+ "stop_token_ids": [
+  100257
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Naver",
+ "vllm_flags": [],
+ "waiting_for": [
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 56274415223
+}

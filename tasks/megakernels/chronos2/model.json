@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Time series",
+ "baseline": "chronos-forecasting",
+ "brief": "- Time series: one patched forward.\n- Reference: chronos-forecasting. Correctness: quantile rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "amazon/chronos-2",
+  "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "quantile rtol",
+ "domain": "time_series",
+ "estimated": false,
+ "facts": {},
+ "family": "Time series",
+ "key": "chronos2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "one patched forward",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "one patched forward",
+ "vendor": "Amazon",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

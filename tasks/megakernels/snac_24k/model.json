@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec",
+ "baseline": "snac",
+ "brief": "- Audio codec: multi-scale RVQ at 12 / 23 / 47 Hz.\n- Reference: snac. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "hubertsiuzdak/snac_24khz",
+  "revision": "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec",
+ "key": "snac_24k",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "multi-scale RVQ at 12 / 23 / 47 Hz",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "multi-scale RVQ at 12 / 23 / 47 Hz",
+ "vendor": "hubertsiuzdak",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

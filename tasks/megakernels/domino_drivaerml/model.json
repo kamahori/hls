@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "CFD surrogate",
+ "baseline": "physicsnemo",
+ "brief": "- CFD surrogate: multiscale local point-cloud operator (no global attention).\n- Reference: physicsnemo. Correctness: pressure / shear RMSE, Cd.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/domino_drivaerml",
+  "revision": "35b1bf1edafdaa2600d16182825890cd51c07427",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "pressure / shear RMSE, Cd",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "CFD surrogate",
+ "key": "domino_drivaerml",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "multiscale local point-cloud operator (no global attention)",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "multiscale local point-cloud operator (no global attention)",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

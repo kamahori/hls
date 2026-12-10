@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Omni",
+ "baseline": "repo",
+ "brief": "- Omni: 64-expert MoE trunk + SD3 DiT image head + talker.\n- Reference: repo. Correctness: teacher-forced tokens, per-step rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "inclusionAI/Ming-Lite-Omni-1.5",
+  "revision": "a1085e8483509daf34024b434591b09205d0a384",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens, per-step rtol",
+ "domain": "omni_and_unified_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Omni",
+ "key": "ming_lite_omni",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "64-expert MoE trunk + SD3 DiT image head + talker",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "64-expert MoE trunk + SD3 DiT image head + talker",
+ "vendor": "Ant Group",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

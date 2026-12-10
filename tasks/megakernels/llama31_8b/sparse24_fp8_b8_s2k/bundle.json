@@ -1,0 +1,44 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 8
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_quant",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "sparse24_fp8_b8_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.llama31_8b.sparse24_fp8_b8_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "llama31_8b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
+  ]
+ },
+ "task_id": "megakernel-llama31-8b-sparse24-fp8-b8-s2k",
+ "weights": {
+  "bytes": 9084014480,
+  "gated": "none",
+  "license": "llama3.1",
+  "repo": "RedHatAI/Sparse-Llama-3.1-8B-gsm8k-2of4-FP8-dynamic",
+  "revision": "23483e2367af37a97de869e206b5366768f527e8",
+  "source": null
+ },
+ "weights_label": "sparse24_fp8"
+}

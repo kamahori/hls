@@ -1,0 +1,55 @@
+{
+ "active_params": 3075098624,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `SmolLM3ForCausalLM` (dense); 36 layers, hidden 2,048, 16 query and 4 KV heads of dimension 128, 128,256-token vocabulary; weights in bf16.\n- What makes it its own problem: NoPE on every 4th layer.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 6150235008,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "HuggingFaceTB/SmolLM3-3B",
+  "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+  "source": null
+ },
+ "context": 65536,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "SmolLM3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "hidden_size": 2048,
+  "intermediate_size": 11008,
+  "layer_types": {
+   "full_attention": 36
+  },
+  "max_position_embeddings": 65536,
+  "model_type": "smollm3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 4,
+  "precision": "bf16",
+  "rope_theta": 5000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.54.0.dev0",
+  "vocab_size": 128256
+ },
+ "family": "dense",
+ "key": "smollm3_3b",
+ "kv_bytes_per_token": 73728,
+ "layer_types": {},
+ "note": "NoPE on every 4th layer",
+ "stop_token_ids": [
+  128012
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Hugging Face",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 6150197248
+}

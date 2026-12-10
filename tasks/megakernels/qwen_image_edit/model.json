@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Image editing",
+ "baseline": "diffusers / vLLM-Omni",
+ "brief": "- Image editing: 60-layer MMDiT with reference-image latents concatenated into the sequence.\n- Reference: diffusers / vLLM-Omni. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen-Image-Edit-2511",
+  "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Image editing",
+ "key": "qwen_image_edit",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "60-layer MMDiT with reference-image latents concatenated into the sequence",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "60-layer MMDiT with reference-image latents concatenated into the sequence",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

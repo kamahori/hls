@@ -1,0 +1,36 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: GQA + QK-norm.\n- FFN: 192 experts top-8 + shared.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "tencent/Hy3-preview",
+  "revision": "549c2b3a0fd5b9a6c6059a9935bf0d59ab69d75a",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "GQA + QK-norm",
+  "ffn": "192 experts top-8 + shared"
+ },
+ "family": "layer",
+ "key": "hy3_preview",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "gqa+moe": "attn"
+ },
+ "note": "plain block, the control",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "Tencent",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

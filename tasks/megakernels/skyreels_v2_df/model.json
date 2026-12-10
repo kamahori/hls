@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation (AR)",
+ "baseline": "diffusers",
+ "brief": "- Video generation (AR): diffusion forcing: per-frame noise levels, autoregressive 17-frame chunks.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers",
+  "revision": "958acd63685c7e632e4b194549f2a703e34bd98b",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation (AR)",
+ "key": "skyreels_v2_df",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "diffusion forcing: per-frame noise levels, autoregressive 17-frame chunks",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "diffusion forcing: per-frame noise levels, autoregressive 17-frame chunks",
+ "vendor": "Skywork",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

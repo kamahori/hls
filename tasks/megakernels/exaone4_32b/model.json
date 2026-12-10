@@ -1,0 +1,58 @@
+{
+ "active_params": 31478917295,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Exaone4ForCausalLM` (dense); 64 layers, hidden 5,120, 40 query and 8 KV heads of dimension 128, layer mix 16x full_attention, 48x sliding_attention, sliding window 4,096, 102,400-token vocabulary; weights in bf16.\n- What makes it its own problem: 3:1 SWA 4096 / global, QK-norm, 40 query / 8 KV heads.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 64006515616,
+  "gated": "none",
+  "license": "other",
+  "repo": "LGAI-EXAONE/EXAONE-4.0-32B",
+  "revision": "a1d54d1c148c30881ed27e035b650da489b51b92",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "Exaone4ForCausalLM"
+  ],
+  "head_dim": 128,
+  "hidden_size": 5120,
+  "intermediate_size": 27392,
+  "layer_types": {
+   "full_attention": 16,
+   "sliding_attention": 48
+  },
+  "max_position_embeddings": 131072,
+  "model_type": "exaone4",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 64,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "rope_theta": 1000000,
+  "sliding_window": 4096,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.54.0",
+  "vocab_size": 102400
+ },
+ "family": "dense",
+ "key": "exaone4_32b",
+ "kv_bytes_per_token": 65536,
+ "layer_types": {},
+ "note": "3:1 SWA 4096 / global, QK-norm, 40 query / 8 KV heads",
+ "stop_token_ids": [
+  361
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "LG AI",
+ "vllm_flags": [],
+ "waiting_for": [
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 62957916081
+}

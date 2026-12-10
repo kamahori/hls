@@ -1,0 +1,40 @@
+{
+ "axes": {
+  "b": 16,
+  "task": "ocr"
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "chat_vision",
+  "dataset": "image_prompts",
+  "images": "domain_stack",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "taskocr_b16",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.florence2_large.taskocr_b16",
+ "kind": "vlm",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "florence2_large",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract chat_vision: a vision-language reference wrapper for the token gate",
+   "dataset image_prompts: a VLM prompt dataset",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-florence2-large-taskocr-b16",
+ "weights": null,
+ "weights_label": ""
+}

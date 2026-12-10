@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Weather downscaling",
+ "baseline": "physicsnemo",
+ "brief": "- Weather downscaling: UNet regression + EDM diffusion residual, 18 steps at 3 km.\n- Reference: physicsnemo. Correctness: field RMSE / CRPS at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "openmdw-1.1",
+  "repo": "nvidia/corrdiff-era5-hrrr",
+  "revision": "4534aa2d3d7a32157a10a54ee540d60693fab1b0",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "field RMSE / CRPS at fixed noise",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Weather downscaling",
+ "key": "corrdiff",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "UNet regression + EDM diffusion residual, 18 steps at 3 km",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "UNet regression + EDM diffusion residual, 18 steps at 3 km",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation",
+ "baseline": "diffusers",
+ "brief": "- Video generation: Wan DiT over a 16\u00d716\u00d74 high-compression VAE.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "revision": "b8fff7315c768468a5333511427288870b2e9635",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation",
+ "key": "wan22_ti2v_5b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Wan DiT over a 16\u00d716\u00d74 high-compression VAE",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Wan DiT over a 16\u00d716\u00d74 high-compression VAE",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

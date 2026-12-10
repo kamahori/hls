@@ -1,0 +1,35 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 8
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "mxfp4_b8_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.gpt_oss_20b.mxfp4_b8_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "gpt_oss_20b",
+ "status": {
+  "ready": true,
+  "waiting_for": []
+ },
+ "task_id": "megakernel-gpt-oss-20b-mxfp4-b8-s2k",
+ "weights": null,
+ "weights_label": ""
+}

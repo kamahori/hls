@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio-text embedding",
+ "baseline": "transformers",
+ "brief": "- Audio-text embedding: HTSAT Swin over mel + RoBERTa text tower.\n- Reference: transformers. Correctness: embedding cosine.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "laion/clap-htsat-fused",
+  "revision": "365dea6ef167def6676140ed93bbc43f84dabb28",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "embedding cosine",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio-text embedding",
+ "key": "clap_htsat",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "HTSAT Swin over mel + RoBERTa text tower",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "HTSAT Swin over mel + RoBERTa text tower",
+ "vendor": "LAION",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

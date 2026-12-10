@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Robotics policy",
+ "baseline": "lerobot",
+ "brief": "- Robotics policy: ResNet-18 + small CVAE transformer, chunk 100.\n- Reference: lerobot. Correctness: action rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "lerobot/act_aloha_sim_transfer_cube_human",
+  "revision": "27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "action rtol",
+ "domain": "robotics",
+ "estimated": false,
+ "facts": {},
+ "family": "Robotics policy",
+ "key": "act_aloha",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ResNet-18 + small CVAE transformer, chunk 100",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ResNet-18 + small CVAE transformer, chunk 100",
+ "vendor": "Hugging Face",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

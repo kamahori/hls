@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "DNA LM",
+ "baseline": "evo2 (vortex)",
+ "brief": "- DNA LM: StripedHyena 2: short / medium / long FFT convolutions + a few attention layers.\n- Reference: evo2 (vortex). Correctness: logits rtol, conv-state rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "arcinstitute/evo2_7b",
+  "revision": "bda0089f92582d5baabf0f22d9fc85f3588f6b58",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "logits rtol, conv-state rtol",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "DNA LM",
+ "key": "evo2_7b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "StripedHyena 2: short / medium / long FFT convolutions + a few attention layers",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "StripedHyena 2: short / medium / long FFT convolutions + a few attention layers",
+ "vendor": "Arc Institute",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

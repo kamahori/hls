@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Detection",
+ "baseline": "transformers",
+ "brief": "- Detection: ResNet-50 + deformable-attention decoder.\n- Reference: transformers. Correctness: box/score rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "PekingU/rtdetr_v2_r50vd",
+  "revision": "282494075698cab9faa1096ae26856890030c817",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "box/score rtol",
+ "domain": "vision_encoders_and_perception",
+ "estimated": false,
+ "facts": {},
+ "family": "Detection",
+ "key": "rtdetr_v2_r50",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ResNet-50 + deformable-attention decoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ResNet-50 + deformable-attention decoder",
+ "vendor": "Baidu",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

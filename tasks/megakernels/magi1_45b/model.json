@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation (AR)",
+ "baseline": "repo",
+ "brief": "- Video generation (AR): chunk-wise autoregressive DiT with block-causal attention, ViT VAE.\n- Reference: repo. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "sand-ai/MAGI-1",
+  "revision": "ca8bdfb28b1d88a29ec2a3ea423029f801a891bd",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation (AR)",
+ "key": "magi1_45b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "chunk-wise autoregressive DiT with block-causal attention, ViT VAE",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "chunk-wise autoregressive DiT with block-causal attention, ViT VAE",
+ "vendor": "Sand AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

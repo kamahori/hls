@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "VLM",
+ "baseline": "vLLM",
+ "brief": "- VLM: SigLIP + pixel shuffle + SmolLM2 decode.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+  "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens",
+ "domain": "vision_language_and_ocr",
+ "estimated": false,
+ "facts": {},
+ "family": "VLM",
+ "key": "smolvlm2_22b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "SigLIP + pixel shuffle + SmolLM2 decode",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "SigLIP + pixel shuffle + SmolLM2 decode",
+ "vendor": "Hugging Face",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

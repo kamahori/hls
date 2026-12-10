@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation",
+ "baseline": "diffusers",
+ "brief": "- Video generation: text and video tokens in one full-3D-attention sequence, expert adaLN.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "zai-org/CogVideoX1.5-5B",
+  "revision": "fdc5267c90b5c06492985b966e43aae984e189e0",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation",
+ "key": "cogvideox15_5b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "text and video tokens in one full-3D-attention sequence, expert adaLN",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "text and video tokens in one full-3D-attention sequence, expert adaLN",
+ "vendor": "Zhipu",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR",
+ "baseline": "NeMo",
+ "brief": "- ASR: FastConformer + RNN-T: LSTM prediction net and joint in a data-dependent loop.\n- Reference: NeMo. Correctness: exact greedy tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "nvidia/parakeet-rnnt-1.1b",
+  "revision": "2acc4c61eede2f52ddefe74935de1930a9064d4a",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact greedy tokens",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR",
+ "key": "parakeet_rnnt_11b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "FastConformer + RNN-T: LSTM prediction net and joint in a data-dependent loop",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "FastConformer + RNN-T: LSTM prediction net and joint in a data-dependent loop",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

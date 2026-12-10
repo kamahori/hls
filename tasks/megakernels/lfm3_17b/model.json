@@ -1,0 +1,58 @@
+{
+ "active_params": 1728799488,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Lfm3ForCausalLM` (hybrid); 24 layers, hidden 2,048, 16 query and 4 KV heads of dimension 128, layer mix 13x conv, 6x full_attention, 5x sliding_attention, sliding window 256, 128,000-token vocabulary; weights in bf16.\n- What makes it its own problem: short-conv + SWA + global, sigmoid gates, sandwich norm.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 3457635448,
+  "gated": "none",
+  "license": "other",
+  "repo": "LiquidAI/LFM3-1.7B",
+  "revision": "f382538cba9c99c6706a608e91c567c7b530b751",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Lfm3ForCausalLM"
+  ],
+  "dtype": "bfloat16",
+  "head_dim": 128,
+  "hidden_size": 2048,
+  "intermediate_size": 7680,
+  "layer_types": {
+   "conv": 13,
+   "full_attention": 6,
+   "sliding_attention": 5
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "lfm3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 4,
+  "precision": "bf16",
+  "sliding_window": 256,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.12.1",
+  "vocab_size": 128000
+ },
+ "family": "hybrid",
+ "key": "lfm3_17b",
+ "kv_bytes_per_token": 12288,
+ "layer_types": {},
+ "note": "short-conv + SWA + global, sigmoid gates, sandwich norm",
+ "stop_token_ids": [
+  124900
+ ],
+ "tier": "xs",
+ "unit": "",
+ "vendor": "Liquid AI",
+ "vllm_flags": [],
+ "waiting_for": [
+  "transformers \u2265 5.23.0"
+ ],
+ "weight_bytes_per_step": 3457598976
+}

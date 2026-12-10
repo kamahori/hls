@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Embedding",
+ "baseline": "TEI",
+ "brief": "- Embedding: ModernBERT: alternating local 128 / global, unpadded.\n- Reference: TEI. Correctness: cosine \u2265 0.999.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Alibaba-NLP/gte-modernbert-base",
+  "revision": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "cosine \u2265 0.999",
+ "domain": "embedding_and_retrieval",
+ "estimated": false,
+ "facts": {},
+ "family": "Embedding",
+ "key": "gte_modernbert",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ModernBERT: alternating local 128 / global, unpadded",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ModernBERT: alternating local 128 / global, unpadded",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

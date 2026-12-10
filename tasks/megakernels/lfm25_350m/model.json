@@ -1,0 +1,52 @@
+{
+ "active_params": 307994267,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Lfm2ForCausalLM` (hybrid); 16 layers, hidden 1,024, 16 query and 8 KV heads of dimension 64, layer mix 10x conv, 6x full_attention, 65,536-token vocabulary; weights in bf16.\n- What makes it its own problem: 10 gated short-convolution + 6 GQA layers: conv state plus KV.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 708984464,
+  "gated": "none",
+  "license": "other",
+  "repo": "LiquidAI/LFM2.5-350M",
+  "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+  "source": null
+ },
+ "context": 128000,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "Lfm2ForCausalLM"
+  ],
+  "dtype": "bfloat16",
+  "hidden_size": 1024,
+  "intermediate_size": 6656,
+  "layer_types": {
+   "conv": 10,
+   "full_attention": 6
+  },
+  "max_position_embeddings": 128000,
+  "model_type": "lfm2",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 16,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "transformers_version": "5.0.0rc1",
+  "vocab_size": 65536
+ },
+ "family": "hybrid",
+ "key": "lfm25_350m",
+ "kv_bytes_per_token": 12288,
+ "layer_types": {},
+ "note": "10 gated short-convolution + 6 GQA layers: conv state plus KV",
+ "stop_token_ids": [
+  7
+ ],
+ "tier": "xs",
+ "unit": "",
+ "vendor": "Liquid AI",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 616002894
+}

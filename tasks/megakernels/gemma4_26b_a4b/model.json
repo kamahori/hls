@@ -1,0 +1,60 @@
+{
+ "active_params": 3822530560,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Architecture: `Gemma4ForConditionalGeneration` (moe); 30 layers, hidden 2,816, 16 query and 8 KV heads of dimension 256, 128 experts, top-0, layer mix 5x full_attention, 25x sliding_attention, sliding window 1,024, 262,144-token vocabulary; weights in bf16.\n- What makes it its own problem: MoE in parallel with a dense MLP in every layer.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 51612009916,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "google/gemma-4-26B-A4B-it",
+  "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Gemma4ForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 256,
+  "hidden_size": 2816,
+  "intermediate_size": 2112,
+  "layer_types": {
+   "full_attention": 5,
+   "sliding_attention": 25
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "gemma4",
+  "moe_intermediate_size": 704,
+  "num_attention_heads": 16,
+  "num_experts": 128,
+  "num_hidden_layers": 30,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "sliding_window": 1024,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.5.0.dev0",
+  "vocab_size": 262144
+ },
+ "family": "moe",
+ "key": "gemma4_26b_a4b",
+ "kv_bytes_per_token": 10240,
+ "layer_types": {},
+ "note": "MoE in parallel with a dense MLP in every layer",
+ "stop_token_ids": [
+  1,
+  106,
+  50
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Google",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 7645061120
+}

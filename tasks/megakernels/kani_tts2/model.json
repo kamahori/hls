@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "transformers / vLLM",
+ "brief": "- TTS: LFM2 conv/attention hybrid LM + NanoCodec.\n- Reference: transformers / vLLM. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "nineninesix/kani-tts-2-en",
+  "revision": "733435d9229fb6d5d2cdf23a44399a155ca2ab78",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "kani_tts2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "LFM2 conv/attention hybrid LM + NanoCodec",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "LFM2 conv/attention hybrid LM + NanoCodec",
+ "vendor": "nineninesix",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

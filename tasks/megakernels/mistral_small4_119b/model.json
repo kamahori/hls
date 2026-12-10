@@ -1,0 +1,61 @@
+{
+ "active_params": 6095717376,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Architecture: `Mistral3ForConditionalGeneration` (moe); 36 layers, hidden 4,096, 32 query and 32 KV heads of dimension 128, latent attention (KV rank 256), 128 experts, top-4, 131,072-token vocabulary; weights in fp8.\n- What makes it its own problem: FP8 MoE, 6B active.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 241850185032,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "mistralai/Mistral-Small-4-119B-2603",
+  "revision": "7ecb947bde3885a67436a956c76681660eb32456",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Mistral3ForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 128,
+  "hidden_size": 4096,
+  "intermediate_size": 12288,
+  "kv_lora_rank": 256,
+  "max_position_embeddings": 1048576,
+  "model_type": "mistral3",
+  "moe_intermediate_size": 2048,
+  "n_routed_experts": 128,
+  "n_shared_experts": 1,
+  "num_attention_heads": 32,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 32,
+  "precision": "fp8",
+  "qk_nope_head_dim": 64,
+  "qk_rope_head_dim": 64,
+  "quant_method": "fp8",
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.3.0.dev0",
+  "v_head_dim": 128,
+  "vocab_size": 131072
+ },
+ "family": "moe",
+ "key": "mistral_small4_119b",
+ "kv_bytes_per_token": 23040,
+ "layer_types": {},
+ "note": "FP8 MoE, 6B active",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "mg-2",
+ "unit": "",
+ "vendor": "Mistral",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 6632588288
+}

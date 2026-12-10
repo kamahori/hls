@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Music",
+ "baseline": "transformers",
+ "brief": "- Music: T5 encoder + decoder over 4 interleaved EnCodec codebooks.\n- Reference: transformers. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-nc-4.0",
+  "repo": "facebook/musicgen-small",
+  "revision": "4c8334b02c6ec4e8664a91979669a501ec497792",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Music",
+ "key": "musicgen_small",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "T5 encoder + decoder over 4 interleaved EnCodec codebooks",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "T5 encoder + decoder over 4 interleaved EnCodec codebooks",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR / translation",
+ "baseline": "NeMo",
+ "brief": "- ASR / translation: attention encoder-decoder: 32-layer FastConformer + 8-layer transformer decoder.\n- Reference: NeMo. Correctness: exact greedy tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "nvidia/canary-1b-v2",
+  "revision": "d455706339a6b32e1aa40f82c713a482a0c938e2",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact greedy tokens",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR / translation",
+ "key": "canary_1b_v2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "attention encoder-decoder: 32-layer FastConformer + 8-layer transformer decoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "attention encoder-decoder: 32-layer FastConformer + 8-layer transformer decoder",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Robotics VLA",
+ "baseline": "lerobot",
+ "brief": "- Robotics VLA: 450M VLA, whole policy ~0.9 GB.\n- Reference: lerobot. Correctness: action MSE.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "lerobot/smolvla_base",
+  "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "action MSE",
+ "domain": "robotics",
+ "estimated": false,
+ "facts": {},
+ "family": "Robotics VLA",
+ "key": "smolvla",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "450M VLA, whole policy ~0.9 GB",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "450M VLA, whole policy ~0.9 GB",
+ "vendor": "Hugging Face",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,56 @@
+{
+ "active_params": 752393024,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Qwen3_5ForConditionalGeneration` (hybrid); 24 layers, hidden 1,024, 8 query and 2 KV heads of dimension 256, layer mix 6x full_attention, 18x linear_attention, 248,320-token vocabulary; weights in bf16.\n- What makes it its own problem: 3:1 Gated DeltaNet / gated attention.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 1746942600,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "full_attention_interval": 4,
+  "head_dim": 256,
+  "hidden_size": 1024,
+  "intermediate_size": 3584,
+  "layer_types": {
+   "full_attention": 6,
+   "linear_attention": 18
+  },
+  "max_position_embeddings": 262144,
+  "model_type": "qwen3_5",
+  "num_attention_heads": 8,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "precision": "bf16",
+  "tie_word_embeddings": true,
+  "transformers_version": "4.57.0.dev0",
+  "vocab_size": 248320
+ },
+ "family": "hybrid",
+ "key": "qwen35_08b",
+ "kv_bytes_per_token": 12288,
+ "layer_types": {},
+ "note": "3:1 Gated DeltaNet / gated attention",
+ "stop_token_ids": [
+  248044
+ ],
+ "tier": "xs",
+ "unit": "",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 1504786048
+}

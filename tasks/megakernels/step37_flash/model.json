@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: 3:1 SWA 512 / global, head-wise gate.\n- FFN: 288 experts top-8, 3 MTP heads.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "stepfun-ai/Step-3.7-Flash",
+  "revision": "5f6244077ac62e04eec3f320501ff8c2b293373a",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "3:1 SWA 512 / global, head-wise gate",
+  "ffn": "288 experts top-8, 3 MTP heads"
+ },
+ "family": "layer",
+ "key": "step37_flash",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "global+moe": "attn",
+  "swa+moe": "attn"
+ },
+ "note": "3:1 SWA 512 / global, head-wise gate; 288 experts top-8, 3 MTP heads",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "StepFun",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

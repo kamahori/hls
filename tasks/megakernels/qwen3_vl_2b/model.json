@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "VLM",
+ "baseline": "vLLM",
+ "brief": "- VLM: ViT prefill (DeepStack) + LM decode.\n- Reference: vLLM. Correctness: teacher-forced tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "teacher-forced tokens",
+ "domain": "vision_language_and_ocr",
+ "estimated": false,
+ "facts": {},
+ "family": "VLM",
+ "key": "qwen3_vl_2b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ViT prefill (DeepStack) + LM decode",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ViT prefill (DeepStack) + LM decode",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

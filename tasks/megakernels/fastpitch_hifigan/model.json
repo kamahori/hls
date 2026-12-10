@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS (parallel)",
+ "baseline": "NeMo / Riva",
+ "brief": "- TTS (parallel): FastPitch parallel mel + HiFiGAN vocoder (nvidia/tts_hifigan).\n- Reference: NeMo / Riva. Correctness: mel rtol, waveform SNR.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-4.0",
+  "repo": "nvidia/tts_en_fastpitch",
+  "revision": "2c8305b7b41b33fd6367f0635796dc3a7a33cbf9",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "mel rtol, waveform SNR",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS (parallel)",
+ "key": "fastpitch_hifigan",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "FastPitch parallel mel + HiFiGAN vocoder (nvidia/tts_hifigan)",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "FastPitch parallel mel + HiFiGAN vocoder (nvidia/tts_hifigan)",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

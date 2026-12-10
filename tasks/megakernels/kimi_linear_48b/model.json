@@ -1,0 +1,59 @@
+{
+ "active_params": 3106965888,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `KimiLinearForCausalLM` (hybrid); 27 layers, hidden 2,304, 32 query and 32 KV heads of dimension 72, latent attention (KV rank 512), 256 experts, top-0, 163,840-token vocabulary; weights in bf16.\n- What makes it its own problem: 3:1 KDA / NoPE MLA, 256 experts.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 98248224120,
+  "gated": "none",
+  "license": "mit",
+  "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+  "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "KimiLinearForCausalLM"
+  ],
+  "dtype": "bfloat16",
+  "head_dim": 72,
+  "hidden_size": 2304,
+  "intermediate_size": 9216,
+  "kv_lora_rank": 512,
+  "model_type": "kimi_linear",
+  "moe_intermediate_size": 1024,
+  "num_attention_heads": 32,
+  "num_experts": 256,
+  "num_hidden_layers": 27,
+  "num_key_value_heads": 32,
+  "num_shared_experts": 1,
+  "precision": "bf16",
+  "qk_nope_head_dim": 128,
+  "qk_rope_head_dim": 64,
+  "rope_theta": 10000.0,
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.1",
+  "v_head_dim": 128,
+  "vocab_size": 163840
+ },
+ "family": "hybrid",
+ "key": "kimi_linear_48b",
+ "kv_bytes_per_token": 8064,
+ "layer_types": {},
+ "note": "3:1 KDA / NoPE MLA, 256 experts",
+ "stop_token_ids": [
+  163586
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Moonshot",
+ "vllm_flags": [],
+ "waiting_for": [
+  "transformers \u2265 5.17.0"
+ ],
+ "weight_bytes_per_step": 6213931776
+}

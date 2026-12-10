@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "DNA LM",
+ "baseline": "transformers (remote code)",
+ "brief": "- DNA LM: pure Hyena with implicit MLP-generated filters, no attention.\n- Reference: transformers (remote code). Correctness: logits rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "bsd-3-clause",
+  "repo": "LongSafari/hyenadna-large-1m-seqlen-hf",
+  "revision": "0a629abf9c7f85b4ec9aa6a1aefa3adcf1907446",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "logits rtol",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "DNA LM",
+ "key": "hyenadna_1m",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "pure Hyena with implicit MLP-generated filters, no attention",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "pure Hyena with implicit MLP-generated filters, no attention",
+ "vendor": "Hazy Research",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

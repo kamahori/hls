@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "ASR (edge)",
+ "baseline": "transformers",
+ "brief": "- ASR (edge): RoPE encoder-decoder on raw audio with variable-length input (no 30 s padding).\n- Reference: transformers. Correctness: exact tokens.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "UsefulSensors/moonshine-base",
+  "revision": "7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact tokens",
+ "domain": "speech_recognition",
+ "estimated": false,
+ "facts": {},
+ "family": "ASR (edge)",
+ "key": "moonshine_base",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "RoPE encoder-decoder on raw audio with variable-length input (no 30 s padding)",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "RoPE encoder-decoder on raw audio with variable-length input (no 30 s padding)",
+ "vendor": "Useful Sensors",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,61 @@
+{
+ "active_params": 14820972992,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Architecture: `MiMoV2FlashForCausalLM` (moe); 48 layers, hidden 4,096, 64 query and 4 KV heads of dimension 192, 256 experts, top-8, sliding window 128, 152,576-token vocabulary; weights in fp8.\n- What makes it its own problem: SWA 128 + sinks, 309B FP8.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 313060774832,
+  "gated": "none",
+  "license": "mit",
+  "repo": "XiaomiMiMo/MiMo-V2-Flash",
+  "revision": "7bcd25152243a37043045e8196144c8b65e11494",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "MiMoV2FlashForCausalLM"
+  ],
+  "attention_bias": false,
+  "head_dim": 192,
+  "hidden_size": 4096,
+  "intermediate_size": 16384,
+  "max_position_embeddings": 262144,
+  "model_type": "mimo_v2_flash",
+  "moe_intermediate_size": 2048,
+  "n_routed_experts": 256,
+  "n_shared_experts": null,
+  "num_attention_heads": 64,
+  "num_experts_per_tok": 8,
+  "num_hidden_layers": 48,
+  "num_key_value_heads": 4,
+  "partial_rotary_factor": 0.334,
+  "precision": "fp8",
+  "quant_method": "fp8",
+  "rope_theta": 5000000,
+  "sliding_window": 128,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.40.1",
+  "v_head_dim": 128,
+  "vocab_size": 152576
+ },
+ "family": "moe",
+ "key": "mimo_v2_flash",
+ "kv_bytes_per_token": 23040,
+ "layer_types": {},
+ "note": "SWA 128 + sinks, 309B FP8",
+ "stop_token_ids": [
+  151645,
+  151643
+ ],
+ "tier": "mg-2",
+ "unit": "",
+ "vendor": "Xiaomi",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 15445924288
+}

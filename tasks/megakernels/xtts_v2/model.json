@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "coqui-tts",
+ "brief": "- TTS: GPT-2 over DVAE codes + HiFiGAN decoder with speaker conditioning.\n- Reference: coqui-tts. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "coqui/XTTS-v2",
+  "revision": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "xtts_v2",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "GPT-2 over DVAE codes + HiFiGAN decoder with speaker conditioning",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "GPT-2 over DVAE codes + HiFiGAN decoder with speaker conditioning",
+ "vendor": "Coqui",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

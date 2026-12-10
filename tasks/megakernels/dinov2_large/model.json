@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Vision encoder",
+ "baseline": "transformers",
+ "brief": "- Vision encoder: ViT-L/14 with LayerScale.\n- Reference: transformers. Correctness: feature rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "facebook/dinov2-large",
+  "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "feature rtol",
+ "domain": "vision_encoders_and_perception",
+ "estimated": false,
+ "facts": {},
+ "family": "Vision encoder",
+ "key": "dinov2_large",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ViT-L/14 with LayerScale",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ViT-L/14 with LayerScale",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,59 @@
+{
+ "active_params": 7100580040,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `Cohere2ForCausalLM` (dense); 32 layers, hidden 4,096, 32 query and 8 KV heads of dimension 128, layer mix 8x full_attention, 24x sliding_attention, sliding window 4,096, 256,000-token vocabulary; weights in bf16.\n- What makes it its own problem: parallel block, 3:1 SWA / NoPE global, 256k vocab.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 16056095936,
+  "gated": "auto",
+  "license": "cc-by-nc-4.0",
+  "repo": "CohereLabs/c4ai-command-r7b-12-2024",
+  "revision": "4f3d0aa6856e322f2f4480fe65420d5d53d297b8",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "Cohere2ForCausalLM"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 128,
+  "hidden_size": 4096,
+  "intermediate_size": 14336,
+  "layer_types": {
+   "full_attention": 8,
+   "sliding_attention": 24
+  },
+  "max_position_embeddings": 132096,
+  "model_type": "cohere2",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 8,
+  "precision": "bf16",
+  "sliding_window": 4096,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.14.1",
+  "vocab_size": 256000
+ },
+ "family": "dense",
+ "key": "command_r7b",
+ "kv_bytes_per_token": 32768,
+ "layer_types": {},
+ "note": "parallel block, 3:1 SWA / NoPE global, 256k vocab",
+ "stop_token_ids": [
+  255001
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "Cohere",
+ "vllm_flags": [],
+ "waiting_for": [
+  "transformers \u2265 5.14.1",
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 14201186516
+}

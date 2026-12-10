@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Speech SSL encoder",
+ "baseline": "transformers",
+ "brief": "- Speech SSL encoder: CNN feature encoder + transformer with gated relative-position bias.\n- Reference: transformers. Correctness: feature rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "microsoft/wavlm-large",
+  "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "feature rtol",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Speech SSL encoder",
+ "key": "wavlm_large",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "CNN feature encoder + transformer with gated relative-position bias",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "CNN feature encoder + transformer with gated relative-position bias",
+ "vendor": "Microsoft",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

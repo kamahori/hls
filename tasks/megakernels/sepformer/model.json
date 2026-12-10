@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Speech separation",
+ "baseline": "speechbrain",
+ "brief": "- Speech separation: dual-path transformer over chunked mask-encoder features.\n- Reference: speechbrain. Correctness: SI-SNR vs reference.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "speechbrain/sepformer-wsj02mix",
+  "revision": "3a2826343a10e2d2e8a75f79aeab5ff3a2473531",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "SI-SNR vs reference",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Speech separation",
+ "key": "sepformer",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "dual-path transformer over chunked mask-encoder features",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "dual-path transformer over chunked mask-encoder features",
+ "vendor": "SpeechBrain",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Materials",
+ "baseline": "mattergen",
+ "brief": "- Materials: joint diffusion over coordinates, lattice and atom types with a periodic equivariant GNN.\n- Reference: mattergen. Correctness: coordinate / lattice RMSD at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "microsoft/mattergen",
+  "revision": "5244495dd9a979ff71abc7548a0b14b9deb0069a",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "coordinate / lattice RMSD at fixed noise",
+ "domain": "weather_physics_and_other_science",
+ "estimated": false,
+ "facts": {},
+ "family": "Materials",
+ "key": "mattergen",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "joint diffusion over coordinates, lattice and atom types with a periodic equivariant GNN",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "joint diffusion over coordinates, lattice and atom types with a periodic equivariant GNN",
+ "vendor": "Microsoft",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

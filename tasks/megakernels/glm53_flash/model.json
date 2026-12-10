@@ -1,0 +1,71 @@
+{
+ "active_params": 16742321150,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Glm5NextForConditionalGeneration` (hybrid); 45 layers, hidden 4,096, 64 query and 64 KV heads of dimension 64, latent attention (KV rank 512), 288 experts, top-8, layer mix 11x deepseek_sparse_attention, 34x linear_attention, 154,880-token vocabulary; weights in fp8.\n- What makes it its own problem: KDA + DSA over MLA, 288 experts, FP8.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 328337455672,
+  "gated": "none",
+  "license": "mit",
+  "repo": "zai-org/GLM-5.3-Flash",
+  "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+  "source": null
+ },
+ "context": 131072,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "architectures": [
+   "Glm5NextForConditionalGeneration"
+  ],
+  "attention_bias": false,
+  "dtype": "bfloat16",
+  "head_dim": 0,
+  "hidden_size": 4096,
+  "intermediate_size": 12288,
+  "kv_lora_rank": 512,
+  "layer_types": {
+   "deepseek_sparse_attention": 11,
+   "linear_attention": 34
+  },
+  "max_position_embeddings": 1048576,
+  "model_type": "glm5_next",
+  "moe_intermediate_size": 2048,
+  "n_routed_experts": 288,
+  "n_shared_experts": 1,
+  "num_attention_heads": 64,
+  "num_experts_per_tok": 8,
+  "num_hidden_layers": 45,
+  "num_key_value_heads": 64,
+  "precision": "fp8",
+  "qk_nope_head_dim": 256,
+  "qk_rope_head_dim": 0,
+  "quant_method": "fp8",
+  "tie_word_embeddings": false,
+  "transformers_version": "5.16.0",
+  "v_head_dim": 256,
+  "vocab_size": 154880
+ },
+ "family": "hybrid",
+ "key": "glm53_flash",
+ "kv_bytes_per_token": 12716,
+ "layer_types": {
+  "kda+moe": "recurrent",
+  "mla_dsa+moe": "attn"
+ },
+ "note": "KDA + DSA over MLA, 288 experts, FP8",
+ "stop_token_ids": [
+  154820,
+  154827,
+  154829
+ ],
+ "tier": "mg-4",
+ "unit": "",
+ "vendor": "Zhipu",
+ "vllm_flags": [],
+ "waiting_for": [
+  "transformers \u2265 5.17.0"
+ ],
+ "weight_bytes_per_step": 17376709630
+}

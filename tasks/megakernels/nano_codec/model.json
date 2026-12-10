@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec",
+ "baseline": "NeMo",
+ "brief": "- Audio codec: 4-codebook FSQ at 12.5 fps.\n- Reference: NeMo. Correctness: exact codes.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps",
+  "revision": "5c8e22ed763c14d81337fbe6ca74062f3d10f7e5",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec",
+ "key": "nano_codec",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "4-codebook FSQ at 12.5 fps",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "4-codebook FSQ at 12.5 fps",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

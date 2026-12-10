@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec",
+ "baseline": "transformers",
+ "brief": "- Audio codec: SEANet conv + LSTM + RVQ.\n- Reference: transformers. Correctness: exact codes, waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "facebook/encodec_24khz",
+  "revision": "c1dbe2ae3f1de713481a3b3e7c47f357092ee040",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes, waveform rtol",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec",
+ "key": "encodec_24k",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "SEANet conv + LSTM + RVQ",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "SEANet conv + LSTM + RVQ",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

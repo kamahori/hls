@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Depth",
+ "baseline": "transformers",
+ "brief": "- Depth: DINOv2-S + DPT head.\n- Reference: transformers. Correctness: depth rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "depth-anything/Depth-Anything-V2-Small-hf",
+  "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "depth rtol",
+ "domain": "vision_encoders_and_perception",
+ "estimated": false,
+ "facts": {},
+ "family": "Depth",
+ "key": "depth_anything_v2_s",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "DINOv2-S + DPT head",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "DINOv2-S + DPT head",
+ "vendor": "Depth Anything",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

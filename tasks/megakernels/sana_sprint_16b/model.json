@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Image generation",
+ "baseline": "diffusers",
+ "brief": "- Image generation: linear-attention DiT, 1-2 steps + DC-AE decode.\n- Reference: diffusers. Correctness: latent rtol, PSNR.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers",
+  "revision": "19683c58b7ea290e55cedd8950ae1d86ada7ef96",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "latent rtol, PSNR",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Image generation",
+ "key": "sana_sprint_16b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "linear-attention DiT, 1-2 steps + DC-AE decode",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "linear-attention DiT, 1-2 steps + DC-AE decode",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

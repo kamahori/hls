@@ -1,0 +1,44 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 8
+ },
+ "blocks": {
+  "baseline": "vllm",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_quant",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "w4a16_b8_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.llama31_8b.w4a16_b8_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "llama31_8b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
+  ]
+ },
+ "task_id": "megakernel-llama31-8b-w4a16-b8-s2k",
+ "weights": {
+  "bytes": 5735720552,
+  "gated": "none",
+  "license": "llama3.1",
+  "repo": "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16",
+  "revision": "8e252ec5229790873b4f1d3ab3ded9acc97a5513",
+  "source": null
+ },
+ "weights_label": "w4a16"
+}

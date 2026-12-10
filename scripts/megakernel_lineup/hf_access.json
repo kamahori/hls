@@ -1,0 +1,1702 @@
+{
+"Aleph-Alpha/Kolibri-1": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "89dc958db810bb8d6371403b129b246d88095ddb"
+},
+"Alibaba-NLP/gte-modernbert-base": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "e7f32e3c00f91d699e8c43b53106206bcc72bb22"
+},
+"BAAI/bge-m3": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "5617a9f61b028005a4858fdac845db406aefb181"
+},
+"ByteDance-Seed/BAGEL-7B-MoT": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5019f57d168e5816e8f3f701b17cc816bb7cf24b"
+},
+"ByteDance/Ouro-2.6B-Thinking": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "f1edd81e7ac41355db670500ceaf204e0f73af68"
+},
+"CohereLabs/North-Mini-Code-1.0": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "d11e61a842617a22dc328552fa5bb86231ee4f37"
+},
+"CohereLabs/c4ai-command-r7b-12-2024": {
+"gated": "auto",
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "4f3d0aa6856e322f2f4480fe65420d5d53d297b8"
+},
+"CohereLabs/command-a-plus-05-2026-bf16": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5fb6fde5fd12ff89356aae552e11883bc49f069b"
+},
+"CohereLabs/command-a-plus-05-2026-w4a4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "ebd2d72c0f9a84389c6b057136d38c435aea2700"
+},
+"CohereLabs/tiny-aya-global": {
+"gated": "auto",
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "4694bd755a1e47bc65376ea9bc8d822d6911f4c1"
+},
+"Comfy-Org/Mochi-Preview": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "ed4b8585dc4d3204397291c35e100884686178d6"
+},
+"Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "19683c58b7ea290e55cedd8950ae1d86ada7ef96"
+},
+"EvolutionaryScale/esm3-sm-open-v1": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "8a058b3477b2e03f5871cad06a8ead1c66077441"
+},
+"FunAudioLLM/Fun-CosyVoice3-0.5B-2512": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18"
+},
+"FunAudioLLM/SenseVoiceSmall": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7"
+},
+"GSAI-ML/LLaDA-8B-Instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+},
+"HKUSTAudio/Llasa-1B": {
+"gated": false,
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "cef8ce6a6eea3b593c5b28868d2391ec15eb9058"
+},
+"HKUSTAudio/xcodec2-hf": {
+"gated": false,
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "64bd034d12d441299cdd535b15c33efd6ccdf252"
+},
+"HuggingFaceTB/SmolLM2-360M-Instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "a10cc1512eabd3dde888204e902eca88bddb4951"
+},
+"HuggingFaceTB/SmolLM3-3B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "a07cc9a04f16550a088caea529712d1d335b0ac1"
+},
+"HuggingFaceTB/SmolVLM2-2.2B-Instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "be92141c8d0ceb98596a923c308ac2bbb4a7c466"
+},
+"IndexTeam/IndexTTS-2.5": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "c39ce5ba981572cb187443877ff559dfb246ce63"
+},
+"JetBrains/Mellum2-12B-A2.5B-Thinking": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "a7311550557e93cc706ab5dd3d879c1a11703ab4"
+},
+"LGAI-EXAONE/EXAONE-4.0-32B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "a1d54d1c148c30881ed27e035b650da489b51b92"
+},
+"Lightricks/LTX-2.5": {
+"gated": "auto",
+"license": "other",
+"private": false,
+"sha": "69ecadd4932572caf956135d41cbcdbd697aa442"
+},
+"LiquidAI/LFM2.5-350M": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9921cd4d82c0e3986887aa4b376f9446729ef8a3"
+},
+"LiquidAI/LFM2.5-8B-A1B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "dd83f5cb02aa2938b66bba9a9998d38d0517c1f3"
+},
+"LiquidAI/LFM3-1.7B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "f382538cba9c99c6706a608e91c567c7b530b751"
+},
+"LiquidAI/LFM3-Omni-2B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "8a1db8d1217a2d50931d2b2e65038c9b362e2a83"
+},
+"LongSafari/hyenadna-large-1m-seqlen-hf": {
+"gated": false,
+"license": "bsd-3-clause",
+"private": false,
+"sha": "0a629abf9c7f85b4ec9aa6a1aefa3adcf1907446"
+},
+"MIT/ast-finetuned-audioset-10-10-0.4593": {
+"gated": false,
+"license": "bsd-3-clause",
+"private": false,
+"sha": "f826b80d28226b62986cc218e5cec390b1096902"
+},
+"MiniMaxAI/MiniMax-H3": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "12253298adb81e36757eabebb81d2ba1c0cc70cc"
+},
+"MiniMaxAI/MiniMax-M2": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "2a6104622dd83ee7e424e7d218736021a56745bd"
+},
+"MiniMaxAI/MiniMax-M3": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "8f11016727d9e05be3ca12d45ce8ad88ccb2bafe"
+},
+"Motif-Technologies/Motif-2.6B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5b901f07cdecaa3a3f55ad1a1a89ef78bf2beb4d"
+},
+"Motif-Technologies/Motif-3-Beta": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "ad36ceadd3cadb3629e5d91da4ee85c1650f37ac"
+},
+"NX-AI/xLSTM-7b": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9dc507bd0939cf372a4a4f667335651d8e49dddb"
+},
+"Nanbeige/Nanbeige4.2-3B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "b82e54bd609793562a75cbf9337970a93369eab5"
+},
+"OVHaiLLM/Olala-v1.0-mini-7A1B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "8528ab5107fb64fd5f8e74d57cfa9d8dfa81d1d7"
+},
+"OpenMOSS-Team/MOVA-360p": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "eab4aa91d6d5eb515e259a0c8533c90062b117a5"
+},
+"PekingU/rtdetr_v2_r50vd": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "282494075698cab9faa1096ae26856890030c817"
+},
+"PixArt-alpha/PixArt-Sigma-XL-2-1024-MS": {
+"gated": false,
+"license": "openrail++",
+"private": false,
+"sha": "e102b3591cc82e97071b8b4cb90d834d0c487207"
+},
+"PowerInfer/SmallThinker-4BA0.6B-Instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "a24932bb880c85c04c794283202a9194b1b42709"
+},
+"PowerInfer/TurboSparse-Mistral-Instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "12ded95c3270be3433eaf109c62ddb338d897a3d"
+},
+"Qwen/Qwen-Image-Edit-2511": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9"
+},
+"Qwen/Qwen2.5-Omni-3B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "f75b40e3da2003cdd6e1829b1f420ca70797c34e"
+},
+"Qwen/Qwen3-0.6B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "c1899de289a04d12100db370d81485cdf75e47ca"
+},
+"Qwen/Qwen3-235B-A22B-Instruct-2507-FP8": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "e156cb4efae43fbee1a1ab073f946a1377e6b969"
+},
+"Qwen/Qwen3-30B-A3B-Instruct-2507": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe"
+},
+"Qwen/Qwen3-30B-A3B-Instruct-2507-FP8": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5a5a776300a41aaa681dd7ff0106608ef2bc90db"
+},
+"Qwen/Qwen3-32B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "9216db5781bf21249d130ec9da846c4624c16137"
+},
+"Qwen/Qwen3-32B-AWQ": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "0499c3ac83fdef8810b907a23894ba91e95eddd8"
+},
+"Qwen/Qwen3-8B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "b968826d9c46dd6066d109eabc6255188de91218"
+},
+"Qwen/Qwen3-8B-AWQ": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "4da05a8edb55c6046cce958586c33b61da07bb79"
+},
+"Qwen/Qwen3-8B-FP8": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "220b46e3b2180893580a4454f21f22d3ebb187d3"
+},
+"Qwen/Qwen3-ASR-1.7B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "7278e1e70fe206f11671096ffdd38061171dd6e5"
+},
+"Qwen/Qwen3-Embedding-0.6B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+},
+"Qwen/Qwen3-Omni-30B-A3B-Instruct": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "26291f793822fb6be9555850f06dfe95f2d7e695"
+},
+"Qwen/Qwen3-Reranker-0.6B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "e61197ed45024b0ed8a2d74b80b4d909f1255473"
+},
+"Qwen/Qwen3-TTS-12Hz-0.6B-Base": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5d83992436eae1d760afd27aff78a71d676296fc"
+},
+"Qwen/Qwen3-VL-2B-Instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "89644892e4d85e24eaac8bacfd4f463576704203"
+},
+"Qwen/Qwen3.5-0.8B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2fc06364715b967f1860aea9cf38778875588b17"
+},
+"Qwen/Qwen3.5-397B-A17B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "8472618112abcbd45acbcdc58436aff4233c23f7"
+},
+"Qwen/Qwen3.6-35B-A3B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
+},
+"Qwen/Qwen3.6-35B-A3B-FP8": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "c653bba46dfa06e9658dcc0b0dc87fe4685f14a2"
+},
+"Qwen/Qwen3.8-27B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+},
+"Qwen/Qwen3.8-27B-FP8": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81"
+},
+"Qwen/Qwen3.8-Flash-Next": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "812d96e10a0dd82b69d749e68693698cf6c36daa"
+},
+"Qwen/Qwen4-35B-A3B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "c93e56b88723044caa5fb44d752795e41f7a0cc8"
+},
+"Qwen/Qwen4-35B-A3B-FP8": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "96ea0a8503cae69ab63ba4710bce595e50d2998e"
+},
+"RWKV/RWKV7-G1m-7.2B-20261130": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "1343a51e93577b1e3772d614d464a8f12ed7886b"
+},
+"RecursiveSI/flint": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2a247be0c0aec895ccb0ac7ca92229ec6df37288"
+},
+"RedHatAI/Llama-3.1-8B-Instruct-NVFP4": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "90eb8b3e756a5496603463ef718bf0b5857b8e9d"
+},
+"RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "f4fa34a8f803a0ba75d048d6b3dbc1ad5149e9ac"
+},
+"RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "5bbe28ab517619a8766527ab71c5df1f6f162f1d"
+},
+"RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "8e252ec5229790873b4f1d3ab3ded9acc97a5513"
+},
+"RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "f937fe8153dd376629a3685a1193e98e8b860e2b"
+},
+"RedHatAI/Qwen3-30B-A3B-Instruct-2507-quantized.w4a16": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "d8d259e48f49eebc5edf6e2bb02b079fa451e4d6"
+},
+"RedHatAI/Qwen3-8B-speculator.eagle3": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "08610ffa01dd9f16731fe8f627b85905b6aa51c4"
+},
+"RedHatAI/Qwen3.6-35B-A3B-NVFP4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "9b478f8aa61ef26aadb72a337403eacbc545649b"
+},
+"RedHatAI/Qwen3.8-27B-INT4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "23af0959d2c3a48290e57392f450dfcdce98246f"
+},
+"RedHatAI/Sparse-Llama-3.1-8B-2of4": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "c28c229cb0b8b8dab0e3419f489046fddd1eb8d2"
+},
+"RedHatAI/Sparse-Llama-3.1-8B-gsm8k-2of4-FP8-dynamic": {
+"gated": false,
+"license": "llama3.1",
+"private": false,
+"sha": "23483e2367af37a97de869e206b5366768f527e8"
+},
+"RedHatAI/gemma-4-26B-A4B-it-NVFP4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "3915921bd348e2f4007df67d52eda3fc942f4bc9"
+},
+"RedHatAI/gemma-4-31B-it-FP8-block": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e"
+},
+"ResembleAI/chatterbox": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+},
+"SWivid/F5-TTS": {
+"gated": false,
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "84e5a410d9cead4de2f847e7c9369a6440bdfaca"
+},
+"ServiceNow-AI/SuperApriel-15B-Instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "7012e860ae4f8d49d2482f3ce32e4a2befa56127"
+},
+"Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "958acd63685c7e632e4b194549f2a703e34bd98b"
+},
+"SparkAudio/Spark-TTS-0.5B": {
+"gated": false,
+"license": "cc-by-nc-sa-4.0",
+"private": false,
+"sha": "642071559bfc6346c2359d19dcb6be3f9dd8a05d"
+},
+"UsefulSensors/moonshine-base": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf"
+},
+"Wan-AI/Wan2.1-T2V-1.3B-Diffusers": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "0fad780a534b6463e45facd96134c9f345acfa5b"
+},
+"Wan-AI/Wan2.2-TI2V-5B-Diffusers": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "b8fff7315c768468a5333511427288870b2e9635"
+},
+"XiaomiMiMo/MiMo-7B-RL": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "732bc55e9159c2f11dd049a700af0a3dbf916668"
+},
+"XiaomiMiMo/MiMo-V2-Flash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "7bcd25152243a37043045e8196144c8b65e11494"
+},
+"Zyphra/ZAYA1-8B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "67d34da515b30409ee8daa67c3605c4402d03f6f"
+},
+"Zyphra/ZONOS3-Mini": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2921b8821772b0bd10a04456863d21abf9d2f283"
+},
+"Zyphra/Zamba2-7B-Instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "3146688c5286a3d1ac54ac287bc276b6803e193e"
+},
+"ai21labs/AI21-Jamba-Reasoning-3B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "7524370414253301341370beba35e3d549cbf5f3"
+},
+"allenai/olmicro-2.7b-base": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "7a7826f1f95306b8e8f11da69a4ae6905dceab89"
+},
+"amazon/chronos-2": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "29ec3766d36d6f73f0696f85560a422f50e8498c"
+},
+"amd/Instella-MoE-16B-A3B-Think": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "74d28c1a8425583d7805b58e2caa9c13d6b62929"
+},
+"amphion/MaskGCT": {
+"gated": false,
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "265c6cef07625665d0c28d2faafb1415562379dc"
+},
+"arcee-ai/AFM-4.5B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "e84d19711eca5817c1608cb344d931bf05c966dd"
+},
+"arcee-ai/Trinity-Large-Thinking": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "6d0ca02131d134c9a94d8964ed57b6d088e9e655"
+},
+"arcee-ai/Trinity-Mini": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "e7fa016763d03089ab547c9ee19044980073669b"
+},
+"arcinstitute/evo2_7b": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "bda0089f92582d5baabf0f22d9fc85f3588f6b58"
+},
+"badtheorylabs/BTL-3": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "f76b519995d69090b754f22b7f45d0d406076c42"
+},
+"baidu/ERNIE-4.5-0.3B-PT": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "b565cf6caebdb7a1eadf00100857b1ed5e044f12"
+},
+"bigcode/starcoder2-7b": {
+"gated": false,
+"license": "bigcode-openrail-m",
+"private": false,
+"sha": "bb9afde76d7945da5745592525db122d4d729eb1"
+},
+"biohub/ESMFold2.1": {
+"gated": false,
+"license": [
+"mit"
+],
+"private": false,
+"sha": "af73f4eb996c88c0ffdfab1e20a7e7488fc53ec2"
+},
+"black-forest-labs/FLUX.2-klein-4B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "e7b7dc27f91deacad38e78976d1f2b499d76a294"
+},
+"boltz-community/boltz-2": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "6fdef46d763fee7fbb83ca5501ccceff43b85607"
+},
+"bosonai/higgs-tts-3-4b": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "239f63fb7b02b1aa085f98d9efae5e35cc5523e8"
+},
+"canopylabs/orpheus-3b-0.1-ft": {
+"gated": "auto",
+"license": "apache-2.0",
+"private": false,
+"sha": "4206a56e5a68cf6cf96900a8a78acd3370c02eb6"
+},
+"coqui/XTTS-v2": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77"
+},
+"deepseek-ai/DeepSeek-OCR": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "9f30c71f441d010e5429c532364a86705536c53a"
+},
+"deepseek-ai/DeepSeek-V2-Lite-Chat": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "85864749cd611b4353ce1decdb286193298f64c7"
+},
+"deepseek-ai/DeepSeek-V3.2": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6"
+},
+"deepseek-ai/DeepSeek-V4-Flash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "60d8d70770c6776ff598c94bb586a859a38244f1"
+},
+"deepseek-ai/DeepSeek-V4.1-Flash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "314113f8a7dadb388215396ba5fbee2c610a04d6"
+},
+"deepseek-ai/Janus-Pro-7B": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "5c3eb3fb2a3b61094328465ba61fcd4272090d67"
+},
+"deepseek-ai/dspark_qwen3_8b_block7": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "03326e5043815da1f81b109078b2889737c26017"
+},
+"depth-anything/Depth-Anything-V2-Small-hf": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5426e4f0f36572d16453bbda7a8389317b1bef99"
+},
+"descript/dac_44khz": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "c1bc521685adf9cfe247bc39a5ca58917eda1ac4"
+},
+"domyn/Domyn-Edge-SFT": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "d4b028edf7fc895a7e2e41df7d46cdafb40fb56e"
+},
+"ecmwf/aifs-single-2.0": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "df8ae3e270e273fa6ebadaab31b489d855dcb332"
+},
+"facebook/dinov2-large": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c"
+},
+"facebook/encodec_24khz": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "c1dbe2ae3f1de713481a3b3e7c47f357092ee040"
+},
+"facebook/esmfold_v1": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "75a3841ee059df2bf4d56688166c8fb459ddd97a"
+},
+"facebook/musicgen-small": {
+"gated": false,
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "4c8334b02c6ec4e8664a91979669a501ec497792"
+},
+"facebook/nllb-200-distilled-600M": {
+"gated": false,
+"license": "cc-by-nc-4.0",
+"private": false,
+"sha": "f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+},
+"facebook/sam2.1-hiera-large": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "665f8e2ad61cf5f53d65644ff27c8ee525124610"
+},
+"facebook/vjepa2-vitl-fpc64-256": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "b3c1679b7c34d3255ef3547f27c7b226aefab26f"
+},
+"fishaudio/s2-pro": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "1de9996b6be38b745688de084d87a5633f714e4e"
+},
+"gdhe17/Self-Forcing": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2f8b779212da279d212c22a509b66ad6552f350e"
+},
+"google/diffusiongemma-26B-A4B-it": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "cd40195554d3cfcb56f34b9adfb66efc790ed5b6"
+},
+"google/gemma-2-9b-it": {
+"gated": "manual",
+"license": "gemma",
+"private": false,
+"sha": "11c9b309abf73637e4b6f9a3fa1e92e615547819"
+},
+"google/gemma-3-270m-it": {
+"gated": "manual",
+"license": "gemma",
+"private": false,
+"sha": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3"
+},
+"google/gemma-3n-E4B-it": {
+"gated": "manual",
+"license": "gemma",
+"private": false,
+"sha": "c1221e9c62e34a43ab7ffacd1be0ea71f126ef10"
+},
+"google/gemma-4-26B-A4B-it": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+},
+"google/gemma-4-26B-A4B-it-assistant": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c"
+},
+"google/gemma-4-31B-it": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "842da3794eaa0b77d5f08bae87a17459d91ff475"
+},
+"google/gemma-4-31B-it-assistant": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1"
+},
+"google/gemma-4-E4B-it": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+},
+"google/siglip2-so400m-patch14-384": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f"
+},
+"google/timesfm-2.5-200m-pytorch": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
+},
+"hexgrad/Kokoro-82M": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+},
+"hf-audio/omniasr-ctc-1b-v2": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2"
+},
+"hubertsiuzdak/snac_24khz": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec"
+},
+"ibm-granite/granite-3.1-1b-a400m-instruct": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "0da7a48b0276d500ce5922fd2b33944091fc6c09"
+},
+"ibm-granite/granite-4.0-h-1b": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "d18cca4c121edb87d022116d281ce212c9136f57"
+},
+"ibm-granite/granite-4.0-h-tiny": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "791e0d3d28c86e106c9b6e0b4cecdee0375b6124"
+},
+"ibm-granite/granite-speech-4.1-2b-nar": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2a43cb08122f9ec35ecfa12f67dc7d8a242dae6d"
+},
+"ibm-granite/granite-speech-5.0-2b": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "cf467f6cc2698739019113bc71739c4663b81d80"
+},
+"inclusionAI/Ling-3.0-flash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "fcc60a52b34c69c6271d0ac8a8cb0815020b6a43"
+},
+"inclusionAI/Ling-mini-2.0": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab"
+},
+"inclusionAI/Ming-Lite-Omni-1.5": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "a1085e8483509daf34024b434591b09205d0a384"
+},
+"inclusionAI/Ming-flash-omni-2.0": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "c1ed5565e64e85a76826255c000b66a20d4634c3"
+},
+"inclusionAI/Ring-mini-linear-2.0": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "01e368418a49a712bc1558ff302f0e97a714c0f5"
+},
+"johahi/borzoi-replicate-0": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "521db103372769581b8d1d616e6a3b496da490c5"
+},
+"kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81"
+},
+"kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "d89eeb853136ea64da7feb3d0c8e909771b17ae6"
+},
+"kyutai/hibiki-zero-3b-pytorch-bf16": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "73175ce6243f8ad66b2138b0264a80044b35c1bd"
+},
+"kyutai/mimi": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "89091b3e466eb6a9d11e537bf26b144f194978f7"
+},
+"kyutai/moshiko-pytorch-bf16": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "2bfc9ae6e89079a5cc7ed2a68436010d91a3d289"
+},
+"kyutai/stt-1b-en_fr": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "1c34c6b4f7e9299bb61985f145052ff131005dde"
+},
+"kyutai/tts-1.6b-en_fr": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "f65439609986c392cb12df63938abcc550c3fb15"
+},
+"laion/clap-htsat-fused": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "365dea6ef167def6676140ed93bbc43f84dabb28"
+},
+"lerobot/act_aloha_sim_transfer_cube_human": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f"
+},
+"lerobot/diffusion_pusht": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "046fc281b07dcb97b191aaf3d48b457347f3dabe"
+},
+"lerobot/pi05_base": {
+"gated": false,
+"license": "gemma",
+"private": false,
+"sha": "22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0"
+},
+"lerobot/pi0fast-base": {
+"gated": false,
+"license": "gemma",
+"private": false,
+"sha": "308eb844dabdf46cd9dcd5138c1988b7a234f1d9"
+},
+"lerobot/smolvla_base": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
+},
+"mace-foundations/mace-mpa-0": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "066a0b68ddd0154110b065c3c64a564b60f368fc"
+},
+"meituan-longcat/LongCat-Flash-Lite": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "b62b68827ead0b7fef3ba98b57f18484acaaec06"
+},
+"meituan-longcat/LongCat-Flash-Lite-Sparse": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "35de83a18b5838ec1657edb3f885a59bbdd7888f"
+},
+"meituan-longcat/LongCat-Video": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "03b55529b1d1d4045f5fbe14d65c8c6e8116b278"
+},
+"meta-llama/Llama-3.1-8B-Instruct": {
+"gated": "manual",
+"license": "llama3.1",
+"private": false,
+"sha": "0e9e39f249a16976918f6564b8830bc894c89659"
+},
+"meta-llama/Llama-3.2-1B-Instruct": {
+"gated": "manual",
+"license": "llama3.2",
+"private": false,
+"sha": "9213176726f574b556790deb65791e0c5aa438b6"
+},
+"meta-llama/Llama-3.3-70B-Instruct": {
+"gated": "manual",
+"license": "llama3.3",
+"private": false,
+"sha": "6f6073b423013f6a7d4d9f39144961bfbfbc386b"
+},
+"meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8": {
+"gated": "manual",
+"license": "other",
+"private": false,
+"sha": "94125d2bd83076b21eed33119525e29eaf3894f4"
+},
+"meta-llama/Llama-4-Scout-17B-16E-Instruct": {
+"gated": "manual",
+"license": "other",
+"private": false,
+"sha": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3"
+},
+"meta-models/Muse-Glimmer-30B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "1297fd7dfeac4598948a5d15886968435c81c2b7"
+},
+"microsoft/Florence-2-large": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "21a599d414c4d928c9032694c424fb94458e3594"
+},
+"microsoft/Phi-4-mini-flash-reasoning": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "1dff8163d28ec880ca2411c474ddc0a927792810"
+},
+"microsoft/Phi-4-mini-instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "cfbefacb99257ffa30c83adab238a50856ac3083"
+},
+"microsoft/VibeVoice-1.5B": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "c00898d257e6b46004e3e2866a47534085fb685a"
+},
+"microsoft/VibeVoice-AcousticTokenizer": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "f0643be7cab5b9c91c6f0038e3b8dde13e3e107e"
+},
+"microsoft/aurora": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "a96afd7ee6d65e3bd2d476f3be798a25a56f2296"
+},
+"microsoft/bitnet-b1.58-2B-4T": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "04c3b9ad9361b824064a1f25ea60a8be9599b127"
+},
+"microsoft/mattergen": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "5244495dd9a979ff71abc7548a0b14b9deb0069a"
+},
+"microsoft/phi-4": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25"
+},
+"microsoft/wavlm-large": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c"
+},
+"mistralai/Devstral-Small-2-24B-Instruct-2512": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "d9ff3a2e073c5593f4d4fef4513eb067e862839f"
+},
+"mistralai/Mamba-Codestral-7B-v0.1": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "4f086c08c1e0f07bdc50ca25125dbbf7475d21da"
+},
+"mistralai/Ministral-3-8B-Instruct-2512-BF16": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "fb3313d27dd71163eb24636a1845883489b542f2"
+},
+"mistralai/Mistral-Small-4-119B-2603": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "7ecb947bde3885a67436a956c76681660eb32456"
+},
+"mistralai/Mistral-Small-4-119B-2603-eagle": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "452014facb0bf9f50076ac85507694cb11b38edf"
+},
+"mistralai/Voxtral-Mini-4B-Realtime-2602": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2769294da9567371363522aac9bbcfdd19447add"
+},
+"moonshotai/Kimi-Audio-7B-Instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "9a82a84c37ad9eb1307fb6ed8d7b397862ef9e6b"
+},
+"moonshotai/Kimi-K2.7-Code": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "74797c9c62378b951a1f6fcf5c4631024e9b8bef"
+},
+"moonshotai/Kimi-K3": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b"
+},
+"moonshotai/Kimi-Linear-48B-A3B-Instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "e1df551a447157d4658b573f9a695d57658590e9"
+},
+"moonshotai/Moonlight-16B-A3B-Instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "4e735b07a89f73647dfab71ab91b840f362ede5b"
+},
+"myshell-ai/MeloTTS-English": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef"
+},
+"nari-labs/Dia2-2B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "7abae125471a73b0fc6b9d413cb15f4ae1e771d8"
+},
+"naver-hyperclovax/HyperCLOVAX-SEED-Think-14B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9b74e35d4c7e4ffec489f4171273caca8948a2b9"
+},
+"nineninesix/kani-tts-2-en": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "733435d9229fb6d5d2cdf23a44399a155ca2ab78"
+},
+"nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9d25eb877d9edab5101ccc843edd04787a6c72c4"
+},
+"nvidia/GR00T-N1.5-3B": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "869830fc749c35f34771aa5209f923ac57e4564e"
+},
+"nvidia/Llama-3.3-70B-Instruct-FP4": {
+"gated": false,
+"license": "llama3.3",
+"private": false,
+"sha": "f792b707002f2c613e0729c6b37bbcedc4efa94e"
+},
+"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "bf77c3174f68ad409e1c2aa60daeb46e32d1c606"
+},
+"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9bee19446c0dfd01f356e10979d225b2a6621944"
+},
+"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "6efb4a2a1c1fa277ce7b3df7a1416255011b1c99"
+},
+"nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "ff433f5493e25d631c9f12b5d55c674229923d02"
+},
+"nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "02462641f13d3af838b904f48195b9bb8a1e4ebc"
+},
+"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "c889ab03f31f12d73b74227bc56f3d3b22ac1fa6"
+},
+"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d"
+},
+"nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "17065a6849266dd478221735be7747689a0a4331"
+},
+"nvidia/Nemotron-3-Diarization": {
+"gated": false,
+"license": "openmdw-1.1",
+"private": false,
+"sha": "52a432672732425e4c19765b9fec9b5810e6f4ba"
+},
+"nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "e5e9932441de940c9a62185c870ea5bcd4cd24e2"
+},
+"nvidia/Qwen3-30B-A3B-NVFP4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2538ded2a4edb247b4d2b4a8ba24e44bd4c017c3"
+},
+"nvidia/Qwen3-32B-FP4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "16426c6eb87be9e27c14cc9fb318f9c7a5f8588c"
+},
+"nvidia/Qwen3-8B-NVFP4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "ccd10a893cbca613259517c3efe08e151ddf2b8e"
+},
+"nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "a283f85adef35b560fc95f3f50185a8784b9ff0c"
+},
+"nvidia/Qwen3.8-27B-NVFP4": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "482ca0f3832238542f8f5295dde86b5f22711d80"
+},
+"nvidia/canary-1b-v2": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "d455706339a6b32e1aa40f82c713a482a0c938e2"
+},
+"nvidia/canary-qwen-2.5b": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "b1469e1bba1cfe140205529c79c434ca47180960"
+},
+"nvidia/corrdiff-era5-hrrr": {
+"gated": false,
+"license": "openmdw-1.1",
+"private": false,
+"sha": "4534aa2d3d7a32157a10a54ee540d60693fab1b0"
+},
+"nvidia/domino_drivaerml": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "35b1bf1edafdaa2600d16182825890cd51c07427"
+},
+"nvidia/fourcastnet3": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "df5d8d005f2334c16502581abf0a510c634c295a"
+},
+"nvidia/gpt-oss-120b-Eagle3-short-context": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9a8aea401c61817ccf474a54449fee1da66035c8"
+},
+"nvidia/magpie_tts_multilingual_357m": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "446bff55e1fe3d3aa29c771574e7d2b0fa322990"
+},
+"nvidia/multitalker-parakeet-streaming-0.6b-v1": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "8749fc71fd6e2d88ef230159bbf2aea69b524ee1"
+},
+"nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "5c8e22ed763c14d81337fbe6ca74062f3d10f7e5"
+},
+"nvidia/nemotron-3.5-asr-streaming-0.6b": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "ea30d66debe3740a08b573244286791d423d6b3e"
+},
+"nvidia/parakeet-ctc-1.1b": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "20e63a0fed6aedba145b74b826dbd41df0941730"
+},
+"nvidia/parakeet-rnnt-1.1b": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "2acc4c61eede2f52ddefe74935de1930a9064d4a"
+},
+"nvidia/parakeet-tdt-0.6b-v3": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b"
+},
+"nvidia/parakeet_realtime_eou_120m-v1": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "a7e2b4629593dce0ec19f600e00e9904353fda2d"
+},
+"nvidia/personaplex-7b-v1": {
+"gated": "auto",
+"license": "other",
+"private": false,
+"sha": "fdaf4090a61cb315c138a1faee287ffd6c716309"
+},
+"nvidia/se_den_sb_16k_small": {
+"gated": false,
+"license": "cc-by-nc-sa-4.0",
+"private": false,
+"sha": "fe9725b1ae90f7f6b11d9b95c5f9ccec736a211f"
+},
+"nvidia/speakerverification_en_titanet_large": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "0dc382f40121a5fbd34db10a2bb04d826c2be6a8"
+},
+"nvidia/stt_en_citrinet_1024_gamma_0_25": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "f7258b4b268353e88e1c3b3d853cc45c4cc9697a"
+},
+"nvidia/tts_en_fastpitch": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "2c8305b7b41b33fd6367f0635796dc3a7a33cbf9"
+},
+"nvidia/tts_hifigan": {
+"gated": false,
+"license": "cc-by-4.0",
+"private": false,
+"sha": "3ba1fed954276287015654bf4c78060ffc9a4772"
+},
+"onnx-community/silero-vad": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "e71cae966052b992a7eca6b17738916ce0eca4ec"
+},
+"openai/gpt-oss-120b": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a"
+},
+"openai/gpt-oss-20b": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "6cee5e81ee83917806bbde320786a8fb61efebee"
+},
+"openai/whisper-large-v3-turbo": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+},
+"openbmb/MiniCPM-o-4_5": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499"
+},
+"openbmb/MiniCPM4-8B": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "bb2ae14cf59d4ca769c4e42ece54cc3b82a58ef7"
+},
+"openvla/openvla-7b": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "47a0ec7fc4ec123775a391911046cf33cf9ed83f"
+},
+"parler-tts/parler-tts-mini-v1": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "0392b9451a601e528fd863bbb0598431fee810d9"
+},
+"polymathic-ai/FNO-active_matter": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "8efefd7b424064cc3c4860f1e226217531b09218"
+},
+"polymathic-ai/aion-base": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "40541618104bab0fa85c8af68daeb867a720bb8c"
+},
+"poolside/Laguna-XS.2": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "a397bde04501591d0ac3d74a5d9d0a4ec298ffb8"
+},
+"pyannote/speaker-diarization-community-1": {
+"gated": "auto",
+"license": "cc-by-4.0",
+"private": false,
+"sha": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee"
+},
+"rednote-hilab/dots.llm1.inst": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "d18d3ecfbb3c030d4be5fd911521d2d714bf7718"
+},
+"sand-ai/MAGI-1": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "ca8bdfb28b1d88a29ec2a3ea423029f801a891bd"
+},
+"sand-ai/MAGI-2-preview": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "2dea51b64db47ee5b4402d36fd90829a0c58913b"
+},
+"sentence-transformers/all-MiniLM-L6-v2": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+},
+"sesame/csm-1b": {
+"gated": "auto",
+"license": "apache-2.0",
+"private": false,
+"sha": "c92a71e1c419772e25be7dc14d952c2521a740ab"
+},
+"speechbrain/sepformer-wsj02mix": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "3a2826343a10e2d2e8a75f79aeab5ff3a2473531"
+},
+"speechbrain/spkrec-ecapa-voxceleb": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286"
+},
+"stabilityai/sdxl-turbo": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "71153311d3dbb46851df1931d3ca6e939de83304"
+},
+"stepfun-ai/Step-3.7-Flash": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "5f6244077ac62e04eec3f320501ff8c2b293373a"
+},
+"swiss-ai/Apertus-8B-Instruct-2509": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "b946d40447b2b597999b9c86d44bee0b452c919f"
+},
+"tencent/HunyuanVideo-1.5": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038"
+},
+"tencent/Hy3-preview": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "549c2b3a0fd5b9a6c6059a9935bf0d59ab69d75a"
+},
+"thinkingmachines/Inkling-2-Mini": {
+"gated": false,
+"license": "apache-2.0",
+"private": false,
+"sha": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+},
+"tiiuae/Falcon-H1-7B-Instruct": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "41e72f27effbab80cd45b6e884688452253a3686"
+},
+"tiiuae/falcon-mamba-7b-instruct": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "b250fc9399d14f56aca18e9ea70bbfb1f73479eb"
+},
+"upstage/Solar-Open2-250B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "9190fbe63a2ad8e17fc766ccceb36de7c66f004b"
+},
+"upstage/solar-pro-preview-instruct": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "dd4bcf7006df9b1ce3f87711e702e4063832aae3"
+},
+"xai-org/grok-2": {
+"gated": false,
+"license": null,
+"private": false,
+"sha": "daf4395a80ad177386cfe39641b64fc12b1d70ed"
+},
+"z-lab/Qwen3-8B-DFlash-b16": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "9b41424b7109f9c5413454f481b09a82b85333f4"
+},
+"z-lab/gpt-oss-20b-DFlash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "d53f6551543204c859e8bbaaddbd15d11b447af9"
+},
+"zai-org/CogVideoX1.5-5B": {
+"gated": false,
+"license": "other",
+"private": false,
+"sha": "fdc5267c90b5c06492985b966e43aae984e189e0"
+},
+"zai-org/GLM-4.5-Air-FP8": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "f9a9c5acf5e543cd24d659a056c5dbcda78ffcfc"
+},
+"zai-org/GLM-4.7-Flash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "7dd20894a642a0aa287e9827cb1a1f7f91386b67"
+},
+"zai-org/GLM-5.3-Flash": {
+"gated": false,
+"license": "mit",
+"private": false,
+"sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c"
+}
+}

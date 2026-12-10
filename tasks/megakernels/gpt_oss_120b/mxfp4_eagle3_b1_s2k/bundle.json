@@ -1,0 +1,47 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 1
+ },
+ "blocks": {
+  "baseline": "vllm_draft",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_5_13",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "mxfp4_eagle3_b1_s2k",
+ "draft": {
+  "checkpoint": {
+   "bytes": 1989228840,
+   "gated": "none",
+   "license": "other",
+   "repo": "nvidia/gpt-oss-120b-Eagle3-short-context",
+   "revision": "9a8aea401c61817ccf474a54449fee1da66035c8",
+   "source": null
+  },
+  "method": "eagle3"
+ },
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.gpt_oss_120b.mxfp4_eagle3_b1_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "gpt_oss_120b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
+  ]
+ },
+ "task_id": "megakernel-gpt-oss-120b-mxfp4-eagle3-b1-s2k",
+ "weights": null,
+ "weights_label": ""
+}

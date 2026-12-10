@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS (flow matching)",
+ "baseline": "f5-tts",
+ "brief": "- TTS (flow matching): flow-matching DiT with ConvNeXt text encoder, 32 ODE steps.\n- Reference: f5-tts. Correctness: mel rtol at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-nc-4.0",
+  "repo": "SWivid/F5-TTS",
+  "revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "mel rtol at fixed noise",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS (flow matching)",
+ "key": "f5_tts",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "flow-matching DiT with ConvNeXt text encoder, 32 ODE steps",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "flow-matching DiT with ConvNeXt text encoder, 32 ODE steps",
+ "vendor": "SWivid",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

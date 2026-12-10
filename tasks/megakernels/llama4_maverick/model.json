@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: iRoPE chunked / NoPE global.\n- FFN: 128 experts top-1 + shared, FP8 channel.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "manual",
+  "license": "other",
+  "repo": "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
+  "revision": "94125d2bd83076b21eed33119525e29eaf3894f4",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "iRoPE chunked / NoPE global",
+  "ffn": "128 experts top-1 + shared, FP8 channel"
+ },
+ "family": "layer",
+ "key": "llama4_maverick",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "chunked_attn+moe": "attn",
+  "nope_attn+dense": "attn"
+ },
+ "note": "MoE alternating with dense layers",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "Meta",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

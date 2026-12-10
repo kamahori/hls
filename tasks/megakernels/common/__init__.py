@@ -1,18 +1,20 @@
-"""Shared pieces of the megakernel tasks (``tasks/megakernel_*``).
+"""Shared pieces of the megakernel family (``tasks/megakernels``).
 
-A megakernel task asks the agent for a batch-1 decode server for one model on one GPU whose
-decode loop runs as (at most) one GPU kernel launch per token. It is a serving task like the
-others -- the agent's server answers ``/v1/completions`` over SSE and HLS grades it with the
-token-faithfulness gate and an SLO-normalized latency score against stock vLLM -- with three
-differences, each in this package:
+Every megakernel task is a *bundle*, ``tasks/megakernels/<model>/<config>/``, built the same way:
 
-- ``datasets.DecodeStrataDataset``: prompts are real long documents cut at fixed token
-  lengths (the KV-length strata), served strictly one at a time as the turns of a single
-  session, so the server always decodes at batch 1.
-- ``builder.megakernel_task``: one config per model (checkpoint, strata, SLO budgets, launch
-  budget) builds the task's TASK, ARTIFACT and IMAGES.
-- ``hls.launch_audit``: the kernel-launch budget a submission is held to, measured by a CUPTI
-  injection library in the served container.
+- ``manifest.py``: the two manifests a bundle is made of -- the model card (``model.json``, one
+  per model) and the config (``bundle.json``), which names its building blocks.
+- ``blocks.py``: the building blocks by name and role (contract, dataset, verifier, scorer,
+  baseline, images), available or pending with what they wait for.
+- ``assemble.py``: ``load``, the one entry point every ``task.py`` calls, and the kinds that
+  assemble a task from a bundle.
+- ``serve.py``: the ``serve`` kind -- a model served end to end over ``/v1/completions``,
+  graded by the token-faithfulness gate and an SLO-normalized latency against stock vLLM --
+  and the blocks it provides.
+- ``datasets.py``: ``DecodeStrataDataset``, real documents cut at fixed token lengths and served
+  in ``lanes`` closed-loop sessions.
+- ``hls.launch_audit``: the kernel-launch budget, measured by a CUPTI injection library.
 
-This directory holds no ``task.py``; HLS never loads it as a task.
+``scripts/generate_megakernel_tasks.py`` writes every bundle from the lineup
+(``scripts/megakernel_lineup``). This directory holds no ``task.py``; HLS never loads it as a task.
 """

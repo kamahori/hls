@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 32
+ },
+ "blocks": {
+  "baseline": "vllm_next",
+  "contract": "openai_completions",
+  "dataset": "pg19_decode_band",
+  "images": "megakernels_tf_next",
+  "scorer": "slo_latency",
+  "verifiers": [
+   "token_faithfulness"
+  ]
+ },
+ "config": "bf16_b32_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.apertus_8b.bf16_b32_s2k",
+ "kind": "serve",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "apertus_8b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "baseline vllm_next: a lock stack with a vLLM release that serves this architecture",
+   "images megakernels_tf_next: a second lock directory (transformers >= the model's minimum, a vLLM that serves it)"
+  ]
+ },
+ "task_id": "megakernel-apertus-8b-bf16-b32-s2k",
+ "weights": null,
+ "weights_label": ""
+}

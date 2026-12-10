@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec",
+ "baseline": "transformers",
+ "brief": "- Audio codec: conv encoder/decoder with snake activations, 9-codebook RVQ at 86 Hz.\n- Reference: transformers. Correctness: exact codes, waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "descript/dac_44khz",
+  "revision": "c1bc521685adf9cfe247bc39a5ca58917eda1ac4",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "exact codes, waveform rtol",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec",
+ "key": "dac_44k",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "conv encoder/decoder with snake activations, 9-codebook RVQ at 86 Hz",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "conv encoder/decoder with snake activations, 9-codebook RVQ at 86 Hz",
+ "vendor": "Descript",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

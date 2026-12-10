@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio codec (continuous)",
+ "baseline": "transformers",
+ "brief": "- Audio codec (continuous): continuous \u03c3-VAE at 7.5 Hz, no quantizer.\n- Reference: transformers. Correctness: latent and waveform rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "mit",
+  "repo": "microsoft/VibeVoice-AcousticTokenizer",
+  "revision": "f0643be7cab5b9c91c6f0038e3b8dde13e3e107e",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "latent and waveform rtol",
+ "domain": "audio_codecs",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio codec (continuous)",
+ "key": "vibevoice_tokenizer",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "continuous \u03c3-VAE at 7.5 Hz, no quantizer",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "continuous \u03c3-VAE at 7.5 Hz, no quantizer",
+ "vendor": "Microsoft",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

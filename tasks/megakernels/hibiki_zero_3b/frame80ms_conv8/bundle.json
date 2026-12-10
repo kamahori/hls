@@ -1,0 +1,42 @@
+{
+ "axes": {
+  "conv": 8,
+  "op": "frame80ms"
+ },
+ "blocks": {
+  "baseline": "domain_server",
+  "contract": "duplex_session",
+  "dataset": "duplex_dialogue",
+  "images": "domain_stack",
+  "scorer": "stream_latency",
+  "verifiers": [
+   "exact_tokens"
+  ]
+ },
+ "config": "frame80ms_conv8",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.hibiki_zero_3b.frame80ms_conv8",
+ "kind": "duplex",
+ "launch_per_request": 8,
+ "launch_per_token": 1.0,
+ "model": "hibiki_zero_3b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "contract duplex_session: DuplexSessionContract is a stub in HLS (NotImplementedError)",
+   "dataset duplex_dialogue: a duplex dialogue dataset",
+   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
+   "scorer stream_latency: a streaming scorer",
+   "baseline domain_server: a baseline image for the domain's serving stack",
+   "images domain_stack: a lock directory for the domain's stack"
+  ]
+ },
+ "task_id": "megakernel-hibiki-zero-3b-frame80ms-conv8",
+ "weights": null,
+ "weights_label": ""
+}

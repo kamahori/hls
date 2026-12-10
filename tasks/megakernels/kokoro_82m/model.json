@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "TTS",
+ "baseline": "kokoro",
+ "brief": "- TTS: whole non-autoregressive utterance + iSTFTNet vocoder.\n- Reference: kokoro. Correctness: waveform SNR.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "waveform SNR",
+ "domain": "text_to_speech",
+ "estimated": false,
+ "facts": {},
+ "family": "TTS",
+ "key": "kokoro_82m",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "whole non-autoregressive utterance + iSTFTNet vocoder",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "whole non-autoregressive utterance + iSTFTNet vocoder",
+ "vendor": "hexgrad",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

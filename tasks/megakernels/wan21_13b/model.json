@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Video generation",
+ "baseline": "diffusers",
+ "brief": "- Video generation: video DiT step: 3D-RoPE self-attention over up to 32k tokens.\n- Reference: diffusers. Correctness: per-step velocity rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+  "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step velocity rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Video generation",
+ "key": "wan21_13b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "video DiT step: 3D-RoPE self-attention over up to 32k tokens",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "video DiT step: 3D-RoPE self-attention over up to 32k tokens",
+ "vendor": "Alibaba",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

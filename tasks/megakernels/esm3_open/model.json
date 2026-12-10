@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Protein generative",
+ "baseline": "esm",
+ "brief": "- Protein generative: multi-track (sequence / structure / function) transformer with a geometric-attention first block.\n- Reference: esm. Correctness: per-track logits rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": null,
+  "repo": "EvolutionaryScale/esm3-sm-open-v1",
+  "revision": "8a058b3477b2e03f5871cad06a8ead1c66077441",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-track logits rtol",
+ "domain": "biology",
+ "estimated": false,
+ "facts": {},
+ "family": "Protein generative",
+ "key": "esm3_open",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "multi-track (sequence / structure / function) transformer with a geometric-attention first block",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "multi-track (sequence / structure / function) transformer with a geometric-attention first block",
+ "vendor": "EvolutionaryScale",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

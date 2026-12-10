@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Embedding",
+ "baseline": "TEI",
+ "brief": "- Embedding: 6-layer 384-wide BERT + mean pool: launch-bound.\n- Reference: TEI. Correctness: cosine \u2265 0.999.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "apache-2.0",
+  "repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "cosine \u2265 0.999",
+ "domain": "embedding_and_retrieval",
+ "estimated": false,
+ "facts": {},
+ "family": "Embedding",
+ "key": "minilm_l6",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "6-layer 384-wide BERT + mean pool: launch-bound",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "6-layer 384-wide BERT + mean pool: launch-bound",
+ "vendor": "sentence-transformers",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

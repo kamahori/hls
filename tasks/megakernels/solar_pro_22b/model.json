@@ -1,0 +1,56 @@
+{
+ "active_params": 21975531732,
+ "arch": "TX",
+ "baseline": "",
+ "brief": "- Architecture: `SolarForCausalLM` (dense); 64 layers, hidden 5,120, 40 query and 10 KV heads of dimension 128, sliding window 2,047, 32,128-token vocabulary; weights in bf16.\n- What makes it its own problem: 64 layers with cross-layer skip connections, SWA 2047.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 44280131528,
+  "gated": "none",
+  "license": "mit",
+  "repo": "upstage/solar-pro-preview-instruct",
+  "revision": "dd4bcf7006df9b1ce3f87711e702e4063832aae3",
+  "source": null
+ },
+ "context": 4096,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "SolarForCausalLM"
+  ],
+  "attention_bias": false,
+  "hidden_size": 5120,
+  "intermediate_size": 17920,
+  "max_position_embeddings": 4096,
+  "model_type": "solar",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 64,
+  "num_key_value_heads": 10,
+  "precision": "bf16",
+  "rope_theta": 10000.0,
+  "sliding_window": 2047,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.44.2",
+  "vocab_size": 32128
+ },
+ "family": "dense",
+ "key": "solar_pro_22b",
+ "kv_bytes_per_token": 327680,
+ "layer_types": {},
+ "note": "64 layers with cross-layer skip connections, SWA 2047",
+ "stop_token_ids": [
+  2,
+  32000,
+  32007
+ ],
+ "tier": "l",
+ "unit": "",
+ "vendor": "Upstage",
+ "vllm_flags": [],
+ "waiting_for": [
+  "vLLM main only (unpinned)"
+ ],
+ "weight_bytes_per_step": 43951130491
+}

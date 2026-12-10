@@ -1,0 +1,37 @@
+{
+ "active_params": 0,
+ "arch": "MoE",
+ "baseline": "",
+ "brief": "- Attention: 3:1 KDA / gated MLA (NoPE), block attention residuals.\n- FFN: Stable LatentMoE 896 experts top-16, 4-bit.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "other",
+  "repo": "moonshotai/Kimi-K3",
+  "revision": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": false,
+ "facts": {
+  "attention": "3:1 KDA / gated MLA (NoPE), block attention residuals",
+  "ffn": "Stable LatentMoE 896 experts top-16, 4-bit"
+ },
+ "family": "layer",
+ "key": "kimi_k3",
+ "kv_bytes_per_token": 0,
+ "layer_types": {
+  "gated_mla+moe": "attn",
+  "kda+moe": "recurrent"
+ },
+ "note": "2.8T; 1.56 TB on disk, fits only an 8\u00d7B300 node",
+ "stop_token_ids": [],
+ "tier": "layer",
+ "unit": "",
+ "vendor": "Moonshot",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

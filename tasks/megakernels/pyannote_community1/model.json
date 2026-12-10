@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Speaker diarization",
+ "baseline": "pyannote",
+ "brief": "- Speaker diarization: SincNet + BiLSTM segmentation, ResNet-34 embeddings, VBx clustering.\n- Reference: pyannote. Correctness: DER vs reference.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "auto",
+  "license": "cc-by-4.0",
+  "repo": "pyannote/speaker-diarization-community-1",
+  "revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "DER vs reference",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Speaker diarization",
+ "key": "pyannote_community1",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "SincNet + BiLSTM segmentation, ResNet-34 embeddings, VBx clustering",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "SincNet + BiLSTM segmentation, ResNet-34 embeddings, VBx clustering",
+ "vendor": "pyannote",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

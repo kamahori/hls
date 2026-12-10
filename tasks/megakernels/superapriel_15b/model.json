@@ -1,0 +1,45 @@
+{
+ "active_params": 25070910920,
+ "arch": "HYB",
+ "baseline": "",
+ "brief": "- Architecture: `Apriel2ForConditionalGeneration` (hybrid); hidden 5,120, 131,072-token vocabulary; weights in bf16.\n- What makes it its own problem: a different mixer per layer: attention / SWA / Gated DeltaNet / KDA.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "checkpoint": {
+  "bytes": 100283643680,
+  "gated": "none",
+  "license": "mit",
+  "repo": "ServiceNow-AI/SuperApriel-15B-Instruct",
+  "revision": "7012e860ae4f8d49d2482f3ce32e4a2befa56127",
+  "source": null
+ },
+ "context": 120000,
+ "correctness": "",
+ "domain": "llm",
+ "estimated": true,
+ "facts": {
+  "architectures": [
+   "Apriel2ForConditionalGeneration"
+  ],
+  "hidden_size": 5120,
+  "model_type": "apriel2",
+  "precision": "bf16",
+  "tie_word_embeddings": false,
+  "transformers_version": "4.57.3",
+  "vocab_size": 131072
+ },
+ "family": "hybrid",
+ "key": "superapriel_15b",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "a different mixer per layer: attention / SWA / Gated DeltaNet / KDA",
+ "stop_token_ids": [
+  2
+ ],
+ "tier": "m",
+ "unit": "",
+ "vendor": "ServiceNow",
+ "vllm_flags": [],
+ "waiting_for": [
+  "no vLLM baseline"
+ ],
+ "weight_bytes_per_step": 50141821840
+}

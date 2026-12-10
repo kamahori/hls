@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Audio classification",
+ "baseline": "transformers",
+ "brief": "- Audio classification: ViT-B over mel-spectrogram patches.\n- Reference: transformers. Correctness: logits rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "bsd-3-clause",
+  "repo": "MIT/ast-finetuned-audioset-10-10-0.4593",
+  "revision": "f826b80d28226b62986cc218e5cec390b1096902",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "logits rtol",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Audio classification",
+ "key": "ast_audioset",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "ViT-B over mel-spectrogram patches",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "ViT-B over mel-spectrogram patches",
+ "vendor": "MIT",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

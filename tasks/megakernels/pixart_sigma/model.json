@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Image generation",
+ "baseline": "diffusers",
+ "brief": "- Image generation: DiT with adaLN-single + T5 cross-attention.\n- Reference: diffusers. Correctness: per-step rtol.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "openrail++",
+  "repo": "PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+  "revision": "e102b3591cc82e97071b8b4cb90d834d0c487207",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "per-step rtol",
+ "domain": "image_and_video_generation",
+ "estimated": false,
+ "facts": {},
+ "family": "Image generation",
+ "key": "pixart_sigma",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "DiT with adaLN-single + T5 cross-attention",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "DiT with adaLN-single + T5 cross-attention",
+ "vendor": "PixArt",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}

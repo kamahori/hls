@@ -1,0 +1,31 @@
+{
+ "active_params": 0,
+ "arch": "Speech enhancement",
+ "baseline": "NeMo",
+ "brief": "- Speech enhancement: Schr\u00f6dinger-bridge denoising: iterative U-Net.\n- Reference: NeMo. Correctness: SI-SNR at fixed noise.",
+ "checkpoint": {
+  "bytes": 0,
+  "gated": "none",
+  "license": "cc-by-nc-sa-4.0",
+  "repo": "nvidia/se_den_sb_16k_small",
+  "revision": "fe9725b1ae90f7f6b11d9b95c5f9ccec736a211f",
+  "source": null
+ },
+ "context": 0,
+ "correctness": "SI-SNR at fixed noise",
+ "domain": "other_speech_and_audio",
+ "estimated": false,
+ "facts": {},
+ "family": "Speech enhancement",
+ "key": "se_den_sb",
+ "kv_bytes_per_token": 0,
+ "layer_types": {},
+ "note": "Schr\u00f6dinger-bridge denoising: iterative U-Net",
+ "stop_token_ids": [],
+ "tier": "other",
+ "unit": "Schr\u00f6dinger-bridge denoising: iterative U-Net",
+ "vendor": "NVIDIA",
+ "vllm_flags": [],
+ "waiting_for": [],
+ "weight_bytes_per_step": 0
+}
