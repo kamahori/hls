@@ -29,11 +29,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: F5 is a zero-shot cloner (every request needs a reference clip and its transcript, which TTSStreamProtocol does not carry) and its Vocos vocoder is another checkpoint (charactr/vocos-mel-24khz): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
   ]
  },
  "task_id": "megakernel-f5-tts-t10s-nfe32-b8",

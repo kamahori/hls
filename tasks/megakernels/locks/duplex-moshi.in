@@ -1,0 +1,19 @@
+# The image the Moshi-family duplex tasks' baseline and reference run on: the moshi package (which
+# needs torch < 2.10, so torch 2.9.1 here), and the packages the harness's roles and
+# servers/server_duplex.py import.
+# Compiled into duplex-moshi.txt by
+#   hls images lock-pip layer duplex-moshi --task megakernels --server
+torch==2.9.1+cu130
+moshi==0.2.13
+soundfile==0.14.0
+soxr==1.1.0
+datasets
+fastapi
+uvicorn
+websockets
+httpx
+pydantic
+jinja2
+typer
+h11
+packaging

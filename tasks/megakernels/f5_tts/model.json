@@ -28,6 +28,8 @@
  "unit": "flow-matching DiT with ConvNeXt text encoder, 32 ODE steps",
  "vendor": "SWivid",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: F5 is a zero-shot cloner (every request needs a reference clip and its transcript, which TTSStreamProtocol does not carry) and its Vocos vocoder is another checkpoint (charactr/vocos-mel-24khz): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
+ ],
  "weight_bytes_per_step": 0
 }

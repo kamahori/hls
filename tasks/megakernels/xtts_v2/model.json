@@ -28,6 +28,8 @@
  "unit": "GPT-2 over DVAE codes + HiFiGAN decoder with speaker conditioning",
  "vendor": "Coqui",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: XTTS's HiFiGAN decodes the GPT's latents, not its codes, so the codec gate needs an oracle that re-runs the GPT on served codes, and a coqui-tts stack; not built in this pass"
+ ],
  "weight_bytes_per_step": 0
 }

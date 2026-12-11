@@ -89,19 +89,14 @@ _P = BLOCKS.pending
 # contracts
 _P("contract", "audio_transcription_stream", "AudioTranscriptionProtocol extended with chunked upload",
    "a streaming mode for the ASR contract (audio sent chunk by chunk, partial results per chunk)")
-_P("contract", "tts_stream", "RequestResponseContract + TTSStreamProtocol (tasks/multimodal_tts)",
-   "a reference wrapper and baseline server for this model (HLS's TTS contract exists)")
 _P("contract", "chat_vision", "RequestResponseContract + OpenAIChatProtocol with image parts",
    "a vision-language reference wrapper for the token gate")
 _P("contract", "embeddings", "an OpenAI /v1/embeddings wire protocol", "an embeddings wire protocol and driver")
-_P("contract", "duplex_session", "DuplexSessionContract", "DuplexSessionContract is a stub in HLS (NotImplementedError)")
 
 # datasets
 _P("dataset", "ast_audio", "speech with reference translations at fixed lengths (e.g. FLEURS, CoVoST 2)",
    "a speech-translation dataset at clip lengths")
 _P("dataset", "asr_audio_stream", "speech streams cut into chunks", "a streaming-audio dataset")
-_P("dataset", "tts_text", "text prompts at fixed speech lengths (e.g. LibriTTS)", "a TTS prompt dataset")
-_P("dataset", "duplex_dialogue", "two-sided conversations as audio streams", "a duplex dialogue dataset")
 _P("dataset", "audio_clips", "audio at fixed lengths for codecs, encoders, VAD and diarization", "an audio dataset")
 _P("dataset", "multimodal_prompts", "text, image, audio and video prompts", "a multimodal prompt dataset")
 _P("dataset", "text_pairs", "texts and query-document pairs at fixed lengths", "an embedding dataset")

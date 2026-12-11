@@ -28,6 +28,8 @@
  "unit": "AR GPT with explicit duration control \u2192 flow S2M \u2192 BigVGAN",
  "vendor": "bilibili",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: IndexTTS-2.5 runs only from bilibili's index-tts repository (not on PyPI) and clones a reference voice per request (not on TTSStreamProtocol); its S2M flow needs a fixed-noise oracle"
+ ],
  "weight_bytes_per_step": 0
 }

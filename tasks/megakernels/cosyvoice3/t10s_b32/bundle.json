@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: the reference needs the FunAudioLLM/CosyVoice repository (not on PyPI, Matcha-TTS submodule, its own pinned stack) vendored into an image, a prompt voice on the wire, and a flow-matching oracle at fixed noise; the flowstep configs need the tensor-step contract"
   ]
  },
  "task_id": "megakernel-cosyvoice3-t10s-b32",

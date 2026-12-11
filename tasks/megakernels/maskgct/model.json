@@ -26,6 +26,8 @@
  "unit": "masked generative transformers: text\u2192semantic then semantic\u2192acoustic, iterative unmasking",
  "vendor": "Amphion",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: MaskGCT runs only from the Amphion repository, as four checkpoints plus facebook/w2v-bert-2.0 (a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)), and clones a reference voice per request"
+ ],
  "weight_bytes_per_step": 0
 }

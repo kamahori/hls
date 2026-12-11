@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: next-token diffusion over continuous latents needs a fixed-noise latent oracle, and every speaker needs a reference voice clip, which TTSStreamProtocol does not carry"
   ]
  },
  "task_id": "megakernel-vibevoice-15b-t10min-spk1",

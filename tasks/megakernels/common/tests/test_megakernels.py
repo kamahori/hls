@@ -147,6 +147,11 @@ def test_every_ready_task_module_builds(key: str) -> None:
         # A tensor-step call carries its whole batch: one lane, one call at a time.
         assert m.TASK.contract.path == "/v1/tensor_step" and m.LAUNCH_BUDGET.per_request == 1
         assert {d.name for d in images.decls} >= {"megakernels-media-reference"}
+    elif bundle.kind in ("tts", "duplex"):
+        # Their own images (tasks/megakernels/common/{tts,duplex}.py); tested in test_tts.py.
+        assert m.TASK.contract.transport == ("http-sse" if bundle.kind == "tts" else "websocket")
+        assert tenant.data_source.dataset.lanes == bundle.axes.get("b", bundle.axes.get("st", bundle.axes.get("conv", 1)))
+        assert images.decls
     else:
         assert m.TASK.contract.transport == "http"
         assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)

@@ -28,6 +28,8 @@
  "unit": "FastPitch parallel mel + HiFiGAN vocoder (nvidia/tts_hifigan)",
  "vendor": "NVIDIA",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: a .nemo checkpoint: needs a NeMo image (nemo_toolkit[tts]), and the HiFiGAN vocoder is another checkpoint (nvidia/tts_hifigan): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
+ ],
  "weight_bytes_per_step": 0
 }

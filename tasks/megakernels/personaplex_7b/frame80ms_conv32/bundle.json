@@ -8,9 +8,9 @@
   "contract": "duplex_session",
   "dataset": "duplex_dialogue",
   "images": "domain_stack",
-  "scorer": "stream_latency",
+  "scorer": "duplex_latency",
   "verifiers": [
-   "exact_tokens"
+   "duplex_tokens"
   ]
  },
  "config": "frame80ms_conv32",
@@ -28,12 +28,9 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract duplex_session: DuplexSessionContract is a stub in HLS (NotImplementedError)",
-   "dataset duplex_dialogue: a duplex dialogue dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "scorer stream_latency: a streaming scorer",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "duplex: PersonaPlex (model_type personaplex) runs only from NVIDIA's fork of moshi, with persona text and voice prompts the duplex wire would have to carry; its checkpoint is gated (click-through)"
   ]
  },
  "task_id": "megakernel-personaplex-7b-frame80ms-conv32",

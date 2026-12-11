@@ -2,8 +2,9 @@
 
 The contract is the trust boundary: what the implementer's HTTP server must expose.
 It declares the path + modalities and *holds* a WireProtocol that owns the wire
-codec and the build-brief contributions. RequestResponseContract is the one implemented;
-DuplexSessionContract is a stub that raises on instantiation.
+codec and the build-brief contributions. RequestResponseContract serves one reply per request
+(whole or streamed); DuplexSessionContract serves a full-duplex speech session over a websocket
+(``hls.spec.duplex``).
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from typing import Literal
 from pydantic import Field, field_serializer
 
 from hls.core.poly import Poly
+from hls.spec.duplex import DuplexStreamProtocol
 from hls.spec.wire import OpenAIChatProtocol, WireProtocol
 
 
@@ -65,7 +67,22 @@ class RequestResponseContract(ArtifactContract):
         return {**super().prompt_fields(), "transport": self.transport}
 
 
-# A stub, importable but not wired.
 class DuplexSessionContract(ArtifactContract):
-    def __init__(self, **_):  # pragma: no cover
-        raise NotImplementedError("DuplexSessionContract is not implemented")
+    """A server that holds one full-duplex speech conversation per websocket session: the user's
+    audio streamed in frame by frame in real time, the model's audio and text streamed out, one
+    frame per input frame (``hls.spec.duplex``). One session is one request to the harness."""
+
+    path: str = "/v1/duplex"
+    input_modalities: frozenset[str] = frozenset({"audio"})
+    output_modalities: frozenset[str] = frozenset({"audio", "text"})
+    transport: Literal["websocket"] = "websocket"
+    protocol: DuplexStreamProtocol = Field(default_factory=DuplexStreamProtocol)
+
+    def body_schema(self) -> dict:
+        return self.protocol.body_schema()
+
+    def brief_section(self) -> str:
+        return self.protocol.brief_section(path=self.path, streaming=True)
+
+    def prompt_fields(self) -> dict:
+        return {**super().prompt_fields(), "transport": self.transport}

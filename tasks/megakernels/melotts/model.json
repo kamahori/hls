@@ -28,6 +28,8 @@
  "unit": "VITS2 with BERT features: flow + stochastic duration + GAN decoder",
  "vendor": "MyShell",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: MeloTTS installs only from its repository (unidic/MeCab download at install time) and its English BERT is another checkpoint (bert-base-uncased): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
+ ],
  "weight_bytes_per_step": 0
 }

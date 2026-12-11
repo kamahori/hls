@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: fish_qwen3_omni (dual AR: slow + fast transformer over 10 RVQ codebooks) is not in transformers and needs the fish-speech stack locked and a dual-AR greedy oracle; not built in this pass (11 GB)"
   ]
  },
  "task_id": "megakernel-fish-s2-pro-t10s-b32",

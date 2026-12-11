@@ -28,6 +28,8 @@
  "unit": "dual AR: 4B slow transformer per frame + 0.4B fast transformer over 10 RVQ codebooks",
  "vendor": "Fish Audio",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: fish_qwen3_omni (dual AR: slow + fast transformer over 10 RVQ codebooks) is not in transformers and needs the fish-speech stack locked and a dual-AR greedy oracle; not built in this pass (11 GB)"
+ ],
  "weight_bytes_per_step": 0
 }

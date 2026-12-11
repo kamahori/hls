@@ -22,7 +22,7 @@ import httpx
 
 from hls.core.faults import (ArtifactFault, ArtifactProtocolError, ArtifactStallError,
                              ArtifactTransportError)
-from hls.spec.contracts import ArtifactContract, RequestResponseContract
+from hls.spec.contracts import ArtifactContract, DuplexSessionContract, RequestResponseContract
 from hls.core.payloads import Envelope
 from hls.core.trace import ArtifactResponse, RequestAttempt
 
@@ -137,6 +137,8 @@ def packet_wire_bytes(contract: ArtifactContract) -> int | None:
     the contract's protocol says one costs (``WireProtocol.stream_packet_bytes``), each frame
     taking ``sse_line_bytes`` of its chunk. Raise ValueError for a contract this client does not
     serve, or a stream whose protocol does not say."""
+    if isinstance(contract, DuplexSessionContract):
+        return contract.protocol.stream_packet_bytes(sse_line_bytes)
     if not isinstance(contract, RequestResponseContract):
         raise ValueError(f"no packet cost for a {type(contract).__name__}: the artifact client serves none")
     if contract.transport == "http":
@@ -153,6 +155,8 @@ def trace_growth(contract: ArtifactContract) -> float:
     reads replies: its protocol's (``WireProtocol.trace_growth``), of a stream on ``http-sse``
     and of a whole reply on ``http``. Raise ValueError for a contract this client does not
     serve, or a stream whose protocol does not say."""
+    if isinstance(contract, DuplexSessionContract):
+        return contract.protocol.trace_growth(stream=True)
     if not isinstance(contract, RequestResponseContract):
         raise ValueError(f"no trace growth for a {type(contract).__name__}: the artifact client serves none")
     return contract.protocol.trace_growth(stream=contract.transport == "http-sse")
@@ -403,10 +407,92 @@ class HTTPArtifactClient(ArtifactClient):
                 yield chunk
 
 
+class WebSocketDuplexClient(ArtifactClient):
+    """One full-duplex session per request over a websocket (``DuplexSessionContract``).
+
+    The request's audio is sent frame by frame on a real-time clock -- frame ``k`` at ``k`` frame
+    durations after the first, whatever the server does -- while the server's frames are read as
+    they arrive. The reply is ``DuplexStreamProtocol.decode_session`` of what came back, with each
+    frame's lag from its input frame's send time. ``request_timeout_sec`` bounds the session past
+    its own audio's duration; a server that does not answer every frame within it fails the
+    request. No retries."""
+
+    def __init__(self, contract: DuplexSessionContract, base_url: str,
+                 request_timeout_sec: float | None = None) -> None:
+        self.contract = contract
+        url = base_url.rstrip("/")
+        self.url = ("ws" + url[4:] if url.startswith("http") else url) + contract.path
+        self.request_timeout_sec = (request_timeout_sec if request_timeout_sec is not None
+                                    else REQUEST_TIMEOUT_SEC)
+
+    def clear_request_cap(self) -> None:
+        """No bound past the session's own audio (as ``HTTPArtifactClient.clear_request_cap``)."""
+        self.request_timeout_sec = None
+
+    async def submit(self, env: Envelope, *,
+                     attempt: RequestAttempt | None = None) -> ArtifactResponse:
+        try:
+            from websockets.asyncio.client import connect
+            from websockets.exceptions import WebSocketException
+        except ImportError as e:  # pragma: no cover -- a dependency of the harness's uvicorn
+            raise ArtifactTransportError(f"the websockets package is not installed: {e}") from e
+        proto = self.contract.protocol
+        frames = proto.input_frames(env)
+        if not frames:
+            raise ArtifactProtocolError(f"duplex session {env.request_id!r} carries no user audio")
+        sent: list[float] = []
+        timed: list[tuple[float, dict]] = []
+        budget = (None if self.request_timeout_sec is None
+                  else self.request_timeout_sec + len(frames) * proto.frame_sec)
+
+        async def session() -> None:
+            async with connect(self.url, max_size=None, open_timeout=30, ping_interval=None) as ws:
+                await ws.send(json.dumps(proto.encode_request(env, stream=True)))
+
+                async def produce() -> None:
+                    t0 = time.monotonic()
+                    for k, b64 in enumerate(frames):
+                        delay = t0 + k * proto.frame_sec - time.monotonic()
+                        if delay > 0:
+                            await asyncio.sleep(delay)
+                        sent.append(time.monotonic())
+                        await ws.send(json.dumps({"type": "audio", "index": k, "audio": b64}))
+                    await ws.send(json.dumps({"type": "end"}))
+
+                producer = asyncio.create_task(produce())
+                try:
+                    async for raw in ws:
+                        t = time.monotonic()
+                        msg = _json_body(raw)
+                        if msg.get("type") == "done":
+                            break
+                        timed.append((t, msg))
+                        if attempt is not None:
+                            attempt.note_frame(t)
+                    await producer
+                finally:
+                    producer.cancel()
+
+        try:
+            async with asyncio.timeout(budget):
+                await session()
+        except ArtifactFault:
+            raise
+        except TimeoutError as e:
+            raise ArtifactTransportError(
+                f"session not complete {self.request_timeout_sec}s past its {len(frames)} frames of audio "
+                f"({len(timed)} answered)") from e
+        except (OSError, WebSocketException) as e:
+            raise ArtifactTransportError(repr(e)) from e
+        return proto.decode_session(timed, sent, env.request_id)
+
+
 def make_artifact_client(contract: ArtifactContract, base_url: str,
                          request_timeout_sec: float | None = None,
                          stall_timeout_sec: float | None = None) -> ArtifactClient:
     if isinstance(contract, RequestResponseContract):
         return HTTPArtifactClient(contract, base_url, request_timeout_sec=request_timeout_sec,
                                   stall_timeout_sec=stall_timeout_sec)
+    if isinstance(contract, DuplexSessionContract):
+        return WebSocketDuplexClient(contract, base_url, request_timeout_sec=request_timeout_sec)
     raise TypeError(f"No ArtifactClient for contract {type(contract).__name__}")

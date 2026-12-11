@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: KaniTTS2ForCausalLM is not a transformers 5.17 class (an LFM2 variant), and its NanoCodec decoder is a NeMo checkpoint in another repo (nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps): a NeMo image and a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
   ]
  },
  "task_id": "megakernel-kani-tts2-t10s-b32",

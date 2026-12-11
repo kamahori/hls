@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: Spark-TTS runs only from the SparkAudio/Spark-TTS repository (not on PyPI; BiCodec and its wav2vec2 feature extractor are in the checkpoint) -- the repository must be vendored into an image and its controllable-voice prompt pinned"
   ]
  },
  "task_id": "megakernel-spark-tts-t60s-b8",

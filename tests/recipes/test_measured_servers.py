@@ -23,6 +23,8 @@ MEGAKERNEL_STARTS = {
     "vllm_asr": (["python", "/app/server_vllm_asr.py"], {}),
     "hf_asr": (["python", "/app/server_hf_asr.py"], {}),
     "tensor_server": (["python", "/app/server_tensor_step.py"], {}),
+    "tts_server": (["python", "/app/server_tts.py"], {}),
+    "moshi_duplex": (["python", "/app/server_duplex.py"], {}),
 }
 
 
