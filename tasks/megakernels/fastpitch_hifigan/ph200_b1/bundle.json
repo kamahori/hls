@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: a .nemo checkpoint: needs a NeMo image (nemo_toolkit[tts]), and the HiFiGAN vocoder is another checkpoint (nvidia/tts_hifigan): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
   ]
  },
  "task_id": "megakernel-fastpitch-hifigan-ph200-b1",

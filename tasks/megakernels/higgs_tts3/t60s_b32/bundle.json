@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: HiggsMultimodalQwen3ForConditionalGeneration is not in transformers 5.17 (it has HiggsAudioV2 only) and Boson AI's package is not on PyPI"
   ]
  },
  "task_id": "megakernel-higgs-tts3-t60s-b32",

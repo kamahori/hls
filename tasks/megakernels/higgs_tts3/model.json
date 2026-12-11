@@ -32,6 +32,8 @@
  "unit": "Qwen3 LM with a delay-pattern RVQ audio head",
  "vendor": "Boson AI",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: HiggsMultimodalQwen3ForConditionalGeneration is not in transformers 5.17 (it has HiggsAudioV2 only) and Boson AI's package is not on PyPI"
+ ],
  "weight_bytes_per_step": 0
 }

@@ -29,6 +29,8 @@
  "unit": "streaming frame: temporal LM step + depth transformer over 32 codebooks + Mimi decode",
  "vendor": "Kyutai",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: an oracle that replays moshi's TTS state machine (the script's words are forced into the text stream at the model's own padding decisions, with a lookahead), so a served frame can be teacher-forced; voices are another checkpoint (kyutai/tts-voices), the decode can also run unconditioned"
+ ],
  "weight_bytes_per_step": 0
 }

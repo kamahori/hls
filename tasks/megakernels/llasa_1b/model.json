@@ -31,6 +31,8 @@
  "unit": "Llama-1B over one 65k-entry FSQ codebook (XCodec2)",
  "vendor": "HKUST",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: the XCodec2 decoder is another checkpoint (HKUSTAudio/xcodec2-hf, transformers' Xcodec2Model): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same); the LM side is a plain LlamaForCausalLM the csm-style greedy gate covers"
+ ],
  "weight_bytes_per_step": 0
 }

@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: the Base checkpoint clones a voice from a reference clip on every request, which TTSStreamProtocol does not carry (HLS's Qwen3TTSReference serves the CustomVoice checkpoints' named speakers); the frame configs also need its talker's greedy oracle"
   ]
  },
  "task_id": "megakernel-qwen3-tts-06b-frame-st8",

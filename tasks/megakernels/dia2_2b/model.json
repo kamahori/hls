@@ -28,6 +28,8 @@
  "unit": "streaming two-speaker dialogue over multi-codebook audio",
  "vendor": "Nari Labs",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: the dia2 package is not on PyPI, and its Mimi codec is another checkpoint (kyutai/mimi): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
+ ],
  "weight_bytes_per_step": 0
 }

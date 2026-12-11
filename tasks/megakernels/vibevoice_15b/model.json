@@ -32,6 +32,8 @@
  "unit": "next-token diffusion: LM hidden state \u2192 small diffusion head \u2192 continuous 7.5 Hz latents",
  "vendor": "Microsoft",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: next-token diffusion over continuous latents needs a fixed-noise latent oracle, and every speaker needs a reference voice clip, which TTSStreamProtocol does not carry"
+ ],
  "weight_bytes_per_step": 0
 }

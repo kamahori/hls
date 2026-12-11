@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: chatterbox-tts 0.1.7 pins torch 2.6.0, which has no Blackwell (sm_100) build, so its stack needs a lock overriding the pin, revalidated; and an S3Gen flow oracle at fixed noise"
   ]
  },
  "task_id": "megakernel-chatterbox-t60s-b8",

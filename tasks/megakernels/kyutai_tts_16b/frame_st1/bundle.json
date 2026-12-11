@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: an oracle that replays moshi's TTS state machine (the script's words are forced into the text stream at the model's own padding decisions, with a lookahead), so a served frame can be teacher-forced; voices are another checkpoint (kyutai/tts-voices), the decode can also run unconditioned"
   ]
  },
  "task_id": "megakernel-kyutai-tts-16b-frame-st1",

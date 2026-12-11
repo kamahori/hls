@@ -31,6 +31,8 @@
  "unit": "talker step + 15 sequential code-predictor steps per 80 ms frame",
  "vendor": "Alibaba",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: the Base checkpoint clones a voice from a reference clip on every request, which TTSStreamProtocol does not carry (HLS's Qwen3TTSReference serves the CustomVoice checkpoints' named speakers); the frame configs also need its talker's greedy oracle"
+ ],
  "weight_bytes_per_step": 0
 }

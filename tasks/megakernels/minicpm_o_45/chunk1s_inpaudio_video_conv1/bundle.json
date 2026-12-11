@@ -9,9 +9,9 @@
   "contract": "duplex_session",
   "dataset": "duplex_dialogue",
   "images": "domain_stack",
-  "scorer": "stream_latency",
+  "scorer": "duplex_latency",
   "verifiers": [
-   "exact_tokens"
+   "duplex_tokens"
   ]
  },
  "config": "chunk1s_inpaudio_video_conv1",
@@ -29,12 +29,9 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract duplex_session: DuplexSessionContract is a stub in HLS (NotImplementedError)",
-   "dataset duplex_dialogue: a duplex dialogue dataset",
-   "verifier exact_tokens: an exact-token verifier for non-chat outputs",
-   "scorer stream_latency: a streaming scorer",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "duplex: MiniCPM-o 4.5's duplex mode is remote code with its own streaming API (1 s chunks, audio + video in), not the moshi frame step; needs its own backend, a video stream on the duplex wire, and an oracle for its thinker + CosyVoice2 speech head"
   ]
  },
  "task_id": "megakernel-minicpm-o-45-chunk1s-inpaudio-video-conv1",

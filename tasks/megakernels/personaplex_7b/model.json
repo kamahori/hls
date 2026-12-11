@@ -28,6 +28,8 @@
  "unit": "Moshi architecture conditioned on persona and voice prompts",
  "vendor": "NVIDIA",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "duplex: PersonaPlex (model_type personaplex) runs only from NVIDIA's fork of moshi, with persona text and voice prompts the duplex wire would have to carry; its checkpoint is gated (click-through)"
+ ],
  "weight_bytes_per_step": 0
 }

@@ -32,6 +32,8 @@
  "unit": "Whisper-medium + SigLIP2 + Qwen3-8B + CosyVoice2 speech head, time-division duplex",
  "vendor": "OpenBMB",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "duplex: MiniCPM-o 4.5's duplex mode is remote code with its own streaming API (1 s chunks, audio + video in), not the moshi frame step; needs its own backend, a video stream on the duplex wire, and an oracle for its thinker + CosyVoice2 speech head"
+ ],
  "weight_bytes_per_step": 0
 }

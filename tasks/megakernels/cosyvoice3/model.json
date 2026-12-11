@@ -26,6 +26,8 @@
  "unit": "0.5B LM over speech tokens \u2192 flow-matching DiT \u2192 HiFT vocoder",
  "vendor": "Alibaba",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: the reference needs the FunAudioLLM/CosyVoice repository (not on PyPI, Matcha-TTS submodule, its own pinned stack) vendored into an image, a prompt voice on the wire, and a flow-matching oracle at fixed noise; the flowstep configs need the tensor-step contract"
+ ],
  "weight_bytes_per_step": 0
 }

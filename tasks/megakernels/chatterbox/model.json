@@ -28,6 +28,8 @@
  "unit": "T3 Llama LM \u2192 S3Gen flow matching \u2192 HiFT vocoder",
  "vendor": "Resemble AI",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: chatterbox-tts 0.1.7 pins torch 2.6.0, which has no Blackwell (sm_100) build, so its stack needs a lock overriding the pin, revalidated; and an S3Gen flow oracle at fixed noise"
+ ],
  "weight_bytes_per_step": 0
 }

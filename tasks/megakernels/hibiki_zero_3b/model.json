@@ -28,6 +28,8 @@
  "unit": "multistream decoder translating speech to speech in real time",
  "vendor": "Kyutai",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "duplex: a source-language speech dataset (French / Spanish / Portuguese / German speech to translate; LibriTTS is English) and the hibiki end-of-stream handling in the session decode; the moshi backend loads the checkpoint (model_type hibiki)"
+ ],
  "weight_bytes_per_step": 0
 }

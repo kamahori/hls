@@ -28,11 +28,10 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tts_stream: a reference wrapper and baseline server for this model (HLS's TTS contract exists)",
-   "dataset tts_text: a TTS prompt dataset",
    "verifier codec_fidelity: a reference for this model",
    "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images domain_stack: a lock directory for the domain's stack",
+   "tts: XTTS's HiFiGAN decodes the GPT's latents, not its codes, so the codec gate needs an oracle that re-runs the GPT on served codes, and a coqui-tts stack; not built in this pass"
   ]
  },
  "task_id": "megakernel-xtts-v2-t10s-b8",

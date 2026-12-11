@@ -28,6 +28,8 @@
  "unit": "Gated DeltaNet + attention latent MoE (100M active) over a 15 Hz codec",
  "vendor": "Zyphra",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: Zyphra's zonos3 library is not published on PyPI (the zonos package there is v1, another architecture), so no locked stack can load the checkpoint"
+ ],
  "weight_bytes_per_step": 0
 }

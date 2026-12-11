@@ -32,6 +32,8 @@
  "unit": "LFM2 conv/attention hybrid LM + NanoCodec",
  "vendor": "nineninesix",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: KaniTTS2ForCausalLM is not a transformers 5.17 class (an LFM2 variant), and its NanoCodec decoder is a NeMo checkpoint in another repo (nvidia/nemo-nano-codec-22khz-0.6kbps-12.5fps): a NeMo image and a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same)"
+ ],
  "weight_bytes_per_step": 0
 }

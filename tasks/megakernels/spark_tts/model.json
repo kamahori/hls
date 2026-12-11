@@ -26,6 +26,8 @@
  "unit": "Qwen2.5-0.5B over BiCodec global + 50 Hz semantic tokens",
  "vendor": "SparkAudio",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: Spark-TTS runs only from the SparkAudio/Spark-TTS repository (not on PyPI; BiCodec and its wav2vec2 feature extractor are in the checkpoint) -- the repository must be vendored into an image and its controllable-voice prompt pinned"
+ ],
  "weight_bytes_per_step": 0
 }

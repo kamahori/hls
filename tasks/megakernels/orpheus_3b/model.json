@@ -28,6 +28,8 @@
  "unit": "Llama-3.2-3B emitting SNAC codes + SNAC decode",
  "vendor": "Canopy Labs",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "tts: the SNAC decoder is another checkpoint (hubertsiuzdak/snac_24khz, the snac package): a second checkpoint mount (ModelSpec holds one checkpoint; drafts and LoRA wait for the same); the LM side is a plain Llama-3.2 over SNAC tokens"
+ ],
  "weight_bytes_per_step": 0
 }
