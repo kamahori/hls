@@ -37,10 +37,8 @@
  "launch_per_token": 1.0,
  "model": "qwen3_8b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-qwen3-8b-bf16-draft06b-b8-s2k",
  "weights": null,

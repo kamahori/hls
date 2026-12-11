@@ -37,10 +37,8 @@
  "launch_per_token": 1.0,
  "model": "mistral_small4_119b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-mistral-small4-119b-fp8-eagle-b8-s2k",
  "weights": null,

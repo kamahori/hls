@@ -37,10 +37,8 @@
  "launch_per_token": 1.0,
  "model": "gemma4_31b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-gemma4-31b-bf16-assistant-b1-s2k",
  "weights": null,

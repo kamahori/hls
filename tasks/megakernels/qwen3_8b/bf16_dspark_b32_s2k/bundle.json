@@ -8,7 +8,7 @@
   "baseline": "vllm_draft",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_5_13",
+  "images": "megakernels_next",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -37,10 +37,8 @@
  "launch_per_token": 1.0,
  "model": "qwen3_8b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline vllm_draft: ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-qwen3-8b-bf16-dspark-b32-s2k",
  "weights": null,
