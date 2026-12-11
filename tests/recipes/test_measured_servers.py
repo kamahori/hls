@@ -14,6 +14,25 @@ from hls.taskref import TaskRef, load_task
 
 VLLM = (["sh", "-c", 'exec vllm serve "$HLS_WEIGHTS_DIR" "$@"', "vllm-baseline"],
         {"PYTHONPATH": "/opt/hls-src/src:/opt/hls-src", "PYTHONUNBUFFERED": "1"})
+_HLS_ENV = {"PYTHONPATH": "/opt/hls-src/src:/opt/hls-src", "PYTHONUNBUFFERED": "1"}
+#: A megakernel bundle's baseline block -> how its baseline image starts.
+MEGAKERNEL_STARTS = {
+    **{b: VLLM for b in ("vllm", "vllm_next", "vllm_mtp", "vllm_draft", "vllm_lora")},
+    "vllm_chat": (VLLM[0], {}),
+    "hf_completions": (["python", "/app/server_hf_completions.py"], _HLS_ENV),
+    "vllm_asr": (["python", "/app/server_vllm_asr.py"], {}),
+    "hf_asr": (["python", "/app/server_hf_asr.py"], {}),
+    "tensor_server": (["python", "/app/server_tensor_step.py"], {}),
+}
+
+
+def _megakernel_start(task: str):
+    from tasks.megakernels.common.manifest import read_bundle
+    from pathlib import Path
+    bundle = read_bundle(Path(importlib.import_module(catalog.task_module(task)).__file__).parent)
+    return MEGAKERNEL_STARTS[bundle.blocks.baseline]
+
+
 EXPECTED = {
     "multitenant_slo": VLLM,
     "tab_completion": VLLM,
@@ -22,8 +41,8 @@ EXPECTED = {
     "multimodal_omni": (["python", "/app/server_vllm_omni.py"], {}),
     "deepresearch": (["python", "/app/server.py"], {}),
     "agentic_coding": (["python3", "/app/server.py"], {"PYTHONPATH": "/app"}),
-    # Every task of the megakernel family serves stock vLLM as its baseline.
-    **{task: VLLM for task in catalog.task_keys() if task.startswith("megakernels.")},
+    # The megakernel family's baselines start by their bundle's baseline block.
+    **{task: _megakernel_start(task) for task in catalog.task_keys() if task.startswith("megakernels.")},
 }
 
 
