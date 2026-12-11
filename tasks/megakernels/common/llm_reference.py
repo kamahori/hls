@@ -30,6 +30,12 @@ class MegakernelHFEngine(HFEngine):
         self.trust_remote_code = trust_remote_code
         self.dequantize = dequantize
 
+    def _remote_code_kwargs(self) -> dict:
+        if self.trust_remote_code:
+            from tasks.megakernels.common.remote_compat import install
+            install()
+        return super()._remote_code_kwargs()
+
     def _from_pretrained_kwargs(self, src: str, config) -> dict:
         if not self.dequantize:
             return {}

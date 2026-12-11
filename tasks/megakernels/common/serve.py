@@ -459,7 +459,8 @@ def _images_next(card: ModelCard, bundle: Bundle, p: Plan) -> ImageSet:
                 "the transformers baseline server and the reference, both on torch 2.14 + transformers 5.27.0 "
                 "(next-reference.txt); no production stack serves these architectures, so no calibration member")
 def _images_hf(card: ModelCard, bundle: Bundle, p: Plan) -> ImageSet:
-    files = {"/app/server_hf_completions.py": "servers/server_hf_completions.py", "/app/quant.py": "common/quant.py"}
+    files = {"/app/server_hf_completions.py": "servers/server_hf_completions.py", "/app/quant.py": "common/quant.py",
+             "/app/remote_compat.py": "common/remote_compat.py"}
     server = LayerImage(name="megakernels-hf-baseline", parent="cuda", pip_lock="next-reference.txt", owner=FAMILY,
                         server=True, files=files, env=SERVER_ENV)
     return ImageSet(layer="s-a-tf-5-13-1",

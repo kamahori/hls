@@ -65,7 +65,31 @@ _LIMITS = httpx.Limits(max_connections=1024, max_keepalive_connections=512,
 
 def _weights_source() -> str:
     wdir = os.environ.get("HLS_WEIGHTS_DIR")
-    return wdir if (wdir and Path(wdir).is_dir()) else MODEL_ID
+    return _model_files_only(Path(wdir)) if (wdir and Path(wdir).is_dir()) else MODEL_ID
+
+
+def _model_files_only(snapshot: Path) -> str:
+    """*snapshot*, or a directory of links to it without the safetensors files that are not the
+    model's: vLLM loads every ``*.safetensors`` it finds, and some checkpoints ship an extra head
+    beside the model (granite-speech-5.0's ``out_llm.safetensors``, a CTC head), which it then
+    refuses. The model's files are those its index names, else ``model*.safetensors``."""
+    import json
+    import tempfile
+
+    index = snapshot / "model.safetensors.index.json"
+    if index.is_file():
+        keep = set(json.loads(index.read_text()).get("weight_map", {}).values())
+    else:
+        keep = {p.name for p in snapshot.glob("model*.safetensors")}
+    extra = [p for p in snapshot.glob("*.safetensors") if p.name not in keep]
+    if not extra or not keep:
+        return str(snapshot)
+    out = Path(tempfile.mkdtemp(prefix="weights-"))
+    for p in snapshot.iterdir():
+        if p not in extra:
+            (out / p.name).symlink_to(p.resolve())
+    print(f"[baseline] serving {snapshot} without {[p.name for p in extra]}", flush=True)
+    return str(out)
 
 
 def _spawn_vllm(src: str, extra_args: list[str] | None = None) -> subprocess.Popen:

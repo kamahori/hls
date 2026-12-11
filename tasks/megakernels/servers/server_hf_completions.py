@@ -58,6 +58,12 @@ class Model:
         from transformers import AutoConfig, AutoTokenizer  # type: ignore[import-untyped]
 
         remote = {"trust_remote_code": True} if trust_remote_code else {}
+        if trust_remote_code:
+            try:
+                from tasks.megakernels.common.remote_compat import install
+            except ImportError:  # the baseline image holds remote_compat.py beside this file
+                from remote_compat import install  # type: ignore[no-redef]
+            install()
         config = AutoConfig.from_pretrained(src, local_files_only=True, **remote)
         self.encoder_decoder = bool(getattr(config, "is_encoder_decoder", False))
         try:

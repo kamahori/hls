@@ -128,7 +128,9 @@ def _dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
 @BLOCKS.provide("verifier", "wer_vs_reference",
                 "ReferenceRelativeVerifier over WERMetric against the greedy transformers oracle (HFASRReference)")
 def _wer(card: ModelCard, bundle: Bundle, p: Plan) -> ReferenceRelativeVerifier:
-    oracle = HFASRReference(decode=Greedy(), max_new_tokens=p.output_cap, language=LANGUAGE, cache=True)
+    oracle = HFASRReference(decode=Greedy(), max_new_tokens=p.output_cap, language=LANGUAGE,
+                           # A lane is one session of many turns: the planner refuses a cached oracle there.
+                           cache=False)
     return ReferenceRelativeVerifier(metric=WERMetric(), reference=oracle, min_ratio=WER_REL_FLOOR)
 
 
@@ -186,7 +188,7 @@ split on disk has clips of the same length, with their transcripts.
 
     score  = exp( mean credit over every request - baseline credit )   higher is better.
 
-The baseline credit is @BASELINE@'s own on the same requests, so the score is your geometric-mean
+The baseline credit is the credit of @BASELINE@ on the same requests, so the score is your geometric-mean
 speedup over it.
 
 **The launch budget.** The grader counts the GPU kernels your server runs, with a CUPTI activity
@@ -215,6 +217,12 @@ each sending its next clip as soon as its previous transcript arrives, so your s
 @LANES@ requests. Batch them."""
 
 
+def media_model_lines(card: ModelCard) -> str:
+    """The card's description of the model, less its lineup line on how the model was to be graded
+    (``Reference: ... Correctness: ...``): the task's own grading is in the brief's goal."""
+    return "\n".join(line for line in card.brief.rstrip().splitlines() if "Reference:" not in line)
+
+
 def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
     sec = p.clip_sec
     fills = {"@WORKLOAD@": _ONE if p.lanes == 1 else _MANY.replace("@LANES@", str(p.lanes)),
@@ -223,7 +231,7 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
              "@FLOOR@": f"{WER_REL_FLOOR * 100:g}",
              "@BASELINE@": "stock vLLM" if bundle.blocks.baseline == "vllm_asr" else
              "a batched HuggingFace transformers server (vLLM does not serve this architecture)",
-             "@MODEL@": card.brief.rstrip()}
+             "@MODEL@": media_model_lines(card)}
     text = _BRIEF
     for key, value in fills.items():
         text = text.replace(key, value)

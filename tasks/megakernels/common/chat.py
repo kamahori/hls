@@ -149,8 +149,9 @@ def _dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
 
 def _oracle(card: ModelCard, p: Plan):
     if card.facts.get("model_type") in QWEN3_OMNI:
-        return Qwen3OmniReference(decode=Greedy(), max_new_tokens=p.output_cap, batch_size=8, cache=True)
-    return HFChatReference(decode=Greedy(), max_new_tokens=p.output_cap, batch_size=8, cache=True)
+        return Qwen3OmniReference(decode=Greedy(), max_new_tokens=p.output_cap, batch_size=8, cache=False)
+    # A lane is one session of many turns: the planner refuses a cached oracle there.
+    return HFChatReference(decode=Greedy(), max_new_tokens=p.output_cap, batch_size=8, cache=False)
 
 
 @BLOCKS.provide("verifier", "answer_vs_reference",
@@ -217,6 +218,12 @@ _MANY = ("**The workload is a fixed concurrency of @LANES@.** The grader runs @L
          "Batch them.")
 
 
+def media_model_lines(card: ModelCard) -> str:
+    """The card's description of the model, less its lineup line on how the model was to be graded
+    (``Reference: ... Correctness: ...``): the task's own grading is in the brief's goal."""
+    return "\n".join(line for line in card.brief.rstrip().splitlines() if "Reference:" not in line)
+
+
 def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
     if p.input == "speech":
         sec = p.clip_sec
@@ -233,7 +240,7 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
         metric, encoder = "answer word F1 against the dataset's reference answers", "vision"
     fills = {"@WORKLOAD@": _ONE if p.lanes == 1 else _MANY.replace("@LANES@", str(p.lanes)), "@INPUT@": inp,
              "@BUDGET@": f"{p.budget_ms:g}", "@LAUNCH@": p.launch_budget.describe(), "@METRIC@": metric,
-             "@FLOOR@": f"{REL_FLOOR * 100:g}", "@ENCODER@": encoder, "@MODEL@": card.brief.rstrip()}
+             "@FLOOR@": f"{REL_FLOOR * 100:g}", "@ENCODER@": encoder, "@MODEL@": media_model_lines(card)}
     text = _BRIEF
     for key, value in fills.items():
         text = text.replace(key, value)

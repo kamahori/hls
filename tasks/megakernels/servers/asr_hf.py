@@ -31,6 +31,8 @@ SAMPLE_RATE = 16_000
 WHISPER_WINDOW_SEC = 30
 #: What a chat-prompted audio LLM is asked (Granite Speech's model card).
 CHAT_INSTRUCTION = "transcribe the speech with proper punctuation and capitalization."
+#: Seconds of audio a chat-prompted audio LLM reads per prompt; longer clips are windowed.
+CHAT_WINDOW_SEC = 30
 
 #: Model types (config.json ``model_type``) by how they are driven.
 FAMILIES: dict[str, str] = {
@@ -111,7 +113,29 @@ class Transcriber:
                 return self._ctc(clips)
             if self.family == "transducer":
                 return self._transducer(clips, max_new_tokens)
+            if self.family == "chat" and any(len(c) > SAMPLE_RATE * CHAT_WINDOW_SEC for c in clips):
+                return self._chunked(clips, max_new_tokens)
             return self._generate(clips, max_new_tokens)
+
+    def _chunked(self, clips: list[Any], max_new_tokens: int) -> list[Transcript]:
+        """Clips longer than ``CHAT_WINDOW_SEC`` cut into consecutive windows of that length, each
+        transcribed as its own prompt (all windows of the batch decoded together), and joined in
+        order: what vLLM's own speech-to-text path does for these models, which read at most 30 s
+        per prompt and otherwise drop and repeat words."""
+        width = SAMPLE_RATE * CHAT_WINDOW_SEC
+        pieces, owner = [], []
+        for i, c in enumerate(clips):
+            for start in range(0, max(len(c), 1), width):
+                pieces.append(c[start:start + width])
+                owner.append(i)
+        outs = self._generate(pieces, max_new_tokens)
+        texts: list[list[str]] = [[] for _ in clips]
+        ids: list[list[int]] = [[] for _ in clips]
+        for i, out in zip(owner, outs):
+            if out.text:
+                texts[i].append(out.text)
+            ids[i].extend(out.token_ids)
+        return [Transcript(text=" ".join(t), token_ids=x[:max_new_tokens]) for t, x in zip(texts, ids)]
 
     def _greedy(self, max_new_tokens: int) -> dict:
         return {"max_new_tokens": max_new_tokens, "do_sample": False, "num_beams": 1}
@@ -190,8 +214,9 @@ class Transcriber:
     def _transducer(self, clips: list[Any], max_new_tokens: int) -> list[Transcript]:
         out = self.model.generate(**self._features(clips), return_dict_in_generate=True)
         seqs = out.sequences if hasattr(out, "sequences") else out
-        texts = self.processor.batch_decode(seqs, skip_special_tokens=True)
-        return [Transcript(text=t.strip(), token_ids=self._ids(s)[:max_new_tokens]) for t, s in zip(texts, seqs)]
+        capped = [self._ids(s)[:max_new_tokens] for s in seqs]
+        texts = self.processor.batch_decode(capped, skip_special_tokens=True)
+        return [Transcript(text=t.strip(), token_ids=ids) for t, ids in zip(texts, capped)]
 
 
 def decode_clip(audio_b64: str):

@@ -72,6 +72,11 @@ def build_app(args) -> FastAPI:
     async def lifespan(app: FastAPI):
         src = os.environ.get("HLS_WEIGHTS_DIR") or args.model
         transcriber = await asyncio.to_thread(asr_hf.Transcriber, src, language=args.language)
+        # Warm up before reporting healthy (the harness's probe is an empty clip, which never
+        # reaches the model): the first real batch would otherwise pay kernel selection and
+        # allocator growth, and a contestant would be scored against that.
+        import numpy as np
+        await asyncio.to_thread(transcriber.transcribe, [np.zeros(asr_hf.SAMPLE_RATE * 5, dtype=np.float32)] * 2, 8)
         state["batcher"] = Batcher(transcriber, args.max_batch, args.batch_window_ms / 1000)
         task = asyncio.create_task(state["batcher"].run())
         yield
