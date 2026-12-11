@@ -1,0 +1,867 @@
+{
+ "models": {
+  "Aleph-Alpha/Kolibri-1": {
+   "architecture": "Kolibri1ForCausalLM",
+   "auto_map": false,
+   "model_type": "kolibri1",
+   "transformers": true,
+   "vllm": true
+  },
+  "ByteDance/Ouro-2.6B-Thinking": {
+   "architecture": "OuroForCausalLM",
+   "auto_map": true,
+   "model_type": "ouro",
+   "transformers": false,
+   "vllm": true
+  },
+  "CohereLabs/North-Mini-Code-1.0": {
+   "architecture": "Cohere2MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "cohere2_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "CohereLabs/c4ai-command-r7b-12-2024": {
+   "architecture": "Cohere2ForCausalLM",
+   "auto_map": false,
+   "model_type": "cohere2",
+   "transformers": true,
+   "vllm": true
+  },
+  "CohereLabs/command-a-plus-05-2026-w4a4": {
+   "architecture": "Cohere2VisionForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "cohere2_vision",
+   "transformers": true,
+   "vllm": true
+  },
+  "CohereLabs/tiny-aya-global": {
+   "architecture": "Cohere2ForCausalLM",
+   "auto_map": false,
+   "model_type": "cohere2",
+   "transformers": true,
+   "vllm": true
+  },
+  "GSAI-ML/LLaDA-8B-Instruct": {
+   "architecture": "LLaDAModelLM",
+   "auto_map": true,
+   "model_type": "llada",
+   "transformers": false,
+   "vllm": false
+  },
+  "HuggingFaceTB/SmolLM2-360M-Instruct": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "HuggingFaceTB/SmolLM3-3B": {
+   "architecture": "SmolLM3ForCausalLM",
+   "auto_map": false,
+   "model_type": "smollm3",
+   "transformers": true,
+   "vllm": true
+  },
+  "JetBrains/Mellum2-12B-A2.5B-Thinking": {
+   "architecture": "MellumForCausalLM",
+   "auto_map": false,
+   "model_type": "mellum",
+   "transformers": true,
+   "vllm": true
+  },
+  "LGAI-EXAONE/EXAONE-4.0-32B": {
+   "architecture": "Exaone4ForCausalLM",
+   "auto_map": false,
+   "model_type": "exaone4",
+   "transformers": true,
+   "vllm": true
+  },
+  "LiquidAI/LFM2.5-350M": {
+   "architecture": "Lfm2ForCausalLM",
+   "auto_map": false,
+   "model_type": "lfm2",
+   "transformers": true,
+   "vllm": true
+  },
+  "LiquidAI/LFM2.5-8B-A1B": {
+   "architecture": "Lfm2MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "lfm2_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "LiquidAI/LFM3-1.7B": {
+   "architecture": "Lfm3ForCausalLM",
+   "auto_map": true,
+   "model_type": "lfm3",
+   "transformers": true,
+   "vllm": true
+  },
+  "MiniMaxAI/MiniMax-M2": {
+   "architecture": "MiniMaxM2ForCausalLM",
+   "auto_map": true,
+   "model_type": "minimax_m2",
+   "transformers": true,
+   "vllm": true
+  },
+  "Motif-Technologies/Motif-2.6B": {
+   "architecture": "MotifForCausalLM",
+   "auto_map": true,
+   "model_type": "Motif",
+   "transformers": false,
+   "vllm": true
+  },
+  "NX-AI/xLSTM-7b": {
+   "architecture": "xLSTMForCausalLM",
+   "auto_map": false,
+   "model_type": "xlstm",
+   "transformers": true,
+   "vllm": false
+  },
+  "Nanbeige/Nanbeige4.2-3B": {
+   "architecture": "NanbeigeForCausalLM",
+   "auto_map": true,
+   "model_type": "nanbeige",
+   "transformers": false,
+   "vllm": true
+  },
+  "OVHaiLLM/Olala-v1.0-mini-7A1B": {
+   "architecture": "OlalaForCausalLM",
+   "auto_map": true,
+   "model_type": "olala",
+   "transformers": false,
+   "vllm": false
+  },
+  "PowerInfer/SmallThinker-4BA0.6B-Instruct": {
+   "architecture": "SmallThinkerForCausalLM",
+   "auto_map": true,
+   "model_type": "smallthinker",
+   "transformers": false,
+   "vllm": false
+  },
+  "PowerInfer/TurboSparse-Mistral-Instruct": {
+   "architecture": "BambooForCausalLM",
+   "auto_map": true,
+   "model_type": "bamboo",
+   "transformers": false,
+   "vllm": false
+  },
+  "Qwen/Qwen3-0.6B": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8": {
+   "architecture": "Qwen3MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-30B-A3B-Instruct-2507": {
+   "architecture": "Qwen3MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8": {
+   "architecture": "Qwen3MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-32B": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-32B-AWQ": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-8B": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-8B-AWQ": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3-8B-FP8": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3.5-0.8B": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3.6-35B-A3B": {
+   "architecture": "Qwen3_5MoeForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3.6-35B-A3B-FP8": {
+   "architecture": "Qwen3_5MoeForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3.8-27B": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3.8-27B-FP8": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen3.8-Flash-Next": {
+   "architecture": "Qwen4ExpForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen4_exp",
+   "transformers": true,
+   "vllm": true
+  },
+  "Qwen/Qwen4-35B-A3B": {
+   "architecture": "Qwen4MoeForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen4_moe",
+   "transformers": true,
+   "vllm": false
+  },
+  "Qwen/Qwen4-35B-A3B-FP8": {
+   "architecture": "Qwen4MoeForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen4_moe",
+   "transformers": true,
+   "vllm": false
+  },
+  "RWKV/RWKV7-G1m-7.2B-20261130": {
+   "architecture": "RwkvForCausalLM",
+   "auto_map": false,
+   "model_type": "rwkv",
+   "transformers": true,
+   "vllm": false
+  },
+  "RecursiveSI/flint": {
+   "architecture": "FlintForCausalLM",
+   "auto_map": false,
+   "model_type": "flint",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Llama-3.1-8B-Instruct-NVFP4": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Qwen3-30B-A3B-Instruct-2507-quantized.w4a16": {
+   "architecture": "Qwen3MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Qwen3.6-35B-A3B-NVFP4": {
+   "architecture": "Qwen3_5MoeForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Qwen3.8-27B-INT4": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Sparse-Llama-3.1-8B-2of4": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/Sparse-Llama-3.1-8B-gsm8k-2of4-FP8-dynamic": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/gemma-4-26B-A4B-it-NVFP4": {
+   "architecture": "Gemma4ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "gemma4",
+   "transformers": true,
+   "vllm": true
+  },
+  "RedHatAI/gemma-4-31B-it-FP8-block": {
+   "architecture": "Gemma4ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "gemma4",
+   "transformers": true,
+   "vllm": true
+  },
+  "ServiceNow-AI/SuperApriel-15B-Instruct": {
+   "architecture": "Apriel2ForConditionalGeneration",
+   "auto_map": true,
+   "model_type": "apriel2",
+   "transformers": false,
+   "vllm": false
+  },
+  "XiaomiMiMo/MiMo-7B-RL": {
+   "architecture": "MiMoForCausalLM",
+   "auto_map": true,
+   "model_type": "mimo",
+   "transformers": false,
+   "vllm": true
+  },
+  "XiaomiMiMo/MiMo-V2-Flash": {
+   "architecture": "MiMoV2FlashForCausalLM",
+   "auto_map": true,
+   "model_type": "mimo_v2_flash",
+   "transformers": true,
+   "vllm": true
+  },
+  "Zyphra/ZAYA1-8B": {
+   "architecture": "ZayaForCausalLM",
+   "auto_map": false,
+   "model_type": "zaya",
+   "transformers": true,
+   "vllm": true
+  },
+  "Zyphra/Zamba2-7B-Instruct": {
+   "architecture": "Zamba2ForCausalLM",
+   "auto_map": false,
+   "model_type": "zamba2",
+   "transformers": true,
+   "vllm": true
+  },
+  "ai21labs/AI21-Jamba-Reasoning-3B": {
+   "architecture": "JambaForCausalLM",
+   "auto_map": false,
+   "model_type": "jamba",
+   "transformers": true,
+   "vllm": true
+  },
+  "allenai/olmicro-2.7b-base": {
+   "architecture": "OlmicroForCausalLM",
+   "auto_map": true,
+   "model_type": "olmicro",
+   "transformers": false,
+   "vllm": false
+  },
+  "amd/Instella-MoE-16B-A3B-Think": {
+   "architecture": "InstellaMoEForCausalLM",
+   "auto_map": true,
+   "model_type": "deepseek_v3",
+   "transformers": true,
+   "vllm": false
+  },
+  "arcee-ai/AFM-4.5B": {
+   "architecture": "ArceeForCausalLM",
+   "auto_map": false,
+   "model_type": "arcee",
+   "transformers": true,
+   "vllm": true
+  },
+  "arcee-ai/Trinity-Mini": {
+   "architecture": "AfmoeForCausalLM",
+   "auto_map": true,
+   "model_type": "afmoe",
+   "transformers": true,
+   "vllm": true
+  },
+  "baidu/ERNIE-4.5-0.3B-PT": {
+   "architecture": "Ernie4_5ForCausalLM",
+   "auto_map": false,
+   "model_type": "ernie4_5",
+   "transformers": true,
+   "vllm": true
+  },
+  "bigcode/starcoder2-7b": {
+   "architecture": "Starcoder2ForCausalLM",
+   "auto_map": false,
+   "model_type": "starcoder2",
+   "transformers": true,
+   "vllm": true
+  },
+  "deepseek-ai/DeepSeek-V2-Lite-Chat": {
+   "architecture": "DeepseekV2ForCausalLM",
+   "auto_map": true,
+   "model_type": "deepseek_v2",
+   "transformers": true,
+   "vllm": true
+  },
+  "deepseek-ai/DeepSeek-V4-Flash": {
+   "architecture": "DeepseekV4ForCausalLM",
+   "auto_map": false,
+   "model_type": "deepseek_v4",
+   "transformers": true,
+   "vllm": true
+  },
+  "deepseek-ai/DeepSeek-V4.1-Flash": {
+   "architecture": "DeepseekV41ForCausalLM",
+   "auto_map": false,
+   "model_type": "deepseek_v41",
+   "transformers": false,
+   "vllm": true
+  },
+  "domyn/Domyn-Edge-SFT": {
+   "architecture": "DomynEdgeForCausalLM",
+   "auto_map": true,
+   "model_type": "domynedge",
+   "transformers": false,
+   "vllm": true
+  },
+  "facebook/nllb-200-distilled-600M": {
+   "architecture": "M2M100ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "m2m_100",
+   "transformers": true,
+   "vllm": false
+  },
+  "google/diffusiongemma-26B-A4B-it": {
+   "architecture": "DiffusionGemmaForBlockDiffusion",
+   "auto_map": false,
+   "model_type": "diffusion_gemma",
+   "transformers": true,
+   "vllm": true
+  },
+  "google/gemma-2-9b-it": {
+   "architecture": "Gemma2ForCausalLM",
+   "auto_map": false,
+   "model_type": "gemma2",
+   "transformers": true,
+   "vllm": true
+  },
+  "google/gemma-3-270m-it": {
+   "architecture": "Gemma3ForCausalLM",
+   "auto_map": false,
+   "model_type": "gemma3_text",
+   "transformers": true,
+   "vllm": true
+  },
+  "google/gemma-4-26B-A4B-it": {
+   "architecture": "Gemma4ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "gemma4",
+   "transformers": true,
+   "vllm": true
+  },
+  "google/gemma-4-31B-it": {
+   "architecture": "Gemma4ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "gemma4",
+   "transformers": true,
+   "vllm": true
+  },
+  "google/gemma-4-E4B-it": {
+   "architecture": "Gemma4ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "gemma4",
+   "transformers": true,
+   "vllm": true
+  },
+  "ibm-granite/granite-3.1-1b-a400m-instruct": {
+   "architecture": "GraniteMoeForCausalLM",
+   "auto_map": false,
+   "model_type": "granitemoe",
+   "transformers": true,
+   "vllm": true
+  },
+  "ibm-granite/granite-4.0-h-1b": {
+   "architecture": "GraniteMoeHybridForCausalLM",
+   "auto_map": false,
+   "model_type": "granitemoehybrid",
+   "transformers": true,
+   "vllm": true
+  },
+  "ibm-granite/granite-4.0-h-tiny": {
+   "architecture": "GraniteMoeHybridForCausalLM",
+   "auto_map": false,
+   "model_type": "granitemoehybrid",
+   "transformers": true,
+   "vllm": true
+  },
+  "inclusionAI/Ling-3.0-flash": {
+   "architecture": "BailingMoeV3ForCausalLM",
+   "auto_map": true,
+   "model_type": "bailing_hybrid",
+   "transformers": true,
+   "vllm": true
+  },
+  "inclusionAI/Ling-mini-2.0": {
+   "architecture": "BailingMoeV2ForCausalLM",
+   "auto_map": true,
+   "model_type": "bailing_moe",
+   "transformers": false,
+   "vllm": true
+  },
+  "inclusionAI/Ring-mini-linear-2.0": {
+   "architecture": "BailingMoeLinearV2ForCausalLM",
+   "auto_map": true,
+   "model_type": "bailing_moe_linear",
+   "transformers": false,
+   "vllm": false
+  },
+  "meituan-longcat/LongCat-Flash-Lite": {
+   "architecture": "LongcatFlashNgramForCausalLM",
+   "auto_map": true,
+   "model_type": "",
+   "transformers": false,
+   "vllm": true
+  },
+  "meituan-longcat/LongCat-Flash-Lite-Sparse": {
+   "architecture": "LongcatCausalLM",
+   "auto_map": false,
+   "model_type": "",
+   "transformers": false,
+   "vllm": false
+  },
+  "meta-llama/Llama-3.1-8B-Instruct": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "meta-llama/Llama-3.2-1B-Instruct": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "meta-llama/Llama-3.3-70B-Instruct": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "meta-llama/Llama-4-Scout-17B-16E-Instruct": {
+   "architecture": "Llama4ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "llama4",
+   "transformers": true,
+   "vllm": true
+  },
+  "meta-models/Muse-Glimmer-30B": {
+   "architecture": "MuseGlimmerForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "muse_glimmer",
+   "transformers": true,
+   "vllm": true
+  },
+  "microsoft/Phi-4-mini-flash-reasoning": {
+   "architecture": "Phi4FlashForCausalLM",
+   "auto_map": true,
+   "model_type": "phi4flash",
+   "transformers": false,
+   "vllm": true
+  },
+  "microsoft/Phi-4-mini-instruct": {
+   "architecture": "Phi3ForCausalLM",
+   "auto_map": true,
+   "model_type": "phi3",
+   "transformers": true,
+   "vllm": true
+  },
+  "microsoft/bitnet-b1.58-2B-4T": {
+   "architecture": "BitNetForCausalLM",
+   "auto_map": true,
+   "model_type": "bitnet",
+   "transformers": true,
+   "vllm": false
+  },
+  "microsoft/phi-4": {
+   "architecture": "Phi3ForCausalLM",
+   "auto_map": false,
+   "model_type": "phi3",
+   "transformers": true,
+   "vllm": true
+  },
+  "mistralai/Devstral-Small-2-24B-Instruct-2512": {
+   "architecture": "Mistral3ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "mistral3",
+   "transformers": true,
+   "vllm": true
+  },
+  "mistralai/Mamba-Codestral-7B-v0.1": {
+   "architecture": "Mamba2ForCausalLM",
+   "auto_map": false,
+   "model_type": "mamba2",
+   "transformers": true,
+   "vllm": true
+  },
+  "mistralai/Ministral-3-8B-Instruct-2512-BF16": {
+   "architecture": "Mistral3ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "mistral3",
+   "transformers": true,
+   "vllm": true
+  },
+  "mistralai/Mistral-Small-4-119B-2603": {
+   "architecture": "Mistral3ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "mistral3",
+   "transformers": true,
+   "vllm": true
+  },
+  "moonshotai/Kimi-K2.7-Code": {
+   "architecture": "KimiK25ForConditionalGeneration",
+   "auto_map": true,
+   "model_type": "kimi_k25",
+   "transformers": true,
+   "vllm": true
+  },
+  "moonshotai/Kimi-Linear-48B-A3B-Instruct": {
+   "architecture": "KimiLinearForCausalLM",
+   "auto_map": true,
+   "model_type": "kimi_linear",
+   "transformers": true,
+   "vllm": true
+  },
+  "moonshotai/Moonlight-16B-A3B-Instruct": {
+   "architecture": "DeepseekV3ForCausalLM",
+   "auto_map": true,
+   "model_type": "deepseek_v3",
+   "transformers": true,
+   "vllm": true
+  },
+  "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B": {
+   "architecture": "HyperCLOVAXForCausalLM",
+   "auto_map": true,
+   "model_type": "hyperclovax",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/Llama-3.3-70B-Instruct-FP4": {
+   "architecture": "LlamaForCausalLM",
+   "auto_map": false,
+   "model_type": "llama",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": {
+   "architecture": "NemotronHForCausalLM",
+   "auto_map": true,
+   "model_type": "nemotron_h",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8": {
+   "architecture": "NemotronHForCausalLM",
+   "auto_map": true,
+   "model_type": "nemotron_h",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4": {
+   "architecture": "NemotronHForCausalLM",
+   "auto_map": true,
+   "model_type": "nemotron_h",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4": {
+   "architecture": "NemotronHForCausalLM",
+   "auto_map": true,
+   "model_type": "nemotron_h",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4": {
+   "architecture": "NemotronHForCausalLM",
+   "auto_map": false,
+   "model_type": "nemotron_h",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
+   "architecture": "DoryForCausalLM",
+   "auto_map": false,
+   "model_type": "dory",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4": {
+   "architecture": "DoryForCausalLM",
+   "auto_map": false,
+   "model_type": "dory",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/Qwen3-30B-A3B-NVFP4": {
+   "architecture": "Qwen3MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/Qwen3-32B-FP4": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/Qwen3-8B-NVFP4": {
+   "architecture": "Qwen3ForCausalLM",
+   "auto_map": false,
+   "model_type": "qwen3",
+   "transformers": true,
+   "vllm": true
+  },
+  "nvidia/Qwen3.8-27B-NVFP4": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "qwen3_5",
+   "transformers": true,
+   "vllm": true
+  },
+  "openai/gpt-oss-120b": {
+   "architecture": "GptOssForCausalLM",
+   "auto_map": false,
+   "model_type": "gpt_oss",
+   "transformers": true,
+   "vllm": true
+  },
+  "openai/gpt-oss-20b": {
+   "architecture": "GptOssForCausalLM",
+   "auto_map": false,
+   "model_type": "gpt_oss",
+   "transformers": true,
+   "vllm": true
+  },
+  "openbmb/MiniCPM4-8B": {
+   "architecture": "MiniCPMForCausalLM",
+   "auto_map": true,
+   "model_type": "minicpm",
+   "transformers": false,
+   "vllm": true
+  },
+  "poolside/Laguna-XS.2": {
+   "architecture": "LagunaForCausalLM",
+   "auto_map": true,
+   "model_type": "laguna",
+   "transformers": true,
+   "vllm": true
+  },
+  "swiss-ai/Apertus-8B-Instruct-2509": {
+   "architecture": "ApertusForCausalLM",
+   "auto_map": false,
+   "model_type": "apertus",
+   "transformers": true,
+   "vllm": true
+  },
+  "thinkingmachines/Inkling-2-Mini": {
+   "architecture": "Inkling2LoopForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "inkling2_loop",
+   "transformers": true,
+   "vllm": true
+  },
+  "tiiuae/Falcon-H1-7B-Instruct": {
+   "architecture": "FalconH1ForCausalLM",
+   "auto_map": false,
+   "model_type": "falcon_h1",
+   "transformers": true,
+   "vllm": true
+  },
+  "tiiuae/falcon-mamba-7b-instruct": {
+   "architecture": "FalconMambaForCausalLM",
+   "auto_map": false,
+   "model_type": "falcon_mamba",
+   "transformers": true,
+   "vllm": true
+  },
+  "upstage/solar-pro-preview-instruct": {
+   "architecture": "SolarForCausalLM",
+   "auto_map": true,
+   "model_type": "solar",
+   "transformers": false,
+   "vllm": true
+  },
+  "zai-org/GLM-4.5-Air-FP8": {
+   "architecture": "Glm4MoeForCausalLM",
+   "auto_map": false,
+   "model_type": "glm4_moe",
+   "transformers": true,
+   "vllm": true
+  },
+  "zai-org/GLM-4.7-Flash": {
+   "architecture": "Glm4MoeLiteForCausalLM",
+   "auto_map": false,
+   "model_type": "glm4_moe_lite",
+   "transformers": true,
+   "vllm": true
+  },
+  "zai-org/GLM-5.3-Flash": {
+   "architecture": "Glm5NextForConditionalGeneration",
+   "auto_map": false,
+   "model_type": "glm5_next",
+   "transformers": true,
+   "vllm": true
+  }
+ },
+ "transformers": "5.27.0",
+ "vllm": "0.35.0"
+}

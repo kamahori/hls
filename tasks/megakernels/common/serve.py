@@ -51,6 +51,7 @@ from hls.spec.wire import OpenAICompletionProtocol
 from hls.spec.workload import AllAtOnce, ContextLinearLatencySLO, NoDelay, ShortOutputCap, Workload
 from hls.verify import TokenFaithfulnessVerifier
 from tasks.megakernels.common.blocks import BLOCKS
+from tasks.megakernels.common.llm_reference import MegakernelHFReference
 from tasks.megakernels.common.datasets import DecodeStrataDataset
 from tasks.megakernels.common.manifest import Bundle, ModelCard
 from tasks.sample_task.task import (_DENIED_SERVING_FRAMEWORKS, _TOOLCHAIN_REFERENCES_SHA256,
@@ -58,6 +59,8 @@ from tasks.sample_task.task import (_DENIED_SERVING_FRAMEWORKS, _TOOLCHAIN_REFER
 
 #: PG-19 on the hub, parquet, at a pinned commit: 100 public-domain test books.
 PG19 = ("emozilla/pg19", "d2f3c93e25bc848bd62bec2aa27a6bec14f4faf4")
+#: Its test split's one shard: the dataset reads only it.
+PG19_TEST = ("data/test-00000-of-00001-29a571947c0b5ccc.parquet",)
 #: The directory that owns the server images every megakernel task shares (``locks/``).
 FAMILY = "megakernels"
 #: Tokens a decode request may generate.
@@ -88,6 +91,15 @@ LONG_BAND_REQUESTS = {"s32k": 64, "s128k": 32}
 BYTES_PER_PARAM = {"bf16": 2.0, "fp16": 2.0, "fp32": 4.0, "fp8": 1.0, "w8a8": 1.0, "int8": 1.0,
                    "nvfp4": 0.5625, "mxfp4": 0.53, "int4": 0.5625, "awq": 0.5625, "w4a16": 0.5625,
                    "ternary": 0.25, "sparse24": 1.125, "sparse24_fp8": 0.5625}
+#: Weight formats the checkpoint stores unquantized: everything else loads through ``quant.py``.
+UNQUANTIZED = frozenset({"", "bf16", "fp16", "fp32"})
+
+
+def quantized(card: ModelCard, bundle: Bundle) -> bool:
+    """Whether the served checkpoint stores quantized (or compressed) weights: a variant's label,
+    or the model's own precision when it serves its own checkpoint."""
+    label = bundle.weights_label if bundle.weights is not None else card.facts.get("precision", "bf16")
+    return str(label or "") not in UNQUANTIZED
 
 
 @dataclass(frozen=True)
@@ -238,6 +250,18 @@ and never apply a chat template: the reference tokenizes the same way. The reque
 none of the checkpoint's generation_config defaults). Feed the prompt verbatim with no added
 BOS; stop at any of @EOS@, keep that id in `token_ids`, and never put it in the response text.{% endblock %}"""
 
+_DECODE_GOAL = """Build a **megakernel** decode server for `{{ model.base_checkpoint }}` on
+{{ hardware.accelerator_count }}x{{ hardware.accelerator_kind }}: a server whose decode loop runs
+the whole model forward -- every layer, the final norm, the LM head and the argmax -- in a single
+GPU kernel launch per generated token on each GPU (or fewer: one persistent kernel that serves
+many tokens, or every request, is better still)."""
+_PREFILL_GOAL = """Build a **megakernel** server for `{{ model.base_checkpoint }}` on
+{{ hardware.accelerator_count }}x{{ hardware.accelerator_kind }} whose time to first token is as
+short as you can make it: a server that runs the whole model forward -- every layer, the final
+norm, the LM head and the argmax -- over the prompt's prefill and then over each generated token
+in as few GPU kernel launches as the launch budget below allows (one persistent kernel that serves
+the prefill and the decode steps, or every request, is better still)."""
+
 _ONE_LANE = """**The workload is batch-1 decode.** The grader sends one request at a time and sends the next
 only after the previous reply has finished, so your server never holds more than one request.
 The prompt lengths below are interleaved."""
@@ -279,6 +303,10 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
         workload = _ONE_LANE if p.lanes == 1 else _LANES.replace("@LANES@", str(p.lanes))
     model = card.brief.rstrip()
     if bundle.weights is not None:
+        # The card describes the model's own checkpoint; this task serves a variant of it.
+        model = model.replace(f"weights in {card.facts.get('precision', 'bf16')}.",
+                              f"the model's own weights are {card.facts.get('precision', 'bf16')}; this task serves "
+                              f"its {bundle.weights_label} variant.")
         model += (f"\n- Served weights: `{bundle.weights.repo}`, the {bundle.weights_label} variant of "
                   f"`{card.checkpoint.repo}`. Serve them at their own precision.")
     fills = {
@@ -290,6 +318,8 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
         "@CHUNK@": f"{p.query_chunk:,}", "@SPEC@": _SPEC.get(bundle.draft.method, "") if bundle.draft else "",
     }
     text = _BRIEF
+    if p.mode == "prefill":
+        text = text.replace(_DECODE_GOAL, _PREFILL_GOAL)
     for key, value in fills.items():
         text = text.replace(key, value)
     return text
@@ -321,7 +351,7 @@ def _contract(card: ModelCard, bundle: Bundle, p: Plan) -> RequestResponseContra
 @BLOCKS.provide("dataset", "pg19_decode_band", "DecodeStrataDataset over PG-19 at the band's strata, in lanes")
 def _dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
     n = len(p.strata)
-    dataset = DecodeStrataDataset(path=PG19[0], revision=PG19[1], tokenizer_id=p.checkpoint,
+    dataset = DecodeStrataDataset(path=PG19[0], revision=PG19[1], data_files=PG19_TEST, tokenizer_id=p.checkpoint,
                                   tokenizer_revision=p.revision, strata=p.strata, lanes=p.lanes,
                                   # Eight windows per book and length: enough rows for the largest
                                   # batch's splits even at strata only some books reach.
@@ -335,8 +365,14 @@ def _dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
 @BLOCKS.provide("verifier", "token_faithfulness",
                 "TokenFaithfulnessVerifier: served tokens teacher-forced through the HF reference")
 def _token_gate(card: ModelCard, bundle: Bundle, p: Plan) -> TokenFaithfulnessVerifier:
-    return TokenFaithfulnessVerifier(reference=HFReference(decode=Greedy(), query_chunk=p.query_chunk),
-                                     rate_multiplier=2.0)
+    remote = bool(card.facts.get("reference_remote_code"))
+    if remote or quantized(card, bundle):
+        # A quantized checkpoint loads with its weights dequantized (quant.py); remote code runs
+        # from the pinned snapshot. Both on the newer reference image (megakernels_quant / _next / _hf).
+        reference = MegakernelHFReference(decode=Greedy(), query_chunk=p.query_chunk, trust_remote_code=remote)
+    else:
+        reference = HFReference(decode=Greedy(), query_chunk=p.query_chunk)
+    return TokenFaithfulnessVerifier(reference=reference, rate_multiplier=2.0)
 
 
 @BLOCKS.provide("scorer", "slo_latency", "SloLatencyScorer against stock vLLM's credit")
@@ -348,8 +384,17 @@ _GREEDY = ('{"temperature":0.0,"top_p":1.0,"top_k":-1,"repetition_penalty":1.0,'
            '"presence_penalty":0.0,"frequency_penalty":0.0}')
 
 
+def max_model_len(card: ModelCard, p: Plan) -> int:
+    """The baseline's context: what the band needs (its longest prompt plus the output cap), not the
+    model's whole window. vLLM decides some position encodings from it once, where transformers
+    decides per sequence -- LongRoPE (Phi-3/4) takes its long factors for every sequence when the
+    server's window passes the checkpoint's original one -- so a baseline sized past the band
+    serves different tokens from the reference on prompts that fit the original window."""
+    return min(card.context, -(-(max(p.strata) + _HEADROOM) // 256) * 256)
+
+
 def _vllm_command(card: ModelCard, bundle: Bundle, p: Plan, extra: tuple[str, ...] = ()) -> list[str]:
-    return ["--served-model-name", "served-model", "--max-model-len", str(card.context),
+    return ["--served-model-name", "served-model", "--max-model-len", str(max_model_len(card, p)),
             "--max-num-seqs", str(p.lanes), "--tensor-parallel-size", str(p.gpu_count),
             *card.vllm_flags, *extra, "--override-generation-config", _GREEDY]
 
@@ -364,6 +409,63 @@ def _baseline_mtp(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
     spec = json.dumps({"method": "mtp", "num_speculative_tokens": 1}, separators=(",", ":"))
     return Baseline(image=f"hls-baseline-{bundle.task_id}",
                     serve_command=_vllm_command(card, bundle, p, ("--speculative-config", spec)))
+
+
+@BLOCKS.provide("baseline", "vllm_next", "stock vLLM 0.35.0 (the newer stack's baseline image)")
+def _baseline_next(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
+    return Baseline(image=f"hls-baseline-{bundle.task_id}", serve_command=_vllm_command(card, bundle, p))
+
+
+@BLOCKS.provide("baseline", "hf_completions",
+                "servers/server_hf_completions.py: batched transformers generate behind /v1/completions")
+def _baseline_hf(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
+    remote = ("--trust-remote-code",) if card.facts.get("reference_remote_code") or \
+        "--trust-remote-code" in card.vllm_flags else ()
+    return Baseline(image=f"hls-baseline-{bundle.task_id}",
+                    serve_command=["--served-model-name", "served-model", "--max-tokens", str(p.output_cap),
+                                   "--max-batch", str(p.lanes),
+                                   "--stop-token-ids", ",".join(str(i) for i in card.stop_token_ids), *remote])
+
+
+def _next_reference() -> LayerImage:
+    return LayerImage(name="megakernels-next-reference", parent="cuda", pip_lock="next-reference.txt", owner=FAMILY,
+                      server=True, env=SERVER_ENV)
+
+
+_VLLM_ENTRYPOINT = ["sh", "-c", 'exec vllm serve "$HLS_WEIGHTS_DIR" "$@"', "vllm-baseline"]
+_RUNTIME_ENV = {"PYTHONPATH": "/opt/hls-src/src:/opt/hls-src", "PYTHONUNBUFFERED": "1"}
+
+
+@BLOCKS.provide("images", "megakernels_quant",
+                "vLLM 0.22.1 baseline; reference on torch 2.14 + transformers 5.27 (next-reference.txt), which "
+                "loads quantized checkpoints dequantized")
+def _images_quant(card: ModelCard, bundle: Bundle, p: Plan) -> ImageSet:
+    old = _images(card, bundle, p)
+    return old.model_copy(update={"layer": "s-a-tf-5-13-1", "reference": _next_reference()})
+
+
+@BLOCKS.provide("images", "megakernels_next",
+                "tasks/megakernels/locks/next-*: vLLM 0.35.0 (torch 2.14, transformers 5.25.1) baseline and "
+                "calibration member, reference on torch 2.14 + transformers 5.27.0")
+def _images_next(card: ModelCard, bundle: Bundle, p: Plan) -> ImageSet:
+    vllm = LayerImage(name="megakernels-next-baseline", parent="cuda", pip_lock="next-baseline.txt", owner=FAMILY,
+                      server=True, env=SERVER_ENV)
+    return ImageSet(layer="s-a-tf-5-13-1", baseline=Served(image=vllm, entrypoint=_VLLM_ENTRYPOINT,
+                                                           runtime_env=_RUNTIME_ENV),
+                    reference=_next_reference(), members={"vllm": vllm})
+
+
+@BLOCKS.provide("images", "megakernels_hf",
+                "the transformers baseline server and the reference, both on torch 2.14 + transformers 5.27.0 "
+                "(next-reference.txt); no production stack serves these architectures, so no calibration member")
+def _images_hf(card: ModelCard, bundle: Bundle, p: Plan) -> ImageSet:
+    files = {"/app/server_hf_completions.py": "servers/server_hf_completions.py", "/app/quant.py": "common/quant.py"}
+    server = LayerImage(name="megakernels-hf-baseline", parent="cuda", pip_lock="next-reference.txt", owner=FAMILY,
+                        server=True, files=files, env=SERVER_ENV)
+    return ImageSet(layer="s-a-tf-5-13-1",
+                    baseline=Served(image=server, entrypoint=["python", "/app/server_hf_completions.py"],
+                                    runtime_env=_RUNTIME_ENV),
+                    reference=_next_reference())
 
 
 @BLOCKS.provide("images", "megakernels_tf_5_13",

@@ -67,6 +67,9 @@ class DecodeStrataDataset(ProvisionedRowsDataset):
     path: str = "emozilla/pg19"
     revision: str
     source_split: str = "test"
+    #: The split's own parquet shards, by path in the repo: loading the repo by name would
+    #: download every split (PG-19's train split is ~11 GB) to read one. Empty loads by name.
+    data_files: tuple[str, ...] = ()
     text_col: str = "text"
     #: The tokenizer windows are cut with: the served checkpoint's own, at its pinned commit.
     tokenizer_id: str
@@ -98,7 +101,11 @@ class DecodeStrataDataset(ProvisionedRowsDataset):
         from datasets import Dataset as ArrowDS
         from datasets import load_dataset
 
-        raw = load_dataset(self.path, revision=self.revision, split=self.source_split)
+        if self.data_files:
+            files = [f"hf://datasets/{self.path}@{self.revision}/{f}" for f in self.data_files]
+            raw = load_dataset("parquet", data_files={self.source_split: files}, split=self.source_split)
+        else:
+            raw = load_dataset(self.path, revision=self.revision, split=self.source_split)
         tok = _tokenizer(self.tokenizer_id, self.tokenizer_revision)
         rows: list[dict] = []
         for doc, example in enumerate(raw):
