@@ -65,6 +65,12 @@ LORA = {"badtheorylabs/BTL-3": (32, ("q_proj", "k_proj", "v_proj", "o_proj", "in
                                      "in_proj_b", "in_proj_a", "out_proj", "gate_proj", "up_proj", "down_proj"))}
 #: The name the base model is served under in the LoRA baseline: the requests name the adapter.
 LORA_BASE_NAME = "base-model"
+#: Extra vLLM arguments by method. On a B200 vLLM 0.22.1 picks FlashInfer, whose metadata builder
+#: refuses a draft model with another head count than the target in the same KV group
+#: (Qwen3-0.6B's 16 vs Qwen3-8B's 32: "All layers in one attention group must share num_heads"),
+#: and DFlash fails in its proposer at the first step; both serve with FlashAttention (z-lab's
+#: cards ask for it too). Measured on a B200 (docs/megakernel-tasks-spec.md).
+METHOD_ARGS = {"draft": ("--attention-backend", "FLASH_ATTN"), "dflash": ("--attention-backend", "FLASH_ATTN")}
 
 
 def aux_name(bundle: Bundle) -> str:
@@ -206,7 +212,8 @@ def _baseline_draft(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
     spec = json.dumps(speculative_config(bundle), separators=(",", ":"))
     return Baseline(image=f"hls-baseline-{bundle.task_id}",
                     serve_command=_vllm_args(card, bundle, p, name="served-model",
-                                              extra=("--speculative-config", spec)))
+                                              extra=(*METHOD_ARGS.get(bundle.draft.method, ()),
+                                                     "--speculative-config", spec)))
 
 
 @BLOCKS.provide("baseline", "vllm_lora", "stock vLLM with --enable-lora and the mounted adapter as the served model")
