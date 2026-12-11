@@ -7,7 +7,7 @@
   "baseline": "nemo_server",
   "contract": "audio_transcription",
   "dataset": "asr_clips",
-  "images": "domain_stack",
+  "images": "asr_toolkit",
   "scorer": "slo_latency",
   "verifiers": [
    "wer_vs_domain_reference"
@@ -26,12 +26,8 @@
  "launch_per_token": 1.0,
  "model": "citrinet_1024",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "verifier wer_vs_domain_reference: a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)",
-   "baseline nemo_server: a baseline image with NeMo",
-   "images domain_stack: a lock directory for the domain's stack"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-citrinet-1024-a120s-b16",
  "weights": null,

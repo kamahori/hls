@@ -31,7 +31,13 @@ MEGAKERNEL_STARTS = {
 def _megakernel_start(task: str):
     from tasks.megakernels.common.manifest import read_bundle
     from pathlib import Path
-    bundle = read_bundle(Path(importlib.import_module(catalog.task_module(task)).__file__).parent)
+    bundle_dir = Path(importlib.import_module(catalog.task_module(task)).__file__).parent
+    bundle = read_bundle(bundle_dir)
+    if bundle.blocks.baseline in ("nemo_server", "asr_toolkit_server", "asr_stream_server"):
+        # The ASR toolkits' server, or vLLM's realtime adapter, as the model's toolkit names it.
+        from tasks.megakernels.common.asr_toolkit import _ENTRY, toolkit_of
+        from tasks.megakernels.common.manifest import read_card
+        return (_ENTRY[toolkit_of(read_card(bundle_dir.parent)).baseline], {})
     return MEGAKERNEL_STARTS[bundle.blocks.baseline]
 
 

@@ -27,11 +27,8 @@
  "launch_per_token": 1.0,
  "model": "canary_1b_v2",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "dataset ast_audio: a speech-translation dataset at clip lengths",
-   "verifier bleu_vs_reference: a translation metric and dataset"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-canary-1b-v2-taskast-a30s-b1",
  "weights": null,

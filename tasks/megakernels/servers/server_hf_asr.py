@@ -71,7 +71,8 @@ def build_app(args) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         src = os.environ.get("HLS_WEIGHTS_DIR") or args.model
-        transcriber = await asyncio.to_thread(asr_hf.Transcriber, src, language=args.language)
+        transcriber = await asyncio.to_thread(asr_hf.Transcriber, src, language=args.language,
+                                              target_language=args.target_language)
         # Warm up before reporting healthy (the harness's probe is an empty clip, which never
         # reaches the model): the first real batch would otherwise pay kernel selection and
         # allocator growth, and a contestant would be scored against that.
@@ -107,6 +108,7 @@ def main() -> None:
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--model", default=os.environ.get("HLS_BASELINE_MODEL", ""))
     ap.add_argument("--language", default="en")
+    ap.add_argument("--target-language", default=None, help="speech translation: the text's language")
     ap.add_argument("--max-tokens", type=int, default=440)
     ap.add_argument("--max-batch", type=int, default=64)
     ap.add_argument("--batch-window-ms", type=float, default=5.0)

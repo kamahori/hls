@@ -1297,6 +1297,9 @@ class Driver:
         # dataset's integrity is not conditional on how much of it this drive uses.
         turns = item.turns if n_turns is None else item.turns[:n_turns]
         messages: list[dict[str, str]] = []
+        #: The session's own clock, kept by an inter-turn delay that paces turns on one
+        #: (``InterTurnDelay.due_at``: live audio chunks); empty for a reactive delay.
+        clock: dict = {}
         for k, turn_env in enumerate(turns):                 # rendered Envelopes
             # Explicitly stamp metadata['messages'] rather than relying on the
             # artifact's and oracle's fallbacks to independently derive the same list.
@@ -1324,16 +1327,24 @@ class Driver:
                         "tenant, not a runtime condition: fix the dataset's "
                         "input-length filter or the tenant's budget.")
                 return
+            # A delay that paces turns on the session's own clock (live audio chunks) says
+            # when each is due, turn 0 included (it anchors the clock); every other delay
+            # answers None and waits its think time after the prior reply.
+            due = workload.inter_turn_delay.due_at(k, now=harness_now(), turn_metadata=turn_env.metadata,
+                                                   clock=clock)
             if k > 0 and (stop is None or not stop.is_set()):
-                # The one reactive timing point: think-time after the prior response.
-                # Use the per-tenant seed so two tenants get independent inter-turn
-                # RNG streams (aligns with the per-tenant arrival seed above). Waited
-                # through _sleep_until so it wakes on the stop event -- a breaker
-                # that trips while this session is mid think-time must not leave it
-                # sitting out a think-time it will never use (the pre-turn guard only
-                # catches a stop already set before the wait).
-                think = workload.inter_turn_delay.delay(k, seed=(seed, s))
-                await self._sleep_until(harness_now() + think, stop)
+                if due is not None:
+                    await self._sleep_until(due, stop)
+                else:
+                    # The one reactive timing point: think-time after the prior response.
+                    # Use the per-tenant seed so two tenants get independent inter-turn
+                    # RNG streams (aligns with the per-tenant arrival seed above). Waited
+                    # through _sleep_until so it wakes on the stop event -- a breaker
+                    # that trips while this session is mid think-time must not leave it
+                    # sitting out a think-time it will never use (the pre-turn guard only
+                    # catches a stop already set before the wait).
+                    think = workload.inter_turn_delay.delay(k, seed=(seed, s))
+                    await self._sleep_until(harness_now() + think, stop)
             req = stamp_request(turn_env, sent, tenant_id=tenant_id,
                                 session_id=item.request_id, turn_idx=k, max_tokens=cap)
             # Circuit-breaker gate, checked just before the send. "send" is the only
@@ -1368,7 +1379,7 @@ class Driver:
                 ground_truth=gt,
                 t_send=sent.t_send,
                 t_recv=sent.t_recv,
-                t_planned_send=t0 if k == 0 else None,
+                t_planned_send=t0 if k == 0 else due,
                 # A prompt length the dataset counted harness-side, for a context-linear
                 # TTFT budget (``ContextLinearLatencySLO``), as the trajectory driver stamps.
                 extras=({PREFILL_TOKENS_EXTRA: turn_env.metadata[PREFILL_TOKENS_EXTRA]}

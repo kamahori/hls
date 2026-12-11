@@ -7,7 +7,7 @@
   "baseline": "nemo_server",
   "contract": "audio_transcription",
   "dataset": "asr_clips",
-  "images": "domain_stack",
+  "images": "nemo_salm_backbone",
   "scorer": "slo_latency",
   "verifiers": [
    "wer_vs_domain_reference"
@@ -28,9 +28,7 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "verifier wer_vs_domain_reference: a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)",
-   "baseline nemo_server: a baseline image with NeMo",
-   "images domain_stack: a lock directory for the domain's stack"
+   "images nemo_salm_backbone: a second checkpoint mount: the NeMo SALM names its LLM by hub id (Qwen/Qwen3-1.7B config and tokenizer, servers/asr_nemo.py option llm=), which the task's single checkpoint mount does not provide; and a run on the 5 GB weights (checked against the safetensors header only, for lack of disk)"
   ]
  },
  "task_id": "megakernel-canary-qwen-25b-a30s-b1",

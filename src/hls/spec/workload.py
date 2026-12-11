@@ -13,6 +13,7 @@ import logging
 import math
 import random
 from abc import abstractmethod
+from collections.abc import Mapping
 from itertools import accumulate
 from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
@@ -100,9 +101,53 @@ class InterTurnDelay(Poly):
     def delay(self, turn: int, seed: Any) -> float:
         """Seconds to wait before follow-up `turn`, after the prior response."""
 
+    def due_at(self, turn: int, *, now: float, turn_metadata: Mapping[str, Any],
+               clock: dict) -> float | None:
+        """The absolute harness time turn *turn* of a session is due, for a delay that keeps
+        a clock of its own (``RealTimeChunks``), or None for the reactive think time:
+        ``delay`` waited after the prior reply. The driver calls it for every turn,
+        turn 0 included, when the turn is ready to go (*now*), with the turn's rendered
+        metadata and a dict private to the session that the delay may keep its anchors
+        in. Default None: every delay but a paced one is reactive."""
+        return None
+
     def describe(self) -> str:
         """Human-readable label for use in the implementer brief."""
         return type(self).__name__.lower()
+
+
+class RealTimeChunks(InterTurnDelay):
+    """Turns that are chunks of live audio streams, sent at the pace of real time.
+
+    A session is a sequence of streams, each a run of turns whose metadata carries
+    ``chunk_index`` (0 at a stream's first chunk). A stream starts when its first chunk
+    goes (right after the reply to the previous stream's last chunk, or at the session's
+    arrival), and its chunk ``k`` is due ``k * chunk_sec`` after that: when the audio it
+    carries would have been captured. A chunk whose predecessor's reply comes back late
+    goes as soon as that reply arrives, so a server slower than real time falls behind,
+    and the driver stamps each chunk's due time as its ``t_planned_send``, from which
+    ``StreamChunkLatencySLO`` measures the chunk's latency.
+
+    ``delay`` is the nominal gap, ``chunk_sec``, for the draw-time accounting that knows
+    no clock (``rampdown_turn_budget``)."""
+
+    chunk_sec: float = Field(gt=0.0)
+
+    def delay(self, turn: int, seed: Any) -> float:
+        return self.chunk_sec
+
+    def due_at(self, turn: int, *, now: float, turn_metadata: Mapping[str, Any],
+               clock: dict) -> float | None:
+        index = turn_metadata.get("chunk_index")
+        if not isinstance(index, int) or index < 0:
+            raise ValueError(f"RealTimeChunks paces turns that carry a chunk_index; turn {turn} has {index!r}")
+        if index == 0 or "stream_start" not in clock:
+            clock["stream_start"] = now - index * self.chunk_sec
+            return now
+        return clock["stream_start"] + index * self.chunk_sec
+
+    def describe(self) -> str:
+        return f"audio chunks of {self.chunk_sec * 1000:g} ms sent in real time"
 
 
 class NoDelay(InterTurnDelay):
@@ -826,6 +871,31 @@ class RequestLatencySLO(SLO):
                          "n_missing": n_total - len(ratios),
                          "met_frac": (n_met / n_total) if n_total else 0.0},
         )
+
+
+class StreamChunkLatencySLO(RequestLatencySLO):
+    """``RequestLatencySLO`` for chunks of a live stream: each chunk's latency runs from
+    the moment it was due (``t_planned_send``, the stream's real-time clock, stamped by
+    the driver under ``RealTimeChunks``) to its reply, so a server that falls behind real
+    time pays for the backlog it builds, not only for the service of each chunk once sent.
+    ``r = (t_recv - t_due) / target_ms``; a chunk with no due time is measured from its
+    send."""
+
+    def describe(self) -> str:
+        return f"partial result < {self.target_ms:.0f}ms after its chunk was due (per chunk)"
+
+    @staticmethod
+    def _due(ev: "TraceEvent") -> float:
+        return ev.t_planned_send if ev.t_planned_send is not None else ev.t_send
+
+    def _meets(self, ev: "TraceEvent") -> bool:
+        r = self._r(ev)
+        return r is not None and r < 1.0
+
+    def _r(self, ev: "TraceEvent") -> "float | None":
+        if ev.response is None or ev.error or ev.t_recv is None:
+            return None
+        return max(ev.t_recv - self._due(ev), 0.0) * 1000.0 / self.target_ms
 
 
 class ContextLinearLatencySLO(StreamingLatencySLO):

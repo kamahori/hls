@@ -5,7 +5,7 @@ Generic primitives live in ``common``; each benchmark gets its own module
 no separate 'dataset metric' category.
 """
 
-from hls.verify.metrics.asr import WERMetric, word_error_rate
+from hls.verify.metrics.asr import StreamWERMetric, WERMetric, word_error_rate
 from hls.verify.metrics.bfcl_ast import BFCLAstMatch
 from hls.verify.metrics.coqa import CoqaF1Metric, coqa_f1, normalize_answer
 from hls.verify.metrics.common import ContainsMatchMetric, LetterMatchMetric
@@ -14,7 +14,7 @@ from hls.verify.metrics.hotpot import HotpotEmF1
 from hls.verify.metrics.ifeval import IFEvalConstraint
 from hls.verify.metrics.mmlu_pro import MMLUProMatch, extract_letter
 from hls.verify.metrics.mrcr import MRCRRatio
-from hls.verify.metrics.omni import MixedModalityMatchMetric, sentence_bleu, word_f1
+from hls.verify.metrics.omni import BLEUMetric, MixedModalityMatchMetric, sentence_bleu, word_f1
 
 __all__ = [
     "LetterMatchMetric",
@@ -30,8 +30,10 @@ __all__ = [
     "BFCLAstMatch",
     "MMLUProMatch",
     "extract_letter",
+    "StreamWERMetric",
     "WERMetric",
     "word_error_rate",
+    "BLEUMetric",
     "MixedModalityMatchMetric",
     "sentence_bleu",
     "word_f1",

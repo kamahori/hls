@@ -154,8 +154,11 @@ def test_every_ready_task_module_builds(key: str) -> None:
         assert images.decls
     else:
         assert m.TASK.contract.transport == "http"
-        assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)
-        assert {d.name for d in images.decls} >= {"megakernels-media-baseline", "megakernels-media-reference"}
+        assert tenant.data_source.dataset.lanes == bundle.axes.get("b", bundle.axes.get("st", 1))
+        if bundle.blocks.images == "media":
+            assert {d.name for d in images.decls} >= {"megakernels-media-baseline", "megakernels-media-reference"}
+        else:  # a toolkit's images (asr_toolkit.toolkit_images)
+            assert {m.IMAGES.baseline.image.name, m.IMAGES.reference.name} <= {d.name for d in images.decls}
         assert "@" not in m.ARTIFACT.brief.template_str.replace("@ ", "")
 
 

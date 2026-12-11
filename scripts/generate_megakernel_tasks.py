@@ -36,6 +36,8 @@ import lineup as L  # noqa: E402
 
 from tasks.megakernels.common import assemble  # noqa: E402,F401  (registers the serve blocks)
 from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
+from tasks.megakernels.common.asr_toolkit import PENDING as ASR_PENDING  # noqa: E402
+from tasks.megakernels.common.asr_toolkit import TOOLKITS as ASR_TOOLKITS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
 from tasks.megakernels.common.serve import UNQUANTIZED  # noqa: E402
 from tasks.megakernels.common import tensor_step as TS  # noqa: E402
@@ -392,6 +394,11 @@ def asr_blocks(key: str, axes: dict, b: dict) -> None:
     else:
         b.update(verifiers=("wer_vs_domain_reference",),
                  baseline="nemo_server" if media.get("library") == "nemo" else "domain_server")
+        if key in ASR_TOOLKITS:
+            b.update(images="asr_toolkit", baseline="nemo_server" if ASR_TOOLKITS[key].name == "nemo"
+                     else "asr_toolkit_server")
+    if key in ASR_PENDING:
+        b.update(ASR_PENDING[key])
     if axes.get("task") == "ast":
         b.update(dataset="ast_audio", verifiers=("bleu_vs_reference",))
     if "prec" in axes:
@@ -448,7 +455,11 @@ def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
     b = dict(b)
     streaming = "chunk" in axes or "st" in axes or str(axes.get("op", "")).startswith(("frame", "decframe"))
     if kind == "asr" and streaming:
-        b.update(contract="audio_transcription_stream", dataset="asr_audio_stream", scorer="stream_latency")
+        b.update(contract="audio_transcription_stream", dataset="asr_audio_stream", scorer="chunk_latency",
+                 verifiers=("wer_vs_stream_reference",))
+        if key in ASR_TOOLKITS:
+            b.update(baseline="asr_stream_server", images="asr_toolkit")
+        b.update(ASR_PENDING.get(key, {}))
     elif kind == "asr" and "op" in axes:
         b.update(contract="tensor_step", dataset="captured_layer_io", verifiers=("tensor_tolerance",),
                  scorer="call_latency", baseline="domain_server", images="domain_stack")

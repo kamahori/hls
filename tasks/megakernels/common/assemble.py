@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 
-from tasks.megakernels.common import (asr, chat, codec, duplex, layer, serve, spec,  # noqa: F401 (units, blocks)
+from tasks.megakernels.common import (asr, asr_toolkit, chat, codec, duplex, layer, serve, spec,  # noqa: F401 (units, blocks)
                                       tensor_step, tts, vision)
 from tasks.megakernels.common.manifest import Bundle, ModelCard, read_bundle, read_card
 

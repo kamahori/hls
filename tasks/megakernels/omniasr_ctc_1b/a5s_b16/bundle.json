@@ -4,10 +4,10 @@
   "b": 16
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "asr_toolkit_server",
   "contract": "audio_transcription",
   "dataset": "asr_clips",
-  "images": "domain_stack",
+  "images": "asr_toolkit",
   "scorer": "slo_latency",
   "verifiers": [
    "wer_vs_domain_reference"
@@ -26,12 +26,8 @@
  "launch_per_token": 1.0,
  "model": "omniasr_ctc_1b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "verifier wer_vs_domain_reference: a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-omniasr-ctc-1b-a5s-b16",
  "weights": null,

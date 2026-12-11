@@ -65,7 +65,7 @@ class Transcriber:
     """A loaded checkpoint that transcribes 16 kHz mono float32 arrays greedily."""
 
     def __init__(self, src: str, *, language: str | None = "en", device: str | None = None,
-                 dtype: str = "bfloat16") -> None:
+                 dtype: str = "bfloat16", target_language: str | None = None) -> None:
         import torch  # type: ignore[import-untyped]
         import transformers  # type: ignore[import-untyped]
         from transformers import AutoConfig, AutoProcessor  # type: ignore[import-untyped]
@@ -83,6 +83,10 @@ class Transcriber:
         self.model = model_cls.from_pretrained(src, local_files_only=True)
         self.model.to(device=self.device, dtype=self.dtype).eval()
         self.language = language
+        #: Speech translation: the language the text is written in (Canary); None transcribes.
+        self.target_language = target_language
+        if target_language is not None and self.model_type != "canary":
+            raise ValueError(f"speech translation is wired for Canary only, not {self.model_type!r}")
         tok = getattr(self.processor, "tokenizer", None)
         gen = getattr(self.model, "generation_config", None)
         #: Ids a batched decode pads a shorter sequence with; trailing ones are not emitted tokens.
@@ -165,7 +169,8 @@ class Transcriber:
         if self.family == "transcription_request":
             lang = self.language or "en"
             if self.model_type == "canary":
-                return self.processor.apply_transcription_request(audio=list(clips), source_language=lang)
+                return self.processor.apply_transcription_request(audio=list(clips), source_language=lang,
+                                                                  target_language=self.target_language)
             return self.processor.apply_transcription_request(audio=list(clips), language=lang)
         if self.family == "chat":
             tok = self.processor.tokenizer

@@ -87,16 +87,11 @@ BLOCKS = Registry()
 _P = BLOCKS.pending
 
 # contracts
-_P("contract", "audio_transcription_stream", "AudioTranscriptionProtocol extended with chunked upload",
-   "a streaming mode for the ASR contract (audio sent chunk by chunk, partial results per chunk)")
 _P("contract", "chat_vision", "RequestResponseContract + OpenAIChatProtocol with image parts",
    "a vision-language reference wrapper for the token gate")
 _P("contract", "embeddings", "an OpenAI /v1/embeddings wire protocol", "an embeddings wire protocol and driver")
 
 # datasets
-_P("dataset", "ast_audio", "speech with reference translations at fixed lengths (e.g. FLEURS, CoVoST 2)",
-   "a speech-translation dataset at clip lengths")
-_P("dataset", "asr_audio_stream", "speech streams cut into chunks", "a streaming-audio dataset")
 _P("dataset", "audio_clips", "audio at fixed lengths for codecs, encoders, VAD and diarization", "an audio dataset")
 _P("dataset", "multimodal_prompts", "text, image, audio and video prompts", "a multimodal prompt dataset")
 _P("dataset", "text_pairs", "texts and query-document pairs at fixed lengths", "an embedding dataset")
@@ -111,9 +106,6 @@ _P("dataset", "time_series", "series at fixed context lengths", "a time-series d
 # verifiers
 _P("verifier", "exact_tokens", "exact greedy token ids against the reference (CTC/RNN-T/TDT/AED, codec codes)",
    "an exact-token verifier for non-chat outputs")
-_P("verifier", "wer_vs_domain_reference", "ReferenceRelativeVerifier over WER against the model's own toolkit",
-   "a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)")
-_P("verifier", "bleu_vs_reference", "ReferenceRelativeVerifier over BLEU for speech translation", "a translation metric and dataset")
 _P("verifier", "answer_vs_domain_reference", "the omni gate against a reference for this checkpoint",
    "a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)")
 _P("dataset", "video_prompts", "videos at fixed frame counts with questions", "a video QA dataset")
@@ -131,7 +123,6 @@ _P("verifier", "metric_vs_reference", "ReferenceRelativeVerifier over the domain
 _P("scorer", "stream_latency", "per-chunk latency of live streams against a real-time budget", "a streaming scorer")
 
 # baselines
-_P("baseline", "nemo_server", "NeMo's own inference for a .nemo checkpoint", "a baseline image with NeMo")
 _P("baseline", "domain_server", "the domain's reference server (NeMo, moshi, diffusers, lerobot, physicsnemo, ...)",
    "a baseline image for the domain's serving stack")
 
