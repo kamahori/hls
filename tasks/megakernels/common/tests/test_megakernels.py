@@ -138,6 +138,10 @@ def test_every_ready_task_module_builds(key: str) -> None:
         assert m.TASK.contract.transport == "http-sse"
         assert tenant.data_source.dataset.lanes == bundle.axes["batch"]
         assert {d.name for d in images.decls} >= {"megakernels-baseline", "megakernels-reference"}
+    elif bundle.blocks.contract == "tensor_step":
+        # A tensor-step call carries its whole batch: one lane, one call at a time.
+        assert m.TASK.contract.path == "/v1/tensor_step" and m.LAUNCH_BUDGET.per_request == 1
+        assert {d.name for d in images.decls} >= {"megakernels-media-reference"}
     else:
         assert m.TASK.contract.transport == "http"
         assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)

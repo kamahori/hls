@@ -82,14 +82,11 @@ BLOCKS = Registry()
 
 # ---------------------------------------------------------------------------------------------
 # Pending blocks: declared so bundles can name them now and become tasks when they land.
-# The available ones are registered by the kinds that build them (serve.py).
+# The available ones are registered by the kinds that build them (serve.py, tensor_step.py, ...).
 # ---------------------------------------------------------------------------------------------
 _P = BLOCKS.pending
 
 # contracts
-_P("contract", "tensor_step", "a new ArtifactContract: tensors in, tensors out, state resident in the server",
-   "a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by "
-   "tolerance; caches and weights stay resident)")
 _P("contract", "audio_transcription_stream", "AudioTranscriptionProtocol extended with chunked upload",
    "a streaming mode for the ASR contract (audio sent chunk by chunk, partial results per chunk)")
 _P("contract", "tts_stream", "RequestResponseContract + TTSStreamProtocol (tasks/multimodal_tts)",
@@ -100,9 +97,6 @@ _P("contract", "embeddings", "an OpenAI /v1/embeddings wire protocol", "an embed
 _P("contract", "duplex_session", "DuplexSessionContract", "DuplexSessionContract is a stub in HLS (NotImplementedError)")
 
 # datasets
-_P("dataset", "captured_layer_io", "a provisioned dataset of one layer's inputs, caches and outputs",
-   "a capture run of the full model (multi-GPU) dumping the chosen layer's inputs, KV/recurrent state and "
-   "outputs on PG-19 windows, and the layer's weights sliced from the checkpoint")
 _P("dataset", "ast_audio", "speech with reference translations at fixed lengths (e.g. FLEURS, CoVoST 2)",
    "a speech-translation dataset at clip lengths")
 _P("dataset", "asr_audio_stream", "speech streams cut into chunks", "a streaming-audio dataset")
@@ -120,8 +114,6 @@ _P("dataset", "science_inputs", "proteins, sequences, atmospheric states, struct
 _P("dataset", "time_series", "series at fixed context lengths", "a time-series dataset")
 
 # verifiers
-_P("verifier", "tensor_tolerance", "a Verifier comparing output tensors to the reference within calibrated rtol/atol",
-   "a tensor-tolerance verifier calibrated across two reference implementations")
 _P("verifier", "exact_tokens", "exact greedy token ids against the reference (CTC/RNN-T/TDT/AED, codec codes)",
    "an exact-token verifier for non-chat outputs")
 _P("verifier", "wer_vs_domain_reference", "ReferenceRelativeVerifier over WER against the model's own toolkit",
@@ -141,15 +133,11 @@ _P("verifier", "metric_vs_reference", "ReferenceRelativeVerifier over the domain
    "the domain metric")
 
 # scorers
-_P("scorer", "call_latency", "latency per call against the baseline's, geometric mean",
-   "a per-call latency scorer for the tensor-step contract")
 _P("scorer", "stream_latency", "per-chunk latency of live streams against a real-time budget", "a streaming scorer")
 
 # baselines
 _P("baseline", "vllm_next", "stock vLLM newer than 0.22.1", "a lock stack with a vLLM release that serves this architecture")
 _P("baseline", "other_server", "a baseline server other than vLLM", "a baseline for an architecture vLLM does not serve")
-_P("baseline", "vllm_layer", "the layer's module from vLLM, replayed with CUDA graphs",
-   "a harness that runs one vLLM layer module under CUDA graphs")
 _P("baseline", "vllm_draft", "stock vLLM with --speculative-config naming a draft checkpoint",
    "ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline")
 _P("baseline", "vllm_lora", "stock vLLM with --enable-lora and the adapter", "a second checkpoint mount for the adapter")
@@ -164,7 +152,6 @@ _P("images", "megakernels_remote_code", "the family's images allowing the checkp
    "an image policy for trust_remote_code models")
 _P("images", "megakernels_quant", "the family's images with compressed-tensors / AWQ / ModelOpt / BitNet kernels",
    "the quantization library in the reference image (the HF reference must load the format)")
-_P("images", "layer_torch", "torch + the model's layer code for the reference and the baseline", "a layer image")
 _P("images", "domain_stack", "the domain's locked stack (NeMo, moshi, diffusers, lerobot, physicsnemo, ...)",
    "a lock directory for the domain's stack")
 
