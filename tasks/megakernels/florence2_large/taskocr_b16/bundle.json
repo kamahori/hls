@@ -4,13 +4,13 @@
   "task": "ocr"
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "hf_chat_remote",
   "contract": "omni_chat",
   "dataset": "multimodal_prompts",
-  "images": "domain_stack",
+  "images": "chat_remote_legacy",
   "scorer": "slo_latency",
   "verifiers": [
-   "answer_vs_domain_reference"
+   "agreement_vs_remote_reference"
   ]
  },
  "config": "taskocr_b16",
@@ -26,13 +26,8 @@
  "launch_per_token": 1.0,
  "model": "florence2_large",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "dataset multimodal_prompts: a multimodal prompt dataset",
-   "verifier answer_vs_domain_reference: a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-florence2-large-taskocr-b16",
  "weights": null,

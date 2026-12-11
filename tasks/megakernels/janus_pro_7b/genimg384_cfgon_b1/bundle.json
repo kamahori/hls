@@ -6,12 +6,12 @@
  },
  "blocks": {
   "baseline": "domain_server",
-  "contract": "omni_chat",
-  "dataset": "multimodal_prompts",
+  "contract": "tensor_step",
+  "dataset": "generation_prompts",
   "images": "domain_stack",
-  "scorer": "slo_latency",
+  "scorer": "call_latency",
   "verifiers": [
-   "answer_vs_domain_reference"
+   "tensor_tolerance"
   ]
  },
  "config": "genimg384_cfgon_b1",
@@ -22,15 +22,17 @@
   "memory_gb": 180
  },
  "key": "megakernels.janus_pro_7b.genimg384_cfgon_b1",
- "kind": "chat",
+ "kind": "omni",
  "launch_per_request": 8,
  "launch_per_token": 1.0,
  "model": "janus_pro_7b",
  "status": {
   "ready": false,
   "waiting_for": [
-   "dataset multimodal_prompts: a multimodal prompt dataset",
-   "verifier answer_vs_domain_reference: a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)",
+   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
+   "dataset generation_prompts: a generation dataset with per-step captured inputs",
+   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
+   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
    "baseline domain_server: a baseline image for the domain's serving stack",
    "images domain_stack: a lock directory for the domain's stack"
   ]
