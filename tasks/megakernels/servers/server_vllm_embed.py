@@ -47,7 +47,15 @@ class Engine:
                                       "classifier_from_token": ["no", "yes"], "is_original_qwen3_reranker": True}
         elif heads != ("dense",):
             kwargs["hf_overrides"] = {"architectures": ["BgeM3EmbeddingModel"]}
-        self.llm = LLM(**kwargs)
+        # vLLM serves one pooling task per engine: a multi-head model gets an engine per head, sharing the GPU.
+        tasks = {"dense": "embed", "sparse": "token_classify", "colbert": "token_embed"}
+        if heads == ("dense",):
+            self.llms = {"embed": LLM(**kwargs)}
+        else:
+            share = gpu_memory_utilization / len(heads)
+            self.llms = {tasks[h]: LLM(**{**kwargs, "gpu_memory_utilization": share, "pooler_config": {"task": tasks[h]}})
+                         for h in heads}
+        self.llm = next(iter(self.llms.values()))
         self.unused = {i for i in (self.tok.cls_token_id, self.tok.eos_token_id, self.tok.pad_token_id,
                                    self.tok.unk_token_id) if i is not None}
         self.lock = threading.Lock()
@@ -68,12 +76,14 @@ class Engine:
         ids = [self.tok(t)["input_ids"] for t in texts]
         prompts = [TokensPrompt(prompt_token_ids=i) for i in ids]
         with self.lock:
-            dense = [o.outputs.embedding for o in self.llm.embed(prompts, use_tqdm=False)]
+            dense = [o.outputs.embedding for o in self.llms["embed"].embed(prompts, use_tqdm=False)]
             rows = [{"index": i, "embedding": list(map(float, v))} for i, v in enumerate(dense)]
             if "sparse" in self.heads:
-                outs = self.llm.encode(prompts, pooling_task="token_classify", use_tqdm=False)
+                outs = self.llms["token_classify"].encode(prompts, pooling_task="token_classify", use_tqdm=False)
                 for row, tids, o in zip(rows, ids, outs):
                     w = self._tensor(o).float().reshape(-1).tolist()
+                    if len(w) != len(tids):  # vLLM drops the BOS and EOS positions of the lexical weights
+                        tids = [t for t in tids if t not in (self.tok.bos_token_id, self.tok.eos_token_id)]
                     if len(w) != len(tids):
                         raise RuntimeError(f"vLLM returned {len(w)} token weights for {len(tids)} tokens")
                     lex: dict[str, float] = {}
@@ -85,8 +95,8 @@ class Engine:
                     row["sparse"] = lex
             if "colbert" in self.heads:
                 q_ids = self.tok(query or "")["input_ids"]
-                outs = self.llm.encode([TokensPrompt(prompt_token_ids=q_ids)] + prompts, pooling_task="token_embed",
-                                       use_tqdm=False)
+                outs = self.llms["token_embed"].encode([TokensPrompt(prompt_token_ids=q_ids)] + prompts,
+                                                       pooling_task="token_embed", use_tqdm=False)
                 vecs = [torch.nn.functional.normalize(self._tensor(o).float(), dim=-1) for o in outs]
                 q = vecs[0]
                 for row, v in zip(rows, vecs[1:]):

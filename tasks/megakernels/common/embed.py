@@ -77,10 +77,18 @@ RERANK_QUERY = ('<|im_start|>system\nJudge whether the Document meets the requir
 RERANK_DOCUMENT = "<Document>: {document}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 #: Tokens in a reranker's query excerpt, and in a multi-head (BGE-M3 ``all``) request's query.
 QUERY_TOKENS = 32
-#: The correctness bars by model and precision, calibrated on B200: the smallest agreement stock vLLM's
-#: pooling runner reached against the transformers reference on the dev split, less a margin
-#: (``docs/megakernel-tasks-chat.md``). (min_cosine, min_sparse_cosine, score_atol, min_topk_agreement)
-BARS: dict[tuple[str, str], tuple[float, float, float, float]] = {}
+#: The correctness bars by model and precision, (min_cosine, min_sparse_cosine, score_atol, min_topk_agreement),
+#: calibrated on a B200: vLLM 0.28's pooling runner against the transformers reference on 16 requests of the
+#: largest shape, the bar about twice the measured gap below 1 (``docs/megakernel-tasks-chat.md`` has the
+#: figures). A model without an entry gets ``DEFAULT_BARS``.
+BARS: dict[tuple[str, str], tuple[float, float, float, float]] = {
+    ("minilm_l6", "native"): (0.9999, 0.99, 0.02, 0.95),       # measured min cos 0.999998, top-10 0.9985
+    ("gte_modernbert", "native"): (0.9995, 0.99, 0.02, 0.95),  # 0.999988, 0.998
+    ("qwen3_embedding_06b", "native"): (0.998, 0.99, 0.02, 0.9),  # bf16: 0.99951, 0.983
+    ("qwen3_embedding_06b", "fp8"): (0.97, 0.99, 0.02, 0.85),  # vLLM's dynamic FP8: 0.9817, 0.916
+    ("bge_m3", "native"): (0.999, 0.999, 0.01, 0.95),  # dense 0.99983, sparse 0.99997, ColBERT score 0.001, 0.9986
+    ("qwen3_reranker_06b", "native"): (0.999, 0.99, 0.06, 0.9),  # bf16: max score error 0.040, no inversion
+}
 DEFAULT_BARS = (0.999, 0.99, 0.02, 0.9)
 #: Requests (test, dev) by tokens per request.
 REQUESTS = ((2_048, (256, 16)), (8_192, (128, 16)), (16_384, (64, 8)), (10**9, (32, 8)))
