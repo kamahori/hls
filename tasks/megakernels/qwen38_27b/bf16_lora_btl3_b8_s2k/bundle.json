@@ -11,7 +11,7 @@
   "images": "megakernels_tf_5_13",
   "scorer": "slo_latency",
   "verifiers": [
-   "token_faithfulness"
+   "token_faithfulness_adapter"
   ]
  },
  "config": "bf16_lora_btl3_b8_s2k",
@@ -37,10 +37,8 @@
  "launch_per_token": 1.0,
  "model": "qwen38_27b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline vllm_lora: a second checkpoint mount for the adapter"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-qwen38-27b-bf16-lora-btl3-b8-s2k",
  "weights": null,

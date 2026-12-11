@@ -109,7 +109,8 @@ class _Warm(ServedAttempt):
         ctx, p = self.ctx, self.params
         provisioned = self.provisioned()
         entries = self.image_entries()
-        key = served_cache_key(p, self.image_sha256(entries, p.artifact.image), provisioned.weights)
+        key = served_cache_key(p, self.image_sha256(entries, p.artifact.image), provisioned.weights,
+                               provisioned.aux)
         found = engine_cache.published(ctx, key)
         if found is not None:
             # Built by an earlier instance's warm stage: nothing to build, copy or extract.

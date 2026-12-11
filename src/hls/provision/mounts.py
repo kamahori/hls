@@ -14,7 +14,9 @@ from a view that holds a copy of the rows and the reference's file (``dev_view``
 own directory, which its stage declares among its copies (``dev_view_key``, ``dev_view_bytes``).
 
 Every role also gets ``HF_HUB_OFFLINE=1`` and ``HF_DATASETS_OFFLINE=1``, so an engine never
-downloads at run time, and ``HLS_WEIGHTS_DIR`` when it mounts the weights. The rows entry's
+downloads at run time, and ``HLS_WEIGHTS_DIR`` when it mounts the weights. A task's auxiliary
+checkpoints (``hls.core.model.AuxCheckpoint``: a draft, a LoRA adapter) go wherever its weights
+go, each at ``/data/aux/<name>`` with ``HLS_<NAME>_WEIGHTS_DIR`` naming it. The rows entry's
 ``ids.json``, which names the test rows, is never mounted: only its split directories are.
 Each entry is copied to the node pinned to the ``ENTRY.json`` digest provision recorded, so
 an entry published again under the same key is refused rather than mounted.
@@ -36,6 +38,7 @@ from pathlib import Path, PurePosixPath
 
 from pydantic import BaseModel, NonNegativeInt
 
+from hls.core.model import aux_weights_env, aux_weights_target
 from hls.provision.model import Provisioned, RowsRef, ToolRef, WeightsRef, is_dev_tool_key
 from hls.provision.rows import tenant_mount_path, tenant_subpath
 from hls.store.cache import COPY_BLOCK_BYTES
@@ -111,8 +114,8 @@ def _views(role: str, provisioned: Provisioned,
 
 def _entries(role: str, provisioned: Provisioned, *, weights: bool) -> list[tuple[str, Ref]]:
     """The cache entries role *role* mounts from *provisioned*, each with its kind, in mount
-    order: the weights, the rows when it sees a split of them, and the tool bundle of its
-    variant. Raise ValueError as ``data_mounts`` does."""
+    order: the weights and the auxiliary checkpoints by name, the rows when it sees a split of
+    them, and the tool bundle of its variant. Raise ValueError as ``data_mounts`` does."""
     if role not in ROLE_UNITS:
         raise ValueError(f"unknown role {role!r}; expected one of {sorted(ROLE_UNITS)}")
     units = ROLE_UNITS[role]
@@ -121,6 +124,7 @@ def _entries(role: str, provisioned: Provisioned, *, weights: bool) -> list[tupl
         if provisioned.weights is None:
             raise ValueError(f"role {role} mounts the task model's weights, which were not provisioned")
         found.append(("weights", provisioned.weights))
+        found += [("weights", provisioned.aux[name]) for name in sorted(provisioned.aux)]
     if provisioned.rows is not None and any(s in units for s in ("dev", "test")):
         found.append(("rows", provisioned.rows))
     found += [("tools", tool) for tool in provisioned.tools if tool.variant == ROLE_TOOLS.get(role)]
@@ -179,11 +183,16 @@ def data_mounts(role: str, provisioned: Provisioned, local: Local, *, declared: 
                                **_views(role, provisioned, dev_files)}, declared)
     if problem is not None:
         raise ValueError(f"{problem}: plan the instance again")
+    # The weights entries come first (``_entries``): the task model's, then the auxiliary
+    # checkpoints in name order.
+    weights_at = [("HLS_WEIGHTS_DIR", WEIGHTS_TARGET),
+                  *((aux_weights_env(name), aux_weights_target(name)) for name in sorted(provisioned.aux))]
     for kind, ref in entries:
         copy = local(kind, ref.key, ref.entry_sha256)
         if isinstance(ref, WeightsRef):
-            env["HLS_WEIGHTS_DIR"] = WEIGHTS_TARGET
-            mounts.append(Mount(copy, WEIGHTS_TARGET))
+            variable, target = weights_at.pop(0)
+            env[variable] = target
+            mounts.append(Mount(copy, target))
         elif isinstance(ref, RowsRef):
             for tenant in ref.tenants:
                 for split in splits:

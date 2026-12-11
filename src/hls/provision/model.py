@@ -129,6 +129,9 @@ class Resolved(BaseModel):
 
     #: The task model.
     weights: ModelRevision
+    #: The task's auxiliary checkpoints (``hls.core.model.AuxCheckpoint``) by name; left out of
+    #: the record when there are none.
+    aux: dict[str, ModelRevision] = Field(default_factory=dict, exclude_if=lambda v: not v)
     #: Key of the rows entry; None when no tenant has a data source.
     rows_key: str | None
     #: Ids of the tenants with a data source, in task order.
@@ -223,6 +226,10 @@ class Provisioned(BaseModel):
 
     #: The task model; None only for a provisioning asked for rows alone.
     weights: WeightsRef | None
+    #: The task's auxiliary checkpoints by name, each a weights entry like the model's own, and
+    #: provisioned with it (none for a provisioning asked for rows alone); left out of the record
+    #: when there are none.
+    aux: dict[str, WeightsRef] = Field(default_factory=dict, exclude_if=lambda v: not v)
     #: The rows; None when no tenant has a data source.
     rows: RowsRef | None
     #: Tool bundle variants, both or none.
@@ -230,6 +237,8 @@ class Provisioned(BaseModel):
 
     @model_validator(mode="after")
     def _tools(self) -> Self:
+        if self.aux and self.weights is None:
+            raise ValueError("auxiliary checkpoints are provisioned with the task model's weights")
         if self.tools and self.rows is None:
             raise ValueError("a tool bundle needs the rows it is partitioned by")
         if sorted(t.variant for t in self.tools) not in ([], ["dev", "full"]):
