@@ -26,6 +26,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tensor_wire  # noqa: E402
 
 
+def warm_up(unit, calls: list[dict], device: str) -> None:
+    """Run *unit* on each warm-up call (``{"op", "inputs": {name: {"dtype", "shape"}}}``) twice before
+    the server reports ready, so compilation and CUDA-graph capture happen before the first scored
+    call. Integer inputs are zeros, float inputs small noise."""
+    import torch
+    for c in calls:
+        inputs = {}
+        for name, t in c.get("inputs", {}).items():
+            dtype = tensor_wire.DTYPES[t["dtype"]]
+            shape = [int(d) for d in t["shape"]]
+            inputs[name] = (0.1 * torch.randn(shape, device=device)).to(dtype) if dtype.is_floating_point \
+                else torch.zeros(shape, dtype=dtype, device=device)
+        call = tensor_wire.Call(session="warmup", step=0, op=c.get("op", "forward"), reset=True, inputs=inputs,
+                                params=dict(c.get("params") or {}))
+        with torch.inference_mode():
+            for _ in range(2):
+                unit(call)
+    if calls and device.startswith("cuda"):
+        torch.cuda.synchronize()
+
+
 def build_app(args) -> FastAPI:
     state: dict = {}
     lock = asyncio.Lock()
@@ -37,7 +58,9 @@ def build_app(args) -> FastAPI:
         kwargs = json.loads(args.kwargs or "{}")
         device = "cuda" if torch.cuda.is_available() else "cpu"
         state["device"] = device
-        state["unit"] = await asyncio.to_thread(tensor_wire.load_unit, args.unit, src, args.variant, device, **kwargs)
+        state_unit = await asyncio.to_thread(tensor_wire.load_unit, args.unit, src, args.variant, device, **kwargs)
+        await asyncio.to_thread(warm_up, state_unit, json.loads(args.warmup or "[]"), device)
+        state["unit"] = state_unit
         yield
 
     app = FastAPI(lifespan=lifespan)
@@ -71,6 +94,7 @@ def main() -> None:
     ap.add_argument("--unit", required=True, help="module:Class of the unit")
     ap.add_argument("--kwargs", default="{}", help="the unit's keyword arguments, as JSON")
     ap.add_argument("--variant", default="baseline")
+    ap.add_argument("--warmup", default="[]", help="calls to run before reporting ready, as JSON")
     ap.add_argument("--weights", default=os.environ.get("HLS_BASELINE_MODEL", ""))
     args, _ = ap.parse_known_args()
     uvicorn.run(build_app(args), host=args.host, port=args.port, log_level="warning")

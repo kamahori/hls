@@ -252,10 +252,19 @@ def _dataset(card: ModelCard, bundle: Bundle, p: ts.Plan) -> DataSource:
 
 
 def tensor_server_baseline(card: ModelCard, bundle: Bundle, p: ts.Plan) -> Baseline:
-    import json
     return Baseline(image=f"hls-baseline-{bundle.task_id}",
-                    serve_command=["--unit", p.unit.impl.rsplit(".", 1)[-1], "--kwargs",
-                                   json.dumps(p.unit.kwargs, sort_keys=True, separators=(",", ":"))])
+                    serve_command=server_command(p.unit, p.unit.impl.rsplit(".", 1)[-1], p.unit.kwargs))
+
+
+def server_command(u: ts.Unit, unit: str, kwargs: dict) -> list[str]:
+    """``server_tensor_step.py``'s arguments for *u*: the unit, its kwargs and a warm-up call of
+    each op at the declared shapes (compilation and graph capture before the first scored call)."""
+    import json
+    warm = [{"op": op, "inputs": {t.name: {"dtype": t.dtype, "shape": list(t.shape)} for t in u.protocol.inputs
+                                  if not t.ops or op in t.ops}}
+            for op in u.protocol.ops if all(isinstance(d, int) for t in u.protocol.inputs for d in t.shape)]
+    return ["--unit", unit, "--kwargs", json.dumps(kwargs, sort_keys=True, separators=(",", ":")),
+            "--warmup", json.dumps(warm, separators=(",", ":"))]
 
 
 BLOCKS.provide("baseline", "tensor_server",
@@ -289,5 +298,5 @@ def _images(card: ModelCard, bundle: Bundle, p: ts.Plan) -> ImageSet:
     return tensor_images()
 
 
-__all__ = ["CODECS", "Codec", "CodecCallsDataset", "IMPL", "LIBRISPEECH", "SERVER_FILES", "axes_of", "frames",
+__all__ = ["CODECS", "Codec", "CodecCallsDataset", "IMPL", "LIBRISPEECH", "SERVER_FILES", "axes_of", "server_command", "frames",
            "tensor_images", "tensor_server_baseline", "unit"]

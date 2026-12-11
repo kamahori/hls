@@ -30,7 +30,6 @@ expert-parallel ``ep4`` configs stay pending (docs/megakernel-tasks-tensor.md).
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
 
 from hls.core.faults import DatasetError
@@ -39,7 +38,7 @@ from hls.spec.datasource import Count, DataSource, SplitSpec
 from hls.tensor import TensorDecl, TensorStepProtocol
 from tasks.megakernels.common import tensor_step as ts
 from tasks.megakernels.common.blocks import BLOCKS
-from tasks.megakernels.common.codec import tensor_images
+from tasks.megakernels.common.codec import server_command, tensor_images
 from tasks.megakernels.common.manifest import Bundle, ModelCard
 
 IMPL = "tasks.megakernels.servers.unit_moe:HFMoEBlock"
@@ -182,8 +181,7 @@ def _baseline(card: ModelCard, bundle: Bundle, p: ts.Plan) -> Baseline:
     lt, t = axes_of(bundle)
     kwargs = {**p.unit.kwargs, "graph_sizes": [t]}
     return Baseline(image=f"hls-baseline-{bundle.task_id}",
-                    serve_command=["--unit", "unit_moe:HFMoEBlock", "--kwargs",
-                                   json.dumps(kwargs, sort_keys=True, separators=(",", ":"))])
+                    serve_command=server_command(p.unit, "unit_moe:HFMoEBlock", kwargs))
 
 
 ts.BASELINE_NAMES["vllm_layer"] = "vLLM's fused MoE kernel (with the model's own router and shared experts, under a CUDA graph)"

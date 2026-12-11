@@ -71,6 +71,11 @@ def main() -> None:
     d = ROOT / "tasks" / "megakernels" / a.model
     card, bundle = read_card(d), read_bundle(d / a.config)
     bundle = bundle.model_copy(update={"status": bundle.status.model_copy(update={"ready": True, "waiting_for": ()})})
+    if bundle.kind == "layer":
+        # The calls come from --rows; a capture not yet published only needs a name here.
+        from tasks.megakernels.common import layer
+        layer.CAPTURES.setdefault((card.key, str(bundle.axes["layer_type"])),
+                                  ("unpublished/capture", "0" * 40, "capture.safetensors"))
     built = KINDS[bundle.kind](card, bundle)
     task = built.TASK
     (tenant,) = task.tenants

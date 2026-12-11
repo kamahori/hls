@@ -36,8 +36,6 @@ class HFVision:
         self.output = output
         model = getattr(transformers, TASKS[output]).from_pretrained(weights, local_files_only=True,
                                                                       dtype=torch.float32)
-        if output == "embedding" and hasattr(model, "vision_model"):
-            self._embed = model.get_image_features
         self.dtype = torch.bfloat16 if variant == "control" else torch.float32
         self.model = model.to(self.device, self.dtype).eval()
         self._fwd = self._forward

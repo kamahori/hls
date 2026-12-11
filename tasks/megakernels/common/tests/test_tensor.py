@@ -17,7 +17,7 @@ from hls.spec.datasets import SOURCE_INDEX, Split
 from hls.tensor import CallLatencySLO, TensorDecl, TensorStepProtocol, TensorToleranceVerifier, Tolerance
 from hls.tensor.codec import decode, encode, from_float32_to_bf16_bits, to_float
 from hls.tensor.compare import calibrate, compare
-from hls.verify.base import ArtifactRollout, EngineAccessor, check_wiring
+from hls.verify.base import EngineAccessor, check_wiring
 from tasks.megakernels.common import codec, layer
 from tasks.megakernels.common import tensor_step as ts
 from tasks.megakernels.common.assemble import build
