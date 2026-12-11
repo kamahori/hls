@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from pydantic import computed_field, field_validator, model_validator
+from pydantic import Field, computed_field, field_validator, model_validator
 
 from hls.core.poly import Spec
 
@@ -17,6 +17,39 @@ TemplateArg = bool | int | float | str
 #: ``add_generation_prompt`` decide what a renderer gets back at all.
 RESERVED_TEMPLATE_KEYS = frozenset({"messages", "tools", "tokenize",
                                     "add_generation_prompt"})
+
+
+#: Where an auxiliary checkpoint mounts in every role that mounts the task model's weights:
+#: ``<AUX_WEIGHTS_ROOT>/<name>`` (``hls.provision.mounts``).
+AUX_WEIGHTS_ROOT = "/data/aux"
+
+
+def aux_weights_env(name: str) -> str:
+    """The variable naming where auxiliary checkpoint *name* is mounted: ``HLS_<NAME>_WEIGHTS_DIR``,
+    beside the task model's ``HLS_WEIGHTS_DIR``."""
+    return f"HLS_{name.upper()}_WEIGHTS_DIR"
+
+
+def aux_weights_target(name: str) -> str:
+    """Where auxiliary checkpoint *name* is mounted, read-only, in every role that mounts the task
+    model's weights."""
+    return f"{AUX_WEIGHTS_ROOT}/{name}"
+
+
+class AuxCheckpoint(Spec):
+    """A second checkpoint a task serves beside its model's weights: a speculative-decoding draft
+    (a small model of the family, an EAGLE / DFlash head, an assistant), or a LoRA adapter. It is
+    provisioned, pinned and hashed as the model's weights are, and every role that mounts those
+    mounts it too, read-only, at ``aux_weights_target(name)`` with ``aux_weights_env(name)``
+    naming the directory."""
+
+    #: The checkpoint's role in the task, lowercase (``draft``, ``adapter``): it names the mount
+    #: and the variable.
+    name: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
+    #: The hub repository.
+    repo: str
+    #: The hub commit; provisioning refuses anything else, as for the model's own revision.
+    revision: str
 
 
 class ModelSpec(Spec):
@@ -40,6 +73,18 @@ class ModelSpec(Spec):
     #: renderer supplies itself (``RESERVED_TEMPLATE_KEYS``) are rejected, so a pin can
     #: never displace the conversation it is rendered with.
     chat_template_kwargs: dict[str, TemplateArg] = {}
+    #: Further checkpoints the task serves beside the weights (``AuxCheckpoint``): a draft for
+    #: speculative decoding, a LoRA adapter. Left out of a dump and of the fingerprint when there
+    #: are none, so a task without one reads exactly as before the field existed.
+    aux_checkpoints: tuple[AuxCheckpoint, ...] = Field(default=(), exclude_if=lambda v: not v)
+
+    @field_validator("aux_checkpoints")
+    @classmethod
+    def _distinct_aux_names(cls, v: tuple[AuxCheckpoint, ...]) -> tuple[AuxCheckpoint, ...]:
+        names = [a.name for a in v]
+        if len(set(names)) != len(names):
+            raise ValueError(f"auxiliary checkpoint names must be distinct, got {names}")
+        return v
 
     @field_validator("chat_template_kwargs")
     @classmethod
@@ -77,6 +122,9 @@ class ModelSpec(Spec):
     @property
     def fingerprint(self) -> str:
         base = f"{self.base_checkpoint}@{self.revision}#{self.arch}"
+        # An auxiliary checkpoint is part of what is served, spelled only when there is one, so
+        # every task without one keeps its fingerprint.
+        base += "".join(f"+{a.name}={a.repo}@{a.revision}" for a in self.aux_checkpoints)
         # The pin is spelled on every model, empty when none is set, so a pin and its
         # absence read alike: "?" then the arguments.
         return base + "?" + "&".join(f"{k}={json.dumps(v)}"
@@ -88,7 +136,7 @@ class ModelSpec(Spec):
         return hash(self.fingerprint)
 
     def prompt_fields(self) -> dict:
-        return {
+        fields = {
             "fingerprint": self.fingerprint,
             "base_checkpoint": self.base_checkpoint,
             "arch": self.arch,
@@ -96,6 +144,11 @@ class ModelSpec(Spec):
             "revision": self.revision,
             "chat_template_kwargs": dict(self.chat_template_kwargs),
         }
+        if self.aux_checkpoints:
+            fields["aux_checkpoints"] = [{"name": a.name, "repo": a.repo, "revision": a.revision,
+                                          "path": aux_weights_target(a.name), "env": aux_weights_env(a.name)}
+                                         for a in self.aux_checkpoints]
+        return fields
 
 
 class AcceleratorSpec(Spec):

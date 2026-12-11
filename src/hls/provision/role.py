@@ -238,10 +238,15 @@ def resolve(task) -> Resolved:
     _check_source(model.base_checkpoint, model.revision, what="model",
                   then="the weights could change under their key")
     weights = ModelRevision(repo=model.base_checkpoint, revision=model.revision)
+    aux = tuple(getattr(model, "aux_checkpoints", ()))
+    for a in aux:
+        _check_source(a.repo, a.revision, what=f"auxiliary checkpoint {a.name}",
+                      then="the weights could change under their key")
     identity = assets.identity() if assets is not None else None
     try:
         return Resolved(
             weights=weights,
+            aux={a.name: ModelRevision(repo=a.repo, revision=a.revision) for a in aux},
             rows_key=rows_key(provisioning_digest(units)) if units else None,
             tenants=[u["unit_id"] for u in units],
             tools=ToolSource(name=assets.name, identity=identity) if assets is not None else None,

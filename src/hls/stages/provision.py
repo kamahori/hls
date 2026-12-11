@@ -98,6 +98,9 @@ class ProvisionParams(BaseModel):
     #: the runner needs in (``ToolRunner.provision_stores``); empty for a task whose runner names
     #: none, and then left out of the dump.
     sandbox_stores: tuple[str, ...] = Field(default=(), exclude_if=lambda stores: not stores)
+    #: How many auxiliary checkpoints the task serves beside its model (``ModelSpec.aux_checkpoints``),
+    #: each fetched by a weights role of its own; left out of the dump when there are none.
+    aux_weights: int = Field(default=0, ge=0, exclude_if=lambda n: not n)
 
 
 class _RowIds(BaseModel):
@@ -198,6 +201,11 @@ def cached_provision(task: Any, cache: ContentCache, *, weights: bool = True) ->
     model = resolved.weights
     entry = found("weights", weights_key(model.repo, model.revision)) if weights else None
     weights_record = weights_ref(model, entry) if entry is not None else None
+    aux: dict[str, WeightsRef] = {}
+    for name, revision in resolved.aux.items() if weights else ():
+        aux_entry = found("weights", weights_key(revision.repo, revision.revision))
+        if aux_entry is not None:
+            aux[name] = weights_ref(revision, aux_entry)
     rows, tools = None, []
     if resolved.rows_key is not None:
         rows_entry = found("rows", resolved.rows_key)
@@ -214,7 +222,7 @@ def cached_provision(task: Any, cache: ContentCache, *, weights: bool = True) ->
                     tools.append(tool_ref(bundle, variant, digest, tool))
     if missing:
         raise NotProvisioned(missing)
-    return Provisioned(weights=weights_record, rows=rows, tools=tools)
+    return Provisioned(weights=weights_record, aux=aux, rows=rows, tools=tools)
 
 
 def _blob_ids(path: Path, role: str) -> dict[str, str]:
@@ -330,13 +338,15 @@ class _Provision:
         self.outputs["resolved"] = self.ctx.reported_output(name, "resolve")
         return Resolved.model_validate_json(path.read_bytes())
 
-    def weights(self, model: ModelRevision) -> WeightsRef:
-        """The task model's weights entry, checked against the hub's file list when filled, by
-        the hashes its role reported: the cache's record of each file and the git blob ids."""
+    def weights(self, model: ModelRevision, index: int = 0) -> WeightsRef:
+        """The weights entry of *model*, checked against the hub's file list when filled, by
+        the hashes its role reported: the cache's record of each file and the git blob ids.
+        *index* numbers the checkpoint's role and listing: 0 for the task model, 1, 2, ... for its
+        auxiliary checkpoints in name order."""
         key = weights_key(model.repo, model.revision)
-        name = "source-0.json"
+        name = f"source-{index}.json"
         listing = self.ctx.output_path(name)
-        role = "weights-0"
+        role = f"weights-{index}"
         blobs_file = self.ctx.role_dir(role) / "blobs.json"
 
         def check(files: list[FileRecord]) -> None:
@@ -345,7 +355,7 @@ class _Provision:
             if problems:
                 raise StageFault.infra(f"weights {model.repo}@{model.revision} do not match the hub: "
                                        + "; ".join(problems), retryable=True, entry=f"weights/{key}")
-            self.outputs["source-0"] = self.ctx.reported_output(name, role)
+            self.outputs[f"source-{index}"] = self.ctx.reported_output(name, role)
 
         found = self.entry("weights", key, ("weights", "--repo", model.repo, "--revision", model.revision,
                                             "--source-out", str(listing),
@@ -389,6 +399,11 @@ class _Provision:
     def run(self) -> dict[str, str]:
         resolved = self.resolve()
         weights = self.weights(resolved.weights) if self.params.weights else None
+        if len(resolved.aux) != self.params.aux_weights:
+            raise StageFault.infra(f"the task serves {len(resolved.aux)} auxiliary checkpoint(s) and the plan made "
+                                   f"room for {self.params.aux_weights}: plan the instance again", retryable=False)
+        aux = ({name: self.weights(revision, i) for i, (name, revision) in enumerate(sorted(resolved.aux.items()), 1)}
+               if self.params.weights else {})
         rows, tools, found = None, [], None
         if resolved.rows_key is not None:
             found = self.entry("rows", resolved.rows_key, ("rows", *self.task_args()),
@@ -398,7 +413,7 @@ class _Provision:
                 tools = self.tools(resolved.tools, found)
         if self.params.sandbox_stores:
             self.stores(found)
-        provisioned = Provisioned(weights=weights, rows=rows, tools=tools)
+        provisioned = Provisioned(weights=weights, aux=aux, rows=rows, tools=tools)
         self.outputs["provisioned"] = self.ctx.write_output("provisioned.json",
                                                             provisioned.model_dump_json(indent=2).encode())
         return self.outputs
@@ -421,7 +436,8 @@ class ProvisionStage(Stage):
         """The most roles one attempt starts: resolve, the weights, the rows, the tool bundle's two
         variants, and the sandbox stores' role for a task whose runner names stores."""
         stores = isinstance(params, ProvisionParams) and bool(params.sandbox_stores)
-        return 6 if stores else 5
+        aux = params.aux_weights if isinstance(params, ProvisionParams) else 0
+        return (6 if stores else 5) + aux
 
     @classmethod
     def sandbox_stores(cls, params: Any) -> tuple[str, ...]:

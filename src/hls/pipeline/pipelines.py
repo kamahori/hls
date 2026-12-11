@@ -127,6 +127,12 @@ def provision_shape(task: Any, *, runner_memory_gib: int, time_sec: int) -> Reso
     return ResourceShape(cpus=PROVISION_CPUS, memory_gib=role + runner_memory_gib, time_sec=time_sec)
 
 
+def aux_weights(task: Any) -> int:
+    """How many auxiliary checkpoints *task* serves beside its model (``ModelSpec.aux_checkpoints``),
+    each provisioned by a weights role of its own."""
+    return len(getattr(task.model, "aux_checkpoints", ()))
+
+
 def runner_stores(task: Any) -> tuple[str, ...]:
     """The site's sandbox stores *task*'s tool runner names (``ToolRunner.host_paths``), each
     once; none for a task without one."""
@@ -135,15 +141,19 @@ def runner_stores(task: Any) -> tuple[str, ...]:
 
 
 def provision_stages(*, task_ref: TaskRef, shape: ResourceShape, weights: bool = True,
-                     sandbox_stores: Sequence[str] = ()) -> list[StageDecl]:
+                     sandbox_stores: Sequence[str] = (), aux_weights: int = 0) -> list[StageDecl]:
     """One stage, ``provision``, of *shape* (``provision_shape``), that fills the cache with what
     the task *task_ref* names needs: its module's ``TASK`` with its overrides, which can change its
     rows and tool bundles, and makes what its tool runner needs in the site's *sandbox_stores*
-    (``runner_stores``). *weights* False provisions everything but the task model's weights."""
+    (``runner_stores``). *weights* False provisions everything but the task model's weights.
+    *aux_weights* is how many auxiliary checkpoints the task serves (``aux_weights``)."""
     params: dict[str, Any] = {"task": task_ref.model_dump(mode="json"), "weights": weights}
     # Keyed only for a task whose runner names stores.
     if sandbox_stores:
         params["sandbox_stores"] = list(sandbox_stores)
+    # Keyed only for a task that serves an auxiliary checkpoint.
+    if aux_weights:
+        params["aux_weights"] = aux_weights
     return [StageDecl(name="provision", kind="provision", shape=shape, params=params)]
 
 
@@ -786,7 +796,7 @@ def grading_stages(*, task_ref: TaskRef, task: Any, catalog_key: str,
     decls = [
         *provision_stages(task_ref=task_ref, shape=provision_shape(task, runner_memory_gib=run.runner_memory_gib,
                                                                    time_sec=EVALUATE_PROVISION_SEC),
-                          sandbox_stores=runner_stores(task)),
+                          sandbox_stores=runner_stores(task), aux_weights=aux_weights(task)),
         images_stage(catalog_task=catalog_key, decls=chain, held=held, recipe_key=recipe_key,
                      cpus=EVALUATE_IMAGES_CPUS),
     ]
@@ -847,7 +857,7 @@ def oracle_fill_stages(*, task_ref: TaskRef, task: Any, catalog_key: str, runner
     return [
         *provision_stages(task_ref=task_ref, shape=provision_shape(task, runner_memory_gib=runner_memory_gib,
                                                                    time_sec=EVALUATE_PROVISION_SEC),
-                          sandbox_stores=runner_stores(task)),
+                          sandbox_stores=runner_stores(task), aux_weights=aux_weights(task)),
         images_stage(catalog_task=catalog_key, decls=chain, held=held, recipe_key=recipe_key,
                      cpus=EVALUATE_IMAGES_CPUS),
         StageDecl(name="oracle_fill", kind="oracle_fill", shape=shape, after=("provision", "images"),
@@ -1059,7 +1069,8 @@ def build_stages(*, task_ref: TaskRef, task: Any, producer: Any, arm: ArmRecord,
     images_decl = images_stage(catalog_task=catalog_key, decls=chain, held=held, recipe_key=recipe_key)
     provision = provision_shape(task, runner_memory_gib=runner_memory_gib, time_sec=EVALUATE_PROVISION_SEC)
     stages = [
-        *provision_stages(task_ref=task_ref, shape=_within(provision, producer), sandbox_stores=runner_stores(task)),
+        *provision_stages(task_ref=task_ref, shape=_within(provision, producer), sandbox_stores=runner_stores(task),
+                          aux_weights=aux_weights(task)),
         dataclasses.replace(images_decl, shape=_within(images_decl.shape, producer)),
         StageDecl(name="agent_build", kind="agent_build", shape=stage, params=build.model_dump(mode="json"),
                   after=("provision", "images")),

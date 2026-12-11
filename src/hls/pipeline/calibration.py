@@ -62,7 +62,7 @@ from hls.pipeline.pipelines import (DRIVE_MARGIN_SEC, EVALUATE_IMAGES_CPUS, EVAL
                                     KNOWN_STAGE_NAMES, READINESS_TIMEOUT_SEC, REFERENCE_SHAPE,
                                     REQUEST_TIMEOUT_SEC, STAGE_NAME_PATTERNS, STAGING_SEC, drive_wall,
                                     images_chain, images_stage, provision_shape, provision_stages,
-                                    reference_shape, runner_stores)
+                                    reference_shape, runner_stores, aux_weights)
 from hls.pipeline.plan import Plan, PlanStore
 from hls.pipeline.planner import AllocationDecl, AllocationPastQOS, PlanError, StageDecl, build_plan
 from hls.pipeline.preflight import check_committed_tree
@@ -167,7 +167,7 @@ def calibration_stages(*, task_ref: TaskRef, task: Any, catalog_key: str, campai
     first = [
         *provision_stages(task_ref=task_ref, shape=provision_shape(task, runner_memory_gib=runner_memory_gib,
                                                                    time_sec=EVALUATE_PROVISION_SEC),
-                          sandbox_stores=runner_stores(task)),
+                          sandbox_stores=runner_stores(task), aux_weights=aux_weights(task)),
         images_stage(catalog_task=catalog_key, decls=chain, held=held, recipe_key=recipe_key,
                      cpus=EVALUATE_IMAGES_CPUS),
         StageDecl(name=INSTRUMENT, kind="calibrate_instrument", shape=instrument, after=("provision", "images"),

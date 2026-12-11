@@ -74,7 +74,7 @@ from hls.pipeline.orchestrator import Orchestrator, request_cancel
 from hls.pipeline.pipelines import (KNOWN_STAGE_NAMES, NOOP_TASK, PROVISION_SEC, STAGE_NAME_PATTERNS,
                                     grading_stages, images_chain, images_stages, noop_one, noop_two,
                                     oracle_fill_stages, package_stages, producer_network, provision_shape,
-                                    provision_stages, reference_gpu_kind, rollout_stages, runner_stores,
+                                    provision_stages, reference_gpu_kind, rollout_stages, runner_stores, aux_weights,
                                     sandbox_disk_gib, sandbox_images_stage,
                                     score_shape, submission_gpu_kind)
 from hls.pipeline.preflight import (arm_lines, check_committed_tree, check_defaults_committed, check_oracle_coverage,
@@ -826,7 +826,8 @@ def plan_provision(*, config: Path, overrides: Mapping[str, str], task_module: s
     spec = task_to_plan(task_ref)
     shape = provision_shape(spec, runner_memory_gib=settings.run.runner_memory_gib,
                             time_sec=PROVISION_SEC)
-    decls = provision_stages(task_ref=task_ref, shape=shape, weights=weights, sandbox_stores=runner_stores(spec))
+    decls = provision_stages(task_ref=task_ref, shape=shape, weights=weights, sandbox_stores=runner_stores(spec),
+                             aux_weights=aux_weights(spec))
     images = declared_sandbox_images(task_module)
     if images is not None:
         missing = missing_sandbox_images(settings, images)
@@ -1901,6 +1902,8 @@ def _provisioned_lines(store: PosixStore, plan: Plan) -> list[str]:
     if record.weights is not None:
         lines.append(f"provisioned weights: {record.weights.repo} at {record.weights.revision} "
                      f"(cache weights/{record.weights.key})")
+    lines += [f"provisioned {name} checkpoint: {ref.repo} at {ref.revision} (cache weights/{ref.key})"
+              for name, ref in sorted(record.aux.items())]
     if record.rows is not None:
         lines.append(f"provisioned rows: tenants {', '.join(record.rows.tenants)} (cache rows/{record.rows.key})")
     lines += [f"provisioned tool bundle: {t.name} {t.identity}, {t.variant} (cache tools/{t.key})"

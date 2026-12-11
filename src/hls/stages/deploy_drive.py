@@ -463,11 +463,13 @@ def served_seal(params: ServedParams) -> SealPlan:
     return SealPlan(policy=SealPolicy(network=policy), index=False, ingress_port=params.port)
 
 
-def served_cache_key(params: ServedParams, image_sha256: str, weights: WeightsRef | None) -> str:
+def served_cache_key(params: ServedParams, image_sha256: str, weights: WeightsRef | None,
+                     aux: Mapping[str, WeightsRef] | None = None) -> str:
     """The key of the engine cache entry of the measured server *params* serves from the image whose
     file has the sha256 *image_sha256*, loading *weights* (None: none were provisioned)
     (``engine_cache_key``): its config is how it starts, the catalog's entrypoint and variables
-    and the serve command after them, with its GPU count and its weights by repo and revision; its
+    and the serve command after them, with its GPU count and its weights by repo and revision, and
+    the task's auxiliary checkpoints *aux* by name, repo and revision when it has any; its
     GPU kind is its shape's and its network its seal's (``served_seal``). A drive of the baseline
     and its warm stage compute it from the same parameters. Raise ValueError for a server that is no
     measured image's, or that runs on no GPU kind."""
@@ -476,7 +478,10 @@ def served_cache_key(params: ServedParams, image_sha256: str, weights: WeightsRe
         raise ValueError("only a measured image served on GPUs has an engine cache entry")
     config = json.dumps({"entrypoint": artifact.entrypoint, "runtime_env": artifact.runtime_env,
                          "serve_command": params.serve_command, "gpus": shape.gpus,
-                         "weights": None if weights is None else {"repo": weights.repo, "revision": weights.revision}},
+                         "weights": None if weights is None else {"repo": weights.repo, "revision": weights.revision},
+                         # Spelled only when there are any, so every other server keeps its key.
+                         **({"aux": {name: {"repo": ref.repo, "revision": ref.revision} for name, ref in aux.items()}}
+                            if aux else {})},
                         sort_keys=True)
     return engine_cache_key(image_sha256, shape.gpu_kind, config, seal=served_seal(params))
 
@@ -867,7 +872,7 @@ class _Drive(ServedAttempt):
         if p.engine_cache_owner is None:
             cache, _ = engine_cache.prepare(ctx, ARTIFACT, None, pinned=None)
             return cache, None
-        key = served_cache_key(p, image.file_sha256, provisioned.weights)
+        key = served_cache_key(p, image.file_sha256, provisioned.weights, provisioned.aux)
         pinned = engine_cache.owner_entry(ctx, p.engine_cache_owner, key)
         if pinned is None:
             raise StageFault.infra(f"the measured baseline's warm stage {p.engine_cache_owner} left no engine cache "

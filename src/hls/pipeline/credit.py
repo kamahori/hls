@@ -44,7 +44,8 @@ from hls.drive.bounds import UnknownTask, drive_bounds
 from hls.pipeline import commands
 from hls.pipeline.pipelines import (CREDIT_STAGE_NAMES, EVALUATE_IMAGES_CPUS, EVALUATE_PROVISION_SEC,
                                     KNOWN_STAGE_NAMES, STAGE_NAME_PATTERNS, drive_decl, images_chain, images_stage,
-                                    provision_shape, provision_stages, runner_stores, score_shape, warm_baseline_decl)
+                                    aux_weights, provision_shape, provision_stages, runner_stores, score_shape,
+                                    warm_baseline_decl)
 from hls.pipeline.plan import Plan, PlanStore
 from hls.pipeline.planner import AllocationDecl, PlanError, StageDecl, build_plan
 from hls.pipeline.preflight import check_committed_tree
@@ -116,7 +117,8 @@ def credit_stages(*, task_ref: TaskRef, task: Any, catalog_key: str, artifact: I
     ref = task_ref.model_dump(mode="json")
     summary = score_shape(task, run.runner_memory_gib)
     provision = provision_shape(task, runner_memory_gib=run.runner_memory_gib, time_sec=EVALUATE_PROVISION_SEC)
-    decls = [*provision_stages(task_ref=task_ref, shape=provision, sandbox_stores=runner_stores(task)),
+    decls = [*provision_stages(task_ref=task_ref, shape=provision, sandbox_stores=runner_stores(task),
+                               aux_weights=aux_weights(task)),
              images_stage(catalog_task=catalog_key, decls=chain, held=held, recipe_key=recipe_key,
                           cpus=EVALUATE_IMAGES_CPUS),
              warm_baseline_decl(task_ref=task_ref, task=task, catalog_key=catalog_key, artifact=artifact,
