@@ -5,10 +5,10 @@
   "mode": "prefill"
  },
  "blocks": {
-  "baseline": "other_server",
+  "baseline": "hf_completions",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_remote_code",
+  "images": "megakernels_hf",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,11 +27,8 @@
  "launch_per_token": 1.0,
  "model": "turbosparse_mistral",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline other_server: a baseline for an architecture vLLM does not serve",
-   "images megakernels_remote_code: an image policy for trust_remote_code models"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-turbosparse-mistral-bf16-prefill-b8-s8k",
  "weights": null,

@@ -5,10 +5,10 @@
   "mode": "prefill"
  },
  "blocks": {
-  "baseline": "other_server",
+  "baseline": "hf_completions",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_5_13",
+  "images": "megakernels_hf",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "superapriel_15b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline other_server: a baseline for an architecture vLLM does not serve"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-superapriel-15b-bf16-prefill-b1-s32k",
  "weights": null,

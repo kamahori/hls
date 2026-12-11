@@ -5,10 +5,10 @@
   "mode": "decode"
  },
  "blocks": {
-  "baseline": "other_server",
+  "baseline": "vllm_next",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_5_13",
+  "images": "megakernels_next",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "falcon_mamba_7b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline other_server: a baseline for an architecture vLLM does not serve"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-falcon-mamba-7b-bf16-b1-s32k",
  "weights": null,

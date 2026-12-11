@@ -32,6 +32,10 @@
   "num_key_value_heads": 8,
   "precision": "nvfp4",
   "quant_method": "modelopt",
+  "stack_notes": [
+   "vLLM main only (unpinned)",
+   "nvfp4 in the reference image"
+  ],
   "torch_dtype": "bfloat16",
   "vocab_size": 201024
  },
@@ -47,9 +51,6 @@
  "unit": "",
  "vendor": "Thinking Machines",
  "vllm_flags": [],
- "waiting_for": [
-  "vLLM main only (unpinned)",
-  "nvfp4 in the reference image"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 1907665668
 }

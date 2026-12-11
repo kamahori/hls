@@ -22,6 +22,9 @@
   "head_dim": 512,
   "model_type": "xlstm",
   "precision": "bf16",
+  "stack_notes": [
+   "no vLLM baseline"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "float32",
   "transformers_version": "4.48.0.dev0",
@@ -39,8 +42,6 @@
  "unit": "",
  "vendor": "NX-AI",
  "vllm_flags": [],
- "waiting_for": [
-  "no vLLM baseline"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 27461756944
 }

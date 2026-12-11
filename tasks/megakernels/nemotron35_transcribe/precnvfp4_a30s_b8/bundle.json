@@ -30,8 +30,7 @@
   "ready": false,
   "waiting_for": [
    "verifier wer_vs_domain_reference: a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)",
-   "baseline nemo_server: a baseline image with NeMo",
-   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
+   "baseline nemo_server: a baseline image with NeMo"
   ]
  },
  "task_id": "megakernel-nemotron35-transcribe-precnvfp4-a30s-b8",

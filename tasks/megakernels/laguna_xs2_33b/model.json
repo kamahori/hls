@@ -39,6 +39,10 @@
   "precision": "bf16",
   "shared_expert_intermediate_size": 512,
   "sliding_window": 512,
+  "stack_notes": [
+   "remote code",
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "vocab_size": 100352
@@ -58,9 +62,6 @@
  "vllm_flags": [
   "--trust-remote-code"
  ],
- "waiting_for": [
-  "remote code",
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 4953823465
 }

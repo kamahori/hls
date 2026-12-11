@@ -34,6 +34,9 @@
   "precision": "bf16",
   "rope_theta": 1000000,
   "sliding_window": 4096,
+  "stack_notes": [
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.54.0",
@@ -51,8 +54,6 @@
  "unit": "",
  "vendor": "LG AI",
  "vllm_flags": [],
- "waiting_for": [
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 62957916081
 }

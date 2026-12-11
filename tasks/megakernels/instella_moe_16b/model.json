@@ -36,6 +36,10 @@
   "qk_nope_head_dim": 96,
   "qk_rope_head_dim": 32,
   "rope_theta": 8000000,
+  "stack_notes": [
+   "remote code",
+   "no vLLM baseline"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.57.1",
@@ -56,9 +60,6 @@
  "vllm_flags": [
   "--trust-remote-code"
  ],
- "waiting_for": [
-  "remote code",
-  "no vLLM baseline"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 5002813148
 }

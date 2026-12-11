@@ -5,10 +5,10 @@
   "mode": "decode"
  },
  "blocks": {
-  "baseline": "vllm_next",
+  "baseline": "vllm_mtp",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_next",
+  "images": "megakernels_no_reference",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -32,8 +32,7 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "baseline vllm_next: a lock stack with a vLLM release that serves this architecture",
-   "images megakernels_tf_next: a second lock directory (transformers >= the model's minimum, a vLLM that serves it)"
+   "images megakernels_no_reference: transformers 5.27 has no class for this architecture and the checkpoint ships no modeling code: the reference needs a transformers release that adds it"
   ]
  },
  "task_id": "megakernel-deepseek-v41-flash-fp8-mtp-b8-s2k",

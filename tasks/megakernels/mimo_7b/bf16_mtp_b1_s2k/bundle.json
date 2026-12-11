@@ -8,7 +8,7 @@
   "baseline": "vllm_mtp",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_remote_code",
+  "images": "megakernels_quant",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -30,10 +30,8 @@
  "launch_per_token": 1.0,
  "model": "mimo_7b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "images megakernels_remote_code: an image policy for trust_remote_code models"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-mimo-7b-bf16-mtp-b1-s2k",
  "weights": null,

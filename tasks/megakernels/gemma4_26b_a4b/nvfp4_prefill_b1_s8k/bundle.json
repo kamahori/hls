@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "gemma4_26b_a4b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-gemma4-26b-a4b-nvfp4-prefill-b1-s8k",
  "weights": {

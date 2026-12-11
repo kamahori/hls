@@ -32,7 +32,12 @@
   "num_hidden_layers": 36,
   "num_key_value_heads": 8,
   "precision": "bf16",
+  "reference_remote_code": true,
   "sliding_window": 1025,
+  "stack_notes": [
+   "remote code",
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": true,
   "transformers_version": "5.8.1",
   "vocab_size": 115272
@@ -51,9 +56,6 @@
  "vllm_flags": [
   "--trust-remote-code"
  ],
- "waiting_for": [
-  "remote code",
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 7258408639
 }

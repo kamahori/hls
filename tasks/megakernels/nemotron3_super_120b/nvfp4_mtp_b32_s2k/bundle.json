@@ -30,10 +30,8 @@
  "launch_per_token": 1.0,
  "model": "nemotron3_super_120b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-nemotron3-super-120b-nvfp4-mtp-b32-s2k",
  "weights": null,

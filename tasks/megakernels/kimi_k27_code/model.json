@@ -2,7 +2,7 @@
  "active_params": 37084269689,
  "arch": "MLA",
  "baseline": "",
- "brief": "- Architecture: `KimiK25ForConditionalGeneration` (mla); 61 layers, hidden 7,168, 64 query and 64 KV heads of dimension 112, latent attention (KV rank 512), 384 experts, top-8, 163,840-token vocabulary; weights in int4.\n- What makes it its own problem: 1T MLA MoE, 384 experts, INT4 W4A16 g32 (595 GB): one 8\u00d7B200 node or 4\u00d7B300.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
+ "brief": "- Architecture: `KimiK25ForConditionalGeneration` (mla); 61 layers, hidden 7,168, 64 query and 64 KV heads of dimension 112, latent attention (KV rank 512), 384 experts, top-8, 163,840-token vocabulary; weights in int4.\n- What makes it its own problem: 1T MLA MoE, 384 experts, INT4 W4A16 g32 (595 GB): needs a whole 8-GPU node.\n- Read the checkpoint's `config.json` and its modeling code for the exact layer order, norms and position encoding: the reference runs that code.",
  "checkpoint": {
   "bytes": 595177988208,
   "gated": "none",
@@ -38,6 +38,10 @@
   "qk_rope_head_dim": 64,
   "quant_method": "compressed-tensors",
   "rope_theta": 50000.0,
+  "stack_notes": [
+   "remote code",
+   "int4 in the reference image"
+  ],
   "tie_word_embeddings": false,
   "transformers_version": "4.56.2",
   "v_head_dim": 128,
@@ -47,7 +51,7 @@
  "key": "kimi_k27_code",
  "kv_bytes_per_token": 70272,
  "layer_types": {},
- "note": "1T MLA MoE, 384 experts, INT4 W4A16 g32 (595 GB): one 8\u00d7B200 node or 4\u00d7B300",
+ "note": "1T MLA MoE, 384 experts, INT4 W4A16 g32 (595 GB): needs a whole 8-GPU node",
  "stop_token_ids": [
   163586
  ],
@@ -57,9 +61,6 @@
  "vllm_flags": [
   "--trust-remote-code"
  ],
- "waiting_for": [
-  "remote code",
-  "int4 in the reference image"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 21493995824
 }

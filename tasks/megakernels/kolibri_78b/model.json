@@ -40,6 +40,10 @@
   "rope_theta": 10000.0,
   "shared_expert_intermediate_size": 512,
   "sliding_window": 513,
+  "stack_notes": [
+   "transformers \u2265 5.20.0",
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": false,
   "transformers_version": "5.20.0",
   "vocab_size": 128000
@@ -57,9 +61,6 @@
  "unit": "",
  "vendor": "Aleph Alpha",
  "vllm_flags": [],
- "waiting_for": [
-  "transformers \u2265 5.20.0",
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 3442280684
 }

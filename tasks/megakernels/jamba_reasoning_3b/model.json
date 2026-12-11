@@ -34,6 +34,9 @@
   "num_key_value_heads": 1,
   "precision": "bf16",
   "sliding_window": null,
+  "stack_notes": [
+   "no vLLM baseline"
+  ],
   "tie_word_embeddings": true,
   "transformers_version": "4.56.1",
   "vocab_size": 65536
@@ -50,8 +53,6 @@
  "unit": "",
  "vendor": "AI21",
  "vllm_flags": [],
- "waiting_for": [
-  "no vLLM baseline"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 6058674944
 }
