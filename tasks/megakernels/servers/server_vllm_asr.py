@@ -85,6 +85,9 @@ def _model_files_only(snapshot: Path) -> str:
     if not extra or not keep:
         return str(snapshot)
     out = Path(tempfile.mkdtemp(prefix="weights-"))
+    import atexit
+    import shutil
+    atexit.register(shutil.rmtree, out, True)  # links only: removing them leaves the snapshot alone
     for p in snapshot.iterdir():
         if p not in extra:
             (out / p.name).symlink_to(p.resolve())
