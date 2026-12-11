@@ -4,13 +4,13 @@
   "st": 1
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "multitalker_stream",
   "contract": "audio_transcription_stream",
   "dataset": "asr_audio_stream",
   "images": "domain_stack",
-  "scorer": "stream_latency",
+  "scorer": "chunk_latency",
   "verifiers": [
-   "wer_vs_reference"
+   "wer_vs_stream_reference"
   ]
  },
  "config": "spk4_st1",
@@ -28,10 +28,7 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract audio_transcription_stream: a streaming mode for the ASR contract (audio sent chunk by chunk, partial results per chunk)",
-   "dataset asr_audio_stream: a streaming-audio dataset",
-   "scorer stream_latency: a streaming scorer",
-   "baseline domain_server: a baseline image for the domain's serving stack",
+   "baseline multitalker_stream: a second checkpoint (nvidia/diar_streaming_sortformer_4spk-v2.1, the diarizer the model is gated by), an overlapped multi-speaker stream dataset, a per-speaker reply on the stream wire, a cpWER metric, and a streaming decoder that batches any subset of streams (SpeakerTaggedASR steps a fixed batch)",
    "images domain_stack: a lock directory for the domain's stack"
   ]
  },

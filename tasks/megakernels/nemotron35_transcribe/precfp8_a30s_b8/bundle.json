@@ -5,7 +5,7 @@
   "prec": "fp8"
  },
  "blocks": {
-  "baseline": "nemo_server",
+  "baseline": "vllm_speechlm",
   "contract": "audio_transcription",
   "dataset": "asr_clips",
   "images": "megakernels_quant",
@@ -29,8 +29,7 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "verifier wer_vs_domain_reference: a reference engine for a checkpoint transformers does not load (NeMo, FunASR, fairseq2, moshi, ...)",
-   "baseline nemo_server: a baseline image with NeMo",
+   "baseline vllm_speechlm: a vLLM 0.35 baseline image, and a B200 validation of the 67 GB checkpoint: the transformers 5.27 oracle path (servers/asr_hf_next.py) is checked on the meta device only, the checkpoint not downloaded for lack of disk",
    "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
   ]
  },
