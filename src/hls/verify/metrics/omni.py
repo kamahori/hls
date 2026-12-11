@@ -217,3 +217,26 @@ class MixedModalityMatchMetric(RolloutMetric):
         diag.update({"pred": pred[:160], "ref": ref_text[:160]})
         return PerEventVerdict(passed=score >= self.pass_threshold, score=score,
                                rationale=f"{self.arm} score={score:.3f}", diagnostics=diag)
+
+
+class BLEUMetric(RolloutMetric):
+    """Speech translation: per event the smoothed sentence BLEU (``sentence_bleu``, both sides
+    folded through ``normalize_transcript``) of the output text against the reference
+    translation; reduced by mean. An event passes when its BLEU is at least
+    ``pass_threshold``."""
+
+    pass_threshold: float = 0.05
+
+    def score(self, events: list[TraceEvent]) -> MetricResult:
+        if all(ev.ground_truth is None for ev in events):
+            raise HarnessFault("BLEUMetric needs reference translations; the dataset provides none")
+        return super().score(events)
+
+    def score_one(self, event: TraceEvent) -> PerEventVerdict:
+        out = event.response.output if event.response else None
+        tp = out.first_of("text") if out is not None else None
+        pred = (tp.text or "") if isinstance(tp, TextPayload) else ""
+        ref = str(event.ground_truth) if event.ground_truth is not None else ""
+        bleu = sentence_bleu(pred, ref)
+        return PerEventVerdict(passed=bleu >= self.pass_threshold, score=bleu, rationale=f"bleu={bleu:.3f}",
+                               diagnostics={"bleu": bleu, "pred": pred[:160], "ref": ref[:160]})

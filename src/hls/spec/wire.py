@@ -1207,6 +1207,10 @@ and return the text. The harness sends `max_tokens` on every request as a bindin
 per-request decode budget -- pass it through as your `max_new_tokens` and do not
 substitute a server-side default. An empty `audio_b64` is a readiness probe -- return
 `{"text": ""}` quickly without invoking the model.
+{% if translate %}
+`target_language` asks for speech translation: return the text of the speech translated
+into that language (ISO code), not the transcript in the speech's own `language`.
+{% endif %}
 
 Response body (JSON):
 ```json
@@ -1231,6 +1235,9 @@ class AudioTranscriptionProtocol(WireProtocol):
     model: str = "served-model"
     sample_rate: int = 16_000
     language: str | None = None
+    #: For speech translation: the language the text is to be written in (ISO code), sent as
+    #: ``target_language``; None for transcription, the text in the speech's own language.
+    target_language: str | None = None
 
     def encode_request(self, env: Envelope, *, stream: bool = False) -> dict:
         audio = env.first_of("audio")
@@ -1239,6 +1246,8 @@ class AudioTranscriptionProtocol(WireProtocol):
         body: dict = {"model": self.model, "audio_b64": audio_b64, "sample_rate": sr}
         if self.language is not None:
             body["language"] = self.language
+        if self.target_language is not None:
+            body["target_language"] = self.target_language
         # The driver stamps the workload's per-request output cap; forward it so the
         # artifact and the oracle decode under identical budgets (parity).
         max_tokens = env.metadata.get("max_tokens")
@@ -1277,6 +1286,8 @@ class AudioTranscriptionProtocol(WireProtocol):
                    "sample_rate": self.sample_rate}
         if self.language is not None:
             request["language"] = self.language
+        if self.target_language is not None:
+            request["target_language"] = self.target_language
         # The driver stamps a binding per-request decode cap; document it so an agent that
         # builds a strict request model from the brief accepts it (encode_request sends it).
         request["max_tokens"] = 440
@@ -1286,7 +1297,104 @@ class AudioTranscriptionProtocol(WireProtocol):
     def brief_section(self, *, path: str, streaming: bool = False) -> str:
         schema = self.body_schema()
         return jinja2.Template(_ASR_BRIEF, trim_blocks=True, lstrip_blocks=True).render(
-            path=path,
+            path=path, translate=self.target_language is not None,
+            request=json.dumps(schema["request"], indent=2),
+            response=json.dumps(schema["response"], indent=2))
+
+
+_ASR_STREAM_BRIEF = """\
+### POST {{ path }}
+Live speech transcription, one audio chunk per request. A *stream* is one recording sent to
+you in consecutive chunks of {{ chunk_ms }} ms of audio, in order, at the pace of real time:
+chunk `k` of a stream is due {{ chunk_ms }} ms after chunk `k-1` was, and is sent when it is
+due or as soon as your reply to chunk `k-1` arrives, whichever is later. A stream never has
+two chunks in flight; different streams run concurrently.
+
+Request body (JSON):
+```json
+{{ request }}
+```
+`stream_id` names the stream (keep its decoder state between its chunks), `chunk_index`
+counts its chunks from 0, and `final` is true on its last chunk, after which the stream is
+closed and its state can be dropped. `audio_b64` is that chunk alone: a base64-encoded PCM16
+mono WAV at `sample_rate` Hz, exactly {{ chunk_ms }} ms long except possibly the final one.
+An empty `audio_b64` is a readiness probe -- return `{"text": ""}` quickly without invoking
+the model.
+
+Response body (JSON):
+```json
+{{ response }}
+```
+`text` is your transcript of the whole stream so far, after this chunk (the partial result);
+on the final chunk it is the final transcript, with everything you held back flushed.
+`token_ids` (optional) are the decoder token ids you emitted for the stream so far, in order.
+"""
+
+
+class AudioStreamProtocol(WireProtocol):
+    """Live speech-to-text, one request per audio chunk (the streaming mode of the ASR contract).
+
+    A stream is one clip cut into fixed chunks of ``chunk_ms``; each chunk is one unary
+    request carrying the chunk alone, as a base64 PCM16 mono WAV, with the stream's id, the
+    chunk's index and whether it is the last. The reply is the server's transcript of the
+    stream so far (``{"text": ..., "token_ids"?: [...]}``), so every chunk has a partial result
+    whose latency is measured, and the final chunk's reply is the final transcript.
+
+    The stream's identity rides on the envelope's metadata (``stream_id``, ``chunk_index``,
+    ``final``), which the dataset renders onto each turn; the driver paces a session's chunks
+    in real time (``hls.spec.workload.RealTimeChunks``). The server is stateful per stream,
+    the one place the wire departs from the stateless request/response convention: that is
+    what streaming recognition is."""
+
+    model: str = "served-model"
+    sample_rate: int = 16_000
+    language: str | None = None
+    #: Audio per chunk, in milliseconds.
+    chunk_ms: int = Field(gt=0)
+
+    def encode_request(self, env: Envelope, *, stream: bool = False) -> dict:
+        audio = env.first_of("audio")
+        audio_b64 = audio.audio_b64 if isinstance(audio, AudioPayload) else ""
+        sr = audio.sample_rate if isinstance(audio, AudioPayload) else self.sample_rate
+        meta = env.metadata
+        body: dict = {"model": self.model, "stream_id": str(meta.get("stream_id", env.request_id)),
+                      "chunk_index": int(meta.get("chunk_index", 0)), "final": bool(meta.get("final", True)),
+                      "audio_b64": audio_b64, "sample_rate": sr}
+        if self.language is not None:
+            body["language"] = self.language
+        return body
+
+    def decode_response(self, data: dict, request_id: str) -> Envelope:
+        if not isinstance(data, dict) or "text" not in data:
+            raise ArtifactProtocolError(f"stream transcription response missing 'text': {data!r}")
+        text = data["text"]
+        if not isinstance(text, str):
+            raise ArtifactProtocolError(
+                f"stream transcription 'text' is not a string: {type(text).__name__}")
+        try:
+            payload = TextPayload(text=text, tokens=data.get("token_ids") or None, finish_reason="stop")
+        except (ValidationError, TypeError) as e:
+            raise ArtifactProtocolError(f"malformed stream transcription payload: {e!r}") from e
+        return Envelope(request_id=request_id, contents=[payload])
+
+    def probe_request(self) -> dict:
+        return self.encode_request(
+            Envelope(request_id="probe", contents=[],
+                     metadata={"stream_id": "probe", "chunk_index": 0, "final": True}))
+
+    def body_schema(self) -> dict:
+        request = {"model": self.model, "stream_id": "asr-stream-test-lane3.s17", "chunk_index": 12,
+                   "final": False, "audio_b64": "<base64 PCM16 mono WAV of this chunk>",
+                   "sample_rate": self.sample_rate}
+        if self.language is not None:
+            request["language"] = self.language
+        response = {"text": "<transcript of the stream so far>", "token_ids": [1234, 5678]}
+        return {"request": request, "response": response}
+
+    def brief_section(self, *, path: str, streaming: bool = False) -> str:
+        schema = self.body_schema()
+        return jinja2.Template(_ASR_STREAM_BRIEF, trim_blocks=True, lstrip_blocks=True).render(
+            path=path, chunk_ms=self.chunk_ms,
             request=json.dumps(schema["request"], indent=2),
             response=json.dumps(schema["response"], indent=2))
 

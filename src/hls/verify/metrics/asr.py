@@ -114,3 +114,69 @@ class WERMetric(RolloutMetric):
             score=score,
             rationale=f"wer={wer:.3f}",
             diagnostics={"wer": wer, "pred": pred[:160], "ref": ref_text[:160]})
+
+
+def prefix_accuracy(prediction: str, reference: str) -> float | None:
+    """How much of *reference* a partial transcript has right, read off its leading words:
+    ``1 - edit distance / |reference words|`` between the reference's words and as many of the
+    prediction's first words, both normalized as ``word_error_rate`` normalizes. Words past
+    that prefix (the utterance still being spoken) are not charged. None when the reference
+    has no words."""
+    ref = normalize_transcript(reference).split()
+    if not ref:
+        return None
+    pred = normalize_transcript(prediction).split()[:len(ref)]
+    return 1.0 - _levenshtein(pred, ref) / len(ref)
+
+
+class StreamWERMetric(RolloutMetric):
+    """Accuracy of live transcription: final transcripts by WER, partial ones by how much
+    of the speech already finished they have right.
+
+    Every event is one audio chunk of a stream (``input.metadata``: ``final`` marks the
+    stream's last chunk). The final chunk's reply is the stream's final transcript, scored
+    ``1 - WER`` against the stream's transcript, as ``WERMetric`` scores a clip. An earlier
+    chunk's reply is the transcript so far; its ground truth is the transcript of the
+    utterances that ended at least the dataset's lag before the audio sent so far ended (none
+    yet: the event is not scored), and it scores ``prefix_accuracy`` against it, so words of
+    the utterance still in progress cost nothing while a partial that lags behind, or holds
+    every word back for the final chunk, scores low.
+
+    ``value`` is the mean of the two means (final, partial), so a stream's many partials do
+    not drown its final transcript; with no scored partial it is the final mean. An event
+    passes when its score is at least ``pass_threshold`` (unscored partials pass)."""
+
+    pass_threshold: float = 0.5
+
+    def score(self, events: list[TraceEvent]) -> MetricResult:
+        if all(ev.ground_truth is None for ev in events):
+            raise HarnessFault("StreamWERMetric needs ground-truth transcripts; the dataset provides none")
+        per: dict[str, PerEventVerdict] = {}
+        finals: list[float] = []
+        partials: list[float] = []
+        for ev in events:
+            pred = _text_of(ev.response.output if ev.response else None)
+            ref_text = str(ev.ground_truth) if ev.ground_truth is not None else ""
+            final = bool(ev.input.metadata.get("final", True)) if ev.input is not None else True
+            if final:
+                wer = word_error_rate(pred, ref_text)
+                score: float | None = 1.0 - wer
+                finals.append(score)
+                diag = {"final": True, "wer": wer}
+            else:
+                score = prefix_accuracy(pred, ref_text)
+                if score is not None:
+                    partials.append(score)
+                diag = {"final": False}
+            per[ev.request_id] = PerEventVerdict(
+                passed=score is None or score >= self.pass_threshold, score=score,
+                rationale=None if score is None else f"{'final' if final else 'partial'} accuracy={score:.3f}",
+                diagnostics={**diag, "pred": pred[-160:], "ref": ref_text[-160:]})
+        if not finals:
+            raise HarnessFault("StreamWERMetric: no event is a stream's final chunk")
+        final_mean = sum(finals) / len(finals)
+        partial_mean = sum(partials) / len(partials) if partials else None
+        value = final_mean if partial_mean is None else (final_mean + partial_mean) / 2
+        return MetricResult(value=value, per_event=per,
+                            diagnostics={"final_accuracy": final_mean, "partial_accuracy": partial_mean,
+                                         "n_final": len(finals), "n_partial_scored": len(partials)})
