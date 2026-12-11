@@ -27,7 +27,11 @@
   "num_hidden_layers": 32,
   "num_key_value_heads": 2,
   "precision": "bf16",
+  "reference_remote_code": true,
   "rope_theta": 10000.0,
+  "stack_notes": [
+   "remote code"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.56.1",
@@ -48,8 +52,6 @@
  "vllm_flags": [
   "--trust-remote-code"
  ],
- "waiting_for": [
-  "remote code"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 15768821760
 }

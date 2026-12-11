@@ -1052,6 +1052,20 @@ class HFEngine(ReferenceEngine, Generate, TeacherForce, ReferenceLogprobs,
         # being tuned here.
         self.query_chunk = query_chunk
 
+    #: Whether the checkpoint's own modeling code (its ``auto_map``) runs: False here, so every
+    #: load is transformers' own code. A subclass for remote-code checkpoints sets it; the code
+    #: is the pinned snapshot's, read with ``local_files_only`` like the weights.
+    trust_remote_code: bool = False
+
+    def _remote_code_kwargs(self) -> dict:
+        return {"trust_remote_code": True} if self.trust_remote_code else {}
+
+    def _from_pretrained_kwargs(self, src: str, config) -> dict:
+        """Extra ``from_pretrained`` arguments for the checkpoint at *src* (e.g. a
+        ``quantization_config`` that dequantizes a quantized checkpoint at load). None here; a
+        subclass's hook."""
+        return {}
+
     def _sdpa_ctx(self):
         """The pinned-SDPA context every forward (generate + teacher_force) runs inside.
 
@@ -1100,18 +1114,19 @@ class HFEngine(ReferenceEngine, Generate, TeacherForce, ReferenceLogprobs,
         # Weights come from the shared source policy, the mounted snapshot of the pinned
         # commit, read with local_files_only so a sealed container never reaches the network.
         src = self._weights_source()
-        self._tokenizer = AutoTokenizer.from_pretrained(src, local_files_only=True)
+        remote = self._remote_code_kwargs()
+        self._tokenizer = AutoTokenizer.from_pretrained(src, local_files_only=True, **remote)
         # Checked before the weights load: the checkpoint's own terminators are readable
         # from its config files and the tokenizer just loaded, with no weight load yet.
         self._check_stop_token_ids(self._tokenizer, src)
         # Read the checkpoint's config first: it decides both the auto-class the stored
         # keys fit and the kernel family that has to be pinned before construction.
-        config = AutoConfig.from_pretrained(src, local_files_only=True)
+        config = AutoConfig.from_pretrained(src, local_files_only=True, **remote)
         self._kernels_in_force = pin_fused_kernels(getattr(config, "model_type", "") or "")
         auto = getattr(transformers, _auto_class_name(config))
         self._model, loading_info = auto.from_pretrained(
             src, dtype=dtype, attn_implementation="sdpa", local_files_only=True,
-            output_loading_info=True)
+            output_loading_info=True, **remote, **self._from_pretrained_kwargs(src, config))
         # Both instrument guards run before the model is usable, so a mis-loaded or
         # unpinned reference can never score a token. The evidence is the loader's own
         # report: a missing key is a parameter the checkpoint did not supply, still at

@@ -137,7 +137,12 @@ def test_every_ready_task_module_builds(key: str) -> None:
     if bundle.kind == "serve":
         assert m.TASK.contract.transport == "http-sse"
         assert tenant.data_source.dataset.lanes == bundle.axes["batch"]
-        assert {d.name for d in images.decls} >= {"megakernels-baseline", "megakernels-reference"}
+        names = {d.name for d in images.decls}
+        expected = {"megakernels_tf_5_13": {"megakernels-baseline", "megakernels-reference"},
+                    "megakernels_quant": {"megakernels-baseline", "megakernels-next-reference"},
+                    "megakernels_next": {"megakernels-next-baseline", "megakernels-next-reference"},
+                    "megakernels_hf": {"megakernels-hf-baseline", "megakernels-next-reference"}}
+        assert names >= expected[bundle.blocks.images]
     else:
         assert m.TASK.contract.transport == "http"
         assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)

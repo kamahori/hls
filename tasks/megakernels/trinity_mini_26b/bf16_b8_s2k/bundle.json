@@ -8,7 +8,7 @@
   "baseline": "vllm_next",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_next",
+  "images": "megakernels_next",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,11 +27,8 @@
  "launch_per_token": 1.0,
  "model": "trinity_mini_26b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline vllm_next: a lock stack with a vLLM release that serves this architecture",
-   "images megakernels_tf_next: a second lock directory (transformers >= the model's minimum, a vLLM that serves it)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-trinity-mini-26b-bf16-b8-s2k",
  "weights": null,

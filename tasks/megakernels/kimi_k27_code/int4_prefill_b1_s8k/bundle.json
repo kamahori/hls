@@ -8,7 +8,7 @@
   "baseline": "vllm",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_remote_code",
+  "images": "megakernels_quant",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "kimi_k27_code",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "images megakernels_remote_code: an image policy for trust_remote_code models"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-kimi-k27-code-int4-prefill-b1-s8k",
  "weights": null,

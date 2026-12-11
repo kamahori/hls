@@ -146,8 +146,6 @@ _P("scorer", "call_latency", "latency per call against the baseline's, geometric
 _P("scorer", "stream_latency", "per-chunk latency of live streams against a real-time budget", "a streaming scorer")
 
 # baselines
-_P("baseline", "vllm_next", "stock vLLM newer than 0.22.1", "a lock stack with a vLLM release that serves this architecture")
-_P("baseline", "other_server", "a baseline server other than vLLM", "a baseline for an architecture vLLM does not serve")
 _P("baseline", "vllm_layer", "the layer's module from vLLM, replayed with CUDA graphs",
    "a harness that runs one vLLM layer module under CUDA graphs")
 _P("baseline", "vllm_draft", "stock vLLM with --speculative-config naming a draft checkpoint",
@@ -158,12 +156,9 @@ _P("baseline", "domain_server", "the domain's reference server (NeMo, moshi, dif
    "a baseline image for the domain's serving stack")
 
 # images
-_P("images", "megakernels_tf_next", "the family's images on a newer transformers + vLLM lock stack",
-   "a second lock directory (transformers >= the model's minimum, a vLLM that serves it)")
-_P("images", "megakernels_remote_code", "the family's images allowing the checkpoint's remote code",
-   "an image policy for trust_remote_code models")
-_P("images", "megakernels_quant", "the family's images with compressed-tensors / AWQ / ModelOpt / BitNet kernels",
-   "the quantization library in the reference image (the HF reference must load the format)")
+_P("images", "megakernels_no_reference", "a reference image whose transformers loads the architecture",
+   "transformers 5.27 has no class for this architecture and the checkpoint ships no modeling code: the "
+   "reference needs a transformers release that adds it")
 _P("images", "layer_torch", "torch + the model's layer code for the reference and the baseline", "a layer image")
 _P("images", "domain_stack", "the domain's locked stack (NeMo, moshi, diffusers, lerobot, physicsnemo, ...)",
    "a lock directory for the domain's stack")

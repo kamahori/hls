@@ -24,6 +24,9 @@
   "model_type": "falcon_mamba",
   "num_hidden_layers": 64,
   "precision": "bf16",
+  "stack_notes": [
+   "no vLLM baseline"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.44.0.dev0",
@@ -42,8 +45,6 @@
  "unit": "",
  "vendor": "TII",
  "vllm_flags": [],
- "waiting_for": [
-  "no vLLM baseline"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 14012653568
 }

@@ -44,6 +44,9 @@
   "rope_theta": 10000,
   "sliding_window": null,
   "ssm_state_size": 128,
+  "stack_notes": [
+   "nvfp4 in the reference image"
+  ],
   "tie_word_embeddings": false,
   "transformers_version": "5.3.0",
   "vocab_size": 131072
@@ -65,8 +68,6 @@
  "unit": "",
  "vendor": "NVIDIA",
  "vllm_flags": [],
- "waiting_for": [
-  "nvfp4 in the reference image"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 176154344788
 }

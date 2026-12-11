@@ -39,6 +39,9 @@
   "partial_rotary_factor": 0.25,
   "precision": "bf16",
   "shared_expert_intermediate_size": 640,
+  "stack_notes": [
+   "transformers \u2265 5.17.0"
+  ],
   "tie_word_embeddings": false,
   "transformers_version": "5.8.0.dev0",
   "vocab_size": 248320
@@ -56,8 +59,6 @@
  "unit": "",
  "vendor": "Alibaba",
  "vllm_flags": [],
- "waiting_for": [
-  "transformers \u2265 5.17.0"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 13342590720
 }

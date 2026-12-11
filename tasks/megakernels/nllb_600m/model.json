@@ -23,6 +23,9 @@
   "model_type": "m2m_100",
   "num_hidden_layers": 12,
   "precision": "bf16",
+  "stack_notes": [
+   "no vLLM baseline"
+  ],
   "torch_dtype": "float32",
   "transformers_version": "4.21.0.dev0",
   "vocab_size": 256206
@@ -39,8 +42,6 @@
  "unit": "",
  "vendor": "Meta",
  "vllm_flags": [],
- "waiting_for": [
-  "no vLLM baseline"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 1754857472
 }

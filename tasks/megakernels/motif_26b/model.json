@@ -27,8 +27,12 @@
   "num_hidden_layers": 32,
   "num_key_value_heads": 16,
   "precision": "fp32",
+  "reference_remote_code": true,
   "rope_theta": 500000.0,
   "sliding_window": null,
+  "stack_notes": [
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": true,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.46.3",
@@ -47,8 +51,6 @@
  "unit": "",
  "vendor": "Motif",
  "vllm_flags": [],
- "waiting_for": [
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 8855888460
 }

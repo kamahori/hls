@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "llama31_8b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-llama31-8b-nvfp4-b1-s2k",
  "weights": {

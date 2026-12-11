@@ -37,6 +37,7 @@ import lineup as L  # noqa: E402
 from tasks.megakernels.common import assemble  # noqa: E402,F401  (registers the serve blocks)
 from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
+from tasks.megakernels.common.serve import UNQUANTIZED  # noqa: E402
 from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
                                                Hardware, ModelCard, Status, write_json)
@@ -188,26 +189,41 @@ def _reasons(repo: str, family: str) -> list[str]:
     return [] if s == "ready" else [r.strip() for r in s.split(";")]
 
 
-def serve_blocks(reasons: list[str], family: str, draft: Draft | None, weights_quant: str | None) -> Blocks:
-    images, baseline, verifiers = "megakernels_tf_5_13", "vllm", ("token_faithfulness",)
-    for r in reasons:
-        if r.startswith("transformers") or r.startswith("vLLM main"):
-            images = "megakernels_tf_next"
-        if r == "remote code" and images == "megakernels_tf_5_13":
-            images = "megakernels_remote_code"
-        if r.endswith("in the reference image") and images == "megakernels_tf_5_13":
-            images = "megakernels_quant"
-        if r.startswith("vLLM main"):
-            baseline = "vllm_next"
-        if r == "no vLLM baseline":
-            baseline = "other_server"
-    if weights_quant in ("compressed-tensors", "awq", "modelopt", "gptq", "bitnet") and images == "megakernels_tf_5_13":
-        images = "megakernels_quant"
+#: What the newer stack (vLLM 0.35.0, transformers 5.27.0) serves and loads, per checkpoint
+#: (``scripts/megakernel_lineup/next_stack.py``).
+NEXT: dict = json.loads((DATA / "next_stack.json").read_text())["models"]
+#: (baseline stack, reference stack) -> images block.
+STACK_IMAGES = {("vllm", "tf_5_13"): "megakernels_tf_5_13", ("vllm", "next"): "megakernels_quant",
+                ("vllm_next", "next"): "megakernels_next", ("vllm_next", "tf_5_13"): "megakernels_next",
+                ("hf_completions", "next"): "megakernels_hf", ("hf_completions", "tf_5_13"): "megakernels_hf"}
+
+
+def reference_remote_code(repo: str) -> bool:
+    """Whether the reference runs *repo*'s own modeling code: it ships code (``auto_map``) and the
+    newer stack's transformers has no class for its ``model_type``."""
+    n = NEXT.get(repo) or {}
+    return bool(n.get("auto_map")) and not n.get("transformers")
+
+
+def serve_blocks(repo: str, reasons: list[str], family: str, draft: Draft | None, quantized: bool) -> Blocks:
+    """A serve config's blocks. The baseline is vLLM 0.22.1 where the lineup found it serves the
+    architecture, else vLLM 0.35.0 where that does, else the transformers server; the reference is
+    transformers 5.13.1 for an unquantized checkpoint it loads, else 5.27.0 (with remote code when
+    the checkpoint's architecture is only in its own code)."""
+    n = NEXT.get(repo) or {}
+    old_vllm = not any(r.startswith("vLLM main") or r == "no vLLM baseline" for r in reasons)
+    old_tf = not any(r.startswith("transformers") or r == "remote code" for r in reasons)
+    baseline = "vllm" if old_vllm else ("vllm_next" if n.get("vllm") else "hf_completions")
+    reference = "tf_5_13" if old_tf and not quantized else "next"
+    images = STACK_IMAGES[(baseline, reference)]
+    if reference == "next" and not n.get("transformers") and not n.get("auto_map"):
+        images = "megakernels_no_reference"
+    verifiers: tuple[str, ...] = ("token_faithfulness",)
     if family == "diffusion-lm":
         verifiers = ("denoising_oracle",)
     if family == "enc-dec":
         verifiers = ("token_faithfulness_seq2seq",)
-    if draft is not None and baseline == "vllm":
+    if draft is not None and baseline in ("vllm", "vllm_next"):
         baseline = {"mtp": "vllm_mtp", "lora": "vllm_lora"}.get(draft.method, "vllm_draft")
     return Blocks(contract="openai_completions", dataset="pg19_decode_band", verifiers=verifiers,
                   scorer="slo_latency", baseline=baseline, images=images)
@@ -229,12 +245,18 @@ def serve_card(m, layer_types: dict | None = None) -> ModelCard:
     remote = "remote code" in _reasons(repo, fam)
     facts = {k: v for k, v in _cfg(repo).items() if k not in ("auto_map", "quant_detail")}
     facts["precision"] = precision
+    if _reasons(repo, fam):
+        facts["stack_notes"] = _reasons(repo, fam)
+    if reference_remote_code(repo):
+        facts["reference_remote_code"] = True
     return ModelCard(
         key=key, domain="llm", vendor=vendor, family=fam, checkpoint=checkpoint(repo), note=note, tier=tier,
         arch=ARCH.get(fam, "TX"), facts=facts, brief=brief(repo, fam, note, precision), stop_token_ids=stop_ids(repo),
         context=context, weight_bytes_per_step=weight, kv_bytes_per_token=kv, active_params=active, estimated=est,
         vllm_flags=("--trust-remote-code",) if remote else (), layer_types=layer_types or {},
-        waiting_for=tuple(_reasons(repo, fam)))
+        # The lineup's stack notes (vLLM main only, transformers >= x, remote code, ...) are what the
+        # blocks route on (serve_blocks); nothing about the model itself is left waiting.
+        waiting_for=())
 
 
 def task_id(model: str, config: str) -> str:
@@ -253,7 +275,8 @@ def serve_bundles(m, card: ModelCard) -> list[Bundle]:
             wquant = _cfg(wrepo).get("quant_method")
         if c["draft"]:
             draft = draft_of(*c["draft"])
-        blocks = serve_blocks(list(card.waiting_for), fam, draft, wquant)
+        blocks = serve_blocks(card.checkpoint.repo, _reasons(repo, fam), fam, draft,
+                              str(wlabel if weights is not None else card.facts.get("precision", "bf16")) not in UNQUANTIZED)
         waiting = BLOCKS.missing(blocks)
         if not card.stop_token_ids:
             waiting.append("model: stop token ids unknown")

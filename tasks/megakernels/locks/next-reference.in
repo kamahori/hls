@@ -1,0 +1,23 @@
+# The image the newer stack's reference engine runs on: torch 2.14, transformers 5.27.0 and
+# accelerate on the cuda base; `kernels` for transformers' fine-grained FP8 and MXFP4 paths, and
+# compressed-tensors for the llm-compressor formats (FP8, NVFP4, W4A16, 2:4 sparse), so the HF
+# reference loads a quantized variant at its own precision; with the packages the harness's
+# roles import beside them. Its own upload cutoff, later than the default.
+# Compiled into next-reference.txt by
+#   hls images lock-pip layer next-reference --task megakernels --server
+# uploads before 2026-12-09T00:00:00Z
+torch==2.14.0
+transformers==5.27.0
+accelerate
+kernels
+compressed-tensors
+safetensors
+tokenizers
+datasets
+pandas
+pyarrow
+fastapi
+uvicorn
+httpx
+pydantic
+xxhash

@@ -27,7 +27,11 @@
   "num_hidden_layers": 32,
   "num_key_value_heads": 20,
   "precision": "bf16",
+  "reference_remote_code": true,
   "sliding_window": 512,
+  "stack_notes": [
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": true,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.46.1",
@@ -46,8 +50,6 @@
  "unit": "",
  "vendor": "Microsoft",
  "vllm_flags": [],
- "waiting_for": [
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 6760129693
 }

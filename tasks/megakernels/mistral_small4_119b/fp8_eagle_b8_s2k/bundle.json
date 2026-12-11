@@ -8,7 +8,7 @@
   "baseline": "vllm_draft",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_5_13",
+  "images": "megakernels_quant",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"

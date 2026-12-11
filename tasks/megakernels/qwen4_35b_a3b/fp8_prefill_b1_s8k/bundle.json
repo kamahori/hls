@@ -8,7 +8,7 @@
   "baseline": "vllm",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_next",
+  "images": "megakernels_quant",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "qwen4_35b_a3b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "images megakernels_tf_next: a second lock directory (transformers >= the model's minimum, a vLLM that serves it)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-qwen4-35b-a3b-fp8-prefill-b1-s8k",
  "weights": {

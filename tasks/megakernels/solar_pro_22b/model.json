@@ -28,8 +28,12 @@
   "num_hidden_layers": 64,
   "num_key_value_heads": 10,
   "precision": "bf16",
+  "reference_remote_code": true,
   "rope_theta": 10000.0,
   "sliding_window": 2047,
+  "stack_notes": [
+   "vLLM main only (unpinned)"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.44.2",
@@ -49,8 +53,6 @@
  "unit": "",
  "vendor": "Upstage",
  "vllm_flags": [],
- "waiting_for": [
-  "vLLM main only (unpinned)"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 43951130491
 }

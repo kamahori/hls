@@ -5,10 +5,10 @@
   "mode": "decode"
  },
  "blocks": {
-  "baseline": "other_server",
+  "baseline": "hf_completions",
   "contract": "openai_completions",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_quant",
+  "images": "megakernels_hf",
   "scorer": "slo_latency",
   "verifiers": [
    "token_faithfulness"
@@ -27,11 +27,8 @@
  "launch_per_token": 1.0,
  "model": "bitnet_2b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "baseline other_server: a baseline for an architecture vLLM does not serve",
-   "images megakernels_quant: the quantization library in the reference image (the HF reference must load the format)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-bitnet-2b-ternary-b8-s2k",
  "weights": null,

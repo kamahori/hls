@@ -29,6 +29,10 @@
   "precision": "ternary",
   "quant_method": "bitnet",
   "rope_theta": 500000.0,
+  "stack_notes": [
+   "no vLLM baseline",
+   "ternary in the reference image"
+  ],
   "tie_word_embeddings": true,
   "torch_dtype": "bfloat16",
   "vocab_size": 128256
@@ -46,9 +50,6 @@
  "unit": "",
  "vendor": "Microsoft",
  "vllm_flags": [],
- "waiting_for": [
-  "no vLLM baseline",
-  "ternary in the reference image"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 1177792000
 }

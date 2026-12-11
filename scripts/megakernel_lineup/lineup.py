@@ -157,7 +157,7 @@ SERVE = [
  ("glm53_flash","Zhipu","hybrid","mg-4","zai-org/GLM-5.3-Flash","KDA + DSA over MLA, 288 experts, FP8",[]),
  ("qwen38_flash_next","Alibaba","hybrid","mg-4","Qwen/Qwen3.8-Flash-Next","3:1 Gated DeltaNet / Qwen sparse attention, 4 gated residual streams, n-gram embeddings, 512 experts top-10, 360 GB",[(SP,"mtp","Qwen/Qwen3.8-Flash-Next")]),
  ("deepseek_v41_flash","DeepSeek","mla","mg-4","deepseek-ai/DeepSeek-V4.1-Flash","causal encoder-decoder MoE: CSA2 with cross-layer KV sharing, Engram memory, 4-stream mHC; FP8 + 4-bit experts, 510 GB",[(SP,"mtp","deepseek-ai/DeepSeek-V4.1-Flash")]),
- ("kimi_k27_code","Moonshot","mla","mg-8","moonshotai/Kimi-K2.7-Code","1T MLA MoE, 384 experts, INT4 W4A16 g32 (595 GB): one 8×B200 node or 4×B300",[]),
+ ("kimi_k27_code","Moonshot","mla","mg-8","moonshotai/Kimi-K2.7-Code","1T MLA MoE, 384 experts, INT4 W4A16 g32 (595 GB): needs a whole 8-GPU node",[]),
 ]
 # LoRA serving: one adapter over a hybrid base (BTL-3)
 LORA_VARIANTS = {"qwen38_27b": [(LORA,"lora_btl3","badtheorylabs/BTL-3")]}

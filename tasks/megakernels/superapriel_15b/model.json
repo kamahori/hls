@@ -22,6 +22,10 @@
   "hidden_size": 5120,
   "model_type": "apriel2",
   "precision": "bf16",
+  "reference_remote_code": true,
+  "stack_notes": [
+   "no vLLM baseline"
+  ],
   "tie_word_embeddings": false,
   "transformers_version": "4.57.3",
   "vocab_size": 131072
@@ -38,8 +42,6 @@
  "unit": "",
  "vendor": "ServiceNow",
  "vllm_flags": [],
- "waiting_for": [
-  "no vLLM baseline"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 50141821840
 }

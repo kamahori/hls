@@ -36,6 +36,9 @@
   "quant_method": "fp8",
   "rope_theta": 10000,
   "sliding_window": 128,
+  "stack_notes": [
+   "nvfp4 in the reference image"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.57.1",
@@ -53,8 +56,6 @@
  "unit": "",
  "vendor": "DeepSeek",
  "vllm_flags": [],
- "waiting_for": [
-  "nvfp4 in the reference image"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 10756130391
 }

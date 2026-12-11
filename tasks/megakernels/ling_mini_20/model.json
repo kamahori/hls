@@ -33,7 +33,11 @@
   "num_shared_experts": 1,
   "partial_rotary_factor": 0.5,
   "precision": "bf16",
+  "reference_remote_code": true,
   "rope_theta": 600000,
+  "stack_notes": [
+   "remote code"
+  ],
   "tie_word_embeddings": false,
   "torch_dtype": "bfloat16",
   "transformers_version": "4.52.3",
@@ -54,8 +58,6 @@
  "vllm_flags": [
   "--trust-remote-code"
  ],
- "waiting_for": [
-  "remote code"
- ],
+ "waiting_for": [],
  "weight_bytes_per_step": 2096911013
 }

@@ -1,0 +1,12 @@
+# The megakernel tasks' newer serving stack, for the architectures vLLM 0.22.1 does not serve:
+# vLLM 0.35.0 (torch 2.14, transformers 5.25) on the cuda base, with the packages the harness's
+# roles import beside it. Its own upload cutoff, later than the default, because the models it
+# serves were released after it. Also the vLLM calibration member of those tasks.
+# Compiled into next-baseline.txt by
+#   hls images lock-pip layer next-baseline --task megakernels --server
+# uploads before 2026-12-09T00:00:00Z
+vllm==0.35.0
+fastapi
+uvicorn
+httpx
+pydantic
