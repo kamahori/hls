@@ -7,7 +7,7 @@
   "baseline": "vllm_chat",
   "contract": "omni_chat",
   "dataset": "video_prompts",
-  "images": "media",
+  "images": "media_video",
   "scorer": "slo_latency",
   "verifiers": [
    "answer_vs_reference"
@@ -26,10 +26,8 @@
  "launch_per_token": 1.0,
  "model": "qwen3_vl_2b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "dataset video_prompts: a video QA dataset"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-qwen3-vl-2b-vid8f-b1",
  "weights": null,

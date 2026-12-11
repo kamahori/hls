@@ -6,7 +6,10 @@ flight (``b``). The input axis decides the dataset:
 - ``img`` 448 or ``inp=image``: one VQAv2 photo (COCO, about 640x480) and a short question;
 - ``img`` 1344: one DocVQA scanned page (about 1700x2200) and a question about it;
 - ``imgs`` N: N distinct VQAv2 photos, the question about the first;
-- ``inp=speechNs`` / ``inp=audioNs``: a LibriSpeech clip of that length, asked for its transcript.
+- ``inp=speechNs`` / ``inp=audioNs``: a LibriSpeech clip of that length, asked for its transcript;
+- ``vid`` Nf: a NExT-QA video as N frames, one every 4 s; ``inp=videoNs``: the first N seconds of a
+  NExT-QA video at 2 frames a second (``chat_data.VideoQADataset``);
+- ``inp=text``: a Natural Questions question, text alone (``chat_data.TextQADataset``).
 
 Every request goes through HLS's ``OmniChatProtocol`` (OpenAI chat, content parts, text out).
 Correctness is HLS's omni gate: ``ReferenceRelativeVerifier`` over ``MixedModalityMatchMetric`` --
@@ -43,6 +46,7 @@ from hls.spec.workload import AllAtOnce, NoDelay, RequestLatencySLO, ShortOutput
 from hls.verify import MixedModalityMatchMetric, ReferenceRelativeVerifier
 from tasks.megakernels.common.asr import clip_seconds
 from tasks.megakernels.common.blocks import BLOCKS
+from tasks.megakernels.common.chat_data import TextQADataset, VideoQADataset
 from tasks.megakernels.common.datasets import AudioClipDataset, ImageQADataset
 from tasks.megakernels.common.manifest import Bundle, ModelCard
 from tasks.megakernels.common.references import HFChatReference
@@ -66,7 +70,18 @@ SPEECH_CAP = {10: 256, 30: 440, 60: 768}
 #: Model types the oracle is HLS's Qwen3-Omni reference for (the one HLS's omni task runs).
 QWEN3_OMNI = {"qwen3_omni_moe"}
 #: Latency budget per request (provisional: it only sets the scale of ``r``).
-IMAGE_BUDGET_MS = {"photo": 400.0, "document": 1200.0}
+IMAGE_BUDGET_MS = {"photo": 400.0, "document": 1200.0, "text": 250.0}
+#: Video inputs: (requests (test, dev), output cap, budget ms per frame on top of the photo budget).
+VIDEO_REQUESTS, VIDEO_CAP, VIDEO_BUDGET_MS_PER_FRAME = (128, 16), 64, 60.0
+#: Frame rate and first-frame time of each video input: ``vid=8f`` covers 32 s at one frame per 4 s;
+#: ``inp=videoNs`` is N seconds at 2 frames per second.
+VIDEO_SPARSE = (0.25, 2.0)
+VIDEO_DENSE_FPS = 2.0
+#: The remote-code tasks' bar: mean token agreement with the oracle's answer (``chat_remote``).
+MIN_AGREEMENT = 0.9
+#: Task-prompt inputs (``chat_remote.PROMPTS``): output cap by kind, and requests (test, dev).
+TASK_PROMPT_CAP = {"caption": 64, "detect": 256, "ocr": 512, "ocr_page": 1024}
+TASK_PROMPT_REQUESTS = (128, 16)
 SPEECH_BUDGET_MS, SPEECH_BUDGET_MS_PER_SEC = 150.0, 25.0
 BATCH_SCALE = {1: 1.0, 4: 1.25, 8: 1.5, 16: 2.0, 32: 2.5}
 _GREEDY = ('{"temperature":0.0,"top_p":1.0,"top_k":-1,"repetition_penalty":1.0,'
@@ -78,10 +93,14 @@ class Plan:
     checkpoint: str
     revision: str
     checkpoint_gib: int
-    #: ``photo``, ``document`` or ``speech``.
+    #: ``photo``, ``document``, ``speech``, ``video`` or ``text``.
     input: str
     images: int
     clip_sec: float
+    #: Video frames per request, their rate and the first frame's time.
+    frames: int
+    fps: float
+    start_sec: float
     lanes: int
     test: int
     dev: int
@@ -92,14 +111,27 @@ class Plan:
 
 
 def input_of(axes: dict) -> tuple[str, int, float]:
-    """(input kind, images per request, clip seconds) of a config's axes."""
+    """(input kind, images per request, clip or video seconds) of a config's axes."""
+    if "vid" in axes:
+        return "video", int(str(axes["vid"]).rstrip("f")), 0.0
     if "imgs" in axes:
         return "photo", int(axes["imgs"]), 0.0
     if "img" in axes:
         return ("document" if int(axes["img"]) > 768 else "photo"), 1, 0.0
+    if "task" in axes:  # Florence-2's task prompts
+        return {"caption": "caption", "detect": "detect", "ocr": "ocr"}[str(axes["task"])], 1, 0.0
+    if axes.get("mode") in ("base", "tiled"):  # DeepSeek-OCR's resolution modes
+        return "ocr_page", 1, 0.0
+    if axes.get("op") == "understand":
+        return "photo", 1, 0.0
     inp = str(axes.get("inp", ""))
     if inp == "image":
         return "photo", 1, 0.0
+    if inp == "text":
+        return "text", 0, 0.0
+    m = re.fullmatch(r"video(\d+(?:s|min))", inp)
+    if m:
+        return "video", 0, clip_seconds(m.group(1))
     m = re.fullmatch(r"(?:speech|audio)(\d+(?:s|min))", inp)
     if m:
         return "speech", 0, clip_seconds(m.group(1))
@@ -110,17 +142,31 @@ def plan(card: ModelCard, bundle: Bundle) -> Plan:
     kind, images, sec = input_of(bundle.axes)
     lanes = int(bundle.axes.get("b", 1))
     scale = BATCH_SCALE.get(lanes, 1.0 + lanes / 16)
-    if kind == "speech":
+    frames, fps, start = 0, 0.0, 0.0
+    if kind == "video":
+        # vid=Nf: N frames, one every 4 s; videoNs: N s at 2 frames a second.
+        frames, (fps, start) = (images, VIDEO_SPARSE) if images else (int(sec * VIDEO_DENSE_FPS), (VIDEO_DENSE_FPS, 0.25))
+        images = 0
+        (test, dev), cap = VIDEO_REQUESTS, VIDEO_CAP
+        budget = (IMAGE_BUDGET_MS["photo"] + VIDEO_BUDGET_MS_PER_FRAME * frames) * scale
+    elif kind == "speech":
         key = min((k for k in SPEECH_REQUESTS if k >= sec), default=max(SPEECH_REQUESTS))
         (test, dev), cap = SPEECH_REQUESTS[key], SPEECH_CAP[key]
         budget = (SPEECH_BUDGET_MS + SPEECH_BUDGET_MS_PER_SEC * sec) * scale
+    elif kind == "text":
+        (test, dev), cap = IMAGE_REQUESTS, IMAGE_CAP
+        budget = IMAGE_BUDGET_MS["text"] * scale
+    elif kind in TASK_PROMPT_CAP:
+        (test, dev), cap = TASK_PROMPT_REQUESTS, TASK_PROMPT_CAP[kind]
+        budget = IMAGE_BUDGET_MS["document" if kind.startswith("ocr") else "photo"] * (cap / IMAGE_CAP) * scale
     else:
         (test, dev), cap = IMAGE_REQUESTS, IMAGE_CAP
         budget = IMAGE_BUDGET_MS[kind] * (1 + 0.5 * (images - 1)) * scale
     ckpt_gib = math.ceil(card.checkpoint.bytes / 2**30) or 1
     return Plan(checkpoint=card.checkpoint.repo, revision=card.checkpoint.revision or "", checkpoint_gib=ckpt_gib,
-                input=kind, images=images, clip_sec=sec, lanes=lanes, test=max(test, lanes), dev=dev,
-                output_cap=cap, budget_ms=round(budget), memory_gib=max(64, 2 * ckpt_gib + 48),
+                input=kind, images=images, clip_sec=sec, frames=frames, fps=fps, start_sec=start, lanes=lanes,
+                test=max(test, lanes), dev=dev, output_cap=cap, budget_ms=round(budget),
+                memory_gib=max(64, 2 * ckpt_gib + 48),
                 launch_budget=LaunchBudget(per_token=bundle.launch_per_token, per_request=bundle.launch_per_request))
 
 
@@ -129,7 +175,7 @@ def plan(card: ModelCard, bundle: Bundle) -> Plan:
 # ---------------------------------------------------------------------------------------------
 @BLOCKS.provide("contract", "omni_chat", "RequestResponseContract + OmniChatProtocol (OpenAI chat, image/audio parts)")
 def _contract(card: ModelCard, bundle: Bundle, p: Plan) -> RequestResponseContract:
-    mods = {"text", "audio"} if p.input == "speech" else {"text", "image"}
+    mods = {"text", {"speech": "audio", "video": "video", "text": "text"}.get(p.input, "image")}
     return RequestResponseContract(path="/v1/chat/completions", input_modalities=frozenset(mods),
                                    output_modalities=frozenset({"text"}), transport="http",
                                    protocol=OmniChatProtocol(model=p.checkpoint))
@@ -145,6 +191,28 @@ def _dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
         dataset = ImageQADataset(**corpus, images=p.images, lanes=p.lanes,
                                  corpus_size=900 if p.input == "document" else 1200)
     return DataSource(dataset=dataset, split=SplitSpec(dev=Count(value=p.dev), test=Count(value=p.test)))
+
+
+@BLOCKS.provide("dataset", "video_prompts", "VideoQADataset: NExT-QA open-ended questions, each video sampled into "
+                "JPEG frames at a fixed rate (vid=Nf: one per 4 s; videoNs: 2 per second)")
+def _video_dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
+    dataset = VideoQADataset(frames=p.frames, fps=p.fps, start_sec=p.start_sec, corpus_size=p.test + p.dev,
+                             lanes=p.lanes)
+    return DataSource(dataset=dataset, split=SplitSpec(dev=Count(value=p.dev), test=Count(value=p.test)))
+
+
+@BLOCKS.provide("dataset", "text_prompts", "TextQADataset: Natural Questions (nq_open) questions, text alone")
+def _text_dataset(card: ModelCard, bundle: Bundle, p: Plan) -> DataSource:
+    return DataSource(dataset=TextQADataset(lanes=p.lanes),
+                      split=SplitSpec(dev=Count(value=p.dev), test=Count(value=p.test)))
+
+
+@BLOCKS.provide("images", "media_video", "the media images, harness roles on the reference image (PyAV samples the "
+                "videos at provision time)")
+def _video_images(card: ModelCard, bundle: Bundle, p: Plan):
+    from tasks.megakernels.common.asr import media_images
+    return media_images(["sh", "-c", 'exec vllm serve "$HLS_WEIGHTS_DIR" "$@"', "vllm-baseline"]).model_copy(
+        update={"harness_on_reference": True})
 
 
 def _oracle(card: ModelCard, p: Plan):
@@ -165,11 +233,19 @@ def _gate(card: ModelCard, bundle: Bundle, p: Plan) -> ReferenceRelativeVerifier
 
 @BLOCKS.provide("baseline", "vllm_chat", "stock vLLM 0.28 serving the checkpoint's OpenAI chat endpoint")
 def _baseline(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
-    limit = {"audio": 1} if p.input == "speech" else {"image": max(p.images, 1)}
-    return Baseline(image=f"hls-baseline-{bundle.task_id}",
-                    serve_command=["--served-model-name", p.checkpoint, "--max-num-seqs", str(max(p.lanes, 8)),
-                                   "--limit-mm-per-prompt", json.dumps(limit, separators=(",", ":")),
-                                   "--override-generation-config", _GREEDY])
+    return Baseline(image=f"hls-baseline-{bundle.task_id}", serve_command=vllm_chat_args(p))
+
+
+def vllm_chat_args(p: Plan, extra: tuple[str, ...] = ()) -> list[str]:
+    """``vllm serve`` flags of a chat baseline: the inputs a prompt carries, greedy decode, and for video every
+    frame sent read at the dataset's rate (no resampling)."""
+    limit = ({"audio": 1} if p.input == "speech" else {"video": 1} if p.input == "video" else
+             {} if p.input == "text" else {"image": max(p.images, 1)})
+    args = ["--served-model-name", p.checkpoint, "--max-num-seqs", str(max(p.lanes, 8)),
+            "--limit-mm-per-prompt", json.dumps(limit, separators=(",", ":")), *extra]
+    if p.input == "video":
+        args += ["--media-io-kwargs", json.dumps({"video": {"num_frames": -1, "fps": p.fps}}, separators=(",", ":"))]
+    return args + ["--override-generation-config", _GREEDY]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -185,15 +261,15 @@ your budget.
 @WORKLOAD@
 @INPUT@ The development split on disk has requests of the same shape, with their reference answers.
 
-**Your score is SLO-normalized latency against stock vLLM.** For every request:
+**Your score is SLO-normalized latency against @BASELINE@.** For every request:
 
     r      = (time from request sent to response complete) / @BUDGET@ ms
     credit = log(1 / r)
 
     score  = exp( mean credit over every request - baseline credit )   higher is better.
 
-The baseline credit is vLLM's own on the same requests, so the score is your geometric-mean speedup over
-vLLM.
+The baseline credit is @BASELINE@'s own on the same requests, so the score is your geometric-mean speedup
+over it.
 
 **The launch budget.** The grader counts the GPU kernels your server runs, with a CUPTI activity tracer it
 loads into your server process (`CUDA_INJECTION64_PATH`). Every kernel that starts between the grader
@@ -231,6 +307,28 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
         inp = (f"Every request carries one clip of read English speech (LibriSpeech), {length} long at most and "
                f"at least three quarters of that, and asks: \"{TRANSCRIBE}\"")
         metric, encoder = "transcription accuracy (`1 - WER`, normalised with Whisper's `EnglishTextNormalizer`)", "audio"
+    elif p.input == "video":
+        span = f"{p.frames / p.fps:g}"
+        inp = (f"Every request carries one video (a NExT-QA clip of everyday activity, about 640x360 pixels) as "
+               f"{p.frames} JPEG frames sampled {p.fps:g} per second over {span} seconds, frame k being the picture at "
+               f"k/{p.fps:g} s, and a question about it to answer with a short phrase. Read every frame, at its own "
+               "resolution, at that rate: do not drop or resample frames.")
+        metric, encoder = "answer word F1 against the dataset's reference answers", "vision"
+    elif p.input in TASK_PROMPT_CAP:
+        from tasks.megakernels.common.chat_remote import PROMPTS
+        what = ("one scanned document page (DocVQA, about 1700x2200 pixels)" if p.input.startswith("ocr") else
+                "one COCO photo (VQAv2, about 640x480 pixels)")
+        task = {"caption": "a caption", "detect": "the objects detected, each a label and its box as location tokens",
+                "ocr": "the text read off the page", "ocr_page": "the page's text, transcribed"}[p.input]
+        inp = (f"Every request carries {what} and the text prompt `{PROMPTS[p.input]}`, which is the whole prompt "
+               f"as the checkpoint's own processor and example code take it; the answer is {task}, decoded "
+               f"greedily, at most {p.output_cap} tokens. Images are sent at their own resolution.")
+        metric, encoder = ("token agreement (words and location tokens, F1) with the reference's own answer to the "
+                           "same request, averaged over the run"), "vision"
+    elif p.input == "text":
+        inp = ("Every request is text alone: an open-domain question (Natural Questions) to answer with a short "
+               "phrase. No image or audio is sent.")
+        metric, encoder = "answer word F1 against the dataset's reference answers", "(unused) vision"
     else:
         what = ("one scanned document page (DocVQA, about 1700x2200 pixels)" if p.input == "document" else
                 "one COCO photo (VQAv2, about 640x480 pixels)" if p.images == 1 else
@@ -240,7 +338,10 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
         metric, encoder = "answer word F1 against the dataset's reference answers", "vision"
     fills = {"@WORKLOAD@": _ONE if p.lanes == 1 else _MANY.replace("@LANES@", str(p.lanes)), "@INPUT@": inp,
              "@BUDGET@": f"{p.budget_ms:g}", "@LAUNCH@": p.launch_budget.describe(), "@METRIC@": metric,
-             "@FLOOR@": f"{REL_FLOOR * 100:g}", "@ENCODER@": encoder, "@MODEL@": media_model_lines(card)}
+             "@FLOOR@": f"{(MIN_AGREEMENT if p.input in TASK_PROMPT_CAP else REL_FLOOR) * 100:g}",
+             "@ENCODER@": encoder, "@MODEL@": media_model_lines(card),
+             "@BASELINE@": ("stock vLLM" if bundle.blocks.baseline.startswith("vllm") else
+                            "a batching transformers server running the checkpoint's own code")}
     text = _BRIEF
     for key, value in fills.items():
         text = text.replace(key, value)
@@ -281,8 +382,8 @@ def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
                                       slo=RequestLatencySLO(target_ms=p.budget_ms),
                                       mean_turns_per_session=p.test / p.lanes),
                     verifiers=verifiers)
-    per_request = (p.clip_sec * 32_000 * 4 / 3 if p.input == "speech" else
-                   (2_400_000 if p.input == "document" else 220_000) * p.images)
+    per_request = (p.clip_sec * 32_000 * 4 / 3 if p.input == "speech" else 60_000 * p.frames if p.input == "video"
+                   else 2_000 if p.input == "text" else (2_400_000 if p.input in ("document", "ocr", "ocr_page") else 220_000) * p.images)
     request_bytes = int(per_request * (p.test + p.dev) * 1.1)
     task = TaskSpec(
         id=bundle.task_id, model=spec, hardware=hardware, contract=contract, tenants=[tenant], scorer=scorer, seed=42,

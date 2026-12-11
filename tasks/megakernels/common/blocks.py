@@ -89,12 +89,12 @@ _P = BLOCKS.pending
 # contracts
 _P("contract", "chat_vision", "RequestResponseContract + OpenAIChatProtocol with image parts",
    "a vision-language reference wrapper for the token gate")
-_P("contract", "embeddings", "an OpenAI /v1/embeddings wire protocol", "an embeddings wire protocol and driver")
+_P("contract", "omni_speech_out", "the omni chat wire with a spoken reply (text and audio out)",
+   "a contract whose reply carries the model's speech (its talker's codec codes or waveform) beside the text, "
+   "and a reference that runs the talker")
 
 # datasets
 _P("dataset", "audio_clips", "audio at fixed lengths for codecs, encoders, VAD and diarization", "an audio dataset")
-_P("dataset", "multimodal_prompts", "text, image, audio and video prompts", "a multimodal prompt dataset")
-_P("dataset", "text_pairs", "texts and query-document pairs at fixed lengths", "an embedding dataset")
 _P("dataset", "image_prompts", "image questions and documents for VLMs and OCR", "a VLM prompt dataset")
 _P("dataset", "vision_inputs", "images and videos at fixed resolutions", "a vision input dataset")
 _P("dataset", "generation_prompts", "prompts with fixed noise seeds and captured latents per step",
@@ -107,15 +107,18 @@ _P("dataset", "time_series", "series at fixed context lengths", "a time-series d
 _P("verifier", "exact_tokens", "exact greedy token ids against the reference (CTC/RNN-T/TDT/AED, codec codes)",
    "an exact-token verifier for non-chat outputs")
 _P("verifier", "answer_vs_domain_reference", "the omni gate against a reference for this checkpoint",
-   "a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)")
-_P("dataset", "video_prompts", "videos at fixed frame counts with questions", "a video QA dataset")
-_P("dataset", "text_prompts", "text-only questions for a multimodal model's text path", "a text QA dataset for chat models")
+   "a route in servers/chat_remote.py for this checkpoint's own code or package, validated on the checkpoint "
+   "(Kimi-Audio: the kimia_infer package; BAGEL: its GitHub code; Janus-Pro: the janus package; LFM3-Omni: "
+   "remote code needing transformers >= 5.19, the newer lock stack; Nemotron-3-Nano-Omni: remote code, a 66 GB "
+   "checkpoint not yet validated)")
+_P("verifier", "answer_vs_reference_omni_video", "the omni gate with a Qwen3-Omni oracle that reads video",
+   "Qwen3-Omni's oracle (hls.reference.omni.Qwen3OmniReference) reads image, audio and text parts only: a video "
+   "path for it, validated on the 30B checkpoint (70 GB)")
 _P("verifier", "codec_fidelity", "CodecFidelityVerifier + TtsReportFaithfulnessVerifier", "a reference for this model")
 _P("verifier", "denoising_oracle", "a verifier for diffusion LMs: the served denoising trajectory replayed through the reference",
    "an oracle for a block-denoising schedule (teacher forcing does not apply to a non-autoregressive model)")
 _P("verifier", "token_faithfulness_seq2seq", "TokenFaithfulnessVerifier with an encoder-decoder HF reference",
    "teacher forcing through an encoder-decoder reference (HFReference is decoder-only)")
-_P("verifier", "embedding_cosine", "cosine similarity and top-k agreement with the reference", "an embedding verifier")
 _P("verifier", "metric_vs_reference", "ReferenceRelativeVerifier over the domain's metric (DER, IoU, RMSD, RMSE, ...)",
    "the domain metric")
 

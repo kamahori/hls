@@ -46,6 +46,7 @@ from tasks.megakernels.common.vision import ENCODERS  # noqa: E402
 from tasks.megakernels.common.duplex import DUPLEX_MODELS, DUPLEX_PENDING  # noqa: E402
 from tasks.megakernels.common.tts import TTS_MODELS, TTS_PENDING  # noqa: E402
 from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
+from tasks.megakernels.servers.chat_remote import MODEL_TYPES as CHAT_REMOTE_TYPES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
                                                Hardware, ModelCard, Status, write_json)
 
@@ -367,8 +368,8 @@ SECTION_KIND = {
                                                  verifiers=("exact_tokens",), scorer="slo_latency",
                                                  baseline="domain_server", images="domain_stack")),
     "Embedding and retrieval": ("embedding", dict(contract="embeddings", dataset="text_pairs",
-                                                  verifiers=("embedding_cosine",), scorer="call_latency",
-                                                  baseline="domain_server", images="domain_stack")),
+                                                  verifiers=("embedding_cosine",), scorer="embed_latency",
+                                                  baseline="vllm_embed", images="media_embed")),
     "Vision-language and OCR": ("vlm", dict(contract="chat_vision", dataset="image_prompts",
                                             verifiers=("token_faithfulness",), scorer="slo_latency",
                                             baseline="domain_server", images="domain_stack")),
@@ -407,6 +408,11 @@ def asr_blocks(key: str, axes: dict, b: dict) -> None:
 
 #: Model types the chat kind serves: transformers 5.17 loads them (the oracle) and vLLM 0.28 serves them.
 CHAT_MODEL_TYPES = {"qwen3_vl", "smolvlm", "gemma3n", "qwen2_5_omni", "qwen3_omni_moe"}
+#: Model types served from the checkpoint's own code (servers/chat_remote.py) in the legacy-transformers images.
+REMOTE_MODEL_TYPES = set(CHAT_REMOTE_TYPES)
+#: Of those, the architectures vLLM 0.28 serves natively (the baseline; DeepSeek-OCR in its tiled mode only); the
+#: rest get the transformers server.
+VLLM_REMOTE_ARCHS = {"DeepseekOCRForCausalLM"}
 
 
 def chat_blocks(key: str, axes: dict, b: dict) -> None:
@@ -414,11 +420,21 @@ def chat_blocks(key: str, axes: dict, b: dict) -> None:
     inputs and the omni gate when transformers and vLLM both serve the model."""
     b.update(contract="omni_chat", dataset="chat_inputs", verifiers=("answer_vs_reference",), scorer="slo_latency",
              baseline="vllm_chat", images="media")
-    if MEDIA.get(key, {}).get("model_type") not in CHAT_MODEL_TYPES:
+    model_type = MEDIA.get(key, {}).get("model_type")
+    if model_type in REMOTE_MODEL_TYPES:
+        arch = (MEDIA.get(key, {}).get("architectures") or [""])[0]
+        vllm = arch in VLLM_REMOTE_ARCHS and axes.get("mode") in (None, "tiled")
+        b.update(verifiers=("agreement_vs_remote_reference",), baseline="vllm_chat_remote" if vllm else "hf_chat_remote",
+                 images="chat_remote_vllm" if vllm else "chat_remote_legacy")
+    elif model_type not in CHAT_MODEL_TYPES:
         b.update(verifiers=("answer_vs_domain_reference",), baseline="domain_server", images="domain_stack")
     inp = str(axes.get("inp", ""))
     if "vid" in axes or inp.startswith("video"):
         b["dataset"] = "video_prompts"
+        if b["images"] == "media":
+            b["images"] = "media_video"
+        if MEDIA.get(key, {}).get("model_type") == "qwen3_omni_moe":
+            b["verifiers"] = ("answer_vs_reference_omni_video",)
     elif inp == "text":
         b["dataset"] = "text_prompts"
     elif not ({"img", "imgs"} & set(axes) or inp == "image" or inp.startswith(("speech", "audio"))):
@@ -469,12 +485,15 @@ def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
         tts_blocks(key, b)
     if kind == "duplex":
         duplex_blocks(key, b)
-    if kind in ("vlm", "omni") and b["contract"] in ("omni_chat", "chat_vision"):
+    generation = kind == "omni" and str(axes.get("op", "")) in ("genstep", "imagegen", "genimg384")
+    if kind in ("vlm", "omni") and b["contract"] in ("omni_chat", "chat_vision") and not generation:
         chat_blocks(key, axes, b)
         kind = "chat"
-    if kind == "omni" and str(axes.get("op", "")) in ("genstep", "imagegen", "genimg384"):
+    if generation:
         b.update(contract="tensor_step", dataset="generation_prompts", verifiers=("tensor_tolerance",),
                  scorer="call_latency")
+    if kind == "chat" and str(axes.get("op", "")) == "speechout":
+        b.update(contract="omni_speech_out")
     if section in _METRIC_SECTIONS and b["contract"] == "tensor_step":
         b["verifiers"] = ("tensor_tolerance", "metric_vs_reference")
     if kind == "codec" and key in CODECS and str(axes.get("op")) in ("enc", "dec"):

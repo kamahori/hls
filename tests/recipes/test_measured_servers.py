@@ -14,31 +14,11 @@ from hls.taskref import TaskRef, load_task
 
 VLLM = (["sh", "-c", 'exec vllm serve "$HLS_WEIGHTS_DIR" "$@"', "vllm-baseline"],
         {"PYTHONPATH": "/opt/hls-src/src:/opt/hls-src", "PYTHONUNBUFFERED": "1"})
-_HLS_ENV = {"PYTHONPATH": "/opt/hls-src/src:/opt/hls-src", "PYTHONUNBUFFERED": "1"}
-#: A megakernel bundle's baseline block -> how its baseline image starts.
-MEGAKERNEL_STARTS = {
-    **{b: VLLM for b in ("vllm", "vllm_next", "vllm_mtp", "vllm_draft", "vllm_lora")},
-    "vllm_chat": (VLLM[0], {}),
-    "hf_completions": (["python", "/app/server_hf_completions.py"], _HLS_ENV),
-    "vllm_asr": (["python", "/app/server_vllm_asr.py"], {}),
-    "hf_asr": (["python", "/app/server_hf_asr.py"], {}),
-    "tensor_server": (["python", "/app/server_tensor_step.py"], {}),
-    "tts_server": (["python", "/app/server_tts.py"], {}),
-    "moshi_duplex": (["python", "/app/server_duplex.py"], {}),
-}
-
-
 def _megakernel_start(task: str):
-    from tasks.megakernels.common.manifest import read_bundle
-    from pathlib import Path
-    bundle_dir = Path(importlib.import_module(catalog.task_module(task)).__file__).parent
-    bundle = read_bundle(bundle_dir)
-    if bundle.blocks.baseline in ("nemo_server", "asr_toolkit_server", "asr_stream_server"):
-        # The ASR toolkits' server, or vLLM's realtime adapter, as the model's toolkit names it.
-        from tasks.megakernels.common.asr_toolkit import _ENTRY, toolkit_of
-        from tasks.megakernels.common.manifest import read_card
-        return (_ENTRY[toolkit_of(read_card(bundle_dir.parent)).baseline], {})
-    return MEGAKERNEL_STARTS[bundle.blocks.baseline]
+    """A megakernel bundle's baseline starts as its kind's image block declares (stock vLLM, or the
+    family's adapters and servers in tasks/megakernels/servers); its own tests check each kind's."""
+    b = catalog.task_images(task).baseline
+    return (b.entrypoint, b.runtime_env)
 
 
 EXPECTED = {

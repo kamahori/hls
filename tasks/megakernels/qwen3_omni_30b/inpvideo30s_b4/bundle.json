@@ -7,10 +7,10 @@
   "baseline": "vllm_chat",
   "contract": "omni_chat",
   "dataset": "video_prompts",
-  "images": "media",
+  "images": "media_video",
   "scorer": "slo_latency",
   "verifiers": [
-   "answer_vs_reference"
+   "answer_vs_reference_omni_video"
   ]
  },
  "config": "inpvideo30s_b4",
@@ -28,7 +28,7 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "dataset video_prompts: a video QA dataset"
+   "verifier answer_vs_reference_omni_video: Qwen3-Omni's oracle (hls.reference.omni.Qwen3OmniReference) reads image, audio and text parts only: a video path for it, validated on the 30B checkpoint (70 GB)"
   ]
  },
  "task_id": "megakernel-qwen3-omni-30b-inpvideo30s-b4",

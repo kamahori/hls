@@ -25,6 +25,7 @@ from hls.core.payloads import (MAX_TOKEN_ID, MIN_TOKEN_ID, AudioPayload, CodecPo
                                TopLogprob)
 from hls.core.poly import Poly
 from hls.core.trace import ArtifactResponse, PartialOutput
+from hls.core.video import VideoPayload
 from hls.spec.drivers import message_content, messages_of
 
 
@@ -1090,8 +1091,10 @@ _OMNI_BRIEF = """\
 Accept OpenAI multimodal chat/completions requests: each message's ``content`` is a
 list of typed parts -- ``{"type": "text", ...}``, ``{"type": "image_url", "image_url":
 {"url": "data:image/...;base64,..."}}``, and ``{"type": "input_audio", "input_audio":
-{"data": "<base64 WAV>", "format": "wav"}}``. A request may carry an image + a question
-or a speech clip; its text part says what to do with the input. Decode greedily and
+{"data": "<base64 WAV>", "format": "wav"}}``, and ``{"type": "video_url", "video_url": {"url":
+"data:video/jpeg;base64,<frame>,<frame>,..."}}`` (a video as its sampled JPEG frames, joined with
+commas). A request may carry an image, a video or a speech clip and a question, or text alone; its
+text part says what to do with the input. Decode greedily and
 return a normal chat completion whose message content is the text answer.
 
 Request:
@@ -1161,6 +1164,8 @@ class OmniChatProtocol(OpenAIChatProtocol):
             elif isinstance(p, AudioPayload):
                 parts.append({"type": "input_audio",
                               "input_audio": {"data": p.audio_b64, "format": "wav"}})
+            elif isinstance(p, VideoPayload):
+                parts.append({"type": "video_url", "video_url": {"url": p.data_uri()}})
         return parts
 
     def encode_request(self, env: Envelope, *, stream: bool = False) -> dict:

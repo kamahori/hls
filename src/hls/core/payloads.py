@@ -338,3 +338,9 @@ class Envelope(BaseModel):
             if p.modality == modality:
                 return p
         return None
+
+
+# Modalities defined in their own modules, registered whenever payloads are (a trace or a stored
+# answer naming one must validate wherever an Envelope does).
+from hls.core import embedding as _embedding  # noqa: E402,F401
+from hls.core import video as _video  # noqa: E402,F401

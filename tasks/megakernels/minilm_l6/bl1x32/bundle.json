@@ -3,11 +3,11 @@
   "bl": "1x32"
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "vllm_embed",
   "contract": "embeddings",
   "dataset": "text_pairs",
-  "images": "domain_stack",
-  "scorer": "call_latency",
+  "images": "media_embed",
+  "scorer": "embed_latency",
   "verifiers": [
    "embedding_cosine"
   ]
@@ -25,14 +25,8 @@
  "launch_per_token": 0.0,
  "model": "minilm_l6",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "contract embeddings: an embeddings wire protocol and driver",
-   "dataset text_pairs: an embedding dataset",
-   "verifier embedding_cosine: an embedding verifier",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-minilm-l6-bl1x32",
  "weights": null,

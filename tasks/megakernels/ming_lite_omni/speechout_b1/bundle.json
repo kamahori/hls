@@ -5,7 +5,7 @@
  },
  "blocks": {
   "baseline": "domain_server",
-  "contract": "omni_chat",
+  "contract": "omni_speech_out",
   "dataset": "multimodal_prompts",
   "images": "domain_stack",
   "scorer": "slo_latency",
@@ -28,8 +28,8 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "dataset multimodal_prompts: a multimodal prompt dataset",
-   "verifier answer_vs_domain_reference: a reference engine for a checkpoint transformers 5.17 does not load (remote code or its own package)",
+   "contract omni_speech_out: a contract whose reply carries the model's speech (its talker's codec codes or waveform) beside the text, and a reference that runs the talker",
+   "verifier answer_vs_domain_reference: a route in servers/chat_remote.py for this checkpoint's own code or package, validated on the checkpoint (Kimi-Audio: the kimia_infer package; BAGEL: its GitHub code; Janus-Pro: the janus package; LFM3-Omni: remote code needing transformers >= 5.19, the newer lock stack; Nemotron-3-Nano-Omni: remote code, a 66 GB checkpoint not yet validated)",
    "baseline domain_server: a baseline image for the domain's serving stack",
    "images domain_stack: a lock directory for the domain's stack"
   ]

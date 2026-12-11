@@ -17,8 +17,8 @@ from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 
-from tasks.megakernels.common import (asr, asr_toolkit, chat, codec, duplex, layer, serve, spec,  # noqa: F401 (units, blocks)
-                                      tensor_step, tts, vision)
+from tasks.megakernels.common import (asr, asr_toolkit, chat, chat_remote, codec, duplex, embed, layer,  # noqa: F401 (units, blocks)
+                                      serve, spec, tensor_step, tts, vision)
 from tasks.megakernels.common.manifest import Bundle, ModelCard, read_bundle, read_card
 
 #: Kind -> assembler. A kind missing here has bundles but no task modules yet.
@@ -32,6 +32,7 @@ KINDS: dict[str, Callable[[ModelCard, Bundle], SimpleNamespace]] = {
     "vision": tensor_step.assemble,
     "tts": tts.assemble,
     "duplex": duplex.assemble,
+    "embedding": embed.assemble,
 }
 
 

@@ -157,7 +157,7 @@ def test_every_ready_task_module_builds(key: str) -> None:
         assert tenant.data_source.dataset.lanes == bundle.axes.get("b", bundle.axes.get("st", 1))
         if bundle.blocks.images == "media":
             assert {d.name for d in images.decls} >= {"megakernels-media-baseline", "megakernels-media-reference"}
-        else:  # a toolkit's images (asr_toolkit.toolkit_images)
+        else:  # the kind's own images (asr_toolkit, chat_remote, embed)
             assert {m.IMAGES.baseline.image.name, m.IMAGES.reference.name} <= {d.name for d in images.decls}
         assert "@" not in m.ARTIFACT.brief.template_str.replace("@ ", "")
 
@@ -264,7 +264,7 @@ def test_chat_inputs_follow_the_axes() -> None:
     assert input_of({"imgs": 4, "b": 1}) == ("photo", 4, 0.0)
     assert input_of({"inp": "speech60s", "b": 4}) == ("speech", 0, 60.0)
     with pytest.raises(ValueError):
-        input_of({"inp": "video30s"})
+        input_of({"inp": "hologram"})
 
 
 def test_asr_baseline_follows_what_vllm_serves() -> None:

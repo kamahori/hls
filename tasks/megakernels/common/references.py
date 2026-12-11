@@ -22,6 +22,7 @@ from hls.core.decode import DecodeConfig, Sample
 from hls.core.engine import Engine
 from hls.core.model import ModelSpec
 from hls.core.payloads import AudioPayload, Envelope, ImagePayload, TextPayload
+from hls.core.video import VideoPayload
 from hls.reference.engines import ReferenceEngine
 from hls.reference.references import Reference
 
@@ -166,11 +167,48 @@ class HFChatEngine(ReferenceEngine, Generate):
                               "image": PILImage.open(io.BytesIO(decode_image_bytes(p.image_b64))).convert("RGB")})
             elif isinstance(p, AudioPayload):
                 parts.append({"type": "audio", "audio": decode_clip(p.audio_b64)})
+            elif isinstance(p, VideoPayload):
+                parts.append({"type": "video", "video": p})
             elif isinstance(p, TextPayload):
                 parts.append({"type": "text", "text": p.text or ""})
         if not parts:
             raise TypeError(f"HFChatEngine got an empty prompt for {prompt.request_id!r}")
         return parts
+
+    @staticmethod
+    def _video(p: VideoPayload):
+        """A video payload's frames as one (frames, height, width, 3) array, and their metadata: frame ``k``
+        is at ``k / fps`` seconds, every frame kept (no resampling)."""
+        import base64
+        import io
+
+        import numpy as np
+        from PIL import Image as PILImage  # type: ignore[import-untyped]
+        from transformers.video_utils import VideoMetadata  # type: ignore[import-untyped]
+
+        frames = np.stack([np.asarray(PILImage.open(io.BytesIO(base64.b64decode(f))).convert("RGB"))
+                           for f in p.frames_b64])
+        n = len(p.frames_b64)
+        meta = VideoMetadata(total_num_frames=n, fps=p.fps, width=int(frames.shape[2]), height=int(frames.shape[1]),
+                             duration=n / p.fps, frames_indices=list(range(n)), video_backend="jpeg_sequence")
+        return frames, meta
+
+    def _inputs_with_video(self, convos: list[list[dict]]):
+        """Processor inputs for conversations holding videos: the chat template renders the text with a
+        placeholder per video, and the processor reads the frames with their own metadata, unsampled."""
+        images, videos, metas = [], [], []
+        for convo in convos:
+            for part in convo[0]["content"]:
+                if part["type"] == "image":
+                    images.append(part["image"])
+                elif part["type"] == "video":
+                    frames, meta = self._video(part.pop("video"))
+                    videos.append(frames)
+                    metas.append(meta)
+        texts = [self._processor.apply_chat_template(c, add_generation_prompt=True, tokenize=False)  # type: ignore[union-attr]
+                 for c in convos]
+        return self._processor(text=texts, images=images or None, videos=videos, video_metadata=metas,  # type: ignore[misc]
+                               do_sample_frames=False, padding=True, return_tensors="pt")
 
     def answer(self, prompts: list[Envelope], max_new: int) -> list[str]:
         """Greedy answers to *prompts*, as one left-padded batch."""
@@ -182,9 +220,12 @@ class HFChatEngine(ReferenceEngine, Generate):
         if tok is not None:
             tok.padding_side = "left"
         try:
-            inputs = self._processor.apply_chat_template(  # type: ignore[union-attr]
-                convos, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt",
-                padding=True)
+            if any(part["type"] == "video" for c in convos for part in c[0]["content"]):
+                inputs = self._inputs_with_video(convos)
+            else:
+                inputs = self._processor.apply_chat_template(  # type: ignore[union-attr]
+                    convos, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt",
+                    padding=True)
         finally:
             if tok is not None and prev is not None:
                 tok.padding_side = prev

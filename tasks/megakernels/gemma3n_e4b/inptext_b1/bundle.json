@@ -26,10 +26,8 @@
  "launch_per_token": 1.0,
  "model": "gemma3n_e4b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "dataset text_prompts: a text QA dataset for chat models"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-gemma3n-e4b-inptext-b1",
  "weights": null,
