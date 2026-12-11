@@ -38,6 +38,9 @@ from tasks.megakernels.common import assemble  # noqa: E402,F401  (registers the
 from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
 from tasks.megakernels.common.serve import UNQUANTIZED  # noqa: E402
+from tasks.megakernels.common import tensor_step as TS  # noqa: E402
+from tasks.megakernels.common.codec import CODECS  # noqa: E402
+from tasks.megakernels.common.vision import ENCODERS  # noqa: E402
 from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
                                                Hardware, ModelCard, Status, write_json)
@@ -321,15 +324,22 @@ def _layer_axes(name: str, types: dict) -> dict:
             "expert_parallel": 4 if "_ep4_" in name else 1}
 
 
-def layer_bundles(key: str, types: dict) -> list[Bundle]:
+def tensor_status(card: ModelCard, bundle: Bundle) -> Bundle:
+    """*bundle* with its status: its missing blocks, then what its tensor-step kind still waits for."""
+    waiting = BLOCKS.missing(bundle.blocks)
+    if not waiting and bundle.blocks.contract == "tensor_step":
+        waiting = TS.pending(card, bundle)
+    return bundle.model_copy(update={"status": Status(ready=not waiting, waiting_for=tuple(waiting))})
+
+
+def layer_bundles(key: str, types: dict, card: ModelCard) -> list[Bundle]:
     out = []
     for name in C.layer_configs(key):
         axes = _layer_axes(name, types)
-        waiting = BLOCKS.missing(LAYER_BLOCKS)
-        out.append(Bundle(key=f"megakernels.{key}.{name}", task_id=task_id(key, name), model=key, config=name,
-                          kind="layer", axes=axes, blocks=LAYER_BLOCKS, hardware=Hardware(count=axes["expert_parallel"]),
-                          launch_per_request=1, launch_per_token=0.0,
-                          status=Status(ready=not waiting, waiting_for=tuple(waiting))))
+        out.append(tensor_status(card, Bundle(
+            key=f"megakernels.{key}.{name}", task_id=task_id(key, name), model=key, config=name, kind="layer",
+            axes=axes, blocks=LAYER_BLOCKS, hardware=Hardware(count=axes["expert_parallel"]), launch_per_request=1,
+            launch_per_token=0.0, status=Status(ready=False))))
     return out
 
 
@@ -425,6 +435,12 @@ def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
                  scorer="call_latency")
     if section in _METRIC_SECTIONS and b["contract"] == "tensor_step":
         b["verifiers"] = ("tensor_tolerance", "metric_vs_reference")
+    if kind == "codec" and key in CODECS and str(axes.get("op")) in ("enc", "dec"):
+        b.update(dataset="codec_clips", baseline="tensor_server", images="tensor_media")
+    if kind == "vision" and key in ENCODERS:
+        # A deterministic encoder's per-output tolerance against the oracle is its domain check.
+        b.update(dataset="image_batches", verifiers=("tensor_tolerance",), baseline="tensor_server",
+                 images="tensor_media")
     return kind, Blocks(**b)
 
 
@@ -438,15 +454,17 @@ def other_card(o, section: str) -> ModelCard:
 
 def other_bundles(o, section: str) -> list[Bundle]:
     key = o[0]
+    card = other_card(o, section)
     out = []
     for name, axes in C.expand_axes(C.OTHER_CONFIGS[key]):
         kind, blocks = other_blocks(section, axes, key)
         waiting = BLOCKS.missing(blocks)
         token_stream = kind in ("asr", "chat", "tts", "omni", "vlm", "duplex")
-        out.append(Bundle(key=f"megakernels.{key}.{name}", task_id=task_id(key, name), model=key, config=name,
-                          kind=kind, axes=axes, blocks=blocks, hardware=Hardware(count=int(axes.get("gpus", 1))),
-                          launch_per_request=8 if token_stream else 1, launch_per_token=1.0 if token_stream else 0.0,
-                          status=Status(ready=not waiting, waiting_for=tuple(waiting))))
+        bundle = Bundle(key=f"megakernels.{key}.{name}", task_id=task_id(key, name), model=key, config=name,
+                        kind=kind, axes=axes, blocks=blocks, hardware=Hardware(count=int(axes.get("gpus", 1))),
+                        launch_per_request=8 if token_stream else 1, launch_per_token=1.0 if token_stream else 0.0,
+                        status=Status(ready=not waiting, waiting_for=tuple(waiting)))
+        out.append(tensor_status(card, bundle) if blocks.contract == "tensor_step" else bundle)
     return out
 
 
@@ -464,9 +482,10 @@ def everything() -> list[tuple[ModelCard, list[Bundle]]]:
         types = dict(C.LAYER_TYPES[l[0]])
         if l[0] in out:
             card, bs = out[l[0]]
-            out[l[0]] = (card, bs + layer_bundles(l[0], types))
+            out[l[0]] = (card, bs + layer_bundles(l[0], types, card))
         else:
-            out[l[0]] = (layer_card(l), layer_bundles(l[0], types))
+            card = layer_card(l)
+            out[l[0]] = (card, layer_bundles(l[0], types, card))
     for section, ms in L.other_sections():
         for o in ms:
             if o[0] in out:

@@ -301,6 +301,28 @@ class ImagePayload(Payload):
         return f"data:{self.mime_type};base64,{self.image_b64}"
 
 
+class WireTensor(BaseModel):
+    """One named tensor on the tensor-step wire (``hls.tensor``): its dtype by name
+    (``bfloat16``, ``float32``, ``int64``, ...; ``hls.tensor.codec.DTYPES``), its shape, and
+    its elements as base64 of their little-endian bytes in C order. JSON-native, so a tensor
+    rides in a request body and in the trace as it is, and any language can read it."""
+
+    model_config = ConfigDict(frozen=True)
+
+    dtype: str
+    shape: list[int]
+    data: str
+
+
+@register_payload("tensors")
+class TensorsPayload(Payload):
+    """Named tensors (modality "tensors"): the inputs of one tensor-step call, or its outputs.
+    The codec between these and arrays is ``hls.tensor.codec``."""
+
+    modality: str = "tensors"
+    tensors: dict[str, WireTensor] = Field(default_factory=dict)
+
+
 class Envelope(BaseModel):
     model_config = ConfigDict(frozen=True, arbitrary_types_allowed=True)
 

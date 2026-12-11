@@ -29,11 +29,8 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
    "dataset science_inputs: a domain input dataset",
-   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
    "verifier metric_vs_reference: the domain metric",
-   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
    "baseline domain_server: a baseline image for the domain's serving stack",
    "images domain_stack: a lock directory for the domain's stack"
   ]

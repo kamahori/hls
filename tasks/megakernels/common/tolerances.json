@@ -1,0 +1,406 @@
+{
+ "dac_44k/decode": {
+  "calibrated_on": "dac_44k/dec_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "audio": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0002976974263089294,
+    "rel_l2_mean": 0.0002949315639124744,
+    "row_err_max": 0.00029769742630892927,
+    "row_err_q999": 0.0002976928732128666,
+    "rows": 12
+   }
+  },
+  "outputs": {
+   "audio": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.0011907897052357175,
+    "row_rel": 0.0011907714928514664,
+    "rtol": 0.0
+   }
+  }
+ },
+ "dac_44k/encode": {
+  "calibrated_on": "dac_44k/enc_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "codes": {
+    "mismatch_max": 0.05716866692476449,
+    "mismatch_mean": 0.03033724781692261,
+    "n": 12
+   }
+  },
+  "outputs": {
+   "codes": {
+    "atol": 0.0,
+    "max_bad_rows": 0.0,
+    "max_mismatch": 0.11433733384952897,
+    "rel_l2": null,
+    "row_rel": null,
+    "rtol": 0.0
+   }
+  }
+ },
+ "depth_anything_v2_s/forward": {
+  "calibrated_on": "depth_anything_v2_s/r518_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "depth": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0003128789460424369,
+    "rel_l2_mean": 0.00015850389672451533,
+    "row_err_max": 0.0020936004962718874,
+    "row_err_q999": 0.0012950660799044501,
+    "rows": 6216
+   }
+  },
+  "outputs": {
+   "depth": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.0012515157841697475,
+    "row_rel": 0.0051802643196178005,
+    "rtol": 0.0
+   }
+  }
+ },
+ "dinov2_large/forward": {
+  "calibrated_on": "dinov2_large/r224_b64, 4 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "4/4 calls pass",
+   "control": "0/4 calls pass",
+   "native": "4/4 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "features": {
+    "n": 4,
+    "past_row_rel": 6.0797665369649806e-05,
+    "rel_l2_max": 0.012910582745570005,
+    "rel_l2_mean": 0.006913008211447653,
+    "row_err_max": 1.371578249590322,
+    "row_err_q999": 0.060554623627182856,
+    "rows": 65792
+   }
+  },
+  "outputs": {
+   "features": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.05164233098228002,
+    "row_rel": 0.24221849450873142,
+    "rtol": 0.0
+   }
+  }
+ },
+ "dots_llm1/moe_t256": {
+  "calibrated_on": "dots_llm1/moe_t256, 16 calls, NVIDIA B200, torch 2.13.0+cu130",
+  "checks": {
+   "baseline": "16/16 calls pass",
+   "control": "0/16 calls pass",
+   "native": "16/16 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "out": {
+    "n": 16,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0036139044387153833,
+    "rel_l2_mean": 0.003412906497836818,
+    "row_err_max": 0.007287321069041494,
+    "row_err_q999": 0.0063556370066378005,
+    "rows": 4096
+   }
+  },
+  "outputs": {
+   "out": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.014455617754861533,
+    "row_rel": 0.025422548026551202,
+    "rtol": 0.0
+   }
+  }
+ },
+ "dots_llm1/moe_t4096": {
+  "calibrated_on": "dots_llm1/moe_t4096, 6 calls, NVIDIA B200, torch 2.13.0+cu130",
+  "checks": {
+   "baseline": "6/6 calls pass",
+   "control": "0/6 calls pass",
+   "native": "6/6 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "out": {
+    "n": 6,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0034832442765501542,
+    "rel_l2_mean": 0.003455893768554822,
+    "row_err_max": 0.009128502455476162,
+    "row_err_q999": 0.006714686562350529,
+    "rows": 24576
+   }
+  },
+  "outputs": {
+   "out": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.013932977106200617,
+    "row_rel": 0.026858746249402116,
+    "rtol": 0.0
+   }
+  }
+ },
+ "encodec_24k/decode": {
+  "calibrated_on": "encodec_24k/dec_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "audio": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0012372854307982654,
+    "rel_l2_mean": 0.001188702972176751,
+    "row_err_max": 0.001237285430798265,
+    "row_err_q999": 0.001236901596302618,
+    "rows": 12
+   }
+  },
+  "outputs": {
+   "audio": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.004949141723193062,
+    "row_rel": 0.004947606385210472,
+    "rtol": 0.0
+   }
+  }
+ },
+ "encodec_24k/encode": {
+  "calibrated_on": "encodec_24k/enc_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "codes": {
+    "mismatch_max": 0.014333333333333333,
+    "mismatch_mean": 0.010055555555555555,
+    "n": 12
+   }
+  },
+  "outputs": {
+   "codes": {
+    "atol": 0.0,
+    "max_bad_rows": 0.0,
+    "max_mismatch": 0.028666666666666667,
+    "rel_l2": null,
+    "row_rel": null,
+    "rtol": 0.0
+   }
+  }
+ },
+ "mimi/decode": {
+  "calibrated_on": "mimi/dec_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "audio": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0009317441114257428,
+    "rel_l2_mean": 0.0008625950954756824,
+    "row_err_max": 0.0009317441114257426,
+    "row_err_q999": 0.0009315482633869444,
+    "rows": 12
+   }
+  },
+  "outputs": {
+   "audio": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.0037269764457029714,
+    "row_rel": 0.003726193053547778,
+    "rtol": 0.0
+   }
+  }
+ },
+ "mimi/encode": {
+  "calibrated_on": "mimi/enc_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "codes": {
+    "mismatch_max": 0.10725,
+    "mismatch_mean": 0.06570833333333333,
+    "n": 12
+   }
+  },
+  "outputs": {
+   "codes": {
+    "atol": 0.0,
+    "max_bad_rows": 0.0,
+    "max_mismatch": 0.2145,
+    "rel_l2": null,
+    "row_rel": null,
+    "rtol": 0.0
+   }
+  }
+ },
+ "vibevoice_tokenizer/decode": {
+  "calibrated_on": "vibevoice_tokenizer/dec_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "audio": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.008944855709632564,
+    "rel_l2_mean": 0.008686094001329855,
+    "row_err_max": 0.008944855709632556,
+    "row_err_q999": 0.008944293747967366,
+    "rows": 12
+   }
+  },
+  "outputs": {
+   "audio": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.03577942283853026,
+    "row_rel": 0.03577717499186946,
+    "rtol": 0.0
+   }
+  }
+ },
+ "vibevoice_tokenizer/encode": {
+  "calibrated_on": "vibevoice_tokenizer/enc_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "latents": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.0013787191421309659,
+    "rel_l2_mean": 0.0006358083652194296,
+    "row_err_max": 0.015250599032806006,
+    "row_err_q999": 0.013415853264725235,
+    "rows": 900
+   }
+  },
+  "outputs": {
+   "latents": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.0055148765685238636,
+    "row_rel": 0.05366341305890094,
+    "rtol": 0.0
+   }
+  }
+ },
+ "xcodec2/decode": {
+  "calibrated_on": "xcodec2/dec_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "audio": {
+    "n": 12,
+    "past_row_rel": 0.0,
+    "rel_l2_max": 0.00936117766548474,
+    "rel_l2_mean": 0.004264489135687843,
+    "row_err_max": 0.00936117766548474,
+    "row_err_q999": 0.0093488232169117,
+    "rows": 12
+   }
+  },
+  "outputs": {
+   "audio": {
+    "atol": 0.0,
+    "max_bad_rows": 0.001,
+    "max_mismatch": null,
+    "rel_l2": 0.03744471066193896,
+    "row_rel": 0.0373952928676468,
+    "rtol": 0.0
+   }
+  }
+ },
+ "xcodec2/encode": {
+  "calibrated_on": "xcodec2/enc_a10s_b1, 12 calls, NVIDIA B200, torch 2.11.0+cu130",
+  "checks": {
+   "baseline": "12/12 calls pass",
+   "control": "0/12 calls pass",
+   "native": "12/12 calls pass"
+  },
+  "margin": 4.0,
+  "observed": {
+   "codes": {
+    "mismatch_max": 0.005988023952095809,
+    "mismatch_mean": 0.002162341982701264,
+    "n": 12
+   }
+  },
+  "outputs": {
+   "codes": {
+    "atol": 0.0,
+    "max_bad_rows": 0.0,
+    "max_mismatch": 0.011976047904191617,
+    "rel_l2": null,
+    "row_rel": null,
+    "rtol": 0.0
+   }
+  }
+ }
+}
