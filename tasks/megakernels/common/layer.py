@@ -86,7 +86,7 @@ def supported(card: ModelCard, bundle: Bundle) -> str | None:
     if bundle.axes.get("expert_parallel", 1) != 1:
         return "layer: the expert-parallel (ep4) unit across 4 GPUs (dispatch and combine) is not built yet"
     if (card.key, lt) not in LAYER_UNITS:
-        if lt == "moe":
+        if lt == "moe" or card.layer_types.get(lt) == "moe" or card.layer_types.get(lt.replace("_", "")) == "moe":
             return (f"layer: the MoE block of {card.key} (a LAYER_UNITS entry validated on the checkpoint: the "
                     "layer index, a transformers release that loads it, and its tolerance)")
         return (f"layer: the {lt} layer type (attention / recurrent mixer with a per-session KV or state cache, "
