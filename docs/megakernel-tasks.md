@@ -161,6 +161,39 @@ click-through (`auto`: Command R7B, Tiny Aya, LTX-2.5, Orpheus, PersonaPlex, pya
 CSM-1B). Provisioning those needs an HF token whose account has accepted them; nothing is
 downloaded until a task is provisioned.
 
+### The LLM stacks
+
+A serve config runs on one of four image sets (`common/serve.py`), chosen by the generator from
+the lineup's notes and `scripts/megakernel_lineup/next_stack.json` (what vLLM 0.35.0 serves and
+transformers 5.27.0 loads natively, read from the two wheels by `next_stack.py`):
+
+| Images | Baseline | Reference | For |
+|---|---|---|---|
+| `megakernels_tf_5_13` | vLLM 0.22.1 | transformers 5.13.1 (`HFReference`) | unquantized models both serve |
+| `megakernels_quant` | vLLM 0.22.1 | transformers 5.27.0 (`MegakernelHFReference`) | quantized checkpoints vLLM 0.22.1 serves |
+| `megakernels_next` | vLLM 0.35.0 (`locks/next-baseline`) | transformers 5.27.0 | architectures only the newer vLLM serves |
+| `megakernels_hf` | `servers/server_hf_completions.py` | transformers 5.27.0 | architectures no vLLM serves |
+
+- **Quantized checkpoints** load in the reference with their weights dequantized to bf16
+  (`common/quant.py`): transformers' own loaders for fine-grained FP8, compressed-tensors and
+  MXFP4, and loaders registered there for ModelOpt NVFP4, GPTQ and AWQ, which transformers only
+  runs through kernel packages. The reference holds exactly the values the checkpoint encodes and
+  runs no quantized kernel; activation quantization (W8A8, W4A4) is the serving stack's
+  approximation, which calibration absorbs. Checked on Qwen3-0.6B's FP8, compressed-tensors
+  W4A16, ModelOpt NVFP4, GPTQ and AWQ checkpoints: against the bf16 model, top-1 agreement
+  0.74-0.95, while unpacking any other way gives none; on a B200 each generates coherently and
+  teacher-forces its own output with 0-1 flips in 192 tokens.
+- **Remote code** runs in the reference only for checkpoints whose `model_type` transformers 5.27
+  lacks (17 models; `MegakernelHFReference(trust_remote_code=True)`), from the pinned snapshot.
+  Code written for older transformers imports a few helpers 5.27 removed;
+  `common/remote_compat.py` restores them as stand-ins. Every remote-code checkpoint's imports were
+  checked statically against 5.27; they were not run.
+- **The transformers baseline** batches the requests that arrive together into one left-padded
+  `generate`, streaming one SSE chunk per token with its `token_ids`, as vLLM does. On a B200
+  (Qwen3-0.6B-FP8) its tokens differ from the reference's at 1.6% of positions.
+- DeepSeek-V4.1-Flash stays pending: no transformers release has its architecture and the
+  checkpoint ships no code.
+
 ### The media kinds
 
 The ASR and chat tasks reuse HLS's own multimodal pieces: `AudioTranscriptionProtocol` and
