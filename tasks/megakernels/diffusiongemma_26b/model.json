@@ -58,6 +58,8 @@
  "unit": "",
  "vendor": "Google",
  "vllm_flags": [],
- "waiting_for": [],
+ "waiting_for": [
+  "a validation run of the entropy-bound schedule and its replay on the real checkpoint (52 GB of bf16 weights did not fit the shared disk; the code path is validated on a randomly initialized DiffusionGemmaForBlockDiffusion only)"
+ ],
  "weight_bytes_per_step": 7680751104
 }

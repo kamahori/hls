@@ -17,8 +17,8 @@ from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 
-from tasks.megakernels.common import (asr, asr_toolkit, chat, chat_remote, codec, duplex, embed, layer,  # noqa: F401 (units, blocks)
-                                      serve, spec, tensor_step, tts, vision)
+from tasks.megakernels.common import (asr, asr_toolkit, chat, chat_remote, codec, denoising, duplex, embed,  # noqa: F401 (units, blocks)
+                                      layer, serve, spec, tensor_step, tts, vision)
 from tasks.megakernels.common.manifest import Bundle, ModelCard, read_bundle, read_card
 
 #: Kind -> assembler. A kind missing here has bundles but no task modules yet.

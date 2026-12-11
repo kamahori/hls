@@ -115,8 +115,6 @@ _P("verifier", "answer_vs_reference_omni_video", "the omni gate with a Qwen3-Omn
    "Qwen3-Omni's oracle (hls.reference.omni.Qwen3OmniReference) reads image, audio and text parts only: a video "
    "path for it, validated on the 30B checkpoint (70 GB)")
 _P("verifier", "codec_fidelity", "CodecFidelityVerifier + TtsReportFaithfulnessVerifier", "a reference for this model")
-_P("verifier", "denoising_oracle", "a verifier for diffusion LMs: the served denoising trajectory replayed through the reference",
-   "an oracle for a block-denoising schedule (teacher forcing does not apply to a non-autoregressive model)")
 _P("verifier", "token_faithfulness_seq2seq", "TokenFaithfulnessVerifier with an encoder-decoder HF reference",
    "teacher forcing through an encoder-decoder reference (HFReference is decoder-only)")
 _P("verifier", "metric_vs_reference", "ReferenceRelativeVerifier over the domain's metric (DER, IoU, RMSD, RMSE, ...)",
