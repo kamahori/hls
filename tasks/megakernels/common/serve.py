@@ -325,6 +325,13 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
     return text
 
 
+#: Per model family, a function ``(card, bundle, plan) -> plan`` that replaces the serve plan's budgets,
+#: and one ``(card, bundle, plan) -> str`` that writes the brief instead of ``_brief`` (diffusion LMs:
+#: ``denoising.py``).
+PLAN_HOOKS: dict = {}
+BRIEF_HOOKS: dict = {}
+
+
 class MegakernelBrief(ImplementerBrief):
     """ImplementerBrief with the megakernel framing: the single-launch goal, the workload and the
     strata, the score, the launch budget and the token gate (``goal``), the checkpoint
@@ -498,6 +505,8 @@ def _make(role: str, name: str, card: ModelCard, bundle: Bundle, p: Plan):
 def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
     """TASK, ARTIFACT, IMAGES, CONTRACT, LAUNCH_BUDGET and BRIEF of a serve bundle."""
     p = plan(card, bundle)
+    if card.family in PLAN_HOOKS:
+        p = PLAN_HOOKS[card.family](card, bundle, p)
     check(card, p)
     b = bundle.blocks
     contract = _make("contract", b.contract, card, bundle, p)
@@ -537,7 +546,7 @@ def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
                                 verify_peak=VerifyPeak(base_bytes=(p.checkpoint_gib + 4) * 2**30, bytes_per_byte=12.46),
                                 **({} if verify_gib is None else {"verify_memory_bytes": (verify_gib - 4) * 2**30})),
         baseline=baseline)
-    brief = MegakernelBrief(template_str=_brief(card, bundle, p))
+    brief = MegakernelBrief(template_str=BRIEF_HOOKS.get(card.family, _brief)(card, bundle, p))
     artifact = AgentProducedArtifact(
         producer=AgentProducerSpec(
             reasoning_effort=HighestAvailable(),

@@ -37,6 +37,7 @@ import lineup as L  # noqa: E402
 from tasks.megakernels.common import assemble  # noqa: E402,F401  (registers the serve blocks)
 from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
+from tasks.megakernels.common import denoising  # noqa: E402
 from tasks.megakernels.common.serve import UNQUANTIZED  # noqa: E402
 from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
@@ -220,7 +221,11 @@ def serve_blocks(repo: str, reasons: list[str], family: str, draft: Draft | None
         images = "megakernels_no_reference"
     verifiers: tuple[str, ...] = ("token_faithfulness",)
     if family == "diffusion-lm":
-        verifiers = ("denoising_oracle",)
+        # The pinned denoising schedule, its trajectory on the wire, its replay oracle and a baseline
+        # that reports a replayable trajectory (common/denoising.py).
+        return Blocks(contract="openai_completions_denoising", dataset="pg19_decode_band",
+                      verifiers=("denoising_oracle",), scorer="slo_latency", baseline="hf_denoising",
+                      images="megakernels_denoising")
     if family == "enc-dec":
         verifiers = ("token_faithfulness_seq2seq",)
     if draft is not None and baseline in ("vllm", "vllm_next"):
@@ -255,8 +260,9 @@ def serve_card(m, layer_types: dict | None = None) -> ModelCard:
         context=context, weight_bytes_per_step=weight, kv_bytes_per_token=kv, active_params=active, estimated=est,
         vllm_flags=("--trust-remote-code",) if remote else (), layer_types=layer_types or {},
         # The lineup's stack notes (vLLM main only, transformers >= x, remote code, ...) are what the
-        # blocks route on (serve_blocks); nothing about the model itself is left waiting.
-        waiting_for=())
+        # blocks route on (serve_blocks); nothing about the model itself is left waiting, except a
+        # diffusion LM whose schedule is not yet validated on the real checkpoint.
+        waiting_for=denoising.PREREQUISITES.get(repo, ()))
 
 
 def task_id(model: str, config: str) -> str:
@@ -277,7 +283,7 @@ def serve_bundles(m, card: ModelCard) -> list[Bundle]:
             draft = draft_of(*c["draft"])
         blocks = serve_blocks(card.checkpoint.repo, _reasons(repo, fam), fam, draft,
                               str(wlabel if weights is not None else card.facts.get("precision", "bf16")) not in UNQUANTIZED)
-        waiting = BLOCKS.missing(blocks)
+        waiting = BLOCKS.missing(blocks) + list(card.waiting_for)
         if not card.stop_token_ids:
             waiting.append("model: stop token ids unknown")
         if weights is not None and weights.revision is None:
@@ -288,6 +294,7 @@ def serve_bundles(m, card: ModelCard) -> list[Bundle]:
             key=f"megakernels.{key}.{c['name']}", task_id=task_id(key, c["name"]), model=key, config=c["name"],
             kind="serve", axes={"batch": c["batch"], "band": c["band"], "mode": c["mode"]}, weights=weights, weights_label=wlabel,
             draft=draft, blocks=blocks, hardware=Hardware(count=L.gpus(tier)),
+            **(denoising.launch_budget(repo) if fam == "diffusion-lm" else {}),
             status=Status(ready=not waiting, waiting_for=tuple(waiting))))
     return out
 

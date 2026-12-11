@@ -132,8 +132,6 @@ _P("verifier", "answer_vs_domain_reference", "the omni gate against a reference 
 _P("dataset", "video_prompts", "videos at fixed frame counts with questions", "a video QA dataset")
 _P("dataset", "text_prompts", "text-only questions for a multimodal model's text path", "a text QA dataset for chat models")
 _P("verifier", "codec_fidelity", "CodecFidelityVerifier + TtsReportFaithfulnessVerifier", "a reference for this model")
-_P("verifier", "denoising_oracle", "a verifier for diffusion LMs: the served denoising trajectory replayed through the reference",
-   "an oracle for a block-denoising schedule (teacher forcing does not apply to a non-autoregressive model)")
 _P("verifier", "token_faithfulness_seq2seq", "TokenFaithfulnessVerifier with an encoder-decoder HF reference",
    "teacher forcing through an encoder-decoder reference (HFReference is decoder-only)")
 _P("verifier", "embedding_cosine", "cosine similarity and top-k agreement with the reference", "an embedding verifier")

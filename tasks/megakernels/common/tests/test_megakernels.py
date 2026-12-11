@@ -141,7 +141,8 @@ def test_every_ready_task_module_builds(key: str) -> None:
         expected = {"megakernels_tf_5_13": {"megakernels-baseline", "megakernels-reference"},
                     "megakernels_quant": {"megakernels-baseline", "megakernels-next-reference"},
                     "megakernels_next": {"megakernels-next-baseline", "megakernels-next-reference"},
-                    "megakernels_hf": {"megakernels-hf-baseline", "megakernels-next-reference"}}
+                    "megakernels_hf": {"megakernels-hf-baseline", "megakernels-next-reference"},
+                    "megakernels_denoising": {"megakernels-denoising-baseline", "megakernels-next-reference"}}
         assert names >= expected[bundle.blocks.images]
     else:
         assert m.TASK.contract.transport == "http"
