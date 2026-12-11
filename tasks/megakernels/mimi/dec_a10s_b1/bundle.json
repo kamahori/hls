@@ -5,10 +5,10 @@
   "op": "dec"
  },
  "blocks": {
-  "baseline": "domain_server",
+  "baseline": "tensor_server",
   "contract": "tensor_step",
-  "dataset": "audio_clips",
-  "images": "domain_stack",
+  "dataset": "codec_clips",
+  "images": "tensor_media",
   "scorer": "call_latency",
   "verifiers": [
    "tensor_tolerance"
@@ -27,15 +27,8 @@
  "launch_per_token": 0.0,
  "model": "mimi",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
-   "dataset audio_clips: an audio dataset",
-   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
-   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
-   "baseline domain_server: a baseline image for the domain's serving stack",
-   "images domain_stack: a lock directory for the domain's stack"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-mimi-dec-a10s-b1",
  "weights": null,

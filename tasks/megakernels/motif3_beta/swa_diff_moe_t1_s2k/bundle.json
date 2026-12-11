@@ -30,12 +30,7 @@
  "status": {
   "ready": false,
   "waiting_for": [
-   "contract tensor_step: a tensor-step contract, wire protocol and driver in HLS (inputs and seeds per call, outputs compared by tolerance; caches and weights stay resident)",
-   "dataset captured_layer_io: a capture run of the full model (multi-GPU) dumping the chosen layer's inputs, KV/recurrent state and outputs on PG-19 windows, and the layer's weights sliced from the checkpoint",
-   "verifier tensor_tolerance: a tensor-tolerance verifier calibrated across two reference implementations",
-   "scorer call_latency: a per-call latency scorer for the tensor-step contract",
-   "baseline vllm_layer: a harness that runs one vLLM layer module under CUDA graphs",
-   "images layer_torch: a layer image"
+   "layer: the swa_diff_moe layer type (attention / recurrent mixer with a per-session KV or state cache, a captured prefix state and a decoder-layer reference)"
   ]
  },
  "task_id": "megakernel-motif3-beta-swa-diff-moe-t1-s2k",
