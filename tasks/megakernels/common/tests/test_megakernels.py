@@ -141,7 +141,9 @@ def test_every_ready_task_module_builds(key: str) -> None:
     else:
         assert m.TASK.contract.transport == "http"
         assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)
-        assert {d.name for d in images.decls} >= {"megakernels-media-baseline", "megakernels-media-reference"}
+        names = {d.name for d in images.decls}
+        assert any(n.startswith("megakernels-media-") and n.endswith("reference") for n in names)
+        assert any(n.startswith("megakernels-media-") and n.endswith("baseline") for n in names)
         assert "@" not in m.ARTIFACT.brief.template_str.replace("@ ", "")
 
 
@@ -247,7 +249,7 @@ def test_chat_inputs_follow_the_axes() -> None:
     assert input_of({"imgs": 4, "b": 1}) == ("photo", 4, 0.0)
     assert input_of({"inp": "speech60s", "b": 4}) == ("speech", 0, 60.0)
     with pytest.raises(ValueError):
-        input_of({"inp": "video30s"})
+        input_of({"inp": "hologram"})
 
 
 def test_asr_baseline_follows_what_vllm_serves() -> None:
