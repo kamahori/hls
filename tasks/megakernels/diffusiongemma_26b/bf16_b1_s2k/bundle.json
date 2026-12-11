@@ -5,10 +5,10 @@
   "mode": "decode"
  },
  "blocks": {
-  "baseline": "vllm",
-  "contract": "openai_completions",
+  "baseline": "hf_denoising",
+  "contract": "openai_completions_denoising",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_5_13",
+  "images": "megakernels_denoising",
   "scorer": "slo_latency",
   "verifiers": [
    "denoising_oracle"
@@ -23,13 +23,13 @@
  },
  "key": "megakernels.diffusiongemma_26b.bf16_b1_s2k",
  "kind": "serve",
- "launch_per_request": 8,
- "launch_per_token": 1.0,
+ "launch_per_request": 57,
+ "launch_per_token": 0.0,
  "model": "diffusiongemma_26b",
  "status": {
   "ready": false,
   "waiting_for": [
-   "verifier denoising_oracle: an oracle for a block-denoising schedule (teacher forcing does not apply to a non-autoregressive model)"
+   "a validation run of the entropy-bound schedule and its replay on the real checkpoint (52 GB of bf16 weights did not fit the shared disk; the code path is validated on a randomly initialized DiffusionGemmaForBlockDiffusion only)"
   ]
  },
  "task_id": "megakernel-diffusiongemma-26b-bf16-b1-s2k",

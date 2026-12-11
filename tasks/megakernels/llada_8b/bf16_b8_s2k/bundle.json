@@ -5,10 +5,10 @@
   "mode": "decode"
  },
  "blocks": {
-  "baseline": "vllm",
-  "contract": "openai_completions",
+  "baseline": "hf_denoising",
+  "contract": "openai_completions_denoising",
   "dataset": "pg19_decode_band",
-  "images": "megakernels_tf_5_13",
+  "images": "megakernels_denoising",
   "scorer": "slo_latency",
   "verifiers": [
    "denoising_oracle"
@@ -23,14 +23,12 @@
  },
  "key": "megakernels.llada_8b.bf16_b8_s2k",
  "kind": "serve",
- "launch_per_request": 8,
+ "launch_per_request": 40,
  "launch_per_token": 1.0,
  "model": "llada_8b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "verifier denoising_oracle: an oracle for a block-denoising schedule (teacher forcing does not apply to a non-autoregressive model)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-llada-8b-bf16-b8-s2k",
  "weights": null,
