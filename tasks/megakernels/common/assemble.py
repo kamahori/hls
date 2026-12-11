@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
 
-from tasks.megakernels.common import asr, chat, serve
+from tasks.megakernels.common import asr, asr_toolkit, chat, serve  # noqa: F401 -- asr_toolkit registers blocks
 from tasks.megakernels.common.manifest import Bundle, ModelCard, read_bundle, read_card
 
 #: Kind -> assembler. A kind missing here has bundles but no task modules yet.

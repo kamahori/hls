@@ -1,0 +1,63 @@
+# The Voxtral Realtime baseline of the megakernel streaming ASR tasks: vLLM 0.35.0 with its audio extra
+# on the cuda base, serving the checkpoint through its Realtime API (/v1/realtime, a websocket), behind
+# tasks/megakernels/servers/server_vllm_realtime.py, which speaks the arena's streaming chunk wire
+# (AudioStreamProtocol). vLLM is pinned; everything else, the packages the harness's roles import
+# included, is resolved with it (vLLM 0.35 needs newer filelock, fastapi, ... than media-reference pins).
+# Compiled into asr-vllm-realtime-baseline.txt by
+#   hls images lock-pip layer asr-vllm-realtime-baseline --task megakernels --server
+# uploads before 2026-12-09T00:00:00Z
+vllm[audio]==0.35.0
+websockets
+soundfile
+soxr
+aiohappyeyeballs
+aiohttp
+aiosignal
+annotated-doc
+annotated-types
+anyio
+attrs
+certifi
+charset-normalizer
+click
+cloudpickle
+datasets
+dill
+fastapi
+filelock
+frozenlist
+fsspec
+h11
+hf-xet
+httpcore
+httpx
+idna
+jinja2
+markdown-it-py
+markupsafe
+mdurl
+multidict
+multiprocess
+packaging
+pandas
+propcache
+psutil
+pyarrow
+pydantic
+pydantic-core
+pygments
+python-dateutil
+pyyaml
+requests
+rich
+shellingham
+six
+starlette
+tqdm
+typer
+typing-extensions
+typing-inspection
+urllib3
+uvicorn
+xxhash
+yarl

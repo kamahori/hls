@@ -60,8 +60,13 @@ OUTPUT_CAP = {30: 440, 120: 1024, 600: 4096}
 #: The accuracy bar: the submission's mean ``1 - WER`` must keep this fraction of the oracle's
 #: (``tasks/multimodal_asr``'s figure).
 WER_REL_FLOOR = 0.98
+#: The bar of a speech-translation config: the submission's mean sentence BLEU must keep this
+#: fraction of the oracle's. Looser than WER's: sentence BLEU of a short clip moves with one word.
+BLEU_REL_FLOOR = 0.95
 #: Requests (test, dev) by clip length in seconds: what the 10.5-hour corpus holds at each.
 REQUESTS = {2: (64, 12), 10: (256, 32), 30: (256, 32), 120: (128, 16), 600: (48, 8)}
+#: The same for speech translation (FLEURS): few FLEURS sentences are spoken in under five seconds.
+AST_REQUESTS = {5: (64, 12), 30: (160, 24)}
 #: Latency budget per request: a fixed part and a part per second of audio, scaled with the
 #: requests in flight. Provisional (they set only the scale of ``r``).
 BUDGET_MS, BUDGET_MS_PER_SEC = 100.0, 20.0
@@ -97,7 +102,7 @@ def _at_least(table: dict, x: float):
 def plan(card: ModelCard, bundle: Bundle) -> Plan:
     sec = clip_seconds(str(bundle.axes["a"]))
     lanes = int(bundle.axes.get("b", 1))
-    test, dev = _at_least(REQUESTS, sec)
+    test, dev = _at_least(AST_REQUESTS if target_language(bundle) else REQUESTS, sec)
     test = max(test, lanes)
     ckpt_gib = math.ceil(card.checkpoint.bytes / 2**30) or 1
     budget = round((BUDGET_MS + BUDGET_MS_PER_SEC * sec) * BATCH_SCALE.get(lanes, 1.0 + lanes / 16))
@@ -110,13 +115,24 @@ def plan(card: ModelCard, bundle: Bundle) -> Plan:
 # ---------------------------------------------------------------------------------------------
 # Blocks
 # ---------------------------------------------------------------------------------------------
+#: Speech-translation configs (``task: ast``) translate the English speech into this language.
+TRANSLATE_TO = "de"
+
+
+def target_language(bundle: Bundle) -> str | None:
+    """The language a speech-translation config's text is written in; None for transcription."""
+    return TRANSLATE_TO if bundle.axes.get("task") == "ast" else None
+
+
 @BLOCKS.provide("contract", "audio_transcription",
-                "RequestResponseContract + AudioTranscriptionProtocol over http (base64 WAV in, text out)")
+                "RequestResponseContract + AudioTranscriptionProtocol over http (base64 WAV in, text out; "
+                "target_language set for speech translation)")
 def _contract(card: ModelCard, bundle: Bundle, p: Plan) -> RequestResponseContract:
     return RequestResponseContract(
         path="/v1/audio/transcriptions", input_modalities=frozenset({"audio"}),
         output_modalities=frozenset({"text"}), transport="http",
-        protocol=AudioTranscriptionProtocol(model=p.checkpoint, sample_rate=SAMPLE_RATE, language=LANGUAGE))
+        protocol=AudioTranscriptionProtocol(model=p.checkpoint, sample_rate=SAMPLE_RATE, language=LANGUAGE,
+                                            target_language=target_language(bundle)))
 
 
 @BLOCKS.provide("dataset", "asr_clips", "AudioClipDataset: LibriSpeech test sets cut into clips of one length, in lanes")
@@ -139,8 +155,10 @@ def _baseline_vllm(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
 
 @BLOCKS.provide("baseline", "hf_asr", "the transformers server in servers/server_hf_asr.py, batching what is in flight")
 def _baseline_hf(card: ModelCard, bundle: Bundle, p: Plan) -> Baseline:
+    tgt = target_language(bundle)
     return Baseline(image=f"hls-baseline-{bundle.task_id}",
-                    serve_command=["--max-batch", str(p.lanes), "--max-tokens", str(p.output_cap)])
+                    serve_command=["--max-batch", str(p.lanes), "--max-tokens", str(p.output_cap),
+                                   *(["--target-language", tgt] if tgt else [])])
 
 
 _ENTRYPOINTS = {"vllm_asr": ["python", "/app/server_vllm_asr.py"], "hf_asr": ["python", "/app/server_hf_asr.py"],
@@ -225,8 +243,46 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
              "a batched HuggingFace transformers server (vLLM does not serve this architecture)",
              "@MODEL@": card.brief.rstrip()}
     text = _BRIEF
+    if bundle.blocks.baseline in ("nemo_server", "asr_toolkit_server"):
+        from tasks.megakernels.common.asr_toolkit import baseline_description
+        fills["@BASELINE@"] = baseline_description(card)
+        text = text.replace("against a greedy bf16\nHuggingFace transformers decode of this checkpoint",
+                            "against a greedy decode of\nthis checkpoint by its own toolkit (the baseline's)")
+    if target_language(bundle):
+        text = _translation(text, fills, target_language(bundle))
     for key, value in fills.items():
         text = text.replace(key, value)
+    return text
+
+
+_LANGUAGE_NAMES = {"de": "German"}
+
+
+def _translation(text: str, fills: dict, tgt: str) -> str:
+    """The brief of a speech-translation config: FLEURS speech, a translation back, graded by BLEU."""
+    name = _LANGUAGE_NAMES.get(tgt, tgt)
+    fills["@FLOOR@"] = f"{BLEU_REL_FLOOR * 100:g}"
+    swaps = [
+        ("a **megakernel** speech-recognition server", f"a **megakernel** speech-translation server (English speech to {name} text)"),
+        ("Every request carries one clip of read English speech (LibriSpeech), @CLIP@ long at most and at least\n"
+         "three quarters of that: consecutive utterances joined with a quarter second of silence. The development\n"
+         "split on disk has clips of the same length, with their transcripts.",
+         f"Every request carries one clip of read English speech (FLEURS), @CLIP@ long at most: FLEURS sentences\n"
+         f"joined with a quarter second of silence, to be translated into {name} (`target_language` \"{tgt}\"). The\n"
+         f"development split on disk has clips of the same length, with their reference translations."),
+        ("Correctness is scored against a greedy bf16\nHuggingFace transformers decode of this checkpoint on the same clips: your mean transcription\n"
+         "accuracy (`1 - WER`, both sides normalised with Whisper's `EnglishTextNormalizer`) must be at least",
+         "Correctness is scored against a greedy bf16\nHuggingFace transformers decode of this checkpoint on the same clips: your mean sentence\n"
+         "BLEU against the FLEURS reference translations (smoothed, both sides lower-cased and stripped of\npunctuation) must be at least"),
+        ("**Decoding.** Transcribe greedily: argmax, no sampling, no beam search, the language\nfixed to English.",
+         f"**Decoding.** Translate greedily: argmax, no sampling, no beam search, the source language\nEnglish and the target {name}."),
+        ("Each dev row's `audio_b64` is one request's clip and `text` its\ntranscript;",
+         f"Each dev row's `audio_b64` is one request's clip, `text` its reference\n{name} translation and `source_text` its English transcript;"),
+    ]
+    for old, new in swaps:
+        if old not in text:
+            raise AssertionError(f"speech-translation brief: {old[:40]!r} not found")
+        text = text.replace(old, new)
     return text
 
 
@@ -245,6 +301,9 @@ def _make(role: str, name: str, card: ModelCard, bundle: Bundle, p: Plan):
 
 
 def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
+    if bundle.blocks.contract == "audio_transcription_stream":
+        from tasks.megakernels.common.asr_toolkit import assemble_stream
+        return assemble_stream(card, bundle)
     p = plan(card, bundle)
     b = bundle.blocks
     contract = _make("contract", b.contract, card, bundle, p)

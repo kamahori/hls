@@ -33,10 +33,12 @@ class HFASREngine(ReferenceEngine, Generate):
     """Greedy transcription of each prompt's ``AudioPayload`` through ``asr_hf.Transcriber``."""
 
     def __init__(self, *, model_spec: ModelSpec, decode: DecodeConfig, max_new_tokens: int,
-                 language: str | None, batch_size: int, gpu_kind: str | None = None) -> None:
+                 language: str | None, batch_size: int, gpu_kind: str | None = None,
+                 target_language: str | None = None) -> None:
         super().__init__(model_spec=model_spec, decode=decode, gpu_kind=gpu_kind)
         self.max_new_tokens = max_new_tokens
         self.language = language
+        self.target_language = target_language
         self.batch_size = batch_size
         self._transcriber = None
 
@@ -44,7 +46,8 @@ class HFASREngine(ReferenceEngine, Generate):
         if self._model is not None:
             return
         from tasks.megakernels.servers.asr_hf import Transcriber
-        self._transcriber = Transcriber(self._weights_source(), language=self.language)
+        self._transcriber = Transcriber(self._weights_source(), language=self.language,
+                                        target_language=self.target_language)
         self._model = self._transcriber.model
 
     async def generate(self, prompts: list[Envelope]) -> list[Envelope]:
@@ -89,6 +92,8 @@ class HFASRReference(Reference):
     max_new_tokens: int = 440
     #: ISO code the decode is pinned to (Whisper, Canary, Qwen3-ASR); None lets the model detect it.
     language: str | None = "en"
+    #: Speech translation (Canary): the language the text is written in; None transcribes.
+    target_language: str | None = None
     #: Clips per generate call. Part of what the oracle answers (batching reassociates
     #: floating-point work), so serialized rather than left as a private default.
     batch_size: int = 8
@@ -96,7 +101,7 @@ class HFASRReference(Reference):
     def build_engine(self, task: "TaskSpec"):
         return HFASREngine(model_spec=task.model, decode=self.decode, max_new_tokens=self.max_new_tokens,
                            language=self.language, batch_size=self.batch_size,
-                           gpu_kind=task.hardware.accelerator.kind)
+                           gpu_kind=task.hardware.accelerator.kind, target_language=self.target_language)
 
 
 #: Extra ``generate`` arguments by model type.
