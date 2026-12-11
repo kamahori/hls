@@ -37,6 +37,8 @@ import lineup as L  # noqa: E402
 from tasks.megakernels.common import assemble  # noqa: E402,F401  (registers the serve blocks)
 from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
+from tasks.megakernels.common.duplex import DUPLEX_MODELS, DUPLEX_PENDING  # noqa: E402
+from tasks.megakernels.common.tts import TTS_MODELS, TTS_PENDING  # noqa: E402
 from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
                                                Hardware, ModelCard, Status, write_json)
@@ -377,6 +379,31 @@ def chat_blocks(key: str, axes: dict, b: dict) -> None:
         b["dataset"] = "multimodal_prompts"
 
 
+def tts_blocks(key: str, b: dict) -> None:
+    """A TTS config's blocks: the greedy-codes and codec-audio gates for a model that serves codes, the
+    text-audio gate for one that does not, the model's own package as the baseline, its family's lock."""
+    m = TTS_MODELS.get(key)
+    if m is None:
+        return
+    b.update(verifiers=("tts_greedy_codes", "tts_codec_audio") if m.codes else ("tts_text_audio",),
+             baseline="tts_server", images=f"tts_{m.family}")
+
+
+def duplex_blocks(key: str, b: dict) -> None:
+    """A duplex config's blocks: the teacher-forced token gate and the frame-lag scorer for every model;
+    the moshi baseline and image for a checkpoint the moshi package serves the duplex decode of."""
+    b.update(verifiers=("duplex_tokens",), scorer="duplex_latency")
+    m = DUPLEX_MODELS.get(key)
+    if m is not None:
+        b.update(baseline=f"{m.backend}_duplex", images=f"duplex_{m.backend}")
+
+
+def other_waiting(key: str) -> tuple[str, ...]:
+    """Model-level prerequisites of a non-LLM model (the TTS and duplex models' per-model reasons)."""
+    reason = TTS_PENDING.get(key) or DUPLEX_PENDING.get(key)
+    return (reason,) if reason else ()
+
+
 def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
     kind, b = SECTION_KIND[section]
     b = dict(b)
@@ -388,6 +415,10 @@ def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
                  scorer="call_latency", baseline="domain_server", images="domain_stack")
     elif kind == "asr":
         asr_blocks(key, axes, b)
+    if kind == "tts":
+        tts_blocks(key, b)
+    if kind == "duplex":
+        duplex_blocks(key, b)
     if kind in ("vlm", "omni") and b["contract"] in ("omni_chat", "chat_vision"):
         chat_blocks(key, axes, b)
         kind = "chat"
@@ -404,7 +435,8 @@ def other_card(o, section: str) -> ModelCard:
     media = {k: v for k, v in MEDIA.get(key, {}).items() if k in ("model_type", "architectures", "library") and v}
     return ModelCard(key=key, domain=C.clean(section), vendor=vendor, family=dom, checkpoint=checkpoint(repo),
                      note=unit, tier="other", arch=dom, unit=unit, baseline=base, correctness=corr, facts=media,
-                     brief=f"- {dom}: {unit}.\n- Reference: {base}. Correctness: {corr}.")
+                     brief=f"- {dom}: {unit}.\n- Reference: {base}. Correctness: {corr}.",
+                     waiting_for=other_waiting(key))
 
 
 def other_bundles(o, section: str) -> list[Bundle]:
@@ -412,7 +444,7 @@ def other_bundles(o, section: str) -> list[Bundle]:
     out = []
     for name, axes in C.expand_axes(C.OTHER_CONFIGS[key]):
         kind, blocks = other_blocks(section, axes, key)
-        waiting = BLOCKS.missing(blocks)
+        waiting = BLOCKS.missing(blocks) + list(other_waiting(key))
         token_stream = kind in ("asr", "chat", "tts", "omni", "vlm", "duplex")
         out.append(Bundle(key=f"megakernels.{key}.{name}", task_id=task_id(key, name), model=key, config=name,
                           kind=kind, axes=axes, blocks=blocks, hardware=Hardware(count=int(axes.get("gpus", 1))),

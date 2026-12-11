@@ -138,6 +138,11 @@ def test_every_ready_task_module_builds(key: str) -> None:
         assert m.TASK.contract.transport == "http-sse"
         assert tenant.data_source.dataset.lanes == bundle.axes["batch"]
         assert {d.name for d in images.decls} >= {"megakernels-baseline", "megakernels-reference"}
+    elif bundle.kind in ("tts", "duplex"):
+        # Their own images (tasks/megakernels/common/{tts,duplex}.py); tested in test_tts.py.
+        assert m.TASK.contract.transport == ("http-sse" if bundle.kind == "tts" else "websocket")
+        assert tenant.data_source.dataset.lanes == bundle.axes.get("b", bundle.axes.get("st", bundle.axes.get("conv", 1)))
+        assert images.decls
     else:
         assert m.TASK.contract.transport == "http"
         assert tenant.data_source.dataset.lanes == bundle.axes.get("b", 1)

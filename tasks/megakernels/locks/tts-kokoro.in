@@ -1,0 +1,22 @@
+# The image the Kokoro TTS tasks' baseline and reference run on: torch 2.11 and transformers 5.17 (as
+# media-reference), the kokoro package with misaki's English G2P and the spaCy model misaki would
+# otherwise download at first use, and the packages the harness's roles and servers/server_tts.py import.
+# Compiled into tts-kokoro.txt by
+#   hls images lock-pip layer tts-kokoro --task megakernels --server
+torch==2.11.0+cu130
+transformers==5.17.0
+kokoro==0.9.4
+misaki[en]==0.9.4
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+soundfile==0.14.0
+soxr==1.1.0
+accelerate==1.14.0
+datasets
+fastapi
+uvicorn
+httpx
+pydantic
+jinja2
+typer
+h11
+packaging

@@ -1,0 +1,19 @@
+# The image the Parler-TTS tasks' baseline and reference run on: the parler-tts package (which pins
+# transformers 4.46.1) on torch 2.9.1, and the packages the harness's roles and servers/server_tts.py import.
+# Compiled into tts-parler.txt by
+#   hls images lock-pip layer tts-parler --task megakernels --server
+torch==2.9.1+cu130
+torchaudio==2.9.1+cu130
+parler-tts==0.2.3
+transformers==4.46.1
+soundfile==0.14.0
+soxr==1.1.0
+datasets
+fastapi
+uvicorn
+httpx
+pydantic
+jinja2
+typer
+h11
+packaging
