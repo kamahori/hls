@@ -113,16 +113,15 @@ class CapturedLayerDataset(ts.TensorCallsDataset):
     def corpus(self):
         from datasets import Dataset as ArrowDS
         from huggingface_hub import hf_hub_download
-        from safetensors.numpy import load_file
 
-        from hls.tensor.codec import encode
+        from hls.tensor.codec import encode, read_safetensors
 
         path = hf_hub_download(self.repo, self.file, revision=self.revision, repo_type="dataset", token=False)
-        arrays = load_file(path)
+        arrays, _ = read_safetensors(path)
         key = f"hidden_t{self.tokens}"
         if key not in arrays:
             raise DatasetError(f"{self.repo}/{self.file} holds no {key}: {sorted(arrays)}")
-        x = arrays[key]      # [calls, T, H] as bfloat16 bits (uint16)
+        _, _, x = arrays[key]      # [calls, T, H] as bfloat16 bits (uint16)
         rows = [{"session": f"c{i}", "calls": [{"op": "forward", "params": {},
                                                 "inputs": {"hidden": encode(x[i], "bfloat16").model_dump()}}]}
                 for i in range(x.shape[0])]

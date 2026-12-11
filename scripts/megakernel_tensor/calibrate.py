@@ -46,11 +46,10 @@ def cmd_rows(a) -> None:
                 launch_budget=None, memory_gib=0)  # type: ignore[arg-type]
     if a.capture:
         import numpy as np
-        from safetensors.numpy import load_file
 
-        from hls.tensor.codec import encode
+        from hls.tensor.codec import encode, read_safetensors
         t = int(bundle.axes["tokens"])
-        x = load_file(a.capture)[f"hidden_t{t}"]
+        x = read_safetensors(a.capture)[0][f"hidden_t{t}"][2]
         rows = [{"session": f"c{i}", "calls": [{"op": "forward", "params": {},
                                                 "inputs": {"hidden": encode(np.ascontiguousarray(x[i]), "bfloat16")
                                                            .model_dump()}}]} for i in range(min(a.calls, len(x)))]
@@ -143,6 +142,14 @@ def cmd_write(a) -> None:
         if not r.get("valid") and not a.force:
             print(f"skip {r['key']}: not valid (baseline must pass, control must fail): {r['checks']}")
             continue
+        for n, t in r["outputs"].items():      # integer outputs: the current margin (hls.tensor.compare.calibrate)
+            obs = r["observed_native_vs_reference"][n]
+            if t.get("max_mismatch") is not None and "mismatch_max" in obs:
+                t["max_mismatch"] = 2.0 * obs["mismatch_max"]
+                for v, c in r["checks"].items():
+                    worst = c["worst"][n]["mismatch"]
+                    if v != "control" and worst > t["max_mismatch"]:
+                        raise SystemExit(f"{r['key']}: {v} mismatch {worst} over the bar {t['max_mismatch']}")
         table[r["key"]] = {"outputs": r["outputs"], "observed": r["observed_native_vs_reference"],
                            "calibrated_on": f"{r['model']}/{r['config']}, {r['calls']} calls, {r['gpu']}, torch {r['torch']}",
                            "margin": r["margin"],

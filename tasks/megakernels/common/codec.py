@@ -267,6 +267,7 @@ ts.BASELINE_NAMES["tensor_server"] = "the checkpoint's own transformers model co
 SERVER_FILES = {"/app/server_tensor_step.py": "servers/server_tensor_step.py",
                 "/app/tensor_wire.py": "servers/tensor_wire.py",
                 "/app/unit_codec.py": "servers/unit_codec.py",
+                "/app/unit_vision.py": "servers/unit_vision.py",
                 "/app/unit_moe.py": "servers/unit_moe.py"}
 
 

@@ -113,14 +113,16 @@ def compare(art: WireTensor, ref: WireTensor, tol: Tolerance) -> dict:
 
 def calibrate(pairs: Iterable[tuple[WireTensor, WireTensor]], *, margin: float = 4.0, rel_l2_floor: float = 1e-6,
               row_floor: float = 1e-5, bad_rows_floor: float = 1e-3, mismatch_floor: float = 0.0,
-              exact: bool | None = None) -> tuple[Tolerance, dict]:
+              exact: bool | None = None, int_margin: float = 2.0) -> tuple[Tolerance, dict]:
     """A tolerance from ``(other, reference)`` pairs of one output, produced by two independent
     implementations on the same calls, and the disagreement it was set from.
 
     Float outputs: ``rel_l2`` is the worst relative L2 error times *margin*; ``row_rel`` is
     *margin* times the 99.9th percentile of the per-row errors, and ``max_bad_rows`` twice the
-    fraction of rows past it (at least *bad_rows_floor*). Integer outputs (or *exact*): the
-    mismatch rate times *margin*, at least *mismatch_floor*."""
+    fraction of rows past it (at least *bad_rows_floor*). Integer outputs (or *exact*): the worst
+    mismatch rate times *int_margin*, at least *mismatch_floor* -- a rate, measured over every
+    element of every call, is a tighter estimate than a worst-case float error, so it takes a
+    smaller margin."""
     rel, rows, mism, n_rows, dtype = [], [], [], 0, None
     for other, ref in pairs:
         if list(other.shape) != list(ref.shape):
@@ -140,7 +142,7 @@ def calibrate(pairs: Iterable[tuple[WireTensor, WireTensor]], *, margin: float =
         raise ValueError("no pairs to calibrate from")
     if mism:
         obs = {"mismatch_max": max(mism), "mismatch_mean": float(np.mean(mism)), "n": len(mism)}
-        return Tolerance(max_mismatch=max(margin * max(mism), mismatch_floor)), obs
+        return Tolerance(max_mismatch=max(int_margin * max(mism), mismatch_floor)), obs
     all_rows = np.concatenate(rows) if rows else np.zeros(1)
     q = float(np.quantile(all_rows, 0.999))
     row_rel = max(margin * q, row_floor)

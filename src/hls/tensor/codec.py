@@ -114,6 +114,30 @@ def to_float(t: WireTensor) -> np.ndarray:
     return a.astype(np.float64)
 
 
+#: safetensors dtype names -> wire dtype names.
+SAFETENSORS_DTYPES = {"F64": "float64", "F32": "float32", "F16": "float16", "BF16": "bfloat16",
+                      "F8_E4M3": "float8_e4m3fn", "F8_E5M2": "float8_e5m2", "I64": "int64", "I32": "int32",
+                      "I16": "int16", "I8": "int8", "U8": "uint8", "BOOL": "bool"}
+
+
+def read_safetensors(path: str) -> tuple[dict[str, tuple[str, list[int], np.ndarray]], dict[str, str]]:
+    """Every tensor of a safetensors file as ``(wire dtype, shape, array)`` -- a bit dtype as its
+    bits -- and the file's metadata, with numpy alone (``safetensors.numpy`` cannot read
+    bfloat16). The arrays are memory-mapped views."""
+    import json
+    with open(path, "rb") as fh:
+        n = int.from_bytes(fh.read(8), "little")
+        header = json.loads(fh.read(n))
+    data = np.memmap(path, dtype=np.uint8, mode="r", offset=8 + n)
+    meta = header.pop("__metadata__", {}) or {}
+    out = {}
+    for name, h in header.items():
+        dtype = SAFETENSORS_DTYPES[h["dtype"]]
+        a, b = h["data_offsets"]
+        out[name] = (dtype, list(h["shape"]), data[a:b].view(DTYPES[dtype]).reshape(h["shape"]))
+    return out, meta
+
+
 def from_float32_to_bf16_bits(a: np.ndarray) -> np.ndarray:
     """Round float32 values to bfloat16 (nearest even) and return the bits, for tests and
     torch-free producers."""
@@ -122,5 +146,5 @@ def from_float32_to_bf16_bits(a: np.ndarray) -> np.ndarray:
     return (rounded >> 16).astype(np.uint16)
 
 
-__all__ = ["BIT_DTYPES", "DTYPES", "FLOAT_DTYPES", "b64_len_bytes", "decode", "encode", "encode_bytes",
+__all__ = ["BIT_DTYPES", "DTYPES", "FLOAT_DTYPES", "SAFETENSORS_DTYPES", "read_safetensors", "b64_len_bytes", "decode", "encode", "encode_bytes",
            "from_float32_to_bf16_bits", "itemsize", "nbytes", "raw", "to_float"]

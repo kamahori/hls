@@ -82,14 +82,16 @@ def truncated_model(weights: str, layer: int, dtype=torch.bfloat16, experts: str
     """The checkpoint's causal LM cut to its first ``layer + 1`` layers, on the CPU."""
     import transformers
     cfg = truncated_config(weights, layer)
-    stub = stub_checkpoint(weights, layer)
     arch = (cfg.architectures or ["AutoModelForCausalLM"])[0]
     cls = getattr(transformers, arch, None) or transformers.AutoModelForCausalLM
     kw = {"experts_implementation": experts} if experts else {}
-    try:
-        model = cls.from_pretrained(stub, config=cfg, dtype=dtype, local_files_only=True, **kw)
-    except (TypeError, ValueError):
-        model = cls.from_pretrained(stub, config=cfg, dtype=dtype, local_files_only=True)
+    # The stub holds only links and an index; it is needed for the load alone.
+    with tempfile.TemporaryDirectory(prefix=f"layer{layer}-") as tmp:
+        stub = stub_checkpoint(weights, layer, tmp)
+        try:
+            model = cls.from_pretrained(stub, config=cfg, dtype=dtype, local_files_only=True, **kw)
+        except (TypeError, ValueError):
+            model = cls.from_pretrained(stub, config=cfg, dtype=dtype, local_files_only=True)
     return model.eval()
 
 

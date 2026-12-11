@@ -103,10 +103,14 @@ class HFCodec:
         op = call.op if call.op in ("encode", "decode") else self.op
         if op == "encode":
             audio = call.inputs["audio"].to(self.device, self.compute_dtype)
-            if self.model_type == "xcodec2":
-                out = self._encode(audio, self._features(audio))
-            else:
-                out = self._encode(audio)
+            args = (audio, self._features(audio)) if self.model_type == "xcodec2" else (audio,)
+            try:
+                out = self._encode(*args)
+            except Exception:  # noqa: BLE001 -- a graph torch.compile cannot build runs eager
+                if self._encode is self._encode_eager:
+                    raise
+                self._encode = self._encode_eager
+                out = self._encode(*args)
             if self.model_type == "vibevoice_acoustic_tokenizer":
                 return {"latents": out.float().contiguous()}
             return {"codes": out.to(torch.int64).contiguous()}
@@ -114,7 +118,13 @@ class HFCodec:
             x = call.inputs["latents"].to(self.device, self.compute_dtype)
         else:
             x = call.inputs["codes"].to(self.device, torch.int64)
-        audio = self._decode(x)
+        try:
+            audio = self._decode(x)
+        except Exception:  # noqa: BLE001 -- as for encode
+            if self._decode is self._decode_eager:
+                raise
+            self._decode = self._decode_eager
+            audio = self._decode(x)
         if audio.dim() == 2:
             audio = audio[:, None]
         return {"audio": audio.float().contiguous()}

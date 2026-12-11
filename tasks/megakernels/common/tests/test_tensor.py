@@ -212,3 +212,15 @@ def test_a_calibrated_codec_bundle_assembles(monkeypatch, tmp_path: Path) -> Non
     assert "`codes`: at most 1.000% of elements differing" in text and "@" not in text.replace("`@", "")
     assert built.TASK.baseline.serve_command[:2] == ["--unit", "unit_codec:HFCodec"]
     assert isinstance(tenant.workload.slo, CallLatencySLO)
+
+
+def test_vision_units_follow_the_axes() -> None:
+    from tasks.megakernels.common import vision
+    d = FAMILY_DIR / "dinov2_large"
+    u = ts.UNITS["vision"](read_card(d), read_bundle(d / "r224_b64"))
+    assert u.protocol.inputs[0].shape == (64, 3, 224, 224) and u.protocol.outputs[0].shape == (64, 257, 1024)
+    d = FAMILY_DIR / "depth_anything_v2_s"
+    assert ts.UNITS["vision"](read_card(d), read_bundle(d / "r518_b16")).protocol.outputs[0].shape == (16, 518, 518)
+    by_key = {b.key: b for _, b in bundles()}
+    assert by_key["megakernels.dinov2_large.r224_b1"].blocks.verifiers == ("tensor_tolerance",)
+    assert vision.supported(read_card(FAMILY_DIR / "sam21_large"), by_key["megakernels.sam21_large.mask_prompts1"])

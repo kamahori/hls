@@ -39,6 +39,7 @@ from tasks.megakernels.common.asr import VLLM_ASR_ARCHS  # noqa: E402
 from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
 from tasks.megakernels.common import tensor_step as TS  # noqa: E402
 from tasks.megakernels.common.codec import CODECS  # noqa: E402
+from tasks.megakernels.common.vision import ENCODERS  # noqa: E402
 from tasks.megakernels.servers.asr_hf import FAMILIES  # noqa: E402
 from tasks.megakernels.common.manifest import (BUNDLE_FILE, MODEL_FILE, Blocks, Bundle, Checkpoint, Draft,  # noqa: E402
                                                Hardware, ModelCard, Status, write_json)
@@ -407,6 +408,10 @@ def other_blocks(section: str, axes: dict, key: str = "") -> tuple[str, Blocks]:
         b["verifiers"] = ("tensor_tolerance", "metric_vs_reference")
     if kind == "codec" and key in CODECS and str(axes.get("op")) in ("enc", "dec"):
         b.update(dataset="codec_clips", baseline="tensor_server", images="tensor_media")
+    if kind == "vision" and key in ENCODERS:
+        # A deterministic encoder's per-output tolerance against the oracle is its domain check.
+        b.update(dataset="image_batches", verifiers=("tensor_tolerance",), baseline="tensor_server",
+                 images="tensor_media")
     return kind, Blocks(**b)
 
 
