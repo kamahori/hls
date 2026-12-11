@@ -54,6 +54,7 @@ from tasks.megakernels.common.blocks import BLOCKS
 from tasks.megakernels.common.llm_reference import MegakernelHFReference
 from tasks.megakernels.common.datasets import DecodeStrataDataset
 from tasks.megakernels.common.manifest import Bundle, ModelCard
+from tasks.megakernels.common.spec import aux_checkpoints, spec_brief_fills
 from tasks.sample_task.task import (_DENIED_SERVING_FRAMEWORKS, _TOOLCHAIN_REFERENCES_SHA256,
                                     _TOOLCHAIN_UPLOAD_BRIEF)
 
@@ -155,7 +156,9 @@ def plan(card: ModelCard, bundle: Bundle) -> Plan:
     slope = round(0.004 * card.active_params / 1e9 + 0.006, 3)
     ttft = 50.0
     tpot1 = max(math.ceil(1.5 * floor_ms + 2), math.ceil((ttft + slope * (longest + 64)) / cap))
-    ckpt_gib = math.ceil((weights.bytes or card.checkpoint.bytes) / 2**30) or 1
+    # A draft or adapter checkpoint is held beside the weights.
+    aux_bytes = bundle.draft.checkpoint.bytes if bundle.draft and bundle.draft.checkpoint else 0
+    ckpt_gib = math.ceil(((weights.bytes or card.checkpoint.bytes) + aux_bytes) / 2**30) or 1
     # A prefill request's TPOT budget is wide (the TTFT budget spread over its 16 tokens): its
     # few decode steps never decide r, so the score is TTFT against vLLM's, and holding the tokens
     # back still only moves their time into TTFT.
@@ -284,6 +287,42 @@ model's greedy tokens, which the token gate checks. The baseline vLLM runs with 
 
 """,
 }
+#: The paragraph of a config that serves a second checkpoint, by ``draft.method``: what it is,
+#: where it is mounted, and what the gate holds the served tokens to.
+_DRAFT_MOUNT = """It is mounted read-only beside the main weights at
+`@AUX_DIR@` (`$@AUX_ENV@`; `@AUX_REPO@` at commit `@AUX_REVISION@`), in the build sandbox and
+in the graded server alike."""
+_DRAFT_RULE = """You may use it to draft tokens and verify them with
+the main model, in the same launch or not, or not use it at all; what you serve must still be
+exactly the main model's greedy tokens -- speculation must never change the output -- and the
+token gate teacher-forces them through the main model alone. The baseline vLLM runs speculative
+decoding with the same draft (@BASELINE@).
+
+"""
+for _method, _what, _how in (
+        ("draft", "a smaller model of the same family, sharing the main model's tokenizer",
+         "`--speculative-config` method `draft_model`"),
+        ("eagle", "an EAGLE draft head, which drafts from the main model's hidden states",
+         "`--speculative-config` method `eagle`"),
+        ("eagle3", "an EAGLE-3 draft head, which drafts from hidden states of several of the main "
+                   "model's layers", "`--speculative-config` method `eagle3`"),
+        ("dflash", "a DFlash block-diffusion draft model, which drafts a block of tokens at once "
+                   "from the main model's hidden states", "`--speculative-config` method `dflash`"),
+        ("dspark", "a DSpark block draft model, which drafts a block of tokens at once from the main "
+                   "model's hidden states", "`--speculative-config` method `dspark`"),
+        ("assistant", "the model's MTP assistant (drafter), a small decoder that reads the main "
+                      "model's KV cache and hidden states", "`--speculative-config` method `mtp`")):
+    _SPEC[_method] = (f"**Speculation.** This config adds a draft checkpoint: {_what}. {_DRAFT_MOUNT} "
+                      + _DRAFT_RULE.replace("@BASELINE@", _how))
+_SPEC["lora"] = """**LoRA adapter.** This config serves the main model with a LoRA adapter in
+PEFT format (`adapter_config.json` and `adapter_model.safetensors`). """ + _DRAFT_MOUNT + """ The served model is the main model with
+the adapter applied: every request (`"model": "served-model"`) decodes through it. The reference
+applies it as PEFT does at inference -- unmerged, `W x + (alpha / r) * B (A x)` on every layer the
+adapter targets, its path in the adapter's float32 -- and teacher-forces your tokens through that.
+You may merge it into the weights or apply it unmerged, at any precision no lower than the
+checkpoint's own. The baseline vLLM serves it with `--enable-lora`.
+
+"""
 
 
 _PREFILL = """**The workload is prefill.** Every prompt is long and every request asks for only @CAP@
@@ -316,6 +355,7 @@ def _brief(card: ModelCard, bundle: Bundle, p: Plan) -> str:
         "@LAUNCH@": p.launch_budget.describe(), "@MODEL@": model,
         "@CONTEXT@": f"{card.context:,}", "@EOS@": str(list(card.stop_token_ids)),
         "@CHUNK@": f"{p.query_chunk:,}", "@SPEC@": _SPEC.get(bundle.draft.method, "") if bundle.draft else "",
+        **spec_brief_fills(bundle),
     }
     text = _BRIEF
     if p.mode == "prefill":
@@ -508,7 +548,8 @@ def assemble(card: ModelCard, bundle: Bundle) -> SimpleNamespace:
     images = _make("images", b.images, card, bundle, p)
 
     n = len(p.strata)
-    spec = ModelSpec(base_checkpoint=p.checkpoint, revision=p.revision, arch=card.arch, chat_format="none")
+    spec = ModelSpec(base_checkpoint=p.checkpoint, revision=p.revision, arch=card.arch, chat_format="none",
+                     aux_checkpoints=aux_checkpoints(bundle))
     hw = bundle.hardware
     hardware = Hardware(accelerator=AcceleratorSpec(kind=hw.gpu, count=hw.count, memory_gb_per_device=hw.memory_gb),
                         cpu_count=32 * hw.count, memory_gb=256 * hw.count, storage_gb=max(512, 4 * p.checkpoint_gib))

@@ -225,6 +225,12 @@ def serve_blocks(repo: str, reasons: list[str], family: str, draft: Draft | None
         verifiers = ("token_faithfulness_seq2seq",)
     if draft is not None and baseline in ("vllm", "vllm_next"):
         baseline = {"mtp": "vllm_mtp", "lora": "vllm_lora"}.get(draft.method, "vllm_draft")
+    if draft is not None and draft.method == "lora":
+        # The token gate's reference applies the adapter.
+        verifiers = tuple("token_faithfulness_adapter" if v == "token_faithfulness" else v for v in verifiers)
+    if draft is not None and draft.method == "dspark" and old_vllm and images in STACK_IMAGES.values():
+        # vLLM 0.22.1 has no DSpark proposer; vLLM 0.35.0 does (Qwen3DSparkModel, method "dspark").
+        images = STACK_IMAGES[("vllm_next", reference)]
     return Blocks(contract="openai_completions", dataset="pg19_decode_band", verifiers=verifiers,
                   scorer="slo_latency", baseline=baseline, images=images)
 

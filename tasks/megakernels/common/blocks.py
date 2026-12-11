@@ -148,9 +148,6 @@ _P("scorer", "stream_latency", "per-chunk latency of live streams against a real
 # baselines
 _P("baseline", "vllm_layer", "the layer's module from vLLM, replayed with CUDA graphs",
    "a harness that runs one vLLM layer module under CUDA graphs")
-_P("baseline", "vllm_draft", "stock vLLM with --speculative-config naming a draft checkpoint",
-   "ModelSpec holds one checkpoint: the task needs a second, mounted for the artifact and the baseline")
-_P("baseline", "vllm_lora", "stock vLLM with --enable-lora and the adapter", "a second checkpoint mount for the adapter")
 _P("baseline", "nemo_server", "NeMo's own inference for a .nemo checkpoint", "a baseline image with NeMo")
 _P("baseline", "domain_server", "the domain's reference server (NeMo, moshi, diffusers, lerobot, physicsnemo, ...)",
    "a baseline image for the domain's serving stack")
