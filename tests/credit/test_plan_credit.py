@@ -344,7 +344,8 @@ def test_the_cli_refuses_a_task_with_no_directory_in_one_line(tmp_path, login, i
                                           str(write_config(tmp_path))])
     assert result.exit_code == 1 and type(result.exception) is SystemExit, result.output
     assert result.stderr == ("hls baseline-credit: no task 'evaluate_task': a task is a directory under tasks/ "
-                             f"holding task.py; there are {catalog.task_keys()}\n")
+                             "holding task.py (a nested one named by its dotted path, every directory "
+                             f"on it a package); there are {catalog.task_keys()}\n")
 
 
 def test_the_cli_refuses_in_one_line(monkeypatch):

@@ -1239,7 +1239,8 @@ def test_the_cli_refuses_a_measured_grading_of_a_task_with_no_directory_in_one_l
                                           str(_config(tmp_path))])
     assert result.exit_code == 1 and type(result.exception) is SystemExit, result.output
     assert result.stderr == (f"hls grade: --measured baseline: no task 'evaluate_task': a task is a directory under "
-                             f"tasks/ holding task.py; there are {catalog.task_keys()}\n")
+                             "tasks/ holding task.py (a nested one named by its dotted path, every directory "
+                             f"on it a package); there are {catalog.task_keys()}\n")
 
 
 def test_an_evaluation_plan_that_would_hold_a_secret_value_is_refused(tmp_path, login, in_catalog):

@@ -54,6 +54,8 @@ def test_translation_protocol_sends_the_target_language() -> None:
     plain = AudioTranscriptionProtocol(language="en")
     ast = AudioTranscriptionProtocol(language="en", target_language="de")
     env = Envelope(request_id="r", contents=[AudioPayload(audio_b64="QUJD", sample_rate=SR)])
+    assert "target_language" not in plain.model_dump()
+    assert ast.model_dump()["target_language"] == "de"
     assert "target_language" not in plain.encode_request(env)
     assert ast.encode_request(env)["target_language"] == "de"
     assert "target_language" in ast.brief_section(path="/x") and "target_language" not in plain.brief_section(path="/x")

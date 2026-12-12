@@ -1242,7 +1242,7 @@ class AudioTranscriptionProtocol(WireProtocol):
     language: str | None = None
     #: For speech translation: the language the text is to be written in (ISO code), sent as
     #: ``target_language``; None for transcription, the text in the speech's own language.
-    target_language: str | None = None
+    target_language: str | None = Field(default=None, exclude_if=lambda language: language is None)
 
     def encode_request(self, env: Envelope, *, stream: bool = False) -> dict:
         audio = env.first_of("audio")
