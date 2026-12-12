@@ -234,8 +234,9 @@ def brief(d, bindings=None):
             f"{value(d.precision.activations)} activations. "
             f"Gold applies {', '.join(d.precision.rules)} to the supplied representation, evaluates "
             "the reference graph in FP32 with TF32 disabled, and observes declared state storage casts. "
-            "Check each floating output and each changed state tensor against independently calibrated call, "
-            "mean and row limits. Discrete outputs are exact. Unchanged bytes must match. "
+            "The verifier compares each floating output and each changed state tensor separately. "
+            "Offline screening checks per-session means, tails, worst rows and observable state updates. "
+            "Discrete outputs are exact. Unchanged bytes must match. "
             "SOL credit uses median synchronized latency after correctness and launch checks.",
             "",
             "## Required bindings",

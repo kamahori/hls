@@ -151,6 +151,8 @@ The example has 36 layers, 8 KV heads and 128 elements per head. Its 8 sequences
 
 ## Precision and correctness
 
+Use the [offline preparation guide](megakernel-v2/provisioning.md) to capture inputs and test whether a gate detects expected mistakes. The experimental `pooled.v1` screen cannot enable ranking or change the public `reference_relative.v1` policy.
+
 **Gold** evaluates the specified graph using FP32 PyTorch with TF32 disabled and fixed reduction, tie and random-input conventions. Upcast the checkpoint values actually provided. Compute from raw inputs or trusted snapshots, never from the submission's results. Allow layerwise loading and chunking if a small-case equivalence test passes. The **standard** implementation uses the specified deployment precision and identical fixtures. Maintain separate versions for mathematical gold, numerical standard and performance baseline. They can share code only after independent validation.
 
 | Format | Required gold behavior |

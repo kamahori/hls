@@ -4,6 +4,8 @@
 
 Every source entry has a V2 design. There are **1,725 candidate steps for 244 models and 42 operations**. Of these, 1,295 declare mutable state and 85 use multiple ranks. The catalog describes a benchmark. It has no ranked V2 results and leaves the V1 registry unchanged.
 
+The [offline provisioner](provisioning.md) plans captures for every operation. It uses real input data, held-out runs and injected faults to check the accuracy gate. The guide lists which models have built-in adapters and which still need a trusted capture provider.
+
 ## Find a task
 
 Each model file holds a `shared` object and a `cases` map. Combine the two disjoint sets of top-level fields to get one complete source descriptor. The key is `MODEL.CONFIG.UNIT`. The `sources` field includes every matching V1 alias. For example, [Qwen3-8B](catalog/qwen3_8b.json) contains BF16, AWQ, FP8 and NVFP4 variants plus proposal and verification. [Qwen3.5-0.8B](catalog/qwen35_08b.json) combines paged and linear state. [Granite](catalog/granite40_h_1b.json) combines attention and Mamba. [Parakeet](catalog/parakeet_tdt_06b.json) separates the encoder and join. [Mimi](catalog/mimi.json) has window and streaming codec boundaries.
@@ -74,4 +76,4 @@ A design fingerprint excludes UI and source aliases. There are **1,710 distinct 
 | [quantization.py](../../scripts/megakernel_step/v2/quantization.py) | PyTorch examples for affine nibbles, signed ternary, sparse indices, E4M3FN, E2M1, MX and NV scale grids. Use actual stored codes and scales. These examples use low nibbles first, nearest-even saturation, dequantization multipliers and an explicitly supplied scale. Bind any different checkpoint convention separately. |
 | [scoring.py](../../scripts/megakernel_step/v2/scoring.py) | Compute attention pairs, shared-resource and interconnect bounds, latency percentiles, capped credit and fixed-denominator aggregation. Incomplete evidence invalidates a run. A recorded launch violation or wrong answer scores zero. An unvalidated cost model yields speedup only. |
 
-Run `python -m pytest -q tasks/megakernels/common/tests/test_v2_*.py`. The quantization vectors require PyTorch and run on CPU plus CUDA when available. They use no downloaded weights. The trusted GPU runner, measured performance and full-model calibration are separate from these design checks.
+Run `python -m pytest -q tasks/megakernels/common/tests/test_v2_*.py`. The quantization vectors require PyTorch and run on CPU plus CUDA when available. They use no downloaded weights. These tests also exercise reduced fixtures across the catalog. Full-model calibration, isolated GPU evaluation and performance measurement are separate steps.
