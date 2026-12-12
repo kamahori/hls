@@ -72,7 +72,9 @@ def service_args(hub, name, gpu):
         "--port",
         "8000",
         "--max-model-len",
-        "49152",
+        # OpenCode compacts at the advertised 49,152 tokens. Large tool replies can
+        # arrive in a single turn before it has a chance to compact the transcript.
+        "98304",
         "--max-num-seqs",
         "12",
         "--gpu-memory-utilization",

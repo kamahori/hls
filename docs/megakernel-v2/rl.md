@@ -62,7 +62,7 @@ group=(--key minilm_l6.bl1x32.embed --group-size 4)
 "${gpu[@]}" "${pilot[@]}" "${grade[@]}" "${group[@]}" --samples "$RUN/train-01" --split train --seed 47 --out "$RUN/rewards-01"
 ```
 
-The launcher starts and stops a local vLLM server. To reuse a trainer's existing server on the same host, replace `--start-qwen "$HUB"` with `--service CONTAINER --policy MODEL --policy-revision CHECKPOINT_ID`. The operator supplies that revision. Serve one immutable policy throughout the batch on loopback port 8000 with Docker networking disabled. The recorder requires vLLM streaming token IDs, usage and log probabilities. The default retains the model's thinking mode. The optional switch uses the native Qwen chat template via the recorder.
+The launcher starts and stops a local vLLM server. To reuse a trainer's existing server on the same host, replace `--start-qwen "$HUB"` with `--service CONTAINER --policy MODEL --policy-revision CHECKPOINT_ID`. The operator supplies that revision. Serve one immutable policy throughout the batch on loopback port 8000 with Docker networking disabled. OpenCode advertises a 49,152-token context. The launcher reserves 98,304 tokens on the server to accommodate large tool results arriving before transcript compaction. The recorder requires vLLM streaming token IDs, usage and log probabilities. The default retains the model's thinking mode. The optional switch uses the native Qwen chat template via the recorder.
 
 A single rollout writes `TASK/result.json`. Grouped runs write `TASK/0/result.json` through `TASK/N-1/result.json` and `TASK/group.json`. Each complete recorded training episode has a private `trajectory.json`. For each turn concatenate `prompt_ids` and `response_ids`. Apply `loss_mask` to that sequence, shifting it along with next-token labels as required by the trainer. The returned `logprobs` cover response tokens only. Prompts include tool observations and are masked. Do not concatenate repeated prompts across turns. Apply the episode reward once. A group uses the population standard deviation to normalize rewards across members graded sequentially on the same GPU, task, profile and pair of hidden sessions. Consume only `ready` groups. Skip `flat` groups and resample `incomplete` groups. Retain the accounting for both. The environment supplies rollouts and rewards. The caller owns policy updates and checkpoint synchronization.
 
@@ -72,7 +72,7 @@ For direct integration, instantiate [MegakernelEnv](../../scripts/megakernel_ste
 
 ## Submission and reward
 
-The agent sees a read-only task pack, a writable scratch directory, the CUDA compiler and the local policy. The pack contains a brief, model configuration, modeling source when available, the resolved specification, indexed tensor tables and one public example. Hardware notes can be added in [the exporter](../../scripts/megakernel_step/v2/rl/suite.py) before it hashes the assets. The agent has no GPU or access to the private bank. It submits two files.
+The agent sees a read-only task pack, a writable scratch directory, the CUDA compiler and the local policy. The pack contains a brief, model configuration, modeling source when available, the resolved specification, indexed tensor tables, a launch configuration template and one public example. Hardware notes can be added in [the exporter](../../scripts/megakernel_step/v2/rl/suite.py) before it hashes the assets. The agent has no GPU or access to the private bank. It submits two files.
 
 * `step.cu` defines `extern "C" __global__ void step(void **t)`. The device pointer array follows `tensors.json` and `indices.tsv` in order. It contains inputs, outputs, state, checkpoint weights and one zeroed scratch region. The verifier runs no submitted host or Python code.
 * `launch.json` specifies integer `blocks`, `threads`, `shared_bytes`, `scratch_bytes` and boolean `cooperative`. A cooperative launch with zero blocks uses the maximum resident grid. Each file has a 1 MiB limit.
@@ -82,3 +82,28 @@ The screened [accuracy gate](provisioning.md#screening-and-replay) fits six sess
 Missing, invalid, timed-out, noncompiling, incorrect or failed device submissions earn zero. Compilation has a 90-second limit. The worker allows 120 seconds per exchange and 600 seconds overall. Service errors, missing evidence, drift and audit failures require investigation. Exclude these from policy statistics. A timed-out coding episode has no complete action trajectory. Only development and compile errors expose diagnostics. Never forward private logs, example identities or captured tokens to a policy.
 
 For a correct submission take the geometric mean across sessions of `b / (b + t)`, where `b` and `t` are the matched eager and candidate medians. Equal speed earns 0.5. Both use synchronized wall time, five warmups and thirty timed repeats per call. Data transfer, verification and state restoration are outside the timing window. The decoder baseline assembles the contiguous prefix before timing and includes appending the new rows. AST includes feature extraction. Hardware load and clocks affect the comparison. These development rewards are unsuitable for cross-machine ranking. Use isolated, disposable GPU workers with operator-controlled images and data. Docker and the launch checks alone do not certify hostile CUDA code as safe.
+
+## GB300 pilot measurements
+
+The published capture command was rerun in a separate empty directory. All 20 contracts, corpus hash commitments and fitted bounds matched. Across the 371 sessions, 120 fit the limits, 40 validated them, 20 were public examples, 111 were available for training and 80 were held out. The measured eager path passed all 211 development, training and test sessions.
+
+All 20 intentionally faulty CUDA submissions compiled and earned zero. The verifier rejected 19 wrong outputs and a protected cache write on the decoder. A separate working decoder passed all four test sessions with a worst error-to-limit ratio of 0.8325 and 1,192 audited launches including the remapping check, warmups and repeats. Reruns of that control had medians near 4.8 and 11.9 ms on different allocations. Compare candidates on one allocation and treat small timing differences as noise.
+
+### Unmodified Qwen4 and OpenCode
+
+Each pass used one attempt per task, an OpenCode step setting of 18, 1,200 seconds, up to 12,288 generated tokens per turn and ten concurrent sessions per server. No weight update or repair based on test feedback occurred. OpenCode can record additional turns during compaction. The default run used one server. The second pass used two servers with ten tasks each and disabled thinking through the token recorder. It also included the compact tensor index, updated task wording and ripgrep. The default run had some failed search calls because ripgrep was unavailable. The comparison cannot isolate the effect of thinking mode.
+
+| Pass | Attempts | Timed out | Ended without a file pair | Submitted | Compiled | Excluded | Passed / scored |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Default thinking | 20 | 17 | 3 | 0 | 0 | 0 | 0 / 20 |
+| Thinking disabled | 20 | 1 | 9 | 3 | 2 | 7 | 0 / 13 |
+
+Compiled is a subset of submitted. Mean reward was zero in both passes. In the first pass, the three sessions ending early reached the response length limit. In the second, the one-second EnCodec encoder returned incorrect discrete codes, the 32-token Qwen3 embedding kernel encountered an illegal memory access and the VibeVoice encoder used an invalid launch configuration. Two file pairs recovered from excluded sessions were checked separately. Neither passed.
+
+Both passes used a 49,152-token server limit. Seven thinking-disabled sessions exited with context overflow and were excluded. One timeout in each pass also logged a context error before reaching the wall limit. The current launcher keeps OpenCode's advertised budget and provides extra room on the server for large tool results. A separate probe succeeded with 64,025 input tokens. The release packs also include a copyable launch configuration and a revised prompt. The table predates these fixes. A single attempt per task with these budgets only characterizes this setup.
+
+### Separate training checks
+
+A from-scratch MiniLM episode with thinking disabled used all 18 steps without submitting. Its 8,819 generated tokens each had a matching log probability and an active loss-mask position. Its training reward was zero.
+
+A private completion exercise removed both warp-wide reductions from a working SmolLM2 decoder. Two independent Qwen attempts with a ten-step limit compiled. On the same two training sessions one passed 600 audited launches and earned 0.85065. The other failed numerical correctness and earned zero. The normalized advantages were +1 and −1. This demonstrates a complete training group on a smaller coding problem. Neither attempt contributes to the held-out results.

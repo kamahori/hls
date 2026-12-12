@@ -129,7 +129,13 @@ extern "C" __global__ void step(void **t) {{
 
 The device pointer table contains the named inputs, outputs, state, checkpoint weights in lexical order, then one zeroed scratch region. All tensors are contiguous row major. bf16 is __nv_bfloat16, f32 is float, i64 is int64_t. Index by the array offsets in tensors.json. Inputs, weights and the pointer table are read-only. Overwrite every output. Each launch starts with fresh scratch. No host code or extra launches. The grader runs nvcc --cubin -O3 -std=c++17 -arch=sm_103 step.cu on GB300. You can run that command with -o /tmp/test.cubin for compiler diagnostics. The editing container has no GPU.
 
-Set launch.json to a JSON object like {json.dumps(LAUNCH)}. Use 1D grid/block, 1..1024 threads, up to 2 GiB scratch, up to 220 KiB dynamic shared memory. Use cooperative=true for grid.sync() and blocks=0 to choose the maximum resident cooperative grid. No includes outside standard CUDA or system headers.
+Write /work/launch.json with exactly these five keys and types. Use /task/launch.json as a template and set the values to match your kernel.
+
+```json
+{json.dumps(LAUNCH)}
+```
+
+Use integer blocks and threads for a 1D grid and block. Use 1..1024 threads, up to 2 GiB scratch and up to 220 KiB dynamic shared memory. Use cooperative=true for grid.sync() and blocks=0 to choose the maximum resident cooperative grid. No includes outside standard CUDA or system headers.
 
 See spec.json for all shapes and state. The precision contract is {spec["precision"]["weights"]} weights and {spec["precision"]["activations"]} activations. Read indices.tsv for one-line tensor offsets. Use the actual storage dtypes from tensors.json and apply any required conversions.
 
@@ -158,6 +164,7 @@ def export(d, root, hub, out, *, starter=None):
     inventory = table(spec, weights(d, hub))
     out.mkdir(parents=True, exist_ok=False)
     write(out / "spec.json", spec)
+    write(out / "launch.json", LAUNCH)
     write(out / "tensors.json", inventory)
     (out / "indices.tsv").write_text(
         "index\tgroup\tname\tdtype\tshape\n"

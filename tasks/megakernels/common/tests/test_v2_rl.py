@@ -63,6 +63,7 @@ def test_reward_uses_matched_medians():
     ],
 )
 def test_invalid_launch(bad):
+    assert runner.configuration(suite.LAUNCH) == suite.LAUNCH
     with pytest.raises(runner.Rejected):
         runner.configuration(suite.LAUNCH | bad)
     assert runner.configuration(suite.LAUNCH | dict(blocks=0, cooperative=True))["cooperative"]
@@ -284,6 +285,8 @@ def test_service_mount_and_tokenizer_pin(tmp_path):
     assert cmd[cmd.index("--served-model-name") + 1] == suite.POLICY
     assert cmd[cmd.index("serve") + 1].endswith(suite.REVISION)
     assert "--trust-remote-code" in cmd and "--quantization" not in cmd
+    budget = opencode.config()["provider"]["rollout"]["models"]["policy"]["limit"]
+    assert int(cmd[cmd.index("--max-model-len") + 1]) >= 2 * budget["context"]
     assert not any("docker.sock" in x for x in cmd)
 
 
