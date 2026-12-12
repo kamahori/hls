@@ -199,7 +199,27 @@ python -m pytest tasks/megakernels/common/tests/test_step_sweep.py tasks/megaker
   sampled outputs. MegaBench accepts the same exposure. The reference and the gate run in the
   verify role, outside that process.
 
-## Status (2026-12-11, work paused here)
+## Calibration status on 2026-12-12
+
+The registry has 93 ready step tasks across 12 models. The five models below added 39
+configurations. Decode and prefill both passed cache equivalence, baseline reproducibility
+and both negative controls with two seeded sessions on NVIDIA GB300 using torch 2.11.0
+and transformers 5.13.1. The target hardware for these bundles remains B200. Timing and
+launch-budget enforcement on the target hardware remain unverified.
+
+| Model | Newly ready configurations |
+|---|---:|
+| `ernie45_03b` | 10 |
+| `smollm2_360m` | 6 |
+| `granite31_1b_a400m` | 10 |
+| `qwen3_8b` | 8 |
+| `qwen3_32b` | 5 |
+
+The default sweep still lists 33 eligible ungated models (66 operations). It skips
+previously rejected operations unless explicitly retried. The run-wide mean-error check
+was necessary to reject the FP8 control for both Qwen3 decode runs.
+
+## Earlier results on 2026-12-11
 
 **Calibrated** (`common/step_tolerances.json`), giving 54 ready step tasks:
 

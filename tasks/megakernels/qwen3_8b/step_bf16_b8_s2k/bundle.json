@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "qwen3_8b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "verifier step_tolerance: no calibrated tolerance for qwen3_8b/decode (scripts/megakernel_step/calibrate.py)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-qwen3-8b-step-bf16-b8-s2k",
  "weights": null,
