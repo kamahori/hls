@@ -4,7 +4,9 @@
 all of them, failed calls included, so a stateful reference replays each session as the server saw
 it -- and compares each call's output tensors with the reference's, output by output, against
 that output's ``Tolerance`` (``hls.tensor.compare``). The run passes when every answered call
-passes; a call that failed is the scorer's to refuse (it has no latency), not this gate's.
+passes and every output with a ``mean_rel_l2`` bar keeps its mean relative L2 error over the
+run's calls under it; a call that failed is the scorer's to refuse (it has no latency), not this
+gate's.
 
 ``TensorMetric`` is a ``RolloutMetric`` over the outputs a reply carries, for the domain metric a
 ``ReferenceRelativeVerifier`` holds to the reference's own score (``metric_vs_reference``): a
@@ -56,6 +58,7 @@ class TensorToleranceVerifier(Verifier):
         event_diag: dict[str, dict] = {}
         rationale: dict[str, str] = {}
         worst: dict[str, dict] = {}
+        rel_l2s: dict[str, list[float]] = {}
         n_compared = 0
         for ev, ref in zip(events, ref_outs):
             if ev.response is None or ev.error:
@@ -73,6 +76,8 @@ class TensorToleranceVerifier(Verifier):
                     continue
                 d = compare(got, want, self.tolerance(name))
                 diag[name] = d
+                if isinstance(d.get("rel_l2"), float):
+                    rel_l2s.setdefault(name, []).append(d["rel_l2"])
                 if not d["passed"]:
                     reasons.append(f"{name}: {d['reason']}")
                 w = worst.setdefault(name, {})
@@ -85,12 +90,17 @@ class TensorToleranceVerifier(Verifier):
             if reasons:
                 rationale[ev.request_id] = "; ".join(reasons)
         failed = [rid for rid, ok in per_event.items() if not ok]
-        passed = n_compared > 0 and not failed
+        means = {name: sum(v) / len(v) for name, v in rel_l2s.items() if v}
+        over_mean = {name: f"mean relative L2 error over the run {means[name]:.3g} > {self.tolerance(name).mean_rel_l2:.3g}"
+                     for name in means if self.tolerance(name).mean_rel_l2 is not None
+                     and means[name] > self.tolerance(name).mean_rel_l2}  # type: ignore[operator]
+        passed = n_compared > 0 and not failed and not over_mean
         return Verdict(
             passed=passed, per_event=per_event, failure_mode=None if passed else "correctness",
             diagnostics={"n_compared": n_compared, "n_failed": len(failed), "worst": worst,
                          "tolerances": {k: v.describe() for k, v in self.tolerances.items()},
                          "failed": {rid: rationale[rid] for rid in failed[:SHOWN]},
+                         "mean_rel_l2": means, **({"run_failed": over_mean} if over_mean else {}),
                          **({} if n_compared else {"reason": "no call was answered"})},
             event_diagnostics=event_diag, event_rationale=rationale)
 

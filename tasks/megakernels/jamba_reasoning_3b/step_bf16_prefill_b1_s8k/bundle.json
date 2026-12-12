@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s8k",
+  "batch": 1,
+  "mode": "prefill"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_prefill_b1_s8k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.jamba_reasoning_3b.step_bf16_prefill_b1_s8k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "jamba_reasoning_3b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "verifier step_tolerance: no calibrated tolerance for jamba_reasoning_3b/prefill (scripts/megakernel_step/calibrate.py)"
+  ]
+ },
+ "task_id": "megakernel-jamba-reasoning-3b-step-bf16-prefill-b1-s8k",
+ "weights": null,
+ "weights_label": ""
+}

@@ -144,6 +144,12 @@ def test_every_ready_task_module_builds(key: str) -> None:
                     "megakernels_hf": {"megakernels-hf-baseline", "megakernels-next-reference"},
                     "megakernels_denoising": {"megakernels-denoising-baseline", "megakernels-next-reference"}}
         assert names >= expected[bundle.blocks.images]
+    elif bundle.kind == "step":
+        # The harness's step host serves the submission's step.py; tested in test_step.py.
+        assert m.TASK.contract.path == "/v1/step" and m.LAUNCH_BUDGET.per_request == 1
+        assert m.ARTIFACT.producer.fixed_files == m.TASK.contract.fixed_files()
+        assert {d.name for d in images.decls} >= {"megakernels-step", "megakernels-step-baseline",
+                                                  "megakernels-reference"}
     elif bundle.blocks.contract == "tensor_step":
         # A tensor-step call carries its whole batch: one lane, one call at a time.
         assert m.TASK.contract.path == "/v1/tensor_step" and m.LAUNCH_BUDGET.per_request == 1

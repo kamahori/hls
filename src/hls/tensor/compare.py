@@ -7,6 +7,10 @@ A float output passes three tests, each optional:
   token's hidden state, one channel's samples), and the fraction of rows allowed past
   ``row_rel``. A localized defect -- a wrong token, a skipped expert, a dropped frame -- moves few
   rows a lot and the whole tensor little, which the first test alone would miss;
+- ``mean_rel_l2``: the mean of the first test's error over every call of the run, which the
+  verifier checks once the run is compared. A precision cut (weights rounded to 8 bits, a
+  low-precision cache) moves every call a little; the mean over many calls separates it from an
+  honest implementation's rounding far more sharply than any one call's worst case can;
 - ``atol`` / ``rtol`` / ``max_mismatch``: the fraction of elements outside
   ``|a - r| <= atol + rtol * |r|`` (``numpy.isclose``). With both tolerances zero this is the
   exact-match rate an integer output (codes, token ids, class ids) is held to.
@@ -37,6 +41,8 @@ class Tolerance(Spec):
     """The bars one output tensor is held to (see the module docstring). None skips a test."""
 
     rel_l2: float | None = None
+    #: Bar on the run's mean relative L2 error (checked by the verifier over every call).
+    mean_rel_l2: float | None = None
     row_rel: float | None = None
     max_bad_rows: float = 0.0
     atol: float = 0.0
@@ -47,6 +53,8 @@ class Tolerance(Spec):
         parts = []
         if self.rel_l2 is not None:
             parts.append(f"relative L2 error <= {self.rel_l2:.3g}")
+        if self.mean_rel_l2 is not None:
+            parts.append(f"its mean over the run's calls <= {self.mean_rel_l2:.3g}")
         if self.row_rel is not None:
             parts.append(f"at most {self.max_bad_rows:.3%} of rows (last axis) with relative error > {self.row_rel:.3g}")
         if self.max_mismatch is not None:
@@ -113,7 +121,8 @@ def compare(art: WireTensor, ref: WireTensor, tol: Tolerance) -> dict:
 
 def calibrate(pairs: Iterable[tuple[WireTensor, WireTensor]], *, margin: float = 4.0, rel_l2_floor: float = 1e-6,
               row_floor: float = 1e-5, bad_rows_floor: float = 1e-3, mismatch_floor: float = 0.0,
-              exact: bool | None = None, int_margin: float = 2.0) -> tuple[Tolerance, dict]:
+              exact: bool | None = None, int_margin: float = 2.0,
+              mean_margin: float | None = None) -> tuple[Tolerance, dict]:
     """A tolerance from ``(other, reference)`` pairs of one output, produced by two independent
     implementations on the same calls, and the disagreement it was set from.
 
@@ -122,7 +131,8 @@ def calibrate(pairs: Iterable[tuple[WireTensor, WireTensor]], *, margin: float =
     fraction of rows past it (at least *bad_rows_floor*). Integer outputs (or *exact*): the worst
     mismatch rate times *int_margin*, at least *mismatch_floor* -- a rate, measured over every
     element of every call, is a tighter estimate than a worst-case float error, so it takes a
-    smaller margin."""
+    smaller margin. With *mean_margin*, a float output also gets ``mean_rel_l2``: the mean
+    relative L2 error over the pairs times *mean_margin* (at least *rel_l2_floor*)."""
     rel, rows, mism, n_rows, dtype = [], [], [], 0, None
     for other, ref in pairs:
         if list(other.shape) != list(ref.shape):
@@ -149,7 +159,8 @@ def calibrate(pairs: Iterable[tuple[WireTensor, WireTensor]], *, margin: float =
     past = float(np.mean(all_rows > row_rel))
     obs = {"rel_l2_max": max(rel), "rel_l2_mean": float(np.mean(rel)), "row_err_q999": q,
            "row_err_max": float(all_rows.max()), "rows": n_rows, "n": len(rel), "past_row_rel": past}
-    return Tolerance(rel_l2=max(margin * max(rel), rel_l2_floor), row_rel=row_rel,
+    mean = None if mean_margin is None else max(mean_margin * float(np.mean(rel)), rel_l2_floor)
+    return Tolerance(rel_l2=max(margin * max(rel), rel_l2_floor), mean_rel_l2=mean, row_rel=row_rel,
                      max_bad_rows=max(2 * past, bad_rows_floor)), obs
 
 

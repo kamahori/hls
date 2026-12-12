@@ -1005,7 +1005,7 @@ def plan_package(*, config: Path, overrides: Mapping[str, str], task_module: str
                                held=cache_holds(settings), recipe_key=substrate(settings.site).recipe_key,
                                disk_cap_gib=cap_gib, runner_memory_gib=settings.run.runner_memory_gib,
                                seal_memory_gib=seal_memory_gib(settings.site),
-                               server_filename=producer.server_rel_path)
+                               server_filename=producer.server_rel_path, fixed_files=producer.fixed_files)
         job, singleton = _warmer_job(settings, job_name)
         return build_plan(decls=decls, task=task_id, pipeline="package", layout=layout, settings=settings,
                           code=code_state(checkout_root()), toolchain=toolchain_here(), job_name=job,

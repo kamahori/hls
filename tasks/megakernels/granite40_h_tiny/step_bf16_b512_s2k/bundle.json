@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 512,
+  "mode": "decode"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_b512_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.granite40_h_tiny.step_bf16_b512_s2k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "granite40_h_tiny",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "verifier step_tolerance: no calibrated tolerance for granite40_h_tiny/decode (scripts/megakernel_step/calibrate.py)"
+  ]
+ },
+ "task_id": "megakernel-granite40-h-tiny-step-bf16-b512-s2k",
+ "weights": null,
+ "weights_label": ""
+}

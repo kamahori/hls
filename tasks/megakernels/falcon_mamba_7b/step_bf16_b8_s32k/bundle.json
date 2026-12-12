@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s32k",
+  "batch": 8,
+  "mode": "decode"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_b8_s32k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.falcon_mamba_7b.step_bf16_b8_s32k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "falcon_mamba_7b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "verifier step_tolerance: no calibrated tolerance for falcon_mamba_7b/decode (scripts/megakernel_step/calibrate.py)"
+  ]
+ },
+ "task_id": "megakernel-falcon-mamba-7b-step-bf16-b8-s32k",
+ "weights": null,
+ "weights_label": ""
+}

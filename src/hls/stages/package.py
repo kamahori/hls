@@ -392,6 +392,8 @@ class PackageParams(BaseModel):
     gpu_kind: GpuKind | None = None
     #: The server file the image runs, relative to the tree.
     server_filename: str = "server.py"
+    #: Files the tree must hold byte for byte (``AgentProducerSpec.fixed_files``).
+    fixed_files: dict[str, str] = {}
     #: The source bundle its operator named, as ``hls package`` copied it into the store; None to
     #: read an agent_build output (``build_manifest``).
     bundle: StoredBundle | None = None
@@ -1065,7 +1067,8 @@ class _Package:
             if problem is not None:
                 return problem
             try:
-                SubmissionContract(server_filename=self.params.server_filename).validate(tree)
+                SubmissionContract(server_filename=self.params.server_filename,
+                                   fixed_files=tuple(sorted(self.params.fixed_files.items()))).validate(tree)
                 denied = prescan(tree, self.policy)
             except SubmissionError as e:
                 return str(e)

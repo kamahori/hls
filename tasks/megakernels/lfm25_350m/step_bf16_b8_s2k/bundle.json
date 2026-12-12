@@ -1,0 +1,36 @@
+{
+ "axes": {
+  "band": "s2k",
+  "batch": 8,
+  "mode": "decode"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_b8_s2k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.lfm25_350m.step_bf16_b8_s2k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "lfm25_350m",
+ "status": {
+  "ready": true,
+  "waiting_for": []
+ },
+ "task_id": "megakernel-lfm25-350m-step-bf16-b8-s2k",
+ "weights": null,
+ "weights_label": ""
+}

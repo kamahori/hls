@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s32k",
+  "batch": 8,
+  "mode": "decode"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_b8_s32k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.rwkv7_7b.step_bf16_b8_s32k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "rwkv7_7b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "step: the float32 reference's state takes the verify role to 285 GiB (at most 150)"
+  ]
+ },
+ "task_id": "megakernel-rwkv7-7b-step-bf16-b8-s32k",
+ "weights": null,
+ "weights_label": ""
+}

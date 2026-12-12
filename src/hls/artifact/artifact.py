@@ -270,6 +270,10 @@ class AgentProducerSpec(Spec):
 
     #: The submission's server file, relative to the root of the repository the agent commits.
     server_rel_path: str = "server.py"
+    #: Files the committed repository must hold byte for byte, path -> text (``SubmissionContract``):
+    #: a task whose server the harness writes fixes ``server_rel_path`` to the stub that runs it.
+    #: Left out of the dump when empty, so producers declared before the field keep their records.
+    fixed_files: dict[str, str] = Field(default_factory=dict, exclude_if=lambda files: not files)
     # Egress policy for the build sandbox. Defaults to sealed (see
     # _default_producer_network); a task layers its own policy by passing an explicit
     # ``network=`` (see tasks/multitenant_slo). Setting network=None here means fully

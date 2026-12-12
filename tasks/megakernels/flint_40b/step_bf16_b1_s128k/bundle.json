@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s128k",
+  "batch": 1,
+  "mode": "decode"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_b1_s128k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.flint_40b.step_bf16_b1_s128k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "flint_40b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "verifier step_tolerance: no calibrated tolerance for flint_40b/decode (scripts/megakernel_step/calibrate.py)"
+  ]
+ },
+ "task_id": "megakernel-flint-40b-step-bf16-b1-s128k",
+ "weights": null,
+ "weights_label": ""
+}

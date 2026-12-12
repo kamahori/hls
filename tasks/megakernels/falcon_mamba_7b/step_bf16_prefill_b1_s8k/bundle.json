@@ -1,0 +1,38 @@
+{
+ "axes": {
+  "band": "s8k",
+  "batch": 1,
+  "mode": "prefill"
+ },
+ "blocks": {
+  "baseline": "step_graphed",
+  "contract": "step",
+  "dataset": "step_sessions",
+  "images": "megakernels_step",
+  "scorer": "step_latency",
+  "verifiers": [
+   "step_tolerance"
+  ]
+ },
+ "config": "step_bf16_prefill_b1_s8k",
+ "draft": null,
+ "hardware": {
+  "count": 1,
+  "gpu": "B200",
+  "memory_gb": 180
+ },
+ "key": "megakernels.falcon_mamba_7b.step_bf16_prefill_b1_s8k",
+ "kind": "step",
+ "launch_per_request": 1,
+ "launch_per_token": 1.0,
+ "model": "falcon_mamba_7b",
+ "status": {
+  "ready": false,
+  "waiting_for": [
+   "verifier step_tolerance: no calibrated tolerance for falcon_mamba_7b/prefill (scripts/megakernel_step/calibrate.py)"
+  ]
+ },
+ "task_id": "megakernel-falcon-mamba-7b-step-bf16-prefill-b1-s8k",
+ "weights": null,
+ "weights_label": ""
+}

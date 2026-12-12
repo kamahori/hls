@@ -42,6 +42,7 @@ from tasks.megakernels.common.blocks import BLOCKS  # noqa: E402
 from tasks.megakernels.common import denoising  # noqa: E402
 from tasks.megakernels.common.serve import UNQUANTIZED  # noqa: E402
 from tasks.megakernels.common import tensor_step as TS  # noqa: E402
+from tasks.megakernels.common import step as STEP  # noqa: E402
 from tasks.megakernels.common.codec import CODECS  # noqa: E402
 from tasks.megakernels.common.vision import ENCODERS  # noqa: E402
 from tasks.megakernels.common.duplex import DUPLEX_MODELS, DUPLEX_PENDING  # noqa: E402
@@ -314,6 +315,39 @@ def serve_bundles(m, card: ModelCard) -> list[Bundle]:
 
 
 # ---------------------------------------------------------------------------------------------
+# step tasks: a serve config recast as one forward step over harness-owned tensors
+# ---------------------------------------------------------------------------------------------
+STEP_BLOCKS = Blocks(contract="step", dataset="step_sessions", verifiers=("step_tolerance",),
+                     scorer="step_latency", baseline="step_graphed", images="megakernels_step")
+
+
+def step_bundles(m, card: ModelCard, serve: list[Bundle]) -> list[Bundle]:
+    """``step_<config>`` for every plain decode and prefill serve config of a model transformers
+    5.13.1 loads unquantized (the agent layer's: its model code and ``StaticCache`` define the
+    tensors): no draft or adapter, no quantized variant, not a diffusion or encoder-decoder LM."""
+    key, vendor, fam, tier, repo, note, variants = m
+    if fam in ("diffusion-lm", "enc-dec"):
+        return []
+    if any(r.startswith("transformers") or r == "remote code" for r in _reasons(repo, fam)):
+        return []
+    if str(card.facts.get("precision", "bf16")) not in UNQUANTIZED:
+        return []
+    out = []
+    for b in serve:
+        if b.draft is not None or b.weights is not None or b.axes.get("mode") not in ("decode", "prefill"):
+            continue
+        config = f"step_{b.config}"
+        bundle = Bundle(key=f"megakernels.{key}.{config}", task_id=task_id(key, config), model=key, config=config,
+                        kind="step", axes=dict(b.axes), blocks=STEP_BLOCKS, hardware=b.hardware,
+                        launch_per_request=1, launch_per_token=1.0, status=Status(ready=False))
+        waiting = BLOCKS.missing(STEP_BLOCKS) + STEP.pending(card, bundle)
+        if card.checkpoint.revision is None:
+            waiting.append(f"model: no commit id for {card.checkpoint.repo}")
+        out.append(bundle.model_copy(update={"status": Status(ready=not waiting, waiting_for=tuple(waiting))}))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
 # per-layer models
 # ---------------------------------------------------------------------------------------------
 LAYER_BLOCKS = Blocks(contract="tensor_step", dataset="captured_layer_io", verifiers=("tensor_tolerance",),
@@ -546,7 +580,8 @@ def everything() -> list[tuple[ModelCard, list[Bundle]]]:
     for m in L.SERVE:
         types = dict(C.LAYER_TYPES[m[0]]) if m[0] in layer_keys else None
         card = serve_card(m, types)
-        out[m[0]] = (card, serve_bundles(m, card))
+        serve = serve_bundles(m, card)
+        out[m[0]] = (card, serve + step_bundles(m, card, serve))
     for l in L.LAYER:
         types = dict(C.LAYER_TYPES[l[0]])
         if l[0] in out:

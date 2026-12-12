@@ -18,12 +18,14 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from tasks.megakernels.common import (asr, asr_toolkit, chat, chat_remote, codec, denoising, duplex, embed,  # noqa: F401 (units, blocks)
-                                      layer, serve, spec, tensor_step, tts, vision)
+                                      layer, serve, spec, step, tensor_step, tts, vision)
 from tasks.megakernels.common.manifest import Bundle, ModelCard, read_bundle, read_card
 
 #: Kind -> assembler. A kind missing here has bundles but no task modules yet.
 KINDS: dict[str, Callable[[ModelCard, Bundle], SimpleNamespace]] = {
     "serve": serve.assemble,
+    # one model step over harness-owned tensors (step.py, hls.step)
+    "step": step.assemble,
     "asr": asr.assemble,
     "chat": chat.assemble,
     # tensor-step kinds (tensor_step.py; the units in codec.py, layer.py, vision.py)

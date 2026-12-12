@@ -262,7 +262,8 @@ def _chain(decls: list[ImageDecl], name: str) -> list[ImageDecl]:
 def package_stages(*, task: str, catalog_key: str, bundle: StoredBundle, bundle_sha256: str,
                    network: dict[str, Any], gpu_kind: str | None, held: HeldKeys, recipe_key: RecipeKey,
                    disk_cap_gib: int, runner_memory_gib: int, seal_memory_gib: int,
-                   server_filename: str = "server.py") -> list[StageDecl]:
+                   server_filename: str = "server.py",
+                   fixed_files: dict[str, str] | None = None) -> list[StageDecl]:
     """``images`` for the submission base of the task the image catalog knows as *catalog_key*
     and what it builds on, its disk and time counting the entries *held* says the cache lacks
     (``images_stage``); ``source_scan``, which reads the source *bundle* (the copy ``hls package``
@@ -289,6 +290,7 @@ def package_stages(*, task: str, catalog_key: str, bundle: StoredBundle, bundle_
                   params={"task": task, "submission_base": images.submission_base,
                           "constraints": images.submission_constraints, "images_stage": "images",
                           "network": network, "gpu_kind": gpu_kind, "server_filename": server_filename,
+                          **({"fixed_files": dict(fixed_files)} if fixed_files else {}),
                           "bundle": bundle.model_dump(), "bundle_sha256": bundle_sha256,
                           "disk_cap_gib": disk_cap_gib,
                           "pip": pip_limits(package, runner_memory_gib + seal_memory_gib).model_dump()}),
@@ -819,7 +821,9 @@ def grading_stages(*, task_ref: TaskRef, task: Any, catalog_key: str,
             params={"task": task.id, "submission_base": images.submission_base,
                     "constraints": images.submission_constraints, "images_stage": "images",
                     "network": producer_network(producer), "gpu_kind": submission_gpu_kind(task),
-                    "server_filename": producer.server_rel_path, "bundle": None, "bundle_sha256": None,
+                    "server_filename": producer.server_rel_path,
+                    **({"fixed_files": dict(producer.fixed_files)} if producer.fixed_files else {}),
+                    "bundle": None, "bundle_sha256": None,
                     "build_manifest": rebuild_from, "disk_cap_gib": cap, "pip": stated_pip.model_dump()}))
     tail = grading_tail(task_ref=task_ref, task=task, catalog_key=catalog_key, artifact=artifact,
                         serve_command=serve_command, package_digest=package_digest, eval_id=eval_id,
@@ -1088,7 +1092,9 @@ def build_stages(*, task_ref: TaskRef, task: Any, producer: Any, arm: ArmRecord,
                       params={"task": task.id, "submission_base": images.submission_base,
                               "constraints": images.submission_constraints, "images_stage": "images",
                               "network": network, "gpu_kind": submission_gpu_kind(task),
-                              "server_filename": producer.server_rel_path, "bundle": None, "bundle_sha256": None,
+                              "server_filename": producer.server_rel_path,
+                              **({"fixed_files": dict(producer.fixed_files)} if producer.fixed_files else {}),
+                              "bundle": None, "bundle_sha256": None,
                               "disk_cap_gib": sandbox.disk_gib, "pip": pip.model_dump()}),
         ]
     return stages

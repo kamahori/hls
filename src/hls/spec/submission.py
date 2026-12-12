@@ -24,6 +24,9 @@ class SubmissionError(RuntimeError):
 @dataclass(frozen=True)
 class SubmissionContract:
     server_filename: str = "server.py"
+    #: Files the repo must hold byte for byte, as ``(path, text)`` pairs: a task whose server the
+    #: harness writes (``hls.step``) fixes the server file to a stub that runs it.
+    fixed_files: tuple[tuple[str, str], ...] = ()
 
     @property
     def install_command(self) -> str:
@@ -52,6 +55,9 @@ class SubmissionContract:
             f"- `{self.server_filename}`, launched as `{launch}`.\n"
             f"The harness builds your submission with `{self.install_command}` then `{launch}` in a "
             "fresh copy of this environment."
+            + "".join(f"\n\n`{path}` must contain exactly the following (the harness checks it byte for byte "
+                      f"and refuses the submission otherwise):\n\n```python\n{text}```"
+                      for path, text in self.fixed_files)
         )
 
     def validate(self, tree_dir: Path) -> None:
@@ -61,3 +67,7 @@ class SubmissionContract:
         if missing:
             raise SubmissionError(
                 f"submission missing required file(s): {', '.join(missing)}")
+        for path, text in self.fixed_files:
+            f = tree_dir / path
+            if not f.is_file() or f.read_bytes() != text.encode():
+                raise SubmissionError(f"{path} must be exactly the file the brief gives (the harness's own)")

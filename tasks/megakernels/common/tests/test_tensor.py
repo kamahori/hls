@@ -142,6 +142,36 @@ def test_tolerance_verifier_compares_every_answered_call() -> None:
     assert "relative L2" in verdict.event_rationale["s.1"]
 
 
+def test_a_small_bias_on_every_call_fails_the_runs_mean_bar() -> None:
+    """Each call is within its own bar, but every call is off by the same few percent: the mean over
+    the run catches what no single call's worst case can (a precision cut)."""
+    xs = [RNG.standard_normal((4, 4)).astype(np.float32) for _ in range(6)]
+
+    def run(scale: float) -> list[TraceEvent]:
+        events = []
+        for k, x in enumerate(xs):
+            out = Envelope(request_id=f"s.{k}", contents=[TensorsPayload(tensors={"y": encode(2 * scale * x)})])
+            events.append(TraceEvent(request_id=f"s.{k}", session_id="s", turn_index=k, input=_req("s", k, x),
+                                     response=ArtifactResponse(output=out), t_send=0.0, t_recv=1.0))
+        return events
+    tol = Tolerance(rel_l2=0.1, mean_rel_l2=0.02)
+    v = TensorToleranceVerifier(reference=ts.TensorStepReference(unit="x:Y"), tolerances={"y": tol})
+    biased = asyncio.run(v.verify(EngineAccessor(artifact_events=run(1.05), cap_to_provider={Generate: _Ref()})))
+    assert all(biased.per_event.values()) and not biased.passed
+    assert "mean relative L2" in biased.diagnostics["run_failed"]["y"]
+    honest = asyncio.run(v.verify(EngineAccessor(artifact_events=run(1.01), cap_to_provider={Generate: _Ref()})))
+    assert honest.passed and honest.diagnostics["mean_rel_l2"]["y"] == pytest.approx(0.01, rel=1e-3)
+    assert "mean over the run" in tol.describe()
+
+
+def test_calibration_sets_the_mean_bar_from_the_mean_disagreement() -> None:
+    r = [RNG.standard_normal((8, 16)).astype(np.float32) for _ in range(4)]
+    pairs = [(encode(x * (1 + 0.01 * (i + 1))), encode(x)) for i, x in enumerate(r)]
+    tol, obs = calibrate(pairs, margin=4.0, mean_margin=2.0)
+    assert tol.mean_rel_l2 == pytest.approx(2 * 0.025, rel=1e-3) and tol.rel_l2 == pytest.approx(4 * 0.04, rel=1e-3)
+    assert calibrate(pairs)[0].mean_rel_l2 is None
+
+
 # ---------------------------------------------------------------------------------------------- dataset
 def test_calls_dataset_keeps_each_session_and_its_steps(tmp_path: Path) -> None:
     rows = [{SOURCE_INDEX: i, "session": f"c{i}",

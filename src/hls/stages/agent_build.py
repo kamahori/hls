@@ -1216,7 +1216,9 @@ class _Build:
                  if task.drive_bounds is not None else "")
         text, provenance = artifact.brief.render_with_provenance(
             taskspec=task, server_path=f"{workspace.WORKSPACE}/{producer.server_rel_path}",
-            submission_section=SubmissionContract(server_filename=producer.server_rel_path).brief_section(),
+            submission_section=SubmissionContract(
+                server_filename=producer.server_rel_path,
+                fixed_files=tuple(sorted(producer.fixed_files.items()))).brief_section(),
             packaging_section=packaging_brief_section(held=p.sandbox_held,
                                                       pip_disk_gib=p.package_pip.disk_gib,
                                                       pip_memory_gib=p.package_pip.memory_gib,
