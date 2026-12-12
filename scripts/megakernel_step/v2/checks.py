@@ -21,8 +21,12 @@ def page_writes(table, mapping, lengths, indptr, positions, *, pages, page_size=
         raise Review("metadata dtype")
     if page_size <= 0 or pages < 3 or indptr[0] != 0 or np.any(indptr[1:] < indptr[:-1]):
         raise Review("invalid indptr or page size")
-    if mapping.shape != (int(indptr[-1]),) or positions.shape != mapping.shape:
+    live = int(indptr[-1])
+    if mapping.ndim != 1 or len(mapping) < live or positions.shape != mapping.shape:
         raise Review("invalid packed size")
+    # Replay keeps device pointers stable even when an inactive row reduces the live count.
+    if np.any(mapping[live:] != -1):
+        raise Review("padded tokens cannot have destinations")
     owners = {}
     expected = []
     writable = set()
@@ -46,7 +50,7 @@ def page_writes(table, mapping, lengths, indptr, positions, *, pages, page_size=
             if positions[len(expected)] != pos:
                 raise Review("absolute position")
             expected.append(int(table[b, pos // page_size]) * page_size + pos % page_size)
-    if mapping.tolist() != expected:
+    if mapping[:live].tolist() != expected:
         raise Review("slot_mapping disagrees with table")
     return np.asarray(expected, dtype=np.int64)
 

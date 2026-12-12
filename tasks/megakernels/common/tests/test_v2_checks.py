@@ -48,6 +48,20 @@ def test_worked_hybrid_and_corrupt_state():
         page_writes(table, mapping[::-1], prefix, ptr, pos, pages=10)
 
 
+def test_inactive_row_keeps_stable_packed_capacity():
+    table = np.array([[0, 4], [-1, -1], [3, 2]], np.int32)
+    ptr = np.array([0, 1, 1, 2], np.int32)
+    prefix = np.array([16, 0, 9], np.int32)
+    positions = np.array([16, 9, -1], np.int64)
+    slots = np.array([64, 57, -1], np.int64)
+    assert page_writes(table, slots, prefix, ptr, positions, pages=7).tolist() == [64, 57]
+    slots[2] = 0
+    with pytest.raises(Review, match="padded"):
+        page_writes(table, slots, prefix, ptr, positions, pages=7)
+    with pytest.raises(Review, match="packed size"):
+        page_writes(table, slots[:1], prefix, ptr, positions[:1], pages=7)
+
+
 def test_shared_prefix_and_guards():
     table = np.array([[0, 1], [0, 2]], np.int32)
     mapping = np.array([16, 32], np.int64)

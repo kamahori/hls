@@ -94,7 +94,30 @@ def boundary(unit):
     raise ValueError(f"missing operation definition for {unit}")
 
 
-def brief(d):
+def state_shapes(group):
+    """Expand per-instance descriptors into the flat state map passed to build()."""
+    return {
+        f"{group.group}.{name}": [dtype, group.instances, *dims]
+        for name, (dtype, *dims) in group.tensors.items()
+    }
+
+
+def model_guide(d):
+    relative = Path("references") / "models" / d.model / f"{d.precision.weights}.md"
+    path = V2 / relative
+    if not path.is_file():
+        return None
+    if not d.checkpoint.pinned or d.checkpoint.revision not in path.read_text():
+        raise ValueError(f"{d.key} has stale model notes")
+    return relative
+
+
+def brief(d, bindings=None):
+    def value(x):
+        if bindings is not None and isinstance(x, str) and x.startswith("$"):
+            return bindings[x]
+        return x
+
     lines = [
         f"# {d.key}",
         "",
@@ -114,29 +137,91 @@ def brief(d):
         f"The per-rank workspace limit is {d.measurement.workspace_cap_bytes} bytes. "
         "Launch at most one kernel per GPU including communication.",
         "",
-        "## Tensors",
+        "## Call interface",
         "",
-        "| Access | Name | Dtype and dimensions |",
-        "|---|---|---|",
+        "Export build from step.py. The harness passes a read-only spec dictionary and four flat "
+        "maps of named device tensors. Use checkpoint tensor names for weights, including packed "
+        "payloads, scales and zero points as provided by the weight inventory. "
+        "At build time compile, bind addresses and prepare any permitted weight repacks. "
+        "Input values, maps, state and scratch can change between calls. "
+        "Read live values on device in step().",
+        "",
     ]
+    if guide := model_guide(d):
+        lines.extend([f"Read the [checkpoint and layout notes]({guide.as_posix()}).", ""])
+    if bindings is not None:
+        lines.extend(
+            [
+                "Use the [bound spec](spec.json) for the pilot build. It supplies concrete dimensions "
+                "and layer IDs. The source contract retains the original symbols. The harness must "
+                "still verify the checkpoint, fixtures, numeric limits and hardware.",
+                "",
+            ]
+        )
+    if d.state:
+        lines.extend(
+            [
+                "Each state shape below includes a leading instance axis. In bundle.json, "
+                "state tensors describe one instance. Prepend the group's instances count, even for one instance. "
+                "The source uses half-open layer ranges. The resolved layers array lists the ordered layer IDs. "
+                "Use instances for the allocation size and index by local instance ordinal.",
+                "",
+            ]
+        )
+    if "qo_indptr" in d.inputs:
+        lines.extend(
+            [
+                "seq_lens[b] counts valid prior tokens, excluding the new chunk. "
+                "Row b owns the packed interval [qo_indptr[b], qo_indptr[b+1]). "
+                "The final pointer is the live token count. Ignore padding beyond it. "
+                "An inactive row has an empty interval and no writes. Padded output values are ignored. "
+                "Keep lengths and block tables "
+                "indexed by sequence even when packed token indices differ from row indices. "
+                "Absolute positions start at seq_lens[b]. Causal attention includes the current token. "
+                "With prefix length 15 and two new tokens, seq_lens is 15, positions are 15 and 16, "
+                "and the second query sees 17 tokens under full causal attention.",
+                "",
+            ]
+        )
+    if "logit_positions" in d.inputs:
+        lines.extend(
+            [
+                "logit_positions contains zero-based indices into the packed new tokens. "
+                "Write logits in the supplied order, including the last valid position per sequence.",
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "## Tensors",
+            "",
+            "| Access | Name | Dtype and dimensions |",
+            "|---|---|---|",
+        ]
+    )
 
     def rows(role, tensors):
         for name, shape in tensors.items():
-            lines.append(f"| {role} | {name} | {', '.join(map(str, shape))} |")
+            lines.append(f"| {role} | {name} | {', '.join(str(value(x)) for x in shape)} |")
 
     rows("read", d.inputs)
     rows("write", d.outputs)
     for g in d.state:
-        rows(g.update, {g.group + "." + k: v for k, v in g.tensors.items()})
+        rows(g.update, state_shapes(g))
     for g in d.state:
         lines.extend(
             [
                 "",
                 f"{g.group} uses {g.read} for reads and {g.write} for writes. "
                 + (
-                    "Map logical position p through the block table at p // 16, then add offset p % 16 to 16 times the page ID."
+                    "For logical position p in row b, use block_table[b, p // 16] * 16 + p % 16. "
+                    "slot_mapping lists these destinations in packed token order. "
+                    "Unused slot_mapping entries are -1. Never dereference them. "
+                    "The harness reserves the final two physical pages as guards. Preserve previous entries, "
+                    "unmapped storage and guards byte for byte."
                     if g.page_size
-                    else "Use physical slots selected by the harness. Preserve all other slots."
+                    else "Use the supplied physical slot for each active row. The harness may reorder rows. "
+                    "The final two slots are guards. Preserve every slot outside the write set."
                 ),
             ]
         )
@@ -145,22 +230,31 @@ def brief(d):
             "",
             "## Verification",
             "",
-            f"Use {d.precision.weights} weights and {d.precision.activations} activations. "
-            f"The reference applies {', '.join(d.precision.rules)} before FP32 comparison. "
+            f"The deployment standard uses {value(d.precision.weights)} weights and "
+            f"{value(d.precision.activations)} activations. "
+            f"Gold applies {', '.join(d.precision.rules)} to the supplied representation, evaluates "
+            "the reference graph in FP32 with TF32 disabled, and observes declared state storage casts. "
             "Check each floating output and each changed state tensor against independently calibrated call, "
             "mean and row limits. Discrete outputs are exact. Unchanged bytes must match. "
             "SOL credit uses median synchronized latency after correctness and launch checks.",
             "",
             "## Required bindings",
             "",
-            ", ".join(d.bindings + d.requires),
+            ", ".join((d.bindings if bindings is None else []) + d.requires),
         ]
     )
     return "\n".join(lines) + "\n"
 
 
-def pack(d):
-    files = {"AGENT.md": brief(d), "bundle.json": pretty(d.model_dump())}
+def pack(d, bindings=None):
+    files = {"bundle.json": pretty(d.model_dump())}
+    if bindings is not None:
+        from .resolution import bind
+
+        files["spec.json"] = pretty(bind(d, bindings))
+    files["AGENT.md"] = brief(d, bindings)
+    if guide := model_guide(d):
+        files[guide.as_posix()] = (V2 / guide).read_text()
     base = V2 / d.agent["hardware"]
     for path in sorted(base.parent.rglob("*")):
         if path.is_file() and path.suffix == ".md":
@@ -173,10 +267,12 @@ def pack(d):
     return files
 
 
-def export(designs, directory: Path):
+def export(designs, directory: Path, *, bindings=None):
     for d in designs:
         root = directory / d.model / d.key
-        for name, content in pack(d).items():
+        if bindings is None and (root / "spec.json").exists():
+            raise ValueError(f"{root} already contains a bound spec. Choose a separate design directory.")
+        for name, content in pack(d, None if bindings is None else bindings[d.key]).items():
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content.encode())

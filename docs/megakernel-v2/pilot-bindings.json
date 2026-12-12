@@ -1,0 +1,86 @@
+{
+  "qwen35_08b.bf16_b1_s2k.decode": {
+    "$graph.full.key_transform": "post_rope",
+    "$layout.full.layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23
+    ],
+    "$layout.linear.layers": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22
+    ],
+    "$config.linear.channels": 6144,
+    "$config.linear.history": 3,
+    "$config.linear.heads": 16,
+    "$config.linear.key_width": 128,
+    "$config.linear.value_width": 128
+  },
+  "qwen35_08b.bf16_b8_s2k.decode": {
+    "$graph.full.key_transform": "post_rope",
+    "$layout.full.layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23
+    ],
+    "$layout.linear.layers": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22
+    ],
+    "$config.linear.channels": 6144,
+    "$config.linear.history": 3,
+    "$config.linear.heads": 16,
+    "$config.linear.key_width": 128,
+    "$config.linear.value_width": 128
+  },
+  "qwen3_8b.awq_b1_s2k.decode": {
+    "$graph.activations": "bf16"
+  },
+  "smollm2_360m.bf16_b1_s2k.decode": {
+    "$graph.full.key_transform": "post_rope"
+  },
+  "smollm2_360m.bf16_b8_s2k.decode": {
+    "$graph.full.key_transform": "post_rope"
+  },
+  "smollm2_360m.bf16_prefill_b1_s8k.prefill": {
+    "$graph.full.key_transform": "post_rope"
+  }
+}

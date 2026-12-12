@@ -7,7 +7,7 @@ from collections import Counter
 import pytest
 
 from scripts.megakernel_step.plan import FAMILY
-from scripts.megakernel_step.v2.catalog import EXAMPLE, V2, expand, export, refresh
+from scripts.megakernel_step.v2.catalog import EXAMPLE, V2, brief, expand, export, refresh, state_shapes
 from scripts.megakernel_step.v2.checks import Review
 from scripts.megakernel_step.v2.compiler import designs
 from scripts.megakernel_step.v2.resolution import bind, execution_id, outstanding
@@ -168,7 +168,25 @@ def test_agent_export(tmp_path, all_cases):
     assert d.agent["hardware"] in hashes
     assert {k: hashlib.sha256((root / k).read_bytes()).hexdigest() for k in hashes} == hashes
     assert Design.model_validate_json((root / "bundle.json").read_text()) == d
-    assert "slot_mapping" in (root / "AGENT.md").read_text()
+    text = (root / "AGENT.md").read_text()
+    assert "slot_mapping" in text and "excluding the new chunk" in text
+    assert "full.k | bf16, 36, 1026, 16, 8, 128" in text
+    assert "final two physical pages" in text
+    assert "awq.md" not in text
+
+
+def test_agent_sees_flat_state_and_ragged_conventions(all_cases):
+    d = all_cases["qwen35_08b.bf16_b1_s2k.decode"]
+    assert state_shapes(d.state[0])["full.v"] == ["bf16", 6, 130, 16, 2, 256]
+    assert state_shapes(d.state[1])["linear.matrix"][:3] == ["f32", 18, 3]
+    assert "final two slots" in brief(d)
+    d = choose(all_cases, "smollm2_360m", "prefill")
+    assert "zero-based indices into the packed new tokens" in brief(d)
+    d = choose(all_cases, "command_a_plus", "experts")
+    assert "seq_lens" not in brief(d)
+    for case in all_cases.values():
+        for group in case.state:
+            assert all(shape[1] == group.instances for shape in state_shapes(group).values())
 
 
 def test_all_templates_accept_consistent_synthetic_shapes(all_cases):
@@ -200,3 +218,35 @@ def test_all_templates_accept_consistent_synthetic_shapes(all_cases):
         resolved = bind(d, values)
         assert resolved["outputs"].keys() == d.outputs.keys()
     assert blocked == 7
+
+
+def test_pilot_export_supplies_bound_build_spec(tmp_path, all_cases):
+    bindings = json.loads((V2 / "pilot-bindings.json").read_text())
+    cases = [all_cases[k] for k in bindings]
+    assert len(cases) == 6
+    export(cases, tmp_path, bindings=bindings)
+    for d in cases:
+        root = tmp_path / d.model / d.key
+        source = json.loads((root / "bundle.json").read_text())
+        resolved = json.loads((root / "spec.json").read_text())
+        brief_text = (root / "AGENT.md").read_text()
+        assert source == d.model_dump() and source["status"] == "design"
+        assert resolved == bind(d, bindings[d.key])
+        assert "$" not in json.dumps(resolved) and "$" not in brief_text
+        assert "spec.json" in brief_text
+        hashed = json.loads((root / "assets.json").read_text())
+        assert hashed["spec.json"] == hashlib.sha256((root / "spec.json").read_bytes()).hexdigest()
+        guide = f"references/models/{d.model}/{d.precision.weights}.md"
+        assert guide in brief_text and d.checkpoint.revision in (root / guide).read_text()
+        assert hashed[guide] == hashlib.sha256((root / guide).read_bytes()).hexdigest()
+        assert all(g["instances"] == len(g["layers"]) for g in resolved["state"])
+        if d.model == "qwen35_08b":
+            assert resolved["state"][0]["layers"] == list(range(3, 24, 4))
+            assert resolved["state"][1]["tensors"]["conv"][2:] == [6144, 3]
+            assert "linear.matrix | f32, 18," in brief_text
+        if d.model == "qwen3_8b":
+            assert resolved["precision"]["activations"] == "bf16"
+    with pytest.raises(ValueError, match="bound spec"):
+        export(cases, tmp_path)
+    with pytest.raises(Review, match="missing or unexpected"):
+        export(cases[:1], tmp_path, bindings={cases[0].key: {}})
