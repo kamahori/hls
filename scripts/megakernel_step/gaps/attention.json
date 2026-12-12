@@ -1,0 +1,150 @@
+{
+  "inputs": "Packed Q[N,Hq,D], new K/V[N,Hkv,D], all BF16 after position transforms. For MLA use Q[N,16,192], new normalized latent[N,512], rotated key[N,64] and frozen layer-0 KV expansion weights. Supply lengths, indptr, shuffled block tables and flat destination slots. Attention consumes already projected vectors. For GQA, MQA and MHA use 1/sqrt(D) unless the pinned attention layer specifies another scale.",
+  "outputs": "BF16 context[N,Hq,Dv] before output projection and FP32 log-sum-exp[N,Hq]. Dv=D except MLA (128). Include current token in the causal window.",
+  "state": "Append K/V in NHD pages of 16. MLA stores latent and rotated key separately. For local attention store only the last W valid positions per row in a ring, with cursor equal to post-length modulo W. Compare retained history, new writes and cursor. Immutable shared pages cannot be destinations.",
+  "oracle": "Expand grouped heads or latent K/V in FP32, apply the pinned scale and explicit per-query mask, then dense logsumexp and weighted value reduction. A sink contributes to the denominator only. Materialize old ring state before any writes.",
+  "cost": "Charge valid query-key pairs, required expansion, physical KV bytes and new writes. Attribute shared pages once in the compulsory byte floor. Report logical reads separately.",
+  "cases": [
+    {
+      "id": "gqa_mixed",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [0, 15, 16, 31, 255, 511, 1023, 0],
+        "query": [128, 2, 1, 1, 64, 1, 3, 0]
+      },
+      "computation": "Co-batch empty prefill, continuation chunks, decode and an inactive row. Preserve all 200 packed outputs.",
+      "reject": "Let the two-token row attend to its second key on the first query."
+    },
+    {
+      "id": "prefix_fork",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [1023, 1023, 1023, 1023],
+        "query": [1, 2, 17, 33],
+        "shared_pages": 63
+      },
+      "computation": "Fork the final partial prefix page before timing. Append four distinct continuations and probe each branch.",
+      "reject": "Write the shared parent tail or read a sibling branch."
+    },
+    {
+      "id": "mha_full",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.dots_llm1.mha_moe_t8_s2k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [16, 16, 128],
+        "prefix": [127, 2047],
+        "query": [1, 1]
+      },
+      "computation": "Controlled MHA geometry with 16 distinct Q and KV heads, generated tensors and scale 1/sqrt(128). The dots layer is an architecture anchor only.",
+      "reject": "Broadcast one KV head across queries."
+    },
+    {
+      "id": "mqa_wrap",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.gemma3_270m.bf16_b8_s2k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [4, 1, 256],
+        "prefix": [510, 511, 512, 1023],
+        "query": [3, 17, 1, 2],
+        "window": 512
+      },
+      "computation": "Share one KV head across four queries. Cross the 512-token window inside the chunk.",
+      "reject": "Overwrite a key still visible to an earlier query."
+    },
+    {
+      "id": "sink_wrap",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.gpt_oss_20b.mxfp4_b8_s2k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [64, 8, 64],
+        "prefix": [127, 128, 255, 256],
+        "query": [2, 1, 4, 1],
+        "window": 128
+      },
+      "computation": "Use one learned FP32 sink logit per head from the first local layer. Include near-dominant sink fixtures.",
+      "reject": "Normalize over real tokens alone."
+    },
+    {
+      "id": "mla_decode",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.deepseek_v2_lite.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [16, 16, 192],
+        "latent": 512,
+        "rope": 64,
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1]
+      },
+      "computation": "Read compressed prefixes. Reuse the positional key across heads and expand only in the oracle or private scratch. The KV count denotes expanded heads only.",
+      "reject": "Replace the rotated component with an unrotated key."
+    },
+    {
+      "id": "dsa_select",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.deepseek_v32.mla_dsa_moe_t8_s32k",
+      "unit": "sparse_index",
+      "ranks": 1,
+      "shape": {
+        "prefix": [1023, 2047, 4095, 32767],
+        "query": [1, 1, 1, 1],
+        "top_k": 2048
+      },
+      "computation": "Use the first indexed routed layer. Inputs replace QKV with projected index queries, keys and head weights. Score valid keys by the pinned indexer, sum heads and return sorted int32 indices, FP32 selected scores and counts, padding indices with -1. Append only index keys. Gold exhaustively scores the prefix, resolving ties by lower position. Charge the scan and selection.",
+      "reject": "Select padded keys on short prefixes or restrict the scan to recent pages."
+    },
+    {
+      "id": "mla_gather",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.deepseek_v32.mla_dsa_moe_t8_s32k",
+      "unit": "sparse_attention",
+      "ranks": 1,
+      "shape": {
+        "prefix": [1023, 2047, 4095, 32767],
+        "query": [1, 1, 1, 1],
+        "top_k": 2048
+      },
+      "computation": "Use the same indexed layer's native MLA dimensions and projections in place of Lite dimensions. Supply unique valid logical positions, counts and -1 padding independently. Evaluate only selected positions including nonlocal pages. Gold scatters to a dense mask. Charge selected pairs, excluding index search.",
+      "reject": "Treat logical indices as physical offsets or include unselected recent keys."
+    },
+    {
+      "id": "cp_long",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b1_s128k",
+      "unit": "attention",
+      "ranks": 4,
+      "shape": {
+        "heads": [32, 4, 128],
+        "prefix": [196607],
+        "query": [1],
+        "partition": "context"
+      },
+      "computation": "Shard pages round-robin across four ranks. Replicate queries and final outputs, append only on the owning rank. Combine local max, normalizer and numerator globally. Include cases with one dominant rank. Gold uses a single unsharded sequence.",
+      "reject": "Average independently normalized partial contexts."
+    }
+  ]
+}

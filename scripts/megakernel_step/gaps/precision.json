@@ -1,0 +1,197 @@
+{
+  "inputs": "First decoder layer gate/up and down projection weights of the indicated checkpoint with hidden[M,H] in BF16 (FP16 for fp16_control). Include biases if present. For derived formats start from Qwen3-8B BF16 and pack once offline along the reduction dimension. Native formats keep checkpoint packing and metadata. No tensor loading during a call.",
+  "outputs": "BF16 down-projection output[M,H] of the gated MLP. Return dynamic activation scales at both GEMM inputs when required. For expert cases supply fixed expert IDs and weights, compute only selected experts, and return the weighted sum.",
+  "state": "Read-only. Repacking or expanded copies count against capacity. No residual, normalization, router or KV in this operation.",
+  "oracle": "Decode each stored weight with its specified scale and zero convention. Apply activation rounding at both GEMM boundaries, FP32 accumulation and pinned activation, then the declared output cast. Use adversarial scale changes and outliers. Compare each token row, scale group and a control that bypasses quantization. For zero-point and group conventions use the precision rules in the task design guide.",
+  "cost": "Count two input projections and one down projection per active token-expert pair, scale reductions, activation, compressed weight traffic and metadata. Charge no offline packing.",
+  "cases": [
+    {
+      "id": "fp16_control",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "fp16",
+        "activations": "fp16"
+      },
+      "computation": "Cast weights, inputs and gated intermediate to FP16. Use finite inputs emphasizing mantissa differences.",
+      "reject": "Use BF16 for the first projection."
+    },
+    {
+      "id": "w8a16",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "int8",
+        "activations": "bf16"
+      },
+      "computation": "Symmetric static scale per output channel.",
+      "reject": "Reduce over output channels instead of K."
+    },
+    {
+      "id": "w4a8",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "int4_g128",
+        "activations": "int8_token"
+      },
+      "computation": "Symmetric group-128 weights with dynamic INT8 per token.",
+      "reject": "Quantize only the input to gate/up."
+    },
+    {
+      "id": "mx8",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "mxfp8",
+        "activations": "mxfp8"
+      },
+      "computation": "E4M3FN blocks of 32 with a shared power-of-two scale per block. Use the specified E8M0 recipe.",
+      "reject": "Use a block of 128 or omit exponent rounding."
+    },
+    {
+      "id": "block_fp8",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.fp8_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "fp8_block128",
+        "activations": "e4m3fn_g128"
+      },
+      "computation": "Honor native 128 by 128 weight blocks. Quantize activations dynamically per token and 128 channels.",
+      "reject": "Only dequantize weights."
+    },
+    {
+      "id": "awq_zero",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.awq_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "awq_g128",
+        "activations": "bf16"
+      },
+      "computation": "Decode asymmetric 4-bit GEMM packing and stored zero points.",
+      "reject": "Assume all zero points equal eight."
+    },
+    {
+      "id": "nv4",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.nvfp4_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "nvfp4",
+        "activations": "nvfp4"
+      },
+      "computation": "Use checkpoint block-16 E2M1 payload and pinned two-level scale recipe on both projections. Resolve input scales from stored metadata before publication.",
+      "reject": "Omit the global multiplier."
+    },
+    {
+      "id": "rotated_w4",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "int4_g128",
+        "activations": "bf16"
+      },
+      "computation": "At each projection input rotate groups of 128 by the normalized Sylvester Hadamard matrix. Rotate weight rows identically before offline quantization. Charge both online transforms.",
+      "reject": "Rotate only the weights."
+    },
+    {
+      "id": "w3a16",
+      "priority": "P2",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "int3_g128",
+        "activations": "bf16"
+      },
+      "computation": "Symmetric signed range [-3,3]. Pack each 128 codes as a little-endian 384-bit stream.",
+      "reject": "Truncate codes crossing byte boundaries."
+    },
+    {
+      "id": "w2a16",
+      "priority": "P2",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "gated_mlp",
+      "ranks": 1,
+      "shape": {
+        "rows": 64,
+        "hidden": 4096,
+        "intermediate": 12288,
+        "weights": "int2_g128_affine",
+        "activations": "bf16"
+      },
+      "computation": "Use unsigned affine groups of 128 including zero in each min/max range. Store a zero point per group.",
+      "reject": "Assume one symmetric scale."
+    },
+    {
+      "id": "mx4_experts",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.gpt_oss_20b.mxfp4_b8_s2k",
+      "unit": "experts",
+      "ranks": 1,
+      "shape": {
+        "rows": 256,
+        "hidden": 2880,
+        "experts": 32,
+        "top_k": 4,
+        "weights": "mxfp4",
+        "activations": "bf16"
+      },
+      "computation": "Rotate four distinct consecutive experts per row modulo 32 with weights [0.4,0.3,0.2,0.1]. Use native expert biases, activation and MXFP4 exponent metadata.",
+      "reject": "Apply exponent scales to the wrong axis or drop bias."
+    }
+  ]
+}

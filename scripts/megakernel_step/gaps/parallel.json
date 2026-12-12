@@ -1,0 +1,192 @@
+{
+  "inputs": "Use Qwen3-30B-A3B's first routed block for experts. Supply BF16 hidden[N,2048], distinct int32 expert IDs[N,8] and FP32 weights[N,8] summing to one. Use the same nonuniform slot weights (8-j)/36 for j=0..7 across routing variants. Other operations declare different inputs below.",
+  "outputs": "For experts return BF16 combined hidden[N,2048], in original token order on each source rank. Partition input tokens in contiguous equal slices. IDs and weights stay with the source until dispatched.",
+  "state": "Experts are stateless. Expert e lives on rank e mod R. No drops, capacity clipping, duplicated experts or renormalization. Use a single NVLink node. The harness sets up peer access before timing.",
+  "oracle": "Compare every source slice with an unsharded FP32 weighted sum in slot order. Replay a token permutation, invert it and compare. For decoder layers compare output and each local KV shard with an independent unpartitioned trace.",
+  "cost": "Include all dispatch, return, combination and collective work. Count selected expert rows and unique resident weights used per rank. Time the slowest rank and report per-rank token counts, remote payload and maximum fan-in.",
+  "cases": [
+    {
+      "id": "experts_local",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "experts",
+      "ranks": 1,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8,
+        "routing": "uniform"
+      },
+      "computation": "Single-device control. Use e=(8*i+j) mod 128.",
+      "reject": "Permute output rows into expert order."
+    },
+    {
+      "id": "ep_uniform",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "experts",
+      "ranks": 4,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8,
+        "routing": "uniform",
+        "partition": "expert"
+      },
+      "computation": "Use e=(8*i+j) mod 128 so each rank sees equal work.",
+      "reject": "Accumulate only locally owned assignments."
+    },
+    {
+      "id": "ep_hot",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "experts",
+      "ranks": 4,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8,
+        "routing": "hot",
+        "partition": "expert"
+      },
+      "computation": "Use e=4*((i+j) mod 32) for i mod 4 != 3. Other rows use uniform routing. Keep all eight assignments distinct.",
+      "reject": "Drop overflow on rank zero."
+    },
+    {
+      "id": "ep_empty",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "experts",
+      "ranks": 4,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8,
+        "routing": "empty",
+        "partition": "expert"
+      },
+      "computation": "Use e=4*((i+j) mod 32)+(j mod 2), giving ranks 2 and 3 no local expert work but full source duties.",
+      "reject": "Skip result receive on ranks without local experts."
+    },
+    {
+      "id": "ep_eight",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "experts",
+      "ranks": 8,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8,
+        "routing": "uniform",
+        "partition": "expert"
+      },
+      "computation": "Reuse the uniform assignment with one destination per rank per token.",
+      "reject": "Return contributions to the wrong source token after the exchange."
+    },
+    {
+      "id": "route_combine",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "routed_moe",
+      "ranks": 1,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8
+      },
+      "computation": "Take only normalized hidden rows. Include the first layer router, native top-8 normalization and expert reduction. Output IDs, weights and combined hidden. Sort score ties by lower ID. Compare discrete routes on fixtures with stable margins. Cost includes the router.",
+      "reject": "Use precomputed fixed routes or normalize over all 128 experts."
+    },
+    {
+      "id": "tp2",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "decoder_layer",
+      "ranks": 2,
+      "shape": {
+        "prefix": [15, 127, 255, 2047],
+        "query": [1, 1, 1, 1],
+        "heads": [32, 8, 128],
+        "intermediate": 12288,
+        "partition": "tensor"
+      },
+      "computation": "Layer 0 with replicated BF16 hidden[4,4096]. Contiguously shard query and KV heads and gated MLP channels by rank. Row-shard output and down projections on their input axis. Reduce both partial results before replicated residual adds. Append local paged KV. Return replicated BF16 hidden[4,4096]. Include both reductions in cost.",
+      "reject": "Multiply the residual by rank count or write another rank's heads."
+    },
+    {
+      "id": "tp4",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "decoder_layer",
+      "ranks": 4,
+      "shape": {
+        "prefix": [15, 127, 255, 2047],
+        "query": [1, 1, 1, 1],
+        "heads": [32, 8, 128],
+        "intermediate": 12288,
+        "partition": "tensor"
+      },
+      "computation": "Layer 0 with replicated BF16 hidden[4,4096]. Contiguously shard query and KV heads and gated MLP channels by rank. Row-shard output and down projections on their input axis. Reduce both partial results before replicated residual adds. Append local paged KV. Return replicated BF16 hidden[4,4096]. Include both reductions in cost.",
+      "reject": "Multiply the residual by rank count or write another rank's heads."
+    },
+    {
+      "id": "tp8",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "decoder_layer",
+      "ranks": 8,
+      "shape": {
+        "prefix": [15, 127, 255, 2047],
+        "query": [1, 1, 1, 1],
+        "heads": [32, 8, 128],
+        "intermediate": 12288,
+        "partition": "tensor"
+      },
+      "computation": "Layer 0 with replicated BF16 hidden[4,4096]. Contiguously shard query and KV heads and gated MLP channels by rank. Row-shard output and down projections on their input axis. Reduce both partial results before replicated residual adds. Append local paged KV. Return replicated BF16 hidden[4,4096]. Include both reductions in cost.",
+      "reject": "Multiply the residual by rank count or write another rank's heads."
+    },
+    {
+      "id": "multi_lora",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s2k",
+      "unit": "adapter_projection",
+      "ranks": 1,
+      "shape": {
+        "rows": 8,
+        "hidden": 4096,
+        "adapter_ids": [0, 1, -1, 2, 1, -1, 0, 2],
+        "adapter_ranks": [8, 32, 64]
+      },
+      "computation": "Apply the layer-0 query projection to BF16 hidden[8,4096] with three fixture-generated BF16 adapter pairs. Compute Wx+B_i(A_i x) with unit scale. ID -1 uses Wx. Compare BF16 output[8,4096] against FP32 per row before QK norm. Shuffle IDs each call. Charge the base projection plus selected adapter products.",
+      "reject": "Merge one adapter across all rows or apply padding rank columns."
+    },
+    {
+      "id": "expert_mixed",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_30b_a3b.bf16_b8_s2k",
+      "unit": "experts",
+      "ranks": 1,
+      "shape": {
+        "rows": 256,
+        "experts": 128,
+        "top_k": 8,
+        "routing": "uniform",
+        "weights": "mixed_int4_bf16"
+      },
+      "computation": "Use uniform routing. Experts 0 to 31 use BF16 weights. Pack the remaining 96 offline as symmetric signed INT4 groups of 128 on K. Keep BF16 input and gated intermediate for all experts. Dequantize the selected weights in the oracle. Count actual packed bytes and scales.",
+      "reject": "Treat all experts as the same precision or index scales by route order."
+    }
+  ]
+}
