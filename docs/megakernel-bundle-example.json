@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "status": "design",
+  "model": "qwen3_8b",
+  "sources": ["megakernels.qwen3_8b.bf16_b8_s2k", "megakernels.qwen3_8b.step_bf16_b8_s2k"],
+  "unit": "decode",
+  "implementation": "qwen3.decoder.v1",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "hardware": {
+    "kind": "B200",
+    "count": 1
+  },
+  "workload": {
+    "batch": 8,
+    "context_capacity": 2048,
+    "query_lengths": [1, 1, 1, 1, 1, 1, 1, 1],
+    "initial_lengths": [2040, 2040, 2040, 2040, 2040, 2040, 2040, 2040],
+    "calls": 8,
+    "dev_sessions": 1,
+    "test_sessions": 4
+  },
+  "precision": {
+    "weights": "bf16",
+    "activations": "bf16",
+    "cache": "bf16",
+    "reference": "fp32",
+    "tf32": false
+  },
+  "weights": {
+    "binding": "checkpoint.named_parameters",
+    "access": "read"
+  },
+  "inputs": {
+    "input_ids": ["i64", 8],
+    "positions": ["i64", 8],
+    "qo_indptr": ["i32", 9],
+    "seq_lens": ["i32", 8],
+    "full.block_table": ["i32", 8, 128],
+    "full.slot_mapping": ["i64", 8]
+  },
+  "outputs": {
+    "logits": ["bf16", 8, 151936]
+  },
+  "state": [
+    {
+      "group": "full",
+      "kind": "paged_kv",
+      "layers": [0, 36],
+      "page_size": 16,
+      "layout": "NHD",
+      "pool_pages": 1026,
+      "tensors": {
+        "k": ["bf16", 1026, 16, 8, 128],
+        "v": ["bf16", 1026, 16, 8, 128]
+      },
+      "read": "full.block_table",
+      "write": "full.slot_mapping",
+      "update": "append",
+      "key_transform": "post_rope"
+    }
+  ],
+  "accuracy": {
+    "policy": "reference_relative.v1",
+    "standard": "qwen3.bf16.v1",
+    "gold": "qwen3.fp32.v1",
+    "rows": {
+      "logits": "token",
+      "k": "token_head",
+      "v": "token_head"
+    }
+  },
+  "measurement": {
+    "max_launches_per_gpu": 1,
+    "warmup": 5,
+    "repeats": 30,
+    "timer": "synchronized_wall",
+    "cost": "decoder.v1",
+    "score": "sol",
+    "workspace_cap_bytes": 21474836480
+  }
+}
