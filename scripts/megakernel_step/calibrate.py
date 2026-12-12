@@ -66,7 +66,9 @@ def shapes_of(model: str, op: str) -> list[dict]:
             ks.append(S.shape_of(b)[3])
     if not ks:
         return []
-    size = lambda k: k["batch"] * (k.get("length", 0) + k.get("chunk", 0))
+
+    def size(k):
+        return k["batch"] * (k.get("length", 0) + k.get("chunk", 0))
     pick = [min(ks, key=size), max(ks, key=lambda k: (k.get("length", 0), k["batch"])),
             max(ks, key=lambda k: (k["batch"], k.get("length", 0)))]
     out = []
@@ -77,9 +79,10 @@ def shapes_of(model: str, op: str) -> list[dict]:
 
 
 def snapshot(repo: str, revision: str | None) -> str:
-    from huggingface_hub import snapshot_download
-    return snapshot_download(repo, revision=revision, allow_patterns=["*.json", "*.safetensors", "*.model",
-                                                                      "*.txt", "*.py"])
+    from huggingface_hub import constants, snapshot_download
+    return snapshot_download(repo, revision=revision, local_files_only=constants.HF_HUB_OFFLINE,
+                             allow_patterns=["*.json", "*.safetensors", "*.model",
+                                             "*.txt", "*.py"])
 
 
 class fp8_weights:

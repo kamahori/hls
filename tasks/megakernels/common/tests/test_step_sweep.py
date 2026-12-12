@@ -88,3 +88,19 @@ def test_sweep_continues_after_crash_and_resumes(tmp_path, monkeypatch):
     assert sweep.main() == 1
     assert sweep.main() == 0
     assert calls == ["a", "b"]
+
+
+def test_select_models_without_writing(tmp_path, monkeypatch, capsys):
+    import sys
+
+    from scripts.megakernel_step import sweep
+    from tasks.megakernels.common import manifest
+
+    path = tmp_path / "out.json"
+    monkeypatch.setattr(sys, "argv", ["sweep.py", "--out", str(path), "--dry-run",
+                                     "--model", "a", "--model", "c"])
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    monkeypatch.setattr(manifest, "bundles", lambda: [row("a"), row("b"), row("c", "prefill")])
+    assert sweep.main() == 0
+    assert capsys.readouterr().out.splitlines() == ["2 models, 2 operations", "a decode", "c prefill"]
+    assert not path.exists()

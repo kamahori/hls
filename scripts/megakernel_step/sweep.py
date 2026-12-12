@@ -71,6 +71,7 @@ def save(path: Path, data: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", action="append", help="limit the sweep to this model (repeatable)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--include-gated", action="store_true")
     parser.add_argument("--retry-rejected", action="store_true")
@@ -84,7 +85,13 @@ def main() -> int:
     from tasks.megakernels.common.manifest import bundles
 
     data = json.loads(args.out.read_text()) if args.out.exists() else json.loads(OUT.read_text())
-    plan = pending_ops(bundles(), data, include_gated=args.include_gated, retry=args.retry_rejected)
+    rows = bundles()
+    if args.model:
+        unknown = set(args.model) - {card.key for card, b in rows if b.kind == "step"}
+        if unknown:
+            parser.error(f"unknown step models: {sorted(unknown)}")
+        rows = [(card, b) for card, b in rows if card.key in args.model]
+    plan = pending_ops(rows, data, include_gated=args.include_gated, retry=args.retry_rejected)
     print(f"{len(plan)} models, {sum(map(len, plan.values()))} operations", flush=True)
     if not args.dry_run:
         args.out.parent.mkdir(parents=True, exist_ok=True)

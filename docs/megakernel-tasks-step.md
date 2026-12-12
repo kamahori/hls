@@ -160,6 +160,9 @@ Run the sweep from the repository root in the calibration environment described 
 
 ```sh
 python scripts/megakernel_step/sweep.py --dry-run
+# Limit the run to selected models by repeating --model.
+python scripts/megakernel_step/sweep.py --model smollm2_360m --model ernie45_03b
+# Run the remaining queue.
 python scripts/megakernel_step/sweep.py
 ```
 
