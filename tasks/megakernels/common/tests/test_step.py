@@ -84,3 +84,16 @@ def test_the_budget_is_the_hbm_floor_of_the_step() -> None:
     card, b = _pick("qwen3_06b", "step_bf16_b1_s2k")
     expect = (card.weight_bytes_per_step + card.kv_bytes_per_token * 2048) / S.HBM_BYTES_PER_S * 1e3
     assert S.budget_ms(card, b) == pytest.approx(expect, rel=1e-3)
+
+
+def test_ready_steps_have_reproducible_calibrations_and_discriminating_controls():
+    data = json.loads(S.TOLERANCES_FILE.read_text())
+    ready = {(b.model, b.axes["mode"]) for _, b in STEP if b.status.ready}
+    for model, op in sorted(ready):
+        entry = data[model][op]
+        assert entry["equivalence"]["passed"], (model, op)
+        assert entry["baseline_reproduces"], (model, op)
+        assert entry["shapes"] and all(shape["op"] == op for shape in entry["shapes"]), (model, op)
+        control = entry["control"]
+        assert control["calls"] > 0 and control["skip_middle_layer_run_fails"], (model, op)
+        assert control["fp8_calls"] > 0 and control["fp8_weights_run_fails"], (model, op)

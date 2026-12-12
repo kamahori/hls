@@ -139,8 +139,8 @@ def run(model, kwargs: dict, variant: str, seeds: list[int], skip_layer: bool = 
     return outs
 
 
-def free(model) -> None:
-    del model
+def clear_cache() -> None:
+    """Collect cycles after the caller has dropped its last model reference."""
     gc.collect()
     torch.cuda.empty_cache()
 
@@ -175,7 +175,8 @@ def equivalence(src: str) -> dict:
                           use_cache=True)
                 errs.append(float((o.logits[:, -1].float() - full[:, pos]).norm() / full[:, pos].norm()))
             out[name] = max(errs)
-    free(model)
+    del model, cache, o, full
+    clear_cache()
     out["passed"] = out["whole"] < 1e-3
     # A model whose chunked prefill differs (a recurrent layer that does not carry its state
     # across chunks through ``StaticCache``) is prefilled whole, per row group.
@@ -199,12 +200,12 @@ def calibrate_model(model_key: str, sessions: int, ops=("decode", "prefill")) ->
         except Exception as e:  # noqa: BLE001 -- e.g. the baseline cannot hold a whole prefill
             import traceback
             traceback.print_exc()
-            gc.collect()
-            torch.cuda.empty_cache()
             print(f"{model_key}/{op}: REJECTED {type(e).__name__}: {str(e)[:300]}", flush=True)
             result.setdefault("_rejected", {})[op] = {"error": f"{type(e).__name__}: {str(e)[:300]}"}
-            continue
+            entry = None
         if entry is None:
+            # Exception tracebacks can retain the model until the except block ends.
+            clear_cache()
             continue
         if ok:
             result[op] = entry
@@ -226,11 +227,13 @@ def calibrate_op(model_key: str, op: str, src: str, seeds: list[int], sessions: 
                for k in shapes}
     with fp8_weights(base_model):
         fp8 = {json.dumps(k, sort_keys=True): run(base_model, k, "baseline", seeds[:1]) for k in shapes}
-    free(base_model)
+    del base_model
+    clear_cache()
     ref_model = _from_pretrained(src, "auto", "cuda", "sdpa")
     dtype = "float32 compute on the checkpoint's weights (upcast)"
     ref = {key: run(ref_model, json.loads(key), "reference", seeds) for key in base}
-    free(ref_model)
+    del ref_model
+    clear_cache()
     # The baseline reproduces itself (a CUDA graph replays the same kernels).
     repro = all(compare(again[i][n], base[json.dumps(shapes[0], sort_keys=True)][i][n],
                         S.Tolerance(rel_l2=1e-6))["passed"] for i in range(len(again)) for n in again[i])

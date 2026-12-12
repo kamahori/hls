@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "ernie45_03b",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "verifier step_tolerance: no calibrated tolerance for ernie45_03b/decode (scripts/megakernel_step/calibrate.py)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-ernie45-03b-step-bf16-b128-s2k",
  "weights": null,

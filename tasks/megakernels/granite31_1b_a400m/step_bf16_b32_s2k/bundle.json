@@ -27,10 +27,8 @@
  "launch_per_token": 1.0,
  "model": "granite31_1b_a400m",
  "status": {
-  "ready": false,
-  "waiting_for": [
-   "verifier step_tolerance: no calibrated tolerance for granite31_1b_a400m/decode (scripts/megakernel_step/calibrate.py)"
-  ]
+  "ready": true,
+  "waiting_for": []
  },
  "task_id": "megakernel-granite31-1b-a400m-step-bf16-b32-s2k",
  "weights": null,
