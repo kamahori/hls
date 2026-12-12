@@ -1,0 +1,130 @@
+{
+  "inputs": "Packed Q[N,Hq,D], new K/V[N,Hkv,D], all BF16 after position transforms. For MLA use Q[N,16,192], new normalized latent[N,512], rotated key[N,64] and frozen layer-0 KV expansion weights. Supply lengths, indptr, shuffled block tables and flat destination slots. Attention consumes already projected vectors. For GQA, MQA and MHA use 1/sqrt(D) unless the pinned attention layer specifies another scale. Use the attention contract with BF16 queries and new vectors, causal masking and independent shuffled tables. Supply prior packed bytes and scales. Dynamic scales use max(abs(x))/limit per indicated group, or 1 for an all-zero group. Static scales are positive FP32 fixture tensors. Use nearest-even rounding and saturate finite values.",
+  "outputs": "Attention context and log-sum-exp as above, plus exactly packed new cache entries and scales in state. Read new entries back through the same quantization boundary for attention, including the self term.",
+  "state": "NHD pages of 16. Use separate K and V scales, FP32 unless explicitly stated. Pack signed INT4 in two's complement with even channels in the low nibble. Symmetric INT8/INT4 use limits 127/7. E4M3FN uses 448. For MLA quantize only the latent and leave the shared rotary key BF16.",
+  "oracle": "Quantize supplied new BF16 data in FP32, compare new codes exactly on fixtures away from rounding boundaries and compare scales against the defined reduction. Dequantize old and new values into the dense FP32 oracle. Run append then continuation with zero groups, outliers, negative values and unrelated rows. Check untouched bytes exactly.",
+  "cost": "Charge packed cache bytes, scales, new writes, scale reductions and valid attention pairs. Exclude fixture generation.",
+  "cases": [
+    {
+      "id": "fp8_tensor",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1],
+        "format": "e4m3fn",
+        "scaling": "static_per_tensor"
+      },
+      "computation": "Hold Q, K, V and all logical positions identical across the five storage variants. For static fixtures set K scale to (h+1)/256 and V scale to (h+2)/128, using h=0 for per-tensor.",
+      "reject": "Share one scale between K and V."
+    },
+    {
+      "id": "fp8_head",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1],
+        "format": "e4m3fn",
+        "scaling": "static_per_head"
+      },
+      "computation": "Hold Q, K, V and all logical positions identical across the five storage variants. For static fixtures set K scale to (h+1)/256 and V scale to (h+2)/128, using h=0 for per-tensor.",
+      "reject": "Use the first head scale for every head."
+    },
+    {
+      "id": "fp8_dynamic",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1],
+        "format": "e4m3fn",
+        "scaling": "token_head"
+      },
+      "computation": "Hold Q, K, V and all logical positions identical across the five storage variants. For static fixtures set K scale to (h+1)/256 and V scale to (h+2)/128, using h=0 for per-tensor.",
+      "reject": "Recompute old scales on append."
+    },
+    {
+      "id": "int8_kv",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1],
+        "format": "int8",
+        "scaling": "token_head"
+      },
+      "computation": "Hold Q, K, V and all logical positions identical across the five storage variants. For static fixtures set K scale to (h+1)/256 and V scale to (h+2)/128, using h=0 for per-tensor.",
+      "reject": "Normalize the entire batch together."
+    },
+    {
+      "id": "int4_kv",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1],
+        "format": "int4",
+        "scaling": "token_head_group32"
+      },
+      "computation": "Hold Q, K, V and all logical positions identical across the five storage variants. For static fixtures set K scale to (h+1)/256 and V scale to (h+2)/128, using h=0 for per-tensor.",
+      "reject": "Invert nibbles or ignore the second group scale."
+    },
+    {
+      "id": "mla_fp8",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.deepseek_v2_lite.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [16, 16, 192],
+        "latent": 512,
+        "rope": 64,
+        "prefix": [2047, 8191, 16384, 32767],
+        "query": [1, 1, 1, 1],
+        "format": "e4m3fn",
+        "scaling": "token_group128"
+      },
+      "computation": "Pair with mla_decode. Use four latent scales per token and expand only after dequantization.",
+      "reject": "Quantize rotary coordinates or apply a single latent scale."
+    },
+    {
+      "id": "int4_repack",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_8b.bf16_b8_s32k",
+      "unit": "attention",
+      "ranks": 1,
+      "shape": {
+        "heads": [32, 8, 128],
+        "prefix": [14, 30],
+        "query": [3, 3],
+        "format": "int4",
+        "scaling": "page_head_group32"
+      },
+      "computation": "A scale covers the valid tokens in one page for one head and 32 channels. Append one token at a time in logical order. At each append recompute scales from the currently dequantized valid page plus that token, requantize the live page, then evaluate that query before any later token changes the scale. Compare final bytes for every touched page.",
+      "reject": "Update only newly appended bytes when a late outlier changes a scale."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "inputs": "Packed IDs[N], positions[N], qo_indptr[B+1], lengths, shuffled state_indices[B], and per-group maps. For a single layer use BF16 residual[N,H] from an independent checkpoint trace in place of IDs. Layer selection is the lowest zero-based matching layer unless specified. In the int8_carry variant the gold one-token replay keeps internal FP32 state until the chunk boundary.",
+  "outputs": "Full model returns BF16 pre-sampling logits[active,V] at each last token. A decoder layer returns BF16 post-residual hidden[N,H]. Compare every updated state tensor as well.",
+  "state": "Paginate full KV in 16-token pages. Allocate recurrent and causal convolution slots per layer from pinned config. Store recurrence in FP32, convolution and KV in BF16 unless specified. Keep two spare slots. Reset one sequence, reorder the others and run a one-token continuation after each scored call.",
+  "oracle": "Replay each row serially using its own initial snapshot. Compare chunked and single-token gold and verify the continuation. A reset is harness work. Never substitute a row index for a persistent slot.",
+  "cost": "Count the actual block sequence, state traffic and selected vocabulary projections. Fixed-state layers do not incur historical KV reads.",
+  "cases": [
+    {
+      "id": "hybrid_chunk",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.qwen35_08b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Run six full and eighteen Gated DeltaNet layers. The first row crosses a page boundary while the filter history advances twice.",
+      "reject": "Preserve attention but skip one convolution shift."
+    },
+    {
+      "id": "ssm_hybrid",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.granite40_h_1b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Interleave Mamba-2 state and NoPE attention, comparing convolution and scan state separately.",
+      "reject": "Attach the scan state to the batch row after reorder."
+    },
+    {
+      "id": "ssm_scan",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.mamba_codestral_7b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Exercise attention-free Mamba-2. Include nonzero carry-in and a fresh row.",
+      "reject": "Zero the carry on chunk entry."
+    },
+    {
+      "id": "selective_scan",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.falcon_mamba_7b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Exercise Mamba-1 with the same chunk schedule and persistent selective state.",
+      "reject": "Return only final activations without state."
+    },
+    {
+      "id": "rwkv_shift",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.rwkv7_7b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Advance RWKV time/channel mixing histories and matrix state.",
+      "reject": "Transpose the matrix state on writeback."
+    },
+    {
+      "id": "xlstm_carry",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.xlstm_7b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Keep xLSTM matrix, normalizer and stabilizer state through the chunk. Use FP32 checkpoint arithmetic and FP32 output.",
+      "reject": "Reset the stabilizer at the second token."
+    },
+    {
+      "id": "conv_short",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.lfm25_350m.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Mix full attention with gated short convolutions, including chunks shorter than filter history.",
+      "reject": "Drop the unused tail of the old history."
+    },
+    {
+      "id": "shared_kv",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.gemma4_e4b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Bind checkpoint-defined KV producers and consumers to the same storage. Run per-layer embeddings as supplied.",
+      "reject": "Double-append on a consumer layer."
+    },
+    {
+      "id": "loop_depth",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.ouro_26b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0]
+      },
+      "computation": "Run the fixed four-pass core. Use separate KV for each unrolled pass. No learned exit in this fixture.",
+      "reject": "Reuse the first pass cache on all four passes."
+    },
+    {
+      "id": "kda_layer",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.kimi_k3.kda_moe_t8_s2k",
+      "unit": "decoder_layer",
+      "ranks": 1,
+      "shape": {
+        "prefix": [96, 2047, 31],
+        "query": [5, 2, 1],
+        "slots": [3, 0, 2]
+      },
+      "computation": "Run one KDA plus MoE layer including its router and residual. Use the actual per-channel decay and short history. Bind only this layer's weights and captured residual.",
+      "reject": "Use a scalar decay per head."
+    },
+    {
+      "id": "diff_layer",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.motif_26b.fp32_b8_s2k",
+      "unit": "decoder_layer",
+      "ranks": 1,
+      "shape": {
+        "prefix": [16, 511],
+        "query": [2, 1],
+        "slots": [1, 0]
+      },
+      "computation": "Evaluate the first differential-attention layer including both attention branches and PolyNorm in FP32. Inputs, KV and outputs FP32.",
+      "reject": "Drop the subtracted branch."
+    },
+    {
+      "id": "cross_decode",
+      "priority": "P1",
+      "relation": "extension",
+      "base": null,
+      "unit": "cross_decode",
+      "ranks": 1,
+      "shape": {
+        "prefix": [0, 31, 255, 511],
+        "query": [1, 1, 1, 1],
+        "memory_lengths": [512, 511, 128, 17]
+      },
+      "computation": "Bind the existing NLLB card. Teacher-force one decoder token against read-only per-layer encoder K/V padded to 512. Mask invalid source positions, update only decoder self-KV. Poison source padding. Exclude encoding and cross-KV projection from cost.",
+      "reject": "Use the decoder causal mask on source memory or overwrite cross-KV.",
+      "model": "nllb_600m"
+    },
+    {
+      "id": "int8_carry",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen35_08b.bf16_b8_s2k",
+      "unit": "prefill",
+      "ranks": 1,
+      "shape": {
+        "prefix": [15, 30, 0, 2047],
+        "query": [2, 1, 7, 1],
+        "slots": [5, 3, 1, 0],
+        "recurrence": "int8_row"
+      },
+      "computation": "Same trajectory as hybrid_chunk. Dequantize signed INT8 recurrence per matrix row with FP32 scales. Scan in FP32, then requantize once at chunk end with nearest-even symmetric limit 127 and max-abs scaling. Keep other state BF16. Compare scales, dequantized rows and continuation, keeping chunk boundaries fixed.",
+      "reject": "Round after every token instead of at the chunk boundary."
+    }
+  ]
+}

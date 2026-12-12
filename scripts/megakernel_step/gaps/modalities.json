@@ -1,0 +1,167 @@
+{
+  "inputs": "Use a held-out component input trace from the pinned model. Freeze masks, lengths, layouts, spatial transforms, stream order and valid extents. Floating model inputs are BF16 unless the pinned component requires FP32. Integer IDs and offsets are exact.",
+  "outputs": "Return the tensors named by the case, before sampling or postprocessing. Compare per valid token, channel, time step, graph node or point as appropriate. All auxiliary lengths are exact.",
+  "state": "Read-only by default. For stateful units supply an initial trusted snapshot, compare every changed slot and run a continuation after row permutation and a single-stream reset.",
+  "oracle": "Evaluate the named native component in FP32 on identical inputs. Apply case-specific controls and compare with independent per-example replay wherever rows are independent.",
+  "cost": "Charge one described component forward, its declared state updates and required derivative work. Exclude capture, preprocessing, omitted components and follow-up checks.",
+  "cases": [
+    {
+      "id": "video_encoder",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_vl_2b.vid8f_b1",
+      "unit": "vision_forward",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "frames": 8,
+        "pixels": [448, 448]
+      },
+      "computation": "Run patch embedding, vision transformer and merger with native temporal grid. Return merged tokens and DeepStack taps, excluding the language model.",
+      "reject": "Swap temporal and spatial grid axes."
+    },
+    {
+      "id": "omni_av",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_omni_30b.inpvideo30s_b1",
+      "unit": "multimodal_prefill",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "seconds": 30,
+        "frames": 24,
+        "text_tokens": 32
+      },
+      "computation": "Supply synchronized video patches, audio features, text IDs and interleaving map. Run the thinker including both encoders. Return last text logits and append multimodal prefix state. Probe audio at two offsets.",
+      "reject": "Drop audio or misalign modality positions."
+    },
+    {
+      "id": "talker",
+      "priority": "P1",
+      "relation": "extension",
+      "base": "megakernels.qwen3_omni_30b.inpspeech10s_b1",
+      "unit": "speech_frame",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "codebooks": 16
+      },
+      "computation": "Supply thinker conditioning, prior codes and teacher-forced lower codebooks. Run one talker frame plus code predictor, return each codebook's logits and update temporal state. Exclude waveform synthesis.",
+      "reject": "Feed sampled codes to later codebooks."
+    },
+    {
+      "id": "codec_tail",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.mimi.decframe_st64",
+      "unit": "codec_frame",
+      "ranks": 1,
+      "shape": {
+        "batch": 64,
+        "frames": 1
+      },
+      "computation": "Decode one RVQ frame per stream. Return waveform and valid counts. Update transformer window, transposed convolution tails and overlap. Include a reset beside continuing streams.",
+      "reject": "Leak overlap from a previous occupant."
+    },
+    {
+      "id": "duplex",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.moshiko.frame80ms_conv8",
+      "unit": "duplex_chunk",
+      "ranks": 1,
+      "shape": {
+        "batch": 8,
+        "milliseconds": 80,
+        "codebooks": 8
+      },
+      "computation": "Consume one synchronized user/model frame with teacher-forced depth inputs. Return text and audio logits, updating temporal cache and delay buffers.",
+      "reject": "Condition on a future user frame."
+    },
+    {
+      "id": "action_flow",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.pi05.cam2_steps10_b1",
+      "unit": "action_refine",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "cameras": 2,
+        "horizon": 50,
+        "steps": 10
+      },
+      "computation": "Supply read-only VLM prefix KV, observation, time and noisy action rows. Evaluate the action expert once. Return all 50 velocity rows. Repeat separately at indices 0, 5 and 9.",
+      "reject": "Update prefix KV or return a fully integrated trajectory."
+    },
+    {
+      "id": "point_cloud",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.domino_drivaerml.pts100k",
+      "unit": "field_forward",
+      "ranks": 1,
+      "shape": {
+        "points": 100000
+      },
+      "computation": "Use surface coordinates, geometry features and frozen multiscale neighborhoods. Return pressure and three shear components in original point order. Permute points and remap edges for a probe.",
+      "reject": "Shuffle neighbor indices without remapping."
+    },
+    {
+      "id": "graph_forces",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.mace_mpa_0.atoms1k_mdstep",
+      "unit": "energy_force",
+      "ranks": 1,
+      "shape": {
+        "atoms": 1000
+      },
+      "computation": "Supply species, positions, periodic cell, directed neighbor list and image shifts. Return scalar energy and forces[1000,3] including the derivative. Check selected coordinates with finite differences outside timing.",
+      "reject": "Ignore periodic images or invert force sign."
+    },
+    {
+      "id": "fourier",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.fno_active_matter.grid256_step_b1",
+      "unit": "field_update",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "grid": [256, 256]
+      },
+      "computation": "Run a single field update including spectral mixing and inverse transform. Return the next field and shift history once. Probe a single frequency at the cutoff.",
+      "reject": "Change FFT normalization or shift twice."
+    },
+    {
+      "id": "structure",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.esm3_open.len256_forward",
+      "unit": "sequence_forward",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "residues": 256
+      },
+      "computation": "Supply sequence, structure and function tracks with partial structure masks. Return per-residue sequence logits from one geometric forward.",
+      "reject": "Treat missing structure as observed."
+    },
+    {
+      "id": "forecast",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.chronos2.ctx2048_series1024",
+      "unit": "forecast",
+      "ranks": 1,
+      "shape": {
+        "series": 1024,
+        "context": 2048
+      },
+      "computation": "Use independent series with left padding and internal missing runs. Return the first native horizon patch at all checkpoint quantiles. Probe a permutation of series.",
+      "reject": "Consume padding as real observations."
+    }
+  ]
+}

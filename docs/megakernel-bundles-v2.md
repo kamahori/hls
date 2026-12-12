@@ -122,6 +122,8 @@ A full MoE layer computes its own router. Only `experts` receives fixed routing.
 
 ## State is part of the output
 
+The [coverage cases](megakernel-gap-tasks.md) include CPU examples of shared pages, provisional tree slots and expert routing. They are separate from the migration inventory.
+
 The harness allocates, populates and resets the pools. The implementation computes the transition. A state descriptor fixes the pre-call view, post-call view and write set per layer, slot and rank. Metadata is device-resident and read-only unless explicitly designated as output. Supply separate page tables per group when lifetimes differ.
 
 **Ragged inputs.** `qo_indptr[B+1]` starts at zero, is monotone and ends at N. Sequence b receives tokens in its half-open interval. `seq_lens[B]` counts valid prior tokens, excluding the new chunk. Absolute positions start at that length unless a position transform is specified. New tokens see the permitted prefix and causal part of their own chunk. Default prefill selects up to eight sorted positions per sequence, always including its last valid position. Padding never becomes context. Give inactive rows zero length and no writable slots.

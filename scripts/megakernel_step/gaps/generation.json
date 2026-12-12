@@ -1,0 +1,144 @@
+{
+  "inputs": "Use one traced native denoiser input with noisy latent, scalar time per row and all required conditioning, masks and positional IDs. Pixel/frame counts describe the uncompressed fixture. Resolve latent channels, temporal padding and strides from the pinned pipeline, then freeze them. Supply text embeddings, excluding text encoding.",
+  "outputs": "Raw native prediction in checkpoint layout before the scheduler update. Keep all auxiliary prediction channels. Compare per patch, channel and frame. No classifier-free guidance (CFG) mix unless explicitly requested.",
+  "state": "Read-only unless a streaming history is declared. Denoising fixtures use independent snapshots at first, middle and last supported model evaluations of the pinned schedule, deduplicating equal indices. Each evaluation is one call.",
+  "oracle": "Run the pinned component alone in FP32 on the same captured arguments. Compare valid outputs before clipping. For CFG run each branch independently. Use a changed prompt and time as controls.",
+  "cost": "Charge one actual component evaluation, both branches if present, valid latent token pairs or convolution sites. Exclude scheduler, prior steps and decode except for explicit autoencoder tasks.",
+  "cases": [
+    {
+      "id": "unet",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.sdxl_turbo.loop_r512_steps4_b1",
+      "unit": "denoise",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [512, 512],
+        "steps": 4
+      },
+      "computation": "Use U-Net on [1,4,64,64], including pooled text and time IDs. Check the raw noise prediction.",
+      "reject": "Omit the pooled conditioning."
+    },
+    {
+      "id": "dit_cross",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.pixart_sigma.step_r1024_b1",
+      "unit": "denoise",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [1024, 1024]
+      },
+      "computation": "Include adaLN modulation and T5 cross-attention with masked padding. Poison all masked text rows.",
+      "reject": "Treat padded text as a valid key."
+    },
+    {
+      "id": "dit_joint",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.flux2_klein_4b.step_r1024_b1",
+      "unit": "denoise",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [1024, 1024]
+      },
+      "computation": "Evaluate joint image-text attention and return only native image velocity rows. Preserve physical image IDs.",
+      "reject": "Use independent text and image attention."
+    },
+    {
+      "id": "dit_linear",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.sana_sprint_16b.loop_r1024_steps2_b1",
+      "unit": "denoise",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [1024, 1024],
+        "steps": 2
+      },
+      "computation": "Keep native linear attention, normalization and convolution branches. Charge its feature contractions.",
+      "reject": "Substitute softmax attention."
+    },
+    {
+      "id": "video_cfg",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.wan21_13b.step_res480p_f33",
+      "unit": "denoise",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [480, 832],
+        "frames": 33,
+        "branches": 2
+      },
+      "computation": "Run conditioned and unconditioned inputs with identical noise. Return both raw video predictions. Compare every temporal slice.",
+      "reject": "Return only the guided mixture or duplicate one branch."
+    },
+    {
+      "id": "joint_av",
+      "priority": "P1",
+      "relation": "refinement",
+      "base": "megakernels.ltx25.step_res720p_dur5s",
+      "unit": "denoise",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [720, 1280],
+        "seconds": 5
+      },
+      "computation": "Evaluate synchronized audio and video latent streams. Compare both raw prediction tensors independently and check offset alignment.",
+      "reject": "Advance audio by a frame or return only video."
+    },
+    {
+      "id": "video_history",
+      "priority": "P0",
+      "relation": "refinement",
+      "base": "megakernels.self_forcing.chunk_res480p_kvfull_b1",
+      "unit": "video_chunk",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [480, 832],
+        "latent_frames": 3,
+        "previous_latent_frames": 6
+      },
+      "computation": "Take one causal evaluation with a six-frame KV history and three new latent frames. Return predictions and provisional KV for current positions. Probe refinement at the same positions and ensure the old prefix stays immutable. Bind the same noise level for both snapshots. Exclude all other denoiser evaluations.",
+      "reject": "Append the same temporal positions twice."
+    },
+    {
+      "id": "vae_image",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.sdxl_turbo.loop_r512_steps4_b1",
+      "unit": "latent_decode",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "latent": [4, 64, 64],
+        "pixels": [512, 512]
+      },
+      "computation": "Decode a supplied unscaled VAE latent through post-quant convolution and decoder into RGB [1,3,512,512]. No text, timestep, denoiser, output clipping or uint8 conversion. Use independent encoder latents.",
+      "reject": "Use the diffusion latent scale twice or shift boundary pixels."
+    },
+    {
+      "id": "vae_video",
+      "priority": "P0",
+      "relation": "extension",
+      "base": "megakernels.wan21_13b.step_res480p_f33",
+      "unit": "latent_decode",
+      "ranks": 1,
+      "shape": {
+        "batch": 1,
+        "pixels": [480, 832],
+        "frames": 33
+      },
+      "computation": "Decode the complete 33-frame video latent in one causal VAE evaluation. Compare RGB [1,3,33,480,832] including the asymmetric first frame. No text, timestep, denoiser, output clipping or uint8 conversion. Use independent encoder latents.",
+      "reject": "Use the diffusion latent scale twice or shift boundary pixels."
+    }
+  ]
+}
