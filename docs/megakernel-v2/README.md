@@ -6,6 +6,8 @@ Every source entry has a V2 design. There are **1,725 candidate steps for 244 mo
 
 The [offline provisioner](provisioning.md) plans captures for every operation. It uses real input data, held-out runs and injected faults to check the accuracy gate. The guide lists which models have built-in adapters and which still need a trusted capture provider.
 
+The [OpenCode RL pilot](rl.md) runs 20 screened tasks on GB300. It supports token-level training records, grouped sampling, hidden-input CUDA grading and a held-out evaluation of the unmodified Qwen4 policy.
+
 ## Find a task
 
 Each model file holds a `shared` object and a `cases` map. Combine the two disjoint sets of top-level fields to get one complete source descriptor. The key is `MODEL.CONFIG.UNIT`. The `sources` field includes every matching V1 alias. For example, [Qwen3-8B](catalog/qwen3_8b.json) contains BF16, AWQ, FP8 and NVFP4 variants plus proposal and verification. [Qwen3.5-0.8B](catalog/qwen35_08b.json) combines paged and linear state. [Granite](catalog/granite40_h_1b.json) combines attention and Mamba. [Parakeet](catalog/parakeet_tdt_06b.json) separates the encoder and join. [Mimi](catalog/mimi.json) has window and streaming codec boundaries.

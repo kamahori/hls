@@ -21,7 +21,7 @@ def dump(path, value):
         pending.replace(path)
 
 
-def collect(d, adapter, files, root, fit, seed):
+def collect(d, adapter, files, root, fit, seed, train=0, training_files=None):
     import torch
 
     from .capture import file_hash, store
@@ -30,12 +30,24 @@ def collect(d, adapter, files, root, fit, seed):
     bindings = adapter.bindings(d) if hasattr(adapter, "bindings") else resolve(d, adapter.config)
     spec = bind(d, bindings)
     splits = ["dev"] + ["fit"] * fit + ["validation"] * 2 + ["test"] * d.workload.test_sessions
+    if train < 0 or training_files is not None and (not train or len(training_files) < train):
+        raise Review("invalid training pool")
+    if not training_files:
+        splits.extend(["train"] * train)
     if fit < 2 or len(files) < len(splits):
         raise Review("need at least two fit sessions and a distinct document per session")
     rng = random.Random(seed)
     ordered = sorted(files)
     rng.shuffle(ordered)
     documents = [(file_hash(p), p) for p in ordered]
+    groups = [documents[i :: len(splits)] for i in range(len(splits))]
+    if training_files:
+        extra = sorted(training_files)
+        random.Random(seed + 1).shuffle(extra)
+        training = [(file_hash(p), p) for p in extra]
+        groups.extend(training[i::train] for i in range(train))
+        documents.extend(training)
+        splits.extend(["train"] * train)
     if len(set(k for k, _ in documents)) != len(documents):
         raise Review("duplicate documents")
     prov = adapter.evidence(d, digest([k for k, _ in documents]))
@@ -43,14 +55,14 @@ def collect(d, adapter, files, root, fit, seed):
     ids = []
     for i, split in enumerate(splits):
         if hasattr(adapter, "bindings"):
-            session = adapter.capture(spec, split, documents[i :: len(splits)], rng.getrandbits(62))
+            session = adapter.capture(spec, split, groups[i], rng.getrandbits(62))
             ids.append(store(bank, d, bindings, prov, session))
             print(d.key, i, split, ids[-1], flush=True)
             continue
         count = d.workload.batch * d.workload.context_capacity
         stream = []
         sources = []
-        for sha, path in documents[i :: len(splits)]:
+        for sha, path in groups[i]:
             tokens = adapter.tokens(path.read_text(), d)
             if tokens:
                 stream.extend(tokens)
@@ -78,6 +90,8 @@ def main():
     parser.add_argument("--hub", type=Path, help="local Hugging Face hub directory")
     parser.add_argument("--documents", type=Path, help="disjoint local text, audio or image files")
     parser.add_argument("--fit", type=int, default=8)
+    parser.add_argument("--train", type=int, default=0, help="additional disjoint RL training sessions")
+    parser.add_argument("--training-documents", type=Path, help="optional separate pool for --train")
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--provider", help="trusted site module with source(design, args) -> jobs.Source")
@@ -133,6 +147,10 @@ def main():
                     root,
                     args.fit,
                     args.seed,
+                    args.train,
+                    [p for p in args.training_documents.iterdir() if p.is_file()]
+                    if args.training_documents
+                    else None,
                 )
                 status = "captured"
             else:

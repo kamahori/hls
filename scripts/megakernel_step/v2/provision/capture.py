@@ -15,7 +15,7 @@ from ..schema import digest
 from .layout import DTYPES, locations
 
 TensorMap = dict[str, torch.Tensor]
-SPLITS = ("dev", "fit", "validation", "test", "sensitive", "structural")
+SPLITS = ("dev", "train", "fit", "validation", "test", "sensitive", "structural")
 
 
 def file_hash(path):

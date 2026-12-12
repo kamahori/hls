@@ -1,0 +1,22 @@
+[
+  "smollm2_360m.bf16_b8_s2k.decode",
+  "qwen3_embedding_06b.bl1x32.embed",
+  "minilm_l6.bl1x32.embed",
+  "qwen3_embedding_06b.bl1x512.embed",
+  "dinov2_large.r224_b1.vision_forward",
+  "dinov2_large.r518_b1.vision_forward",
+  "siglip2_so400m.r384_b1.vision_forward",
+  "ast_audioset.a10s_b1.audio_forward",
+  "encodec_24k.enc_a1s_b1.codec_encode",
+  "encodec_24k.enc_a10s_b1.codec_encode",
+  "encodec_24k.dec_a1s_b1.codec_decode",
+  "encodec_24k.dec_a10s_b1.codec_decode",
+  "mimi.enc_a1s_b1.codec_encode",
+  "mimi.dec_a1s_b1.codec_decode",
+  "dac_44k.enc_a1s_b1.codec_encode",
+  "dac_44k.enc_a10s_b1.codec_encode",
+  "dac_44k.dec_a1s_b1.codec_decode",
+  "dac_44k.dec_a10s_b1.codec_decode",
+  "vibevoice_tokenizer.enc_a1s_b1.codec_encode",
+  "vibevoice_tokenizer.dec_a1s_b1.codec_decode"
+]

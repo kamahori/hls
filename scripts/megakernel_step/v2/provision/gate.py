@@ -273,7 +273,7 @@ def calibrate(d, root, ids, policy=Policy()):
                         witnesses[name] = h
         del s
     # The limits have been frozen. Held-out replays can veto a pack, never relax a limit.
-    for h in splits["dev"] + splits["test"]:
+    for h in splits["dev"] + splits.get("train", []) + splits["test"]:
         s = read(h)
         positives[h] = ratio(metrics(spec, s, s.native, policy), bounds)
         if positives[h] > 1:
