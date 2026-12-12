@@ -153,6 +153,35 @@ plus state exceed 150 GiB waits as well.
 `scripts/megakernel_step/smoke.py` serves a submission and the baseline through the host over
 HTTP, compares every step with the reference and prints the step times.
 
+## Resuming calibration
+
+Run the sweep from the repository root in the calibration environment described in
+`scripts/megakernel_step/calibrate.py`. Preview the queue before reserving a GPU.
+
+```sh
+python scripts/megakernel_step/sweep.py --dry-run
+python scripts/megakernel_step/sweep.py
+```
+
+The sweep selects single-GPU step configurations whose only missing prerequisite is
+calibration, plus eligible configurations missing from the results file. It skips gated
+and unknown-access checkpoints unless you pass `--include-gated`. Each model runs in a fresh
+process. A failed worker records its exit code and the sweep continues. An unsuccessful
+operation makes the overall command exit nonzero. Inspect `_rejected` and the worker logs.
+Use `--retry-rejected` to revisit failures, including previously failed equivalence checks.
+Accepted operations are skipped even on retries.
+
+Results replace `tasks/megakernels/common/step_tolerances.json` atomically after each model.
+Use one writer per file. For a separate trial, pass `--out PATH` on every invocation.
+A new file starts from the repository tolerances. After reviewing the results and updating
+the repository tolerances, regenerate and check the task modules.
+
+```sh
+python scripts/generate_megakernel_tasks.py
+python scripts/generate_megakernel_tasks.py --check
+python -m pytest tasks/megakernels/common/tests/test_step_sweep.py tasks/megakernels/common/tests/test_step.py
+```
+
 ## Open items
 
 - **Multi-GPU steps.** Placing weights and state across GPUs, and giving `build` the device map.

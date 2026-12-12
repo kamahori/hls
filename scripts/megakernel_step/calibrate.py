@@ -46,6 +46,7 @@ from hls.core.payloads import WireTensor  # noqa: E402
 from hls.tensor import calibrate, compare  # noqa: E402
 from tasks.megakernels.common import step as S  # noqa: E402
 from tasks.megakernels.common.manifest import bundles  # noqa: E402
+from scripts.megakernel_step.sweep import eligible, save  # noqa: E402
 from tensor_wire import Call, to_wire  # noqa: E402
 from unit_llm_step import LLMStep, _from_pretrained, upcast  # noqa: E402
 
@@ -61,7 +62,7 @@ def shapes_of(model: str, op: str) -> list[dict]:
     """Up to three of the model's step bundles' unit kwargs for *op*: smallest, longest, widest."""
     ks = []
     for card, b in bundles():
-        if b.kind == "step" and b.model == model and b.axes.get("mode") == op:
+        if b.model == model and b.axes.get("mode") == op and eligible(b):
             ks.append(S.shape_of(b)[3])
     if not ks:
         return []
@@ -179,7 +180,7 @@ def equivalence(src: str) -> dict:
     return out
 
 
-def calibrate_model(model_key: str, sessions: int) -> dict:
+def calibrate_model(model_key: str, sessions: int, ops=("decode", "prefill")) -> dict:
     card = next(c for c, b in bundles() if c.key == model_key)
     src = snapshot(card.checkpoint.repo, card.checkpoint.revision)
     seeds = [1000 + i for i in range(sessions)]
@@ -189,7 +190,7 @@ def calibrate_model(model_key: str, sessions: int) -> dict:
         return {"_rejected": {"equivalence": eq}}
     extra = {"whole_prefill": True} if eq["whole_prefill"] else {}
     result = {}
-    for op in ("decode", "prefill"):
+    for op in ops:
         try:
             entry, ok = calibrate_op(model_key, op, src, seeds, sessions, eq, extra)
         except Exception as e:  # noqa: BLE001 -- e.g. the baseline cannot hold a whole prefill
@@ -271,16 +272,21 @@ def calibrate_op(model_key: str, op: str, src: str, seeds: list[int], sessions: 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", action="append", required=True)
+    ap.add_argument("--op", choices=("decode", "prefill"), action="append")
     ap.add_argument("--sessions", type=int, default=2)
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
+    if args.sessions < 1:
+        ap.error("--sessions must be positive")
+    failed = False
     for key in args.model:
         try:
-            res = calibrate_model(key, args.sessions)
+            res = calibrate_model(key, args.sessions, args.op or ("decode", "prefill"))
         except Exception as e:  # noqa: BLE001 -- one model's failure does not stop the sweep
             import traceback
             traceback.print_exc()
             print(f"{key}: FAILED {type(e).__name__}: {e}", flush=True)
+            failed = True
             continue
         data = json.loads(args.out.read_text()) if args.out.exists() else {}
         rejected = res.pop("_rejected", None)
@@ -288,8 +294,8 @@ def main() -> int:
             data[key] = {**data.get(key, {}), **res}
         if rejected:
             data.setdefault("_rejected", {})[key] = rejected
-        args.out.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
-    return 0
+        save(args.out, data)
+    return int(failed)
 
 
 if __name__ == "__main__":
