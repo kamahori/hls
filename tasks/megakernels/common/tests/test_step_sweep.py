@@ -104,3 +104,36 @@ def test_select_models_without_writing(tmp_path, monkeypatch, capsys):
     assert sweep.main() == 0
     assert capsys.readouterr().out.splitlines() == ["2 models, 2 operations", "a decode", "c prefill"]
     assert not path.exists()
+
+
+def test_interrupted_prefill_resumes_without_repeating_decode(tmp_path, monkeypatch):
+    import sys
+    from pathlib import Path
+
+    import pytest
+
+    from scripts.megakernel_step import sweep
+    from tasks.megakernels.common import manifest
+
+    path = tmp_path / "out.json"
+    path.write_text("{}")
+    monkeypatch.setattr(sys, "argv", ["sweep.py", "--out", str(path)])
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    monkeypatch.setattr(manifest, "bundles", lambda: [row(), row(op="prefill")])
+    calls = []
+
+    def worker(cmd, check):
+        op = cmd[cmd.index("--op") + 1]
+        calls.append(op)
+        if len(calls) == 2:
+            raise KeyboardInterrupt
+        result = {"m": {op: {"outputs": {"x": {}}}}}
+        Path(cmd[cmd.index("--out") + 1]).write_text(json.dumps(result))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(sweep.subprocess, "run", worker)
+    with pytest.raises(KeyboardInterrupt):
+        sweep.main()
+    assert set(json.loads(path.read_text())["m"]) == {"decode"}
+    assert sweep.main() == 0
+    assert calls == ["decode", "prefill", "prefill"]

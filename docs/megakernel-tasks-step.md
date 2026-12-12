@@ -168,13 +168,14 @@ python scripts/megakernel_step/sweep.py
 
 The sweep selects single-GPU step configurations whose only missing prerequisite is
 calibration, plus eligible configurations missing from the results file. It skips gated
-and unknown-access checkpoints unless you pass `--include-gated`. Each model runs in a fresh
-process. A failed worker records its exit code and the sweep continues. An unsuccessful
-operation makes the overall command exit nonzero. Inspect `_rejected` and the worker logs.
+and unknown-access checkpoints unless you pass `--include-gated`. Each operation runs in a fresh
+process. If a worker crashes, the sweep records its exit code and continues. If the scheduler
+stops the entire job, rerun the same command to pick up the first unfinished operation.
+An unsuccessful operation makes the overall command exit nonzero. Inspect `_rejected` and the worker logs.
 Use `--retry-rejected` to revisit failures, including previously failed equivalence checks.
 Accepted operations are skipped even on retries.
 
-Results replace `tasks/megakernels/common/step_tolerances.json` atomically after each model.
+Results replace `tasks/megakernels/common/step_tolerances.json` atomically after each operation.
 Use one writer per file. For a separate trial, pass `--out PATH` on every invocation.
 A new file starts from the repository tolerances. After reviewing the results and updating
 the repository tolerances, regenerate and check the task modules.

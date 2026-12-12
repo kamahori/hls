@@ -393,7 +393,7 @@ class PackageParams(BaseModel):
     #: The server file the image runs, relative to the tree.
     server_filename: str = "server.py"
     #: Files the tree must hold byte for byte (``AgentProducerSpec.fixed_files``).
-    fixed_files: dict[str, str] = {}
+    fixed_files: dict[str, str] = Field(default_factory=dict, exclude_if=lambda files: not files)
     #: The source bundle its operator named, as ``hls package`` copied it into the store; None to
     #: read an agent_build output (``build_manifest``).
     bundle: StoredBundle | None = None

@@ -1,4 +1,4 @@
-"""Resume calibration of eligible LLM step tasks, one CUDA process per model."""
+"""Resume calibration of eligible LLM step tasks, one CUDA process per operation."""
 
 from __future__ import annotations
 
@@ -100,17 +100,18 @@ def main() -> int:
         print(key, *ops, flush=True)
         if args.dry_run:
             continue
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "result.json"
-            cmd = [sys.executable, str(Path(__file__).with_name("calibrate.py")),
-                   "--model", key, "--sessions", str(args.sessions), "--out", str(out)]
-            for op in ops:
-                cmd.extend(["--op", op])
-            code = subprocess.run(cmd, check=False).returncode
-            result = json.loads(out.read_text()) if not code and out.exists() else {}
-        if not merge(data, key, ops, result, code):
-            failed.append(key)
-        save(args.out, data)
+        for op in ops:
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "result.json"
+                cmd = [sys.executable, str(Path(__file__).with_name("calibrate.py")),
+                       "--model", key, "--sessions", str(args.sessions), "--out", str(out), "--op", op]
+                code = subprocess.run(cmd, check=False).returncode
+                result = json.loads(out.read_text()) if not code and out.exists() else {}
+            if not merge(data, key, [op], result, code):
+                failed.append(f"{key}/{op}")
+            save(args.out, data)
+            if "equivalence" in result.get("_rejected", {}).get(key, {}):
+                break  # Both operations require the same cache equivalence check.
     if failed:
         print("Rejected or failed:", *failed, file=sys.stderr)
     return int(bool(failed))
