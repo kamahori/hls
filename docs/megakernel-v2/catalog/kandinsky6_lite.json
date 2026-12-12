@@ -1,0 +1,35 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "kandinsky6_lite",
+    "family": "image_and_video_generation",
+    "implementation": "kandinsky6_lite.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers","revision":"4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"audio":["bf16",1,"$fixture.audio_frames","$config.audio_channels"]},
+    "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"],"audio_prediction":["bf16",1,"$fixture.audio_frames","$config.audio_channels"]},
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"kandinsky6_lite.denoise.gold.fp32.v1","standard":"kandinsky6_lite.denoise.standard.checkpoint.v1","rows":{"prediction":"last_axis","audio_prediction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","mask_pairs","guidance_branches","format_metadata"],"baseline":"kandinsky6_lite.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "kandinsky6_lite.step_res512p_dur5s.denoise": {
+      "sources": ["megakernels.kandinsky6_lite.step_res512p_dur5s"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"dur":"5s","op":"step","res":"512p"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    },
+    "kandinsky6_lite.step_res768p_dur5s.denoise": {
+      "sources": ["megakernels.kandinsky6_lite.step_res768p_dur5s"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"dur":"5s","op":"step","res":"768p"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    }
+  }
+}

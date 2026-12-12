@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "kokoro_82m",
+    "family": "text_to_speech",
+    "implementation": "kokoro_82m.synthesize.v1",
+    "slice": "synthesize",
+    "checkpoint": {"repo":"hexgrad/Kokoro-82M","revision":"f3ff3571791e39611d31c381e3a41a3af07b4987","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"kokoro_82m.synthesize.gold.fp32.v1","standard":"kokoro_82m.synthesize.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"kokoro_82m.synthesize.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "kokoro_82m.ph100_b1.synthesize": {
+      "sources": ["megakernels.kokoro_82m.ph100_b1"],
+      "unit": "synthesize",
+      "workload": {"batch":1,"axes":{"b":1,"ph":100},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",1,100],"durations":["i32",1,100],"noise":["f32",1,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",1,"$fixture.samples"]}
+    },
+    "kokoro_82m.ph100_b32.synthesize": {
+      "sources": ["megakernels.kokoro_82m.ph100_b32"],
+      "unit": "synthesize",
+      "workload": {"batch":32,"axes":{"b":32,"ph":100},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",32,100],"durations":["i32",32,100],"noise":["f32",32,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",32,"$fixture.samples"]}
+    },
+    "kokoro_82m.ph20_b1.synthesize": {
+      "sources": ["megakernels.kokoro_82m.ph20_b1"],
+      "unit": "synthesize",
+      "workload": {"batch":1,"axes":{"b":1,"ph":20},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",1,20],"durations":["i32",1,20],"noise":["f32",1,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",1,"$fixture.samples"]}
+    },
+    "kokoro_82m.ph20_b32.synthesize": {
+      "sources": ["megakernels.kokoro_82m.ph20_b32"],
+      "unit": "synthesize",
+      "workload": {"batch":32,"axes":{"b":32,"ph":20},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",32,20],"durations":["i32",32,20],"noise":["f32",32,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",32,"$fixture.samples"]}
+    },
+    "kokoro_82m.ph400_b1.synthesize": {
+      "sources": ["megakernels.kokoro_82m.ph400_b1"],
+      "unit": "synthesize",
+      "workload": {"batch":1,"axes":{"b":1,"ph":400},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",1,400],"durations":["i32",1,400],"noise":["f32",1,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",1,"$fixture.samples"]}
+    },
+    "kokoro_82m.ph400_b32.synthesize": {
+      "sources": ["megakernels.kokoro_82m.ph400_b32"],
+      "unit": "synthesize",
+      "workload": {"batch":32,"axes":{"b":32,"ph":400},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",32,400],"durations":["i32",32,400],"noise":["f32",32,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",32,"$fixture.samples"]}
+    }
+  }
+}

@@ -2,83 +2,210 @@
   "version": 2,
   "status": "design",
   "model": "qwen3_8b",
-  "sources": ["megakernels.qwen3_8b.bf16_b8_s2k", "megakernels.qwen3_8b.step_bf16_b8_s2k"],
+  "family": "llm",
+  "sources": [
+    "megakernels.qwen3_8b.bf16_b8_s2k",
+    "megakernels.qwen3_8b.step_bf16_b8_s2k"
+  ],
   "unit": "decode",
-  "implementation": "qwen3.decoder.v1",
+  "implementation": "qwen3_8b.decode.v1",
+  "slice": "decode",
   "checkpoint": {
     "repo": "Qwen/Qwen3-8B",
-    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "license": "apache-2.0",
+    "gated": "none"
   },
+  "auxiliary": null,
+  "method": null,
   "hardware": {
     "kind": "B200",
-    "count": 1
+    "count": 1,
+    "memory_gb": 180,
+    "partition": "single",
+    "outputs": "replicated"
   },
   "workload": {
     "batch": 8,
-    "context_capacity": 2048,
-    "query_lengths": [1, 1, 1, 1, 1, 1, 1, 1],
-    "initial_lengths": [2040, 2040, 2040, 2040, 2040, 2040, 2040, 2040],
+    "axes": {
+      "band": "s2k",
+      "batch": 8,
+      "mode": "decode"
+    },
+    "generator": "decode.fixtures.v1",
     "calls": 8,
+    "context_capacity": 2048,
+    "initial_lengths": [
+      2040,
+      2040,
+      2040,
+      2040,
+      2040,
+      2040,
+      2040,
+      2040
+    ],
+    "query_lengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "selection": "all_valid",
     "dev_sessions": 1,
-    "test_sessions": 4
+    "test_sessions": 4,
+    "reset": "fresh_session",
+    "probes": [
+      "held_out",
+      "fresh_scratch",
+      "negative_controls",
+      "reset",
+      "reorder",
+      "reuse",
+      "continuation",
+      "inactive",
+      "independent_trajectory",
+      "ragged",
+      "page_boundary",
+      "shared_prefix"
+    ]
   },
   "precision": {
     "weights": "bf16",
     "activations": "bf16",
     "cache": "bf16",
+    "graph": "bf16.v1",
+    "rules": [
+      "upcast"
+    ],
     "reference": "fp32",
     "tf32": false
   },
-  "weights": {
-    "binding": "checkpoint.named_parameters",
-    "access": "read"
-  },
+  "weights": "read_only_named_tensors_and_metadata",
   "inputs": {
-    "input_ids": ["i64", 8],
-    "positions": ["i64", 8],
-    "qo_indptr": ["i32", 9],
-    "seq_lens": ["i32", 8],
-    "full.block_table": ["i32", 8, 128],
-    "full.slot_mapping": ["i64", 8]
+    "positions": [
+      "i64",
+      8
+    ],
+    "qo_indptr": [
+      "i32",
+      9
+    ],
+    "seq_lens": [
+      "i32",
+      8
+    ],
+    "input_ids": [
+      "i64",
+      8
+    ],
+    "full.block_table": [
+      "i32",
+      8,
+      128
+    ],
+    "full.slot_mapping": [
+      "i64",
+      8
+    ]
   },
   "outputs": {
-    "logits": ["bf16", 8, 151936]
+    "logits": [
+      "bf16",
+      8,
+      151936
+    ]
   },
   "state": [
     {
       "group": "full",
       "kind": "paged_kv",
-      "layers": [0, 36],
-      "page_size": 16,
-      "layout": "NHD",
-      "pool_pages": 1026,
+      "layers": [
+        0,
+        36
+      ],
+      "instances": 36,
       "tensors": {
-        "k": ["bf16", 1026, 16, 8, 128],
-        "v": ["bf16", 1026, 16, 8, 128]
+        "k": [
+          "bf16",
+          1026,
+          16,
+          8,
+          128
+        ],
+        "v": [
+          "bf16",
+          1026,
+          16,
+          8,
+          128
+        ]
       },
       "read": "full.block_table",
       "write": "full.slot_mapping",
       "update": "append",
-      "key_transform": "post_rope"
+      "page_size": 16,
+      "pool_pages": 1026,
+      "layout": "NHD",
+      "key_transform": "post_rope",
+      "window": null
     }
   ],
   "accuracy": {
     "policy": "reference_relative.v1",
-    "standard": "qwen3.bf16.v1",
-    "gold": "qwen3.fp32.v1",
+    "gold": "qwen3_8b.decode.gold.fp32.v1",
+    "standard": "qwen3_8b.decode.standard.bf16.v1",
     "rows": {
-      "logits": "token",
-      "k": "token_head",
-      "v": "token_head"
-    }
+      "logits": "last_axis",
+      "full.k": "token_head",
+      "full.v": "token_head"
+    },
+    "bounds": "required_per_output_and_bucket",
+    "unchanged": "bitwise"
   },
   "measurement": {
+    "cost": [
+      "compulsory_bytes",
+      "projections",
+      "normalization",
+      "activation",
+      "embedding",
+      "selected_head",
+      "allowed_pairs",
+      "paged_kv_io_and_update"
+    ],
+    "baseline": "qwen3_8b.decode.baseline.v1",
+    "score": "sol",
+    "score_status": "unranked",
     "max_launches_per_gpu": 1,
     "warmup": 5,
     "repeats": 30,
     "timer": "synchronized_wall",
-    "cost": "decoder.v1",
-    "score": "sol",
-    "workspace_cap_bytes": 21474836480
-  }
+    "workspace_cap_bytes": 21474836480,
+    "audit": "trusted_device_trace"
+  },
+  "agent": {
+    "abi": "build_step.v2",
+    "hardware": "references/hardware/B200/README.md",
+    "contract": "bundle.json",
+    "brief": "AGENT.md"
+  },
+  "requires": [
+    "tensor_inventory",
+    "reference_graph",
+    "fixture_commitments",
+    "environment",
+    "capacity_check",
+    "error_bounds",
+    "held_out_controls",
+    "device_profile",
+    "cost_trace",
+    "trusted_audit",
+    "baseline_run",
+    "state_layout_and_masks"
+  ]
 }

@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "ast_audioset",
+    "family": "other_speech_and_audio",
+    "implementation": "ast_audioset.audio_forward.v1",
+    "slice": "audio_forward",
+    "checkpoint": {"repo":"MIT/ast-finetuned-audioset-10-10-0.4593","revision":"f826b80d28226b62986cc218e5cec390b1096902","license":"bsd-3-clause","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"ast_audioset.audio_forward.gold.fp32.v1","standard":"ast_audioset.audio_forward.standard.checkpoint.v1","rows":{"class_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"ast_audioset.audio_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "ast_audioset.a10s_b1.audio_forward": {
+      "sources": ["megakernels.ast_audioset.a10s_b1"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"10s","b":1},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+      "outputs": {"class_logits":["bf16",1,"$config.classes"]}
+    },
+    "ast_audioset.a10s_b64.audio_forward": {
+      "sources": ["megakernels.ast_audioset.a10s_b64"],
+      "unit": "audio_forward",
+      "workload": {"batch":64,"axes":{"a":"10s","b":64},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",64,"$fixture.samples"],"lengths":["i32",64]},
+      "outputs": {"class_logits":["bf16",64,"$config.classes"]}
+    },
+    "ast_audioset.a30s_b1.audio_forward": {
+      "sources": ["megakernels.ast_audioset.a30s_b1"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"30s","b":1},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+      "outputs": {"class_logits":["bf16",1,"$config.classes"]}
+    },
+    "ast_audioset.a30s_b64.audio_forward": {
+      "sources": ["megakernels.ast_audioset.a30s_b64"],
+      "unit": "audio_forward",
+      "workload": {"batch":64,"axes":{"a":"30s","b":64},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",64,"$fixture.samples"],"lengths":["i32",64]},
+      "outputs": {"class_logits":["bf16",64,"$config.classes"]}
+    }
+  }
+}

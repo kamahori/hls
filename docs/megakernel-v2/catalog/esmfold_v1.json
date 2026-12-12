@@ -1,0 +1,44 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "esmfold_v1",
+    "family": "biology",
+    "implementation": "esmfold_v1.sequence_forward.v1",
+    "slice": "sequence_forward",
+    "checkpoint": {"repo":"facebook/esmfold_v1","revision":"75a3841ee059df2bf4d56688166c8fb459ddd97a","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"esmfold_v1.sequence_forward.gold.fp32.v1","standard":"esmfold_v1.sequence_forward.standard.checkpoint.v1","rows":{"coordinates":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","sequence_graph","interaction_terms","prediction_heads","format_metadata"],"baseline":"esmfold_v1.sequence_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "esmfold_v1.n1024.sequence_forward": {
+      "sources": ["megakernels.esmfold_v1.n1024"],
+      "unit": "sequence_forward",
+      "workload": {"batch":1,"axes":{"n":1024},"generator":"sequence_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,1024],"mask":["bool",1,1024]},
+      "outputs": {"coordinates":["f32",1,1024,"$config.sites",3]}
+    },
+    "esmfold_v1.n128.sequence_forward": {
+      "sources": ["megakernels.esmfold_v1.n128"],
+      "unit": "sequence_forward",
+      "workload": {"batch":1,"axes":{"n":128},"generator":"sequence_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,128],"mask":["bool",1,128]},
+      "outputs": {"coordinates":["f32",1,128,"$config.sites",3]}
+    },
+    "esmfold_v1.n384.sequence_forward": {
+      "sources": ["megakernels.esmfold_v1.n384"],
+      "unit": "sequence_forward",
+      "workload": {"batch":1,"axes":{"n":384},"generator":"sequence_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,384],"mask":["bool",1,384]},
+      "outputs": {"coordinates":["f32",1,384,"$config.sites",3]}
+    }
+  }
+}

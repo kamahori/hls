@@ -1,0 +1,37 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "llada_8b",
+    "family": "llm",
+    "implementation": "llada_8b.text_refine.v1",
+    "slice": "text_refine",
+    "checkpoint": {"repo":"GSAI-ML/LLaDA-8B-Instruct","revision":"08b83a6feb34df1a6011b80c3c00c7563e963b07","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"bf16","activations":"bf16","cache":"bf16","graph":"bf16.v1","rules":["upcast"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"llada_8b.text_refine.gold.fp32.v1","standard":"llada_8b.text_refine.standard.bf16.v1","rows":{"logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","mask_pairs"],"baseline":"llada_8b.text_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run"]
+  },
+  "cases": {
+    "llada_8b.bf16_b1_s2k.text_refine": {
+      "sources": ["megakernels.llada_8b.bf16_b1_s2k"],
+      "unit": "text_refine",
+      "workload": {"batch":1,"axes":{"band":"s2k","batch":1,"mode":"decode"},"generator":"text_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"eight_masked_per_row","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"canvas":["i64",1,2048],"masked":["bool",1,2048],"time":["f32",1],"selected":["i64",1,8]},
+      "outputs": {"logits":["bf16",1,8,126464]}
+    },
+    "llada_8b.bf16_b8_s2k.text_refine": {
+      "sources": ["megakernels.llada_8b.bf16_b8_s2k"],
+      "unit": "text_refine",
+      "workload": {"batch":8,"axes":{"band":"s2k","batch":8,"mode":"decode"},"generator":"text_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"eight_masked_per_row","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"canvas":["i64",8,2048],"masked":["bool",8,2048],"time":["f32",8],"selected":["i64",8,8]},
+      "outputs": {"logits":["bf16",8,8,126464]}
+    }
+  }
+}

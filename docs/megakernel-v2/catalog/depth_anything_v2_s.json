@@ -1,0 +1,37 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "depth_anything_v2_s",
+    "family": "vision_encoders_and_perception",
+    "implementation": "depth_anything_v2_s.vision_forward.v1",
+    "slice": "vision_forward",
+    "checkpoint": {"repo":"depth-anything/Depth-Anything-V2-Small-hf","revision":"5426e4f0f36572d16453bbda7a8389317b1bef99","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"depth_anything_v2_s.vision_forward.gold.fp32.v1","standard":"depth_anything_v2_s.vision_forward.standard.checkpoint.v1","rows":{"depth":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","format_metadata"],"baseline":"depth_anything_v2_s.vision_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "depth_anything_v2_s.r518_b1.vision_forward": {
+      "sources": ["megakernels.depth_anything_v2_s.r518_b1"],
+      "unit": "vision_forward",
+      "workload": {"batch":1,"axes":{"b":1,"r":518},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",1,3,518,518]},
+      "outputs": {"depth":["f32",1,518,518]}
+    },
+    "depth_anything_v2_s.r518_b16.vision_forward": {
+      "sources": ["megakernels.depth_anything_v2_s.r518_b16"],
+      "unit": "vision_forward",
+      "workload": {"batch":16,"axes":{"b":16,"r":518},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",16,3,518,518]},
+      "outputs": {"depth":["f32",16,518,518]}
+    }
+  }
+}

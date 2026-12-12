@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "melotts",
+    "family": "text_to_speech",
+    "implementation": "melotts.synthesize.v1",
+    "slice": "synthesize",
+    "checkpoint": {"repo":"myshell-ai/MeloTTS-English","revision":"bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"melotts.synthesize.gold.fp32.v1","standard":"melotts.synthesize.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"melotts.synthesize.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "melotts.ph200_b1.synthesize": {
+      "sources": ["megakernels.melotts.ph200_b1"],
+      "unit": "synthesize",
+      "workload": {"batch":1,"axes":{"b":1,"ph":200},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",1,200],"durations":["i32",1,200],"noise":["f32",1,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",1,"$fixture.samples"]}
+    },
+    "melotts.ph200_b32.synthesize": {
+      "sources": ["megakernels.melotts.ph200_b32"],
+      "unit": "synthesize",
+      "workload": {"batch":32,"axes":{"b":32,"ph":200},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",32,200],"durations":["i32",32,200],"noise":["f32",32,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",32,"$fixture.samples"]}
+    },
+    "melotts.ph20_b1.synthesize": {
+      "sources": ["megakernels.melotts.ph20_b1"],
+      "unit": "synthesize",
+      "workload": {"batch":1,"axes":{"b":1,"ph":20},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",1,20],"durations":["i32",1,20],"noise":["f32",1,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",1,"$fixture.samples"]}
+    },
+    "melotts.ph20_b32.synthesize": {
+      "sources": ["megakernels.melotts.ph20_b32"],
+      "unit": "synthesize",
+      "workload": {"batch":32,"axes":{"b":32,"ph":20},"generator":"synthesize.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"phones":["i64",32,20],"durations":["i32",32,20],"noise":["f32",32,"$fixture.samples"]},
+      "outputs": {"waveform":["f32",32,"$fixture.samples"]}
+    }
+  }
+}

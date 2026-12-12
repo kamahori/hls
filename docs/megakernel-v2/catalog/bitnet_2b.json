@@ -1,0 +1,90 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "bitnet_2b",
+    "family": "llm",
+    "checkpoint": {"repo":"microsoft/bitnet-b1.58-2B-4T","revision":"04c3b9ad9361b824064a1f25ea60a8be9599b127","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"ternary","activations":"int8","cache":"bf16","graph":"ternary.v1","rules":["ternary_codes","weight_scale","int8_activation_qdq"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "bitnet_2b.ternary_b128_s2k.decode": {
+      "sources": ["megakernels.bitnet_2b.ternary_b128_s2k"],
+      "unit": "decode",
+      "implementation": "bitnet_2b.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":128,"axes":{"band":"s2k","batch":128,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040],"query_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",128],"qo_indptr":["i32",129],"seq_lens":["i32",128],"input_ids":["i64",128],"full.block_table":["i32",128,128],"full.slot_mapping":["i64",128]},
+      "outputs": {"logits":["bf16",128,128256]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,30],"instances":30,"tensors":{"k":["bf16",16386,16,5,128],"v":["bf16",16386,16,5,128]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":16386,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"bitnet_2b.decode.gold.fp32.v1","standard":"bitnet_2b.decode.standard.ternary.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"bitnet_2b.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "bitnet_2b.ternary_b1_s2k.decode": {
+      "sources": ["megakernels.bitnet_2b.ternary_b1_s2k"],
+      "unit": "decode",
+      "implementation": "bitnet_2b.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":1,"axes":{"band":"s2k","batch":1,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040],"query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",1],"full.block_table":["i32",1,128],"full.slot_mapping":["i64",1]},
+      "outputs": {"logits":["bf16",1,128256]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,30],"instances":30,"tensors":{"k":["bf16",130,16,5,128],"v":["bf16",130,16,5,128]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":130,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"bitnet_2b.decode.gold.fp32.v1","standard":"bitnet_2b.decode.standard.ternary.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"bitnet_2b.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "bitnet_2b.ternary_b32_s2k.decode": {
+      "sources": ["megakernels.bitnet_2b.ternary_b32_s2k"],
+      "unit": "decode",
+      "implementation": "bitnet_2b.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":32,"axes":{"band":"s2k","batch":32,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040],"query_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",32],"qo_indptr":["i32",33],"seq_lens":["i32",32],"input_ids":["i64",32],"full.block_table":["i32",32,128],"full.slot_mapping":["i64",32]},
+      "outputs": {"logits":["bf16",32,128256]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,30],"instances":30,"tensors":{"k":["bf16",4098,16,5,128],"v":["bf16",4098,16,5,128]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":4098,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"bitnet_2b.decode.gold.fp32.v1","standard":"bitnet_2b.decode.standard.ternary.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"bitnet_2b.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "bitnet_2b.ternary_b8_s2k.decode": {
+      "sources": ["megakernels.bitnet_2b.ternary_b8_s2k"],
+      "unit": "decode",
+      "implementation": "bitnet_2b.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":8,"axes":{"band":"s2k","batch":8,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040,2040,2040,2040,2040,2040,2040,2040],"query_lengths":[1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",8],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64",8],"full.block_table":["i32",8,128],"full.slot_mapping":["i64",8]},
+      "outputs": {"logits":["bf16",8,128256]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,30],"instances":30,"tensors":{"k":["bf16",1026,16,5,128],"v":["bf16",1026,16,5,128]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":1026,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"bitnet_2b.decode.gold.fp32.v1","standard":"bitnet_2b.decode.standard.ternary.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"bitnet_2b.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "bitnet_2b.ternary_prefill_b1_s2k.prefill": {
+      "sources": ["megakernels.bitnet_2b.ternary_prefill_b1_s2k"],
+      "unit": "prefill",
+      "implementation": "bitnet_2b.prefill.v1",
+      "slice": "prefill",
+      "workload": {"batch":1,"axes":{"band":"s2k","batch":1,"mode":"prefill"},"generator":"prefill.fixtures.v1","calls":1,"context_capacity":2048,"initial_lengths":[0],"query_lengths":[2048],"selection":"sorted_eight_per_row_including_last","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64",2048],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",2048],"logit_positions":["i64",8],"full.block_table":["i32",1,128],"full.slot_mapping":["i64",2048]},
+      "outputs": {"logits":["bf16",8,128256]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,30],"instances":30,"tensors":{"k":["bf16",130,16,5,128],"v":["bf16",130,16,5,128]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":130,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"bitnet_2b.prefill.gold.fp32.v1","standard":"bitnet_2b.prefill.standard.ternary.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"bitnet_2b.prefill.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "bitnet_2b.ternary_prefill_b8_s2k.prefill": {
+      "sources": ["megakernels.bitnet_2b.ternary_prefill_b8_s2k"],
+      "unit": "prefill",
+      "implementation": "bitnet_2b.prefill.v1",
+      "slice": "prefill",
+      "workload": {"batch":8,"axes":{"band":"s2k","batch":8,"mode":"prefill"},"generator":"prefill.fixtures.v1","calls":1,"context_capacity":2048,"initial_lengths":[0,0,0,0,0,0,0,0],"query_lengths":[2048,2048,2048,2048,2048,2048,2048,2048],"selection":"sorted_eight_per_row_including_last","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64",16384],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64",16384],"logit_positions":["i64",64],"full.block_table":["i32",8,128],"full.slot_mapping":["i64",16384]},
+      "outputs": {"logits":["bf16",64,128256]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,30],"instances":30,"tensors":{"k":["bf16",1026,16,5,128],"v":["bf16",1026,16,5,128]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":1026,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"bitnet_2b.prefill.gold.fp32.v1","standard":"bitnet_2b.prefill.standard.ternary.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"bitnet_2b.prefill.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    }
+  }
+}

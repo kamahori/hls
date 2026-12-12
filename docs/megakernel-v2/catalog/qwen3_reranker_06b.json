@@ -1,0 +1,37 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "qwen3_reranker_06b",
+    "family": "embedding_and_retrieval",
+    "implementation": "qwen3_reranker_06b.rerank.v1",
+    "slice": "rerank",
+    "checkpoint": {"repo":"Qwen/Qwen3-Reranker-0.6B","revision":"e61197ed45024b0ed8a2d74b80b4d909f1255473","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"qwen3_reranker_06b.rerank.gold.fp32.v1","standard":"qwen3_reranker_06b.rerank.standard.checkpoint.v1","rows":{"score":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","mask_pairs","pooling","format_metadata"],"baseline":"qwen3_reranker_06b.rerank.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "qwen3_reranker_06b.pairs1x1024.rerank": {
+      "sources": ["megakernels.qwen3_reranker_06b.pairs1x1024"],
+      "unit": "rerank",
+      "workload": {"batch":1,"axes":{"pairs":"1x1024"},"generator":"rerank.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",1,1024],"valid":["bool",1,1024],"pair_offset":["i32",1]},
+      "outputs": {"score":["f32",1,1]}
+    },
+    "qwen3_reranker_06b.pairs32x1024.rerank": {
+      "sources": ["megakernels.qwen3_reranker_06b.pairs32x1024"],
+      "unit": "rerank",
+      "workload": {"batch":32,"axes":{"pairs":"32x1024"},"generator":"rerank.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",32,1024],"valid":["bool",32,1024],"pair_offset":["i32",32]},
+      "outputs": {"score":["f32",32,1]}
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "maskgct",
+    "family": "text_to_speech",
+    "implementation": "maskgct.speech_refine.v1",
+    "slice": "speech_refine",
+    "checkpoint": {"repo":"amphion/MaskGCT","revision":"265c6cef07625665d0c28d2faafb1415562379dc","license":"cc-by-nc-4.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"maskgct.speech_refine.gold.fp32.v1","standard":"maskgct.speech_refine.standard.checkpoint.v1","rows":{"mask_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"maskgct.speech_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "maskgct.t10s_steps25_b1.speech_refine": {
+      "sources": ["megakernels.maskgct.t10s_steps25_b1"],
+      "unit": "speech_refine",
+      "workload": {"batch":1,"axes":{"b":1,"steps":25,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"canvas":["i64",1,"$fixture.frames"]},
+      "outputs": {"mask_logits":["bf16",1,"$fixture.frames","$config.vocab_size"]}
+    },
+    "maskgct.t10s_steps25_b8.speech_refine": {
+      "sources": ["megakernels.maskgct.t10s_steps25_b8"],
+      "unit": "speech_refine",
+      "workload": {"batch":8,"axes":{"b":8,"steps":25,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"canvas":["i64",8,"$fixture.frames"]},
+      "outputs": {"mask_logits":["bf16",8,"$fixture.frames","$config.vocab_size"]}
+    },
+    "maskgct.t10s_steps50_b1.speech_refine": {
+      "sources": ["megakernels.maskgct.t10s_steps50_b1"],
+      "unit": "speech_refine",
+      "workload": {"batch":1,"axes":{"b":1,"steps":50,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"canvas":["i64",1,"$fixture.frames"]},
+      "outputs": {"mask_logits":["bf16",1,"$fixture.frames","$config.vocab_size"]}
+    },
+    "maskgct.t10s_steps50_b8.speech_refine": {
+      "sources": ["megakernels.maskgct.t10s_steps50_b8"],
+      "unit": "speech_refine",
+      "workload": {"batch":8,"axes":{"b":8,"steps":50,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"canvas":["i64",8,"$fixture.frames"]},
+      "outputs": {"mask_logits":["bf16",8,"$fixture.frames","$config.vocab_size"]}
+    }
+  }
+}

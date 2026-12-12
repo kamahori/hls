@@ -1,0 +1,107 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "encodec_24k",
+    "family": "audio_codecs",
+    "checkpoint": {"repo":"facebook/encodec_24khz","revision":"c1dbe2ae3f1de713481a3b3e7c47f357092ee040","license":null,"gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "encodec_24k.dec_a10s_b1.codec_decode": {
+      "sources": ["megakernels.encodec_24k.dec_a10s_b1"],
+      "unit": "codec_decode",
+      "implementation": "encodec_24k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":1,"axes":{"a":"10s","b":1,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",1,8,750]},
+      "outputs": {"waveform":["f32",1,1,240000]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_decode.gold.fp32.v1","standard":"encodec_24k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.dec_a10s_b32.codec_decode": {
+      "sources": ["megakernels.encodec_24k.dec_a10s_b32"],
+      "unit": "codec_decode",
+      "implementation": "encodec_24k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":32,"axes":{"a":"10s","b":32,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",32,8,750]},
+      "outputs": {"waveform":["f32",32,1,240000]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_decode.gold.fp32.v1","standard":"encodec_24k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.dec_a1s_b1.codec_decode": {
+      "sources": ["megakernels.encodec_24k.dec_a1s_b1"],
+      "unit": "codec_decode",
+      "implementation": "encodec_24k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":1,"axes":{"a":"1s","b":1,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",1,8,75]},
+      "outputs": {"waveform":["f32",1,1,24000]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_decode.gold.fp32.v1","standard":"encodec_24k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.dec_a1s_b32.codec_decode": {
+      "sources": ["megakernels.encodec_24k.dec_a1s_b32"],
+      "unit": "codec_decode",
+      "implementation": "encodec_24k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":32,"axes":{"a":"1s","b":32,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",32,8,75]},
+      "outputs": {"waveform":["f32",32,1,24000]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_decode.gold.fp32.v1","standard":"encodec_24k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.enc_a10s_b1.codec_encode": {
+      "sources": ["megakernels.encodec_24k.enc_a10s_b1"],
+      "unit": "codec_encode",
+      "implementation": "encodec_24k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":1,"axes":{"a":"10s","b":1,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,1,240000]},
+      "outputs": {"codes":["i64",1,8,750]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_encode.gold.fp32.v1","standard":"encodec_24k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.enc_a10s_b32.codec_encode": {
+      "sources": ["megakernels.encodec_24k.enc_a10s_b32"],
+      "unit": "codec_encode",
+      "implementation": "encodec_24k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":32,"axes":{"a":"10s","b":32,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",32,1,240000]},
+      "outputs": {"codes":["i64",32,8,750]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_encode.gold.fp32.v1","standard":"encodec_24k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.enc_a1s_b1.codec_encode": {
+      "sources": ["megakernels.encodec_24k.enc_a1s_b1"],
+      "unit": "codec_encode",
+      "implementation": "encodec_24k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":1,"axes":{"a":"1s","b":1,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,1,24000]},
+      "outputs": {"codes":["i64",1,8,75]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_encode.gold.fp32.v1","standard":"encodec_24k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "encodec_24k.enc_a1s_b32.codec_encode": {
+      "sources": ["megakernels.encodec_24k.enc_a1s_b32"],
+      "unit": "codec_encode",
+      "implementation": "encodec_24k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":32,"axes":{"a":"1s","b":32,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",32,1,24000]},
+      "outputs": {"codes":["i64",32,8,75]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"encodec_24k.codec_encode.gold.fp32.v1","standard":"encodec_24k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"encodec_24k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "skyreels_v2_df",
+    "family": "image_and_video_generation",
+    "implementation": "skyreels_v2_df.video_chunk.v1",
+    "slice": "video_chunk",
+    "checkpoint": {"repo":"Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers","revision":"958acd63685c7e632e4b194549f2a703e34bd98b","license":"other","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"temporal.state_indices":["i32",1]},
+    "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"]},
+    "state": [{"group":"temporal","kind":"temporal","layers":"$layout.temporal.layers","instances":"$layout.temporal.instances","tensors":{"history":["bf16",3,"$config.temporal.frames","$config.temporal.width"],"cursor":["i32",3,1]},"read":"temporal.state_indices","write":"temporal.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}],
+    "accuracy": {"policy":"reference_relative.v1","gold":"skyreels_v2_df.video_chunk.gold.fp32.v1","standard":"skyreels_v2_df.video_chunk.standard.checkpoint.v1","rows":{"prediction":"last_axis","temporal.history":"last_axis","temporal.cursor":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","mask_pairs","guidance_branches","temporal_io_and_update","format_metadata"],"baseline":"skyreels_v2_df.video_chunk.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "skyreels_v2_df.chunk_res540p_f257.video_chunk": {
+      "sources": ["megakernels.skyreels_v2_df.chunk_res540p_f257"],
+      "unit": "video_chunk",
+      "workload": {"batch":1,"axes":{"f":257,"op":"chunk","res":"540p"},"generator":"video_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]}
+    },
+    "skyreels_v2_df.chunk_res540p_f97.video_chunk": {
+      "sources": ["megakernels.skyreels_v2_df.chunk_res540p_f97"],
+      "unit": "video_chunk",
+      "workload": {"batch":1,"axes":{"f":97,"op":"chunk","res":"540p"},"generator":"video_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]}
+    }
+  }
+}

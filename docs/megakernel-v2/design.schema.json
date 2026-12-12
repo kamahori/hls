@@ -1,0 +1,784 @@
+{
+  "$defs": {
+    "Accuracy": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "const": "reference_relative.v1",
+          "default": "reference_relative.v1",
+          "title": "Policy",
+          "type": "string"
+        },
+        "gold": {
+          "title": "Gold",
+          "type": "string"
+        },
+        "standard": {
+          "title": "Standard",
+          "type": "string"
+        },
+        "rows": {
+          "additionalProperties": {
+            "enum": [
+              "exact",
+              "last_axis",
+              "token_head"
+            ],
+            "type": "string"
+          },
+          "title": "Rows",
+          "type": "object"
+        },
+        "bounds": {
+          "const": "required_per_output_and_bucket",
+          "default": "required_per_output_and_bucket",
+          "title": "Bounds",
+          "type": "string"
+        },
+        "unchanged": {
+          "const": "bitwise",
+          "default": "bitwise",
+          "title": "Unchanged",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gold",
+        "standard",
+        "rows"
+      ],
+      "title": "Accuracy",
+      "type": "object"
+    },
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Repo"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revision"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "License"
+        },
+        "gated": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gated"
+        }
+      },
+      "required": [
+        "repo",
+        "revision",
+        "license",
+        "gated"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "Hardware": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "exclusiveMinimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "memory_gb": {
+          "exclusiveMinimum": 0,
+          "title": "Memory Gb",
+          "type": "integer"
+        },
+        "partition": {
+          "enum": [
+            "single",
+            "expert_parallel",
+            "checkpoint_plan"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "outputs": {
+          "const": "replicated",
+          "default": "replicated",
+          "title": "Outputs",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "count",
+        "memory_gb",
+        "partition"
+      ],
+      "title": "Hardware",
+      "type": "object"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cost",
+          "type": "array"
+        },
+        "baseline": {
+          "title": "Baseline",
+          "type": "string"
+        },
+        "score": {
+          "const": "sol",
+          "default": "sol",
+          "title": "Score",
+          "type": "string"
+        },
+        "score_status": {
+          "const": "unranked",
+          "default": "unranked",
+          "title": "Score Status",
+          "type": "string"
+        },
+        "max_launches_per_gpu": {
+          "const": 1,
+          "default": 1,
+          "title": "Max Launches Per Gpu",
+          "type": "integer"
+        },
+        "warmup": {
+          "const": 5,
+          "default": 5,
+          "title": "Warmup",
+          "type": "integer"
+        },
+        "repeats": {
+          "const": 30,
+          "default": 30,
+          "title": "Repeats",
+          "type": "integer"
+        },
+        "timer": {
+          "const": "synchronized_wall",
+          "default": "synchronized_wall",
+          "title": "Timer",
+          "type": "string"
+        },
+        "workspace_cap_bytes": {
+          "default": 21474836480,
+          "exclusiveMinimum": 0,
+          "title": "Workspace Cap Bytes",
+          "type": "integer"
+        },
+        "audit": {
+          "const": "trusted_device_trace",
+          "default": "trusted_device_trace",
+          "title": "Audit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cost",
+        "baseline"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "Precision": {
+      "additionalProperties": false,
+      "properties": {
+        "weights": {
+          "title": "Weights",
+          "type": "string"
+        },
+        "activations": {
+          "title": "Activations",
+          "type": "string"
+        },
+        "cache": {
+          "title": "Cache",
+          "type": "string"
+        },
+        "graph": {
+          "title": "Graph",
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "reference": {
+          "const": "fp32",
+          "default": "fp32",
+          "title": "Reference",
+          "type": "string"
+        },
+        "tf32": {
+          "const": false,
+          "default": false,
+          "title": "Tf32",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "weights",
+        "activations",
+        "cache",
+        "graph",
+        "rules"
+      ],
+      "title": "Precision",
+      "type": "object"
+    },
+    "State": {
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "title": "Group",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "paged_kv",
+            "window",
+            "mla",
+            "compressed",
+            "linear",
+            "ssm",
+            "conv",
+            "recurrent",
+            "stream",
+            "tracking",
+            "predictor",
+            "temporal",
+            "memory"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "layers": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            }
+          ],
+          "title": "Layers"
+        },
+        "instances": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            }
+          ],
+          "title": "Instances"
+        },
+        "tensors": {
+          "additionalProperties": {
+            "items": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "bf16",
+                    "f16",
+                    "f32",
+                    "i64",
+                    "i32",
+                    "bool",
+                    "u8"
+                  ],
+                  "type": "string"
+                }
+              ]
+            },
+            "minItems": 2,
+            "type": "array"
+          },
+          "title": "Tensors",
+          "type": "object"
+        },
+        "read": {
+          "title": "Read",
+          "type": "string"
+        },
+        "write": {
+          "title": "Write",
+          "type": "string"
+        },
+        "update": {
+          "enum": [
+            "append",
+            "provisional",
+            "replace",
+            "shift"
+          ],
+          "title": "Update",
+          "type": "string"
+        },
+        "page_size": {
+          "anyOf": [
+            {
+              "const": 16,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Size"
+        },
+        "pool_pages": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pool Pages"
+        },
+        "layout": {
+          "default": "slot_major",
+          "enum": [
+            "NHD",
+            "slot_major"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "key_transform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Transform"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window"
+        }
+      },
+      "required": [
+        "group",
+        "kind",
+        "layers",
+        "instances",
+        "tensors",
+        "read",
+        "write",
+        "update"
+      ],
+      "title": "State",
+      "type": "object"
+    },
+    "Work": {
+      "additionalProperties": false,
+      "properties": {
+        "batch": {
+          "exclusiveMinimum": 0,
+          "title": "Batch",
+          "type": "integer"
+        },
+        "axes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Axes",
+          "type": "object"
+        },
+        "generator": {
+          "title": "Generator",
+          "type": "string"
+        },
+        "calls": {
+          "exclusiveMinimum": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "context_capacity": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Capacity"
+        },
+        "initial_lengths": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial Lengths"
+        },
+        "query_lengths": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Query Lengths"
+        },
+        "selection": {
+          "title": "Selection",
+          "type": "string"
+        },
+        "dev_sessions": {
+          "const": 1,
+          "default": 1,
+          "title": "Dev Sessions",
+          "type": "integer"
+        },
+        "test_sessions": {
+          "const": 4,
+          "default": 4,
+          "title": "Test Sessions",
+          "type": "integer"
+        },
+        "reset": {
+          "const": "fresh_session",
+          "default": "fresh_session",
+          "title": "Reset",
+          "type": "string"
+        },
+        "probes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Probes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "batch",
+        "axes",
+        "generator",
+        "calls",
+        "selection",
+        "probes"
+      ],
+      "title": "Work",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 2,
+      "default": 2,
+      "title": "Version",
+      "type": "integer"
+    },
+    "status": {
+      "const": "design",
+      "default": "design",
+      "title": "Status",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "unit": {
+      "title": "Unit",
+      "type": "string"
+    },
+    "implementation": {
+      "title": "Implementation",
+      "type": "string"
+    },
+    "slice": {
+      "title": "Slice",
+      "type": "string"
+    },
+    "checkpoint": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "auxiliary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "method": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Method"
+    },
+    "hardware": {
+      "$ref": "#/$defs/Hardware"
+    },
+    "workload": {
+      "$ref": "#/$defs/Work"
+    },
+    "precision": {
+      "$ref": "#/$defs/Precision"
+    },
+    "weights": {
+      "const": "read_only_named_tensors_and_metadata",
+      "default": "read_only_named_tensors_and_metadata",
+      "title": "Weights",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": {
+        "items": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "bf16",
+                "f16",
+                "f32",
+                "i64",
+                "i32",
+                "bool",
+                "u8"
+              ],
+              "type": "string"
+            }
+          ]
+        },
+        "minItems": 2,
+        "type": "array"
+      },
+      "title": "Inputs",
+      "type": "object"
+    },
+    "outputs": {
+      "additionalProperties": {
+        "items": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "pattern": "^\\$(config|fixture|graph|layout)\\.[a-z][a-z0-9_.]*$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "bf16",
+                "f16",
+                "f32",
+                "i64",
+                "i32",
+                "bool",
+                "u8"
+              ],
+              "type": "string"
+            }
+          ]
+        },
+        "minItems": 2,
+        "type": "array"
+      },
+      "title": "Outputs",
+      "type": "object"
+    },
+    "state": {
+      "items": {
+        "$ref": "#/$defs/State"
+      },
+      "title": "State",
+      "type": "array"
+    },
+    "accuracy": {
+      "$ref": "#/$defs/Accuracy"
+    },
+    "measurement": {
+      "$ref": "#/$defs/Measurement"
+    },
+    "agent": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Agent",
+      "type": "object"
+    },
+    "requires": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Requires",
+      "type": "array"
+    }
+  },
+  "required": [
+    "model",
+    "family",
+    "sources",
+    "unit",
+    "implementation",
+    "slice",
+    "checkpoint",
+    "auxiliary",
+    "method",
+    "hardware",
+    "workload",
+    "precision",
+    "inputs",
+    "outputs",
+    "state",
+    "accuracy",
+    "measurement",
+    "agent",
+    "requires"
+  ],
+  "title": "Design",
+  "type": "object"
+}

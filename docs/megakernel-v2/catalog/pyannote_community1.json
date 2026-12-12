@@ -1,0 +1,40 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "pyannote_community1",
+    "family": "other_speech_and_audio",
+    "implementation": "pyannote_community1.audio_forward.v1",
+    "slice": "audio_forward",
+    "checkpoint": {"repo":"pyannote/speaker-diarization-community-1","revision":"3533c8cf8e369892e6b79ff1bf80f7b0286a54ee","license":"cc-by-4.0","gated":"auto"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+    "outputs": {"speaker_logits":["bf16",1,"$fixture.frames","$config.speakers"]},
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"pyannote_community1.audio_forward.gold.fp32.v1","standard":"pyannote_community1.audio_forward.standard.checkpoint.v1","rows":{"speaker_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"pyannote_community1.audio_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "pyannote_community1.a10min.audio_forward": {
+      "sources": ["megakernels.pyannote_community1.a10min"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"10min"},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    },
+    "pyannote_community1.a1min.audio_forward": {
+      "sources": ["megakernels.pyannote_community1.a1min"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"1min"},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    },
+    "pyannote_community1.a60min.audio_forward": {
+      "sources": ["megakernels.pyannote_community1.a60min"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"60min"},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    }
+  }
+}

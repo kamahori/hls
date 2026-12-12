@@ -1,0 +1,107 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "dac_44k",
+    "family": "audio_codecs",
+    "checkpoint": {"repo":"descript/dac_44khz","revision":"c1bc521685adf9cfe247bc39a5ca58917eda1ac4","license":null,"gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "dac_44k.dec_a10s_b1.codec_decode": {
+      "sources": ["megakernels.dac_44k.dec_a10s_b1"],
+      "unit": "codec_decode",
+      "implementation": "dac_44k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":1,"axes":{"a":"10s","b":1,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",1,9,861]},
+      "outputs": {"waveform":["f32",1,1,440832]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_decode.gold.fp32.v1","standard":"dac_44k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.dec_a10s_b32.codec_decode": {
+      "sources": ["megakernels.dac_44k.dec_a10s_b32"],
+      "unit": "codec_decode",
+      "implementation": "dac_44k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":32,"axes":{"a":"10s","b":32,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",32,9,861]},
+      "outputs": {"waveform":["f32",32,1,440832]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_decode.gold.fp32.v1","standard":"dac_44k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.dec_a1s_b1.codec_decode": {
+      "sources": ["megakernels.dac_44k.dec_a1s_b1"],
+      "unit": "codec_decode",
+      "implementation": "dac_44k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":1,"axes":{"a":"1s","b":1,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",1,9,86]},
+      "outputs": {"waveform":["f32",1,1,44032]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_decode.gold.fp32.v1","standard":"dac_44k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.dec_a1s_b32.codec_decode": {
+      "sources": ["megakernels.dac_44k.dec_a1s_b32"],
+      "unit": "codec_decode",
+      "implementation": "dac_44k.codec_decode.v1",
+      "slice": "codec_decode",
+      "workload": {"batch":32,"axes":{"a":"1s","b":32,"op":"dec"},"generator":"codec_decode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"codes":["i64",32,9,86]},
+      "outputs": {"waveform":["f32",32,1,44032]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_decode.gold.fp32.v1","standard":"dac_44k.codec_decode.standard.checkpoint.v1","rows":{"waveform":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.enc_a10s_b1.codec_encode": {
+      "sources": ["megakernels.dac_44k.enc_a10s_b1"],
+      "unit": "codec_encode",
+      "implementation": "dac_44k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":1,"axes":{"a":"10s","b":1,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,1,441000]},
+      "outputs": {"codes":["i64",1,9,861]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_encode.gold.fp32.v1","standard":"dac_44k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.enc_a10s_b32.codec_encode": {
+      "sources": ["megakernels.dac_44k.enc_a10s_b32"],
+      "unit": "codec_encode",
+      "implementation": "dac_44k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":32,"axes":{"a":"10s","b":32,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",32,1,441000]},
+      "outputs": {"codes":["i64",32,9,861]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_encode.gold.fp32.v1","standard":"dac_44k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.enc_a1s_b1.codec_encode": {
+      "sources": ["megakernels.dac_44k.enc_a1s_b1"],
+      "unit": "codec_encode",
+      "implementation": "dac_44k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":1,"axes":{"a":"1s","b":1,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,1,44100]},
+      "outputs": {"codes":["i64",1,9,86]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_encode.gold.fp32.v1","standard":"dac_44k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "dac_44k.enc_a1s_b32.codec_encode": {
+      "sources": ["megakernels.dac_44k.enc_a1s_b32"],
+      "unit": "codec_encode",
+      "implementation": "dac_44k.codec_encode.v1",
+      "slice": "codec_encode",
+      "workload": {"batch":32,"axes":{"a":"1s","b":32,"op":"enc"},"generator":"codec_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",32,1,44100]},
+      "outputs": {"codes":["i64",32,9,86]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"dac_44k.codec_encode.gold.fp32.v1","standard":"dac_44k.codec_encode.standard.checkpoint.v1","rows":{"codes":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","convolution","codec_transform","quantizer_or_latent","format_metadata"],"baseline":"dac_44k.codec_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    }
+  }
+}

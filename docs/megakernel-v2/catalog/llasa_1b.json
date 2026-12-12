@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "llasa_1b",
+    "family": "text_to_speech",
+    "implementation": "llasa_1b.speech_frame.v1",
+    "slice": "speech_frame",
+    "checkpoint": {"repo":"HKUSTAudio/Llasa-1B","revision":"cef8ce6a6eea3b593c5b28868d2391ec15eb9058","license":"cc-by-nc-4.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+    "accuracy": {"policy":"reference_relative.v1","gold":"llasa_1b.speech_frame.gold.fp32.v1","standard":"llasa_1b.speech_frame.standard.checkpoint.v1","rows":{"code_logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","temporal_and_depth_heads","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"llasa_1b.speech_frame.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "llasa_1b.t10s_b1.speech_frame": {
+      "sources": ["megakernels.llasa_1b.t10s_b1"],
+      "unit": "speech_frame",
+      "workload": {"batch":1,"axes":{"b":1,"t":"10s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"previous_codes":["i64",1,"$config.codebooks"],"teacher_codes":["i64",1,"$config.codebooks"],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64",1]},
+      "outputs": {"code_logits":["bf16",1,"$config.codebooks","$config.code_vocab"]}
+    },
+    "llasa_1b.t10s_b32.speech_frame": {
+      "sources": ["megakernels.llasa_1b.t10s_b32"],
+      "unit": "speech_frame",
+      "workload": {"batch":32,"axes":{"b":32,"t":"10s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",32],"qo_indptr":["i32",33],"seq_lens":["i32",32],"conditioning":["bf16",32,"$fixture.prompt","$config.condition_width"],"previous_codes":["i64",32,"$config.codebooks"],"teacher_codes":["i64",32,"$config.codebooks"],"full.block_table":["i32",32,"$layout.table_width"],"full.slot_mapping":["i64",32]},
+      "outputs": {"code_logits":["bf16",32,"$config.codebooks","$config.code_vocab"]}
+    },
+    "llasa_1b.t10s_b8.speech_frame": {
+      "sources": ["megakernels.llasa_1b.t10s_b8"],
+      "unit": "speech_frame",
+      "workload": {"batch":8,"axes":{"b":8,"t":"10s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",8],"qo_indptr":["i32",9],"seq_lens":["i32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"previous_codes":["i64",8,"$config.codebooks"],"teacher_codes":["i64",8,"$config.codebooks"],"full.block_table":["i32",8,"$layout.table_width"],"full.slot_mapping":["i64",8]},
+      "outputs": {"code_logits":["bf16",8,"$config.codebooks","$config.code_vocab"]}
+    },
+    "llasa_1b.t60s_b1.speech_frame": {
+      "sources": ["megakernels.llasa_1b.t60s_b1"],
+      "unit": "speech_frame",
+      "workload": {"batch":1,"axes":{"b":1,"t":"60s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"previous_codes":["i64",1,"$config.codebooks"],"teacher_codes":["i64",1,"$config.codebooks"],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64",1]},
+      "outputs": {"code_logits":["bf16",1,"$config.codebooks","$config.code_vocab"]}
+    },
+    "llasa_1b.t60s_b32.speech_frame": {
+      "sources": ["megakernels.llasa_1b.t60s_b32"],
+      "unit": "speech_frame",
+      "workload": {"batch":32,"axes":{"b":32,"t":"60s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",32],"qo_indptr":["i32",33],"seq_lens":["i32",32],"conditioning":["bf16",32,"$fixture.prompt","$config.condition_width"],"previous_codes":["i64",32,"$config.codebooks"],"teacher_codes":["i64",32,"$config.codebooks"],"full.block_table":["i32",32,"$layout.table_width"],"full.slot_mapping":["i64",32]},
+      "outputs": {"code_logits":["bf16",32,"$config.codebooks","$config.code_vocab"]}
+    },
+    "llasa_1b.t60s_b8.speech_frame": {
+      "sources": ["megakernels.llasa_1b.t60s_b8"],
+      "unit": "speech_frame",
+      "workload": {"batch":8,"axes":{"b":8,"t":"60s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",8],"qo_indptr":["i32",9],"seq_lens":["i32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"previous_codes":["i64",8,"$config.codebooks"],"teacher_codes":["i64",8,"$config.codebooks"],"full.block_table":["i32",8,"$layout.table_width"],"full.slot_mapping":["i64",8]},
+      "outputs": {"code_logits":["bf16",8,"$config.codebooks","$config.code_vocab"]}
+    }
+  }
+}

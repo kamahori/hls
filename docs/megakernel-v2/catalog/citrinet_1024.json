@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "citrinet_1024",
+    "family": "speech_recognition",
+    "implementation": "citrinet_1024.speech_encode.v1",
+    "slice": "speech_encode",
+    "checkpoint": {"repo":"nvidia/stt_en_citrinet_1024_gamma_0_25","revision":"f7258b4b268353e88e1c3b3d853cc45c4cc9697a","license":"cc-by-4.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"citrinet_1024.speech_encode.gold.fp32.v1","standard":"citrinet_1024.speech_encode.standard.checkpoint.v1","rows":{"frame_logits":"last_axis","valid_lengths":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"citrinet_1024.speech_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "citrinet_1024.a120s_b1.speech_encode": {
+      "sources": ["megakernels.citrinet_1024.a120s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"120s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",1,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",1],"task_ids":["i32",1]},
+      "outputs": {"frame_logits":["bf16",1,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "citrinet_1024.a120s_b16.speech_encode": {
+      "sources": ["megakernels.citrinet_1024.a120s_b16"],
+      "unit": "speech_encode",
+      "workload": {"batch":16,"axes":{"a":"120s","b":16},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",16,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",16],"task_ids":["i32",16]},
+      "outputs": {"frame_logits":["bf16",16,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",16]}
+    },
+    "citrinet_1024.a30s_b1.speech_encode": {
+      "sources": ["megakernels.citrinet_1024.a30s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"30s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",1,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",1],"task_ids":["i32",1]},
+      "outputs": {"frame_logits":["bf16",1,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "citrinet_1024.a30s_b16.speech_encode": {
+      "sources": ["megakernels.citrinet_1024.a30s_b16"],
+      "unit": "speech_encode",
+      "workload": {"batch":16,"axes":{"a":"30s","b":16},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",16,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",16],"task_ids":["i32",16]},
+      "outputs": {"frame_logits":["bf16",16,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",16]}
+    },
+    "citrinet_1024.a5s_b1.speech_encode": {
+      "sources": ["megakernels.citrinet_1024.a5s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"5s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",1,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",1],"task_ids":["i32",1]},
+      "outputs": {"frame_logits":["bf16",1,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "citrinet_1024.a5s_b16.speech_encode": {
+      "sources": ["megakernels.citrinet_1024.a5s_b16"],
+      "unit": "speech_encode",
+      "workload": {"batch":16,"axes":{"a":"5s","b":16},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",16,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",16],"task_ids":["i32",16]},
+      "outputs": {"frame_logits":["bf16",16,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",16]}
+    }
+  }
+}

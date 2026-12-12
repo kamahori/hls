@@ -1,0 +1,70 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "bge_m3",
+    "family": "embedding_and_retrieval",
+    "implementation": "bge_m3.embed.v1",
+    "slice": "embed",
+    "checkpoint": {"repo":"BAAI/bge-m3","revision":"5617a9f61b028005a4858fdac845db406aefb181","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","mask_pairs","pooling","format_metadata"],"baseline":"bge_m3.embed.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "bge_m3.bl1x64_headsall.embed": {
+      "sources": ["megakernels.bge_m3.bl1x64_headsall"],
+      "unit": "embed",
+      "workload": {"batch":1,"axes":{"bl":"1x64","heads":"all"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",1,64],"valid":["bool",1,64]},
+      "outputs": {"embedding":["f32",1,"$config.embedding_width"],"lexical":["f32",1,64],"late_interaction":["f32",1,64,"$config.late_width"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"bge_m3.embed.gold.fp32.v1","standard":"bge_m3.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis","lexical":"last_axis","late_interaction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"}
+    },
+    "bge_m3.bl1x64_headsdense.embed": {
+      "sources": ["megakernels.bge_m3.bl1x64_headsdense"],
+      "unit": "embed",
+      "workload": {"batch":1,"axes":{"bl":"1x64","heads":"dense"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",1,64],"valid":["bool",1,64]},
+      "outputs": {"embedding":["f32",1,"$config.embedding_width"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"bge_m3.embed.gold.fp32.v1","standard":"bge_m3.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"}
+    },
+    "bge_m3.bl32x256_headsall.embed": {
+      "sources": ["megakernels.bge_m3.bl32x256_headsall"],
+      "unit": "embed",
+      "workload": {"batch":32,"axes":{"bl":"32x256","heads":"all"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",32,256],"valid":["bool",32,256]},
+      "outputs": {"embedding":["f32",32,"$config.embedding_width"],"lexical":["f32",32,256],"late_interaction":["f32",32,256,"$config.late_width"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"bge_m3.embed.gold.fp32.v1","standard":"bge_m3.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis","lexical":"last_axis","late_interaction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"}
+    },
+    "bge_m3.bl32x256_headsdense.embed": {
+      "sources": ["megakernels.bge_m3.bl32x256_headsdense"],
+      "unit": "embed",
+      "workload": {"batch":32,"axes":{"bl":"32x256","heads":"dense"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",32,256],"valid":["bool",32,256]},
+      "outputs": {"embedding":["f32",32,"$config.embedding_width"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"bge_m3.embed.gold.fp32.v1","standard":"bge_m3.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"}
+    },
+    "bge_m3.bl4x8192_headsall.embed": {
+      "sources": ["megakernels.bge_m3.bl4x8192_headsall"],
+      "unit": "embed",
+      "workload": {"batch":4,"axes":{"bl":"4x8192","heads":"all"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",4,8192],"valid":["bool",4,8192]},
+      "outputs": {"embedding":["f32",4,"$config.embedding_width"],"lexical":["f32",4,8192],"late_interaction":["f32",4,8192,"$config.late_width"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"bge_m3.embed.gold.fp32.v1","standard":"bge_m3.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis","lexical":"last_axis","late_interaction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"}
+    },
+    "bge_m3.bl4x8192_headsdense.embed": {
+      "sources": ["megakernels.bge_m3.bl4x8192_headsdense"],
+      "unit": "embed",
+      "workload": {"batch":4,"axes":{"bl":"4x8192","heads":"dense"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",4,8192],"valid":["bool",4,8192]},
+      "outputs": {"embedding":["f32",4,"$config.embedding_width"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"bge_m3.embed.gold.fp32.v1","standard":"bge_m3.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"}
+    }
+  }
+}

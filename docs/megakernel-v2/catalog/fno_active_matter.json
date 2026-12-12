@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "fno_active_matter",
+    "family": "weather_physics_and_other_science",
+    "implementation": "fno_active_matter.field_update.v1",
+    "slice": "field_update",
+    "checkpoint": {"repo":"polymathic-ai/FNO-active_matter","revision":"8efefd7b424064cc3c4860f1e226217531b09218","license":null,"gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"fno_active_matter.field_update.gold.fp32.v1","standard":"fno_active_matter.field_update.standard.checkpoint.v1","rows":{"next_field":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","grid_transforms","mesh_or_spectral_operator","pointwise","format_metadata"],"baseline":"fno_active_matter.field_update.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "fno_active_matter.grid256_rollout100_b1.field_update": {
+      "sources": ["megakernels.fno_active_matter.grid256_rollout100_b1"],
+      "unit": "field_update",
+      "workload": {"batch":1,"axes":{"b":1,"grid":256,"op":"rollout100"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",1,"$config.history",256,256,256,"$config.channels"],"forcing":["bf16",1,256,256,256,"$config.forcings"]},
+      "outputs": {"next_field":["bf16",1,256,256,256,"$config.channels"]}
+    },
+    "fno_active_matter.grid256_rollout100_b16.field_update": {
+      "sources": ["megakernels.fno_active_matter.grid256_rollout100_b16"],
+      "unit": "field_update",
+      "workload": {"batch":16,"axes":{"b":16,"grid":256,"op":"rollout100"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",16,"$config.history",256,256,256,"$config.channels"],"forcing":["bf16",16,256,256,256,"$config.forcings"]},
+      "outputs": {"next_field":["bf16",16,256,256,256,"$config.channels"]}
+    },
+    "fno_active_matter.grid256_step_b1.field_update": {
+      "sources": ["megakernels.fno_active_matter.grid256_step_b1"],
+      "unit": "field_update",
+      "workload": {"batch":1,"axes":{"b":1,"grid":256,"op":"step"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",1,"$config.history",256,256,256,"$config.channels"],"forcing":["bf16",1,256,256,256,"$config.forcings"]},
+      "outputs": {"next_field":["bf16",1,256,256,256,"$config.channels"]}
+    },
+    "fno_active_matter.grid256_step_b16.field_update": {
+      "sources": ["megakernels.fno_active_matter.grid256_step_b16"],
+      "unit": "field_update",
+      "workload": {"batch":16,"axes":{"b":16,"grid":256,"op":"step"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",16,"$config.history",256,256,256,"$config.channels"],"forcing":["bf16",16,256,256,256,"$config.forcings"]},
+      "outputs": {"next_field":["bf16",16,256,256,256,"$config.channels"]}
+    }
+  }
+}

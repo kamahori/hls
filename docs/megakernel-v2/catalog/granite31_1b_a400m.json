@@ -1,0 +1,138 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "granite31_1b_a400m",
+    "family": "llm",
+    "checkpoint": {"repo":"ibm-granite/granite-3.1-1b-a400m-instruct","revision":"0da7a48b0276d500ce5922fd2b33944091fc6c09","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"bf16","activations":"bf16","cache":"bf16","graph":"bf16.v1","rules":["upcast"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","state_layout_and_masks"]
+  },
+  "cases": {
+    "granite31_1b_a400m.bf16_b128_s2k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b128_s2k","megakernels.granite31_1b_a400m.step_bf16_b128_s2k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":128,"axes":{"band":"s2k","batch":128,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040],"query_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",128],"qo_indptr":["i32",129],"seq_lens":["i32",128],"input_ids":["i64",128],"full.block_table":["i32",128,128],"full.slot_mapping":["i64",128]},
+      "outputs": {"logits":["bf16",128,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",16386,16,8,64],"v":["bf16",16386,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":16386,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_b1_s128k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b1_s128k","megakernels.granite31_1b_a400m.step_bf16_b1_s128k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":1,"axes":{"band":"s128k","batch":1,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":131072,"initial_lengths":[131064],"query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",1],"full.block_table":["i32",1,8192],"full.slot_mapping":["i64",1]},
+      "outputs": {"logits":["bf16",1,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",8194,16,8,64],"v":["bf16",8194,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":8194,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_b1_s2k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b1_s2k","megakernels.granite31_1b_a400m.step_bf16_b1_s2k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":1,"axes":{"band":"s2k","batch":1,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040],"query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",1],"full.block_table":["i32",1,128],"full.slot_mapping":["i64",1]},
+      "outputs": {"logits":["bf16",1,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",130,16,8,64],"v":["bf16",130,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":130,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_b1_s32k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b1_s32k","megakernels.granite31_1b_a400m.step_bf16_b1_s32k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":1,"axes":{"band":"s32k","batch":1,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":32768,"initial_lengths":[32760],"query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",1],"full.block_table":["i32",1,2048],"full.slot_mapping":["i64",1]},
+      "outputs": {"logits":["bf16",1,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",2050,16,8,64],"v":["bf16",2050,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":2050,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_b32_s2k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b32_s2k","megakernels.granite31_1b_a400m.step_bf16_b32_s2k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":32,"axes":{"band":"s2k","batch":32,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040,2040],"query_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",32],"qo_indptr":["i32",33],"seq_lens":["i32",32],"input_ids":["i64",32],"full.block_table":["i32",32,128],"full.slot_mapping":["i64",32]},
+      "outputs": {"logits":["bf16",32,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",4098,16,8,64],"v":["bf16",4098,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":4098,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_b8_s2k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b8_s2k","megakernels.granite31_1b_a400m.step_bf16_b8_s2k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":8,"axes":{"band":"s2k","batch":8,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":2048,"initial_lengths":[2040,2040,2040,2040,2040,2040,2040,2040],"query_lengths":[1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",8],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64",8],"full.block_table":["i32",8,128],"full.slot_mapping":["i64",8]},
+      "outputs": {"logits":["bf16",8,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",1026,16,8,64],"v":["bf16",1026,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":1026,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_b8_s32k.decode": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_b8_s32k","megakernels.granite31_1b_a400m.step_bf16_b8_s32k"],
+      "unit": "decode",
+      "implementation": "granite31_1b_a400m.decode.v1",
+      "slice": "decode",
+      "workload": {"batch":8,"axes":{"band":"s32k","batch":8,"mode":"decode"},"generator":"decode.fixtures.v1","calls":8,"context_capacity":32768,"initial_lengths":[32760,32760,32760,32760,32760,32760,32760,32760],"query_lengths":[1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64",8],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64",8],"full.block_table":["i32",8,2048],"full.slot_mapping":["i64",8]},
+      "outputs": {"logits":["bf16",8,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",16386,16,8,64],"v":["bf16",16386,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":16386,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.decode.gold.fp32.v1","standard":"granite31_1b_a400m.decode.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.decode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_prefill_b1_s32k.prefill": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_prefill_b1_s32k","megakernels.granite31_1b_a400m.step_bf16_prefill_b1_s32k"],
+      "unit": "prefill",
+      "implementation": "granite31_1b_a400m.prefill.v1",
+      "slice": "prefill",
+      "workload": {"batch":1,"axes":{"band":"s32k","batch":1,"mode":"prefill"},"generator":"prefill.fixtures.v1","calls":1,"context_capacity":32768,"initial_lengths":[0],"query_lengths":[32768],"selection":"sorted_eight_per_row_including_last","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64",32768],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",32768],"logit_positions":["i64",8],"full.block_table":["i32",1,2048],"full.slot_mapping":["i64",32768]},
+      "outputs": {"logits":["bf16",8,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",2050,16,8,64],"v":["bf16",2050,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":2050,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.prefill.gold.fp32.v1","standard":"granite31_1b_a400m.prefill.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.prefill.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_prefill_b1_s8k.prefill": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_prefill_b1_s8k","megakernels.granite31_1b_a400m.step_bf16_prefill_b1_s8k"],
+      "unit": "prefill",
+      "implementation": "granite31_1b_a400m.prefill.v1",
+      "slice": "prefill",
+      "workload": {"batch":1,"axes":{"band":"s8k","batch":1,"mode":"prefill"},"generator":"prefill.fixtures.v1","calls":1,"context_capacity":8192,"initial_lengths":[0],"query_lengths":[8192],"selection":"sorted_eight_per_row_including_last","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64",8192],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64",8192],"logit_positions":["i64",8],"full.block_table":["i32",1,512],"full.slot_mapping":["i64",8192]},
+      "outputs": {"logits":["bf16",8,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",514,16,8,64],"v":["bf16",514,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":514,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.prefill.gold.fp32.v1","standard":"granite31_1b_a400m.prefill.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.prefill.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "granite31_1b_a400m.bf16_prefill_b8_s8k.prefill": {
+      "sources": ["megakernels.granite31_1b_a400m.bf16_prefill_b8_s8k","megakernels.granite31_1b_a400m.step_bf16_prefill_b8_s8k"],
+      "unit": "prefill",
+      "implementation": "granite31_1b_a400m.prefill.v1",
+      "slice": "prefill",
+      "workload": {"batch":8,"axes":{"band":"s8k","batch":8,"mode":"prefill"},"generator":"prefill.fixtures.v1","calls":1,"context_capacity":8192,"initial_lengths":[0,0,0,0,0,0,0,0],"query_lengths":[8192,8192,8192,8192,8192,8192,8192,8192],"selection":"sorted_eight_per_row_including_last","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64",65536],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64",65536],"logit_positions":["i64",64],"full.block_table":["i32",8,512],"full.slot_mapping":["i64",65536]},
+      "outputs": {"logits":["bf16",64,49155]},
+      "state": [{"group":"full","kind":"paged_kv","layers":[0,24],"instances":24,"tensors":{"k":["bf16",4098,16,8,64],"v":["bf16",4098,16,8,64]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":4098,"layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"granite31_1b_a400m.prefill.gold.fp32.v1","standard":"granite31_1b_a400m.prefill.standard.bf16.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","selected_head","router","expert_union","allowed_pairs","paged_kv_io_and_update"],"baseline":"granite31_1b_a400m.prefill.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    }
+  }
+}

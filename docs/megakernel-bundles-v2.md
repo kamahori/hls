@@ -1,8 +1,8 @@
 # Megakernel bundles v2
 
-**Design for review · 12 December 2026.** A bundle measures one inference operation on resident tensors. The system under test is the implementation of that operation. HLS owns the workload, allocations, reference, clock and verification. Every family uses the same invocation, including media and science. The existing [v1 tasks](megakernel-tasks.md) remain runnable during migration.
+**V2 design specification · 12 December 2026.** A bundle measures one inference operation on resident tensors. The system under test is the implementation of that operation. HLS owns the workload, allocations, reference, clock and verification. Every family uses the same invocation, including media and science. The existing [v1 tasks](megakernel-tasks.md) remain runnable during migration.
 
-[Worked Qwen3 manifest](megakernel-bundle-example.json) · [Migration inventory](megakernel-migration.csv) · [Inventory generator](../scripts/megakernel_step/plan.py)
+[Design catalog and commands](megakernel-v2/README.md) · [All 244 model files](megakernel-v2/catalog/) · [Worked Qwen3 manifest](megakernel-bundle-example.json) · [Migration inventory](megakernel-migration.csv) · [Inventory generator](../scripts/megakernel_step/plan.py)
 
 ## What changes
 
@@ -56,7 +56,7 @@ All four maps contain named device tensors with stable addresses. The immutable 
 
 ### Bundle definition and identity
 
-The [example](megakernel-bundle-example.json) is a source descriptor. The versioned implementation resolves the checkpoint's model config, exact tensor catalog and formulas. Shape shorthand is `[dtype, dim0, ...]`, layer ranges are zero-based and half-open, and names are qualified by group and layer. A resolved descriptor must contain the following.
+The [example](megakernel-bundle-example.json) is a source descriptor. The [compiler](../scripts/megakernel_step/v2/compiler.py) generates a source descriptor for each candidate. The trusted resolver must bind its remaining fields to the checkpoint's model config, exact tensor catalog and formulas. Shape shorthand is `[dtype, dim0, ...]`, layer ranges are zero-based and half-open, and names are qualified by group and layer. A resolved descriptor must contain the following.
 
 | Section | Required contents |
 |---|---|
@@ -72,7 +72,7 @@ Hash the resolved execution and grading fields together with fixture commitments
 
 ## Operation catalog
 
-The CSV names the source keys and proposed operations. A `+` separates independent bundles, not calls to fuse. Resolve dimensions and model-specific heads from each card, axes and pinned config. Preserve checkpoint variants, conditioning, streams, precision, parallelism and context axes. Normalize v1 concurrency to simultaneous rows. Durations select fixture shapes or history positions. Loop counts select representative early, middle and late timesteps and never multiply one call's credit. Deduplicate identical resolved workloads even when different v1 loops or draft models produce them.
+The CSV names the source keys and operations. A `+` separates independent bundles. Each has a separate invocation, reference and score. Resolve dimensions and model-specific heads from each card, axes and pinned config. Preserve checkpoint variants, conditioning, streams, precision, parallelism and context axes. Normalize v1 concurrency to simultaneous rows. Durations select fixture shapes or history positions. Loop counts select representative early, middle and late timesteps and never multiply one call's credit. Deduplicate identical resolved workloads even when different v1 loops or draft models produce them.
 
 Notation uses B sequences, N new tokens, H hidden width, V vocabulary, K candidates, P selected output rows. Each row specifies the default boundary. Declare any named optional outputs actually required by the checkpoint before publication. Compare pre-sampling values. Teacher-force discrete history from the fixture, including previous codec streams. Freeze causal ordering and mask conventions in the unit.
 
@@ -147,7 +147,7 @@ Include a follow-up read probe after prefill, a stream reset, reordered rows, pa
 
 ### Worked call
 
-The example has 36 layers, 8 KV heads and 128 elements per head. Its 8 sequences start with 2,040 tokens each. The first call uses `qo_indptr = [0,1,...,8]` and eight positions equal to 2,040. If the first sequence's logical page 127 maps to physical page 7, its first write is to slot 120 (offset 8), and its eighth to slot 127. The harness checks 36 pairs of K/V writes per sequence on each call, then advances the length. The 1,026 pages include two guards. This fixed-length fixture should be paired with a separate ragged bucket for boundary and reuse tests. The sample's 20 GiB workspace cap and 16-token pages are proposed values.
+The example has 36 layers, 8 KV heads and 128 elements per head. Its 8 sequences start with 2,040 tokens each. The first call uses `qo_indptr = [0,1,...,8]` and eight positions equal to 2,040. If the first sequence's logical page 127 maps to physical page 7, its first write is to slot 120 (offset 8), and its eighth to slot 127. The harness checks 36 pairs of K/V writes per sequence on each call, then advances the length. The 1,026 pages include two guards. This fixed-length fixture should be paired with a separate ragged bucket for boundary and reuse tests. The design sets a 20 GiB per-rank workspace limit and uses 16-token pages.
 
 ## Precision and correctness
 
@@ -172,9 +172,9 @@ mean_limit    = max(relative_floor, 2 * mean_i e(S_i,G_i))
 row_limit(i)  = max(relative_floor, 4 * quantile_0.999(row_errors(S_i,G_i)))
 ```
 
-These multipliers are proposed shared defaults. Calculate the quantile by nearest rank. Use every valid row, including a separate row per token and KV head in the example. For a reference of all zeros, require the absolute floor to be positive. Use an explicit absolute floor in that tensor's units and a starting relative floor of 1e-4. Apply the same denominator rule to each row. Reject if a candidate exceeds any call limit, its mean exceeds the mean limit, or more than 0.1% of valid rows in any call exceed the row limit. Give every valid call equal weight within its operation and shape bucket. Empty optional outputs require an explicit empty-case rule. Reject missing or extra outputs, incorrect shapes/dtypes, nonfinite results, invalid masks and unexpected mutations. Check deterministic IDs, indices, lengths and packed codes exactly. For genuine ties publish a deterministic tie breaker or a bounded admissible set derived from gold. Check floating logits before discrete choices where possible.
+These multipliers are shared V2 defaults. Calculate the quantile by nearest rank. Use every valid row, including a separate row per token and KV head in the example. For a reference of all zeros, require the absolute floor to be positive. Use an explicit absolute floor in that tensor's units and a starting relative floor of 1e-4. Apply the same denominator rule to each row. Reject if a candidate exceeds any call limit, its mean exceeds the mean limit, or more than 0.1% of valid rows in any call exceed the row limit. Give every valid call equal weight within its operation and shape bucket. Empty optional outputs require an explicit empty-case rule. Reject missing or extra outputs, incorrect shapes/dtypes, nonfinite results, invalid masks and unexpected mutations. Check deterministic IDs, indices, lengths and packed codes exactly. For genuine ties publish a deterministic tie breaker or a bounded admissible set derived from gold. Check floating logits before discrete choices where possible.
 
-Before assigning thresholds require a validated absolute error ceiling for each output family and granularity. If the computed limits exceed it, **hold the bundle for review**. Never widen a limit in response to a submission. Test held-out seeds and an independent conforming implementation, then inject representative errors such as a skipped layer, altered quantization, wrong scale, missing final cache write, corrupted inactive page or wrong recurrent slot. For unstable routing compare router outputs and near-tie choices, or separate a fixed-routing expert task. Preserve the full-router task as pending if it cannot discriminate. V1 tolerances are useful evidence, not v2 thresholds. Cache calibration per fingerprint and rerun when math, fixtures, stack or hardware changes.
+Before assigning thresholds require a validated ceiling on normalized error for each output family and granularity. If the computed limits exceed it, **hold the bundle for review**. Never widen a limit in response to a submission. Test held-out seeds and an independent conforming implementation, then inject representative errors such as a skipped layer, altered quantization, wrong scale, missing final cache write, corrupted inactive page or wrong recurrent slot. For unstable routing compare router outputs and near-tie choices, or separate a fixed-routing expert task. Preserve the full-router task as pending if it cannot discriminate. V1 tolerances are useful evidence, not v2 thresholds. Cache calibration per fingerprint and rerun when math, fixtures, stack or hardware changes.
 
 ## Timing, launch audit and scoring
 
@@ -206,15 +206,19 @@ Use a declared streaming assumption. Count each distinct required weight or scal
 
 For Qwen3-8B B8 S2K the v1 estimate gives (15,136,811,008 + 147,456 × 8 × 2,048) / 8e12 ≈ 2.19 ms using its B200 bandwidth assumption. At 3 ms that gives about 73% modeled efficiency. This illustrates the arithmetic only. V2 includes exact per-call prefix lengths, physical storage, writes and output costs. Never reuse B200 rates for GB300 results.
 
-**Ranking proposal.** Publish raw latency, SOL efficiency and baseline speedup. Use SOL only for validated cost models. Flag efficiencies above 100% for review, preserve raw values and cap ranking credit at 1. Provisional models have a separate speedup table. No ranked score without correctness, reproducible measurements and launch evidence. For a valid task take the geometric mean of capped fixture efficiencies. A failed or unsolved task gets zero. Take the arithmetic mean across a model's fixed eligible tasks, then across models within each family, then across families. Report coverage separately. The fixed denominators ensure that dropping a slow task cannot improve the score. Lock eligible tasks and weights before submissions. Keep different hardware classes, device counts and launch tracks separate.
+**Ranking.** Publish raw latency, SOL efficiency and baseline speedup. Use SOL only for validated cost models. Flag efficiencies above 100% for review, preserve raw values and cap ranking credit at 1. Provisional models have a separate speedup table. No ranked score without correctness, reproducible measurements and launch evidence. For a valid task take the geometric mean of capped fixture efficiencies. A failed or unsolved task gets zero. Take the arithmetic mean across a model's fixed eligible tasks, then across models within each family, then across families. Report coverage separately. The fixed denominators ensure that dropping a slow task cannot improve the score. Lock eligible tasks and weights before submissions. Keep different hardware classes, device counts and launch tracks separate.
 
 ## Agent materials and migration
+
+The [offline exporter](megakernel-v2/README.md) renders agent design packs for all 1,725 candidates. They include the operation boundary, read and write maps, a hardware guide, a binding checklist and asset digests. The [conformance tests](../tasks/megakernels/common/tests/test_v2_checks.py) exercise the gate, cache invariants and score calculation independently of model weights. These files are design artifacts. They do not register live tasks.
 
 Generate the brief from the resolved manifest. Include mathematical boundaries, a complete tensor table, state diagrams and write examples, page and slot mappings, quantization rules, numerical metrics, scoring arithmetic, memory and launch limits, compiler versions and a runnable local fixture. Place architecture-specific notes under `/workspace/references/hardware/<device>/`, linked from the [hardware block](../src/hls/prompts/brief.jinja). Include capacities, throughput by dtype, occupancy, synchronization, interconnect and profiler examples, each tied to the measured device. Pin the uploaded asset digest. Show development inputs and expected results while keeping evaluation seeds private.
 
 Reproduce the inventory from the repository root with `python scripts/megakernel_step/plan.py > docs/megakernel-migration.csv`. The generator only reads source manifests. The [coverage tests](../tasks/megakernels/common/tests/test_step_plan.py) check every source appears exactly once, matched aliases agree and every planned operation has a definition above.
 
-1. Add a versioned resolver and trusted measurement path beside v1. Implement dense decode and prefill first, with shuffled page tests and reference-state checks.
+### Runtime rollout after design
+
+1. Connect the structural resolver to trusted checkpoint adapters and a measurement path beside v1. Implement dense decode and prefill first, with shuffled page tests and reference-state checks.
 2. Add precision adapters, recurrent state, layer/expert and multi-device units. Validate each model's actual tensor inventory and transforms against its pinned checkpoint.
 3. Migrate the remaining operation families using the same interfaces. Resolve any ambiguous model boundary before publication. Keep unresolved cases in the inventory with no score.
 4. Track each new fingerprint through **design → resolved → validated → ranked**. Resolution requires all bindings and resources. Validation requires reference agreement, negative controls and regression tests. Ranking additionally requires a trusted audit, measured baseline and approved device/cost profile. Record blockers at each transition.

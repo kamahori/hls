@@ -1,0 +1,63 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "esm3_open",
+    "family": "biology",
+    "checkpoint": {"repo":"EvolutionaryScale/esm3-sm-open-v1","revision":"8a058b3477b2e03f5871cad06a8ead1c66077441","license":null,"gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "esm3_open.len1024_forward.sequence_forward": {
+      "sources": ["megakernels.esm3_open.len1024_forward"],
+      "unit": "sequence_forward",
+      "implementation": "esm3_open.sequence_forward.v1",
+      "slice": "sequence_forward",
+      "workload": {"batch":1,"axes":{"len":1024,"op":"forward"},"generator":"sequence_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,1024],"mask":["bool",1,1024]},
+      "outputs": {"logits":["bf16",1,1024,"$config.vocab_size"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"esm3_open.sequence_forward.gold.fp32.v1","standard":"esm3_open.sequence_forward.standard.checkpoint.v1","rows":{"logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","sequence_graph","interaction_terms","prediction_heads","format_metadata"],"baseline":"esm3_open.sequence_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "esm3_open.len1024_unmask8.sequence_refine": {
+      "sources": ["megakernels.esm3_open.len1024_unmask8"],
+      "unit": "sequence_refine",
+      "implementation": "esm3_open.sequence_refine.v1",
+      "slice": "sequence_refine",
+      "workload": {"batch":1,"axes":{"len":1024,"op":"unmask8"},"generator":"sequence_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,1024],"mask":["bool",1,1024],"selected":["i64",1,8]},
+      "outputs": {"logits":["bf16",1,8,"$config.vocab_size"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"esm3_open.sequence_refine.gold.fp32.v1","standard":"esm3_open.sequence_refine.standard.checkpoint.v1","rows":{"logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","sequence_graph","interaction_terms","prediction_heads","format_metadata"],"baseline":"esm3_open.sequence_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "esm3_open.len256_forward.sequence_forward": {
+      "sources": ["megakernels.esm3_open.len256_forward"],
+      "unit": "sequence_forward",
+      "implementation": "esm3_open.sequence_forward.v1",
+      "slice": "sequence_forward",
+      "workload": {"batch":1,"axes":{"len":256,"op":"forward"},"generator":"sequence_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,256],"mask":["bool",1,256]},
+      "outputs": {"logits":["bf16",1,256,"$config.vocab_size"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"esm3_open.sequence_forward.gold.fp32.v1","standard":"esm3_open.sequence_forward.standard.checkpoint.v1","rows":{"logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","sequence_graph","interaction_terms","prediction_heads","format_metadata"],"baseline":"esm3_open.sequence_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    },
+    "esm3_open.len256_unmask8.sequence_refine": {
+      "sources": ["megakernels.esm3_open.len256_unmask8"],
+      "unit": "sequence_refine",
+      "implementation": "esm3_open.sequence_refine.v1",
+      "slice": "sequence_refine",
+      "workload": {"batch":1,"axes":{"len":256,"op":"unmask8"},"generator":"sequence_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"ids":["i64",1,256],"mask":["bool",1,256],"selected":["i64",1,8]},
+      "outputs": {"logits":["bf16",1,8,"$config.vocab_size"]},
+      "accuracy": {"policy":"reference_relative.v1","gold":"esm3_open.sequence_refine.gold.fp32.v1","standard":"esm3_open.sequence_refine.standard.checkpoint.v1","rows":{"logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","sequence_graph","interaction_terms","prediction_heads","format_metadata"],"baseline":"esm3_open.sequence_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"}
+    }
+  }
+}

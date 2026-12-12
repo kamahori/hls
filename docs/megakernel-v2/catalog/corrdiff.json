@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "corrdiff",
+    "family": "weather_physics_and_other_science",
+    "implementation": "corrdiff.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"nvidia/corrdiff-era5-hrrr","revision":"4534aa2d3d7a32157a10a54ee540d60693fab1b0","license":"openmdw-1.1","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"corrdiff.denoise.gold.fp32.v1","standard":"corrdiff.denoise.standard.checkpoint.v1","rows":{"residual":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","convolution","grid_transform","residual_head","format_metadata"],"baseline":"corrdiff.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "corrdiff.loop18_ens1.denoise": {
+      "sources": ["megakernels.corrdiff.loop18_ens1"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"ens":1,"op":"loop18"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$config.channels","$fixture.height","$fixture.width"],"coarse":["bf16",1,"$config.forcings","$fixture.height","$fixture.width"]},
+      "outputs": {"residual":["bf16",1,"$config.channels","$fixture.height","$fixture.width"]}
+    },
+    "corrdiff.loop18_ens8.denoise": {
+      "sources": ["megakernels.corrdiff.loop18_ens8"],
+      "unit": "denoise",
+      "workload": {"batch":8,"axes":{"ens":8,"op":"loop18"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"noisy":["bf16",8,"$config.channels","$fixture.height","$fixture.width"],"coarse":["bf16",8,"$config.forcings","$fixture.height","$fixture.width"]},
+      "outputs": {"residual":["bf16",8,"$config.channels","$fixture.height","$fixture.width"]}
+    },
+    "corrdiff.step_ens1.denoise": {
+      "sources": ["megakernels.corrdiff.step_ens1"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"ens":1,"op":"step"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$config.channels","$fixture.height","$fixture.width"],"coarse":["bf16",1,"$config.forcings","$fixture.height","$fixture.width"]},
+      "outputs": {"residual":["bf16",1,"$config.channels","$fixture.height","$fixture.width"]}
+    },
+    "corrdiff.step_ens8.denoise": {
+      "sources": ["megakernels.corrdiff.step_ens8"],
+      "unit": "denoise",
+      "workload": {"batch":8,"axes":{"ens":8,"op":"step"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"noisy":["bf16",8,"$config.channels","$fixture.height","$fixture.width"],"coarse":["bf16",8,"$config.forcings","$fixture.height","$fixture.width"]},
+      "outputs": {"residual":["bf16",8,"$config.channels","$fixture.height","$fixture.width"]}
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "gte_modernbert",
+    "family": "embedding_and_retrieval",
+    "implementation": "gte_modernbert.embed.v1",
+    "slice": "embed",
+    "checkpoint": {"repo":"Alibaba-NLP/gte-modernbert-base","revision":"e7f32e3c00f91d699e8c43b53106206bcc72bb22","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"gte_modernbert.embed.gold.fp32.v1","standard":"gte_modernbert.embed.standard.checkpoint.v1","rows":{"embedding":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","projections","normalization","activation","embedding","mask_pairs","pooling","format_metadata"],"baseline":"gte_modernbert.embed.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "gte_modernbert.bl1x128.embed": {
+      "sources": ["megakernels.gte_modernbert.bl1x128"],
+      "unit": "embed",
+      "workload": {"batch":1,"axes":{"bl":"1x128"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",1,128],"valid":["bool",1,128]},
+      "outputs": {"embedding":["f32",1,"$config.embedding_width"]}
+    },
+    "gte_modernbert.bl64x512.embed": {
+      "sources": ["megakernels.gte_modernbert.bl64x512"],
+      "unit": "embed",
+      "workload": {"batch":64,"axes":{"bl":"64x512"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",64,512],"valid":["bool",64,512]},
+      "outputs": {"embedding":["f32",64,"$config.embedding_width"]}
+    },
+    "gte_modernbert.bl8x8192.embed": {
+      "sources": ["megakernels.gte_modernbert.bl8x8192"],
+      "unit": "embed",
+      "workload": {"batch":8,"axes":{"bl":"8x8192"},"generator":"embed.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"input_ids":["i64",8,8192],"valid":["bool",8,8192]},
+      "outputs": {"embedding":["f32",8,"$config.embedding_width"]}
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "qwen_image_edit",
+    "family": "image_and_video_generation",
+    "implementation": "qwen_image_edit.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"Qwen/Qwen-Image-Edit-2511","revision":"6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"]},
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"qwen_image_edit.denoise.gold.fp32.v1","standard":"qwen_image_edit.denoise.standard.checkpoint.v1","rows":{"prediction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","mask_pairs","guidance_branches","format_metadata"],"baseline":"qwen_image_edit.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "qwen_image_edit.step_r1024_refs1.denoise": {
+      "sources": ["megakernels.qwen_image_edit.step_r1024_refs1"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"op":"step","r":1024,"refs":1},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"references":["bf16",1,1,"$fixture.reference_tokens","$config.channels"]}
+    },
+    "qwen_image_edit.step_r1024_refs3.denoise": {
+      "sources": ["megakernels.qwen_image_edit.step_r1024_refs3"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"op":"step","r":1024,"refs":3},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"references":["bf16",1,3,"$fixture.reference_tokens","$config.channels"]}
+    }
+  }
+}

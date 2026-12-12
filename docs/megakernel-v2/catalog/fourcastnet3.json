@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "fourcastnet3",
+    "family": "weather_physics_and_other_science",
+    "implementation": "fourcastnet3.field_update.v1",
+    "slice": "field_update",
+    "checkpoint": {"repo":"nvidia/fourcastnet3","revision":"df5d8d005f2334c16502581abf0a510c634c295a","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"fourcastnet3.field_update.gold.fp32.v1","standard":"fourcastnet3.field_update.standard.checkpoint.v1","rows":{"next_field":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","grid_transforms","mesh_or_spectral_operator","pointwise","format_metadata"],"baseline":"fourcastnet3.field_update.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "fourcastnet3.rollout60_ens1.field_update": {
+      "sources": ["megakernels.fourcastnet3.rollout60_ens1"],
+      "unit": "field_update",
+      "workload": {"batch":1,"axes":{"ens":1,"op":"rollout60"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",1,"$config.history","$fixture.grid_sites","$config.channels"],"forcing":["bf16",1,"$fixture.grid_sites","$config.forcings"]},
+      "outputs": {"next_field":["bf16",1,"$fixture.grid_sites","$config.channels"]}
+    },
+    "fourcastnet3.rollout60_ens16.field_update": {
+      "sources": ["megakernels.fourcastnet3.rollout60_ens16"],
+      "unit": "field_update",
+      "workload": {"batch":16,"axes":{"ens":16,"op":"rollout60"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",16,"$config.history","$fixture.grid_sites","$config.channels"],"forcing":["bf16",16,"$fixture.grid_sites","$config.forcings"]},
+      "outputs": {"next_field":["bf16",16,"$fixture.grid_sites","$config.channels"]}
+    },
+    "fourcastnet3.step_ens1.field_update": {
+      "sources": ["megakernels.fourcastnet3.step_ens1"],
+      "unit": "field_update",
+      "workload": {"batch":1,"axes":{"ens":1,"op":"step"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",1,"$config.history","$fixture.grid_sites","$config.channels"],"forcing":["bf16",1,"$fixture.grid_sites","$config.forcings"]},
+      "outputs": {"next_field":["bf16",1,"$fixture.grid_sites","$config.channels"]}
+    },
+    "fourcastnet3.step_ens16.field_update": {
+      "sources": ["megakernels.fourcastnet3.step_ens16"],
+      "unit": "field_update",
+      "workload": {"batch":16,"axes":{"ens":16,"op":"step"},"generator":"field_update.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"history":["bf16",16,"$config.history","$fixture.grid_sites","$config.channels"],"forcing":["bf16",16,"$fixture.grid_sites","$config.forcings"]},
+      "outputs": {"next_field":["bf16",16,"$fixture.grid_sites","$config.channels"]}
+    }
+  }
+}

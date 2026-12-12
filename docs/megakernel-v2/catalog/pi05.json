@@ -1,0 +1,107 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "pi05",
+    "family": "robotics",
+    "implementation": "pi05.action_refine.v1",
+    "slice": "action_refine",
+    "checkpoint": {"repo":"lerobot/pi05_base","revision":"22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0","license":"gemma","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"pi05.action_refine.gold.fp32.v1","standard":"pi05.action_refine.standard.checkpoint.v1","rows":{"vector_field":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","policy_head","format_metadata"],"baseline":"pi05.action_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "pi05.cam1_steps10_b1.action_refine": {
+      "sources": ["megakernels.pi05.cam1_steps10_b1"],
+      "unit": "action_refine",
+      "workload": {"batch":1,"axes":{"b":1,"cam":1,"steps":10},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",1,1,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"noisy_actions":["f32",1,"$config.horizon","$config.action_width"],"time":["f32",1]},
+      "outputs": {"vector_field":["f32",1,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam1_steps10_b8.action_refine": {
+      "sources": ["megakernels.pi05.cam1_steps10_b8"],
+      "unit": "action_refine",
+      "workload": {"batch":8,"axes":{"b":8,"cam":1,"steps":10},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",8,1,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"noisy_actions":["f32",8,"$config.horizon","$config.action_width"],"time":["f32",8]},
+      "outputs": {"vector_field":["f32",8,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam1_steps5_b1.action_refine": {
+      "sources": ["megakernels.pi05.cam1_steps5_b1"],
+      "unit": "action_refine",
+      "workload": {"batch":1,"axes":{"b":1,"cam":1,"steps":5},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",1,1,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"noisy_actions":["f32",1,"$config.horizon","$config.action_width"],"time":["f32",1]},
+      "outputs": {"vector_field":["f32",1,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam1_steps5_b8.action_refine": {
+      "sources": ["megakernels.pi05.cam1_steps5_b8"],
+      "unit": "action_refine",
+      "workload": {"batch":8,"axes":{"b":8,"cam":1,"steps":5},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",8,1,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"noisy_actions":["f32",8,"$config.horizon","$config.action_width"],"time":["f32",8]},
+      "outputs": {"vector_field":["f32",8,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam2_steps10_b1.action_refine": {
+      "sources": ["megakernels.pi05.cam2_steps10_b1"],
+      "unit": "action_refine",
+      "workload": {"batch":1,"axes":{"b":1,"cam":2,"steps":10},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",1,2,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"noisy_actions":["f32",1,"$config.horizon","$config.action_width"],"time":["f32",1]},
+      "outputs": {"vector_field":["f32",1,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam2_steps10_b8.action_refine": {
+      "sources": ["megakernels.pi05.cam2_steps10_b8"],
+      "unit": "action_refine",
+      "workload": {"batch":8,"axes":{"b":8,"cam":2,"steps":10},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",8,2,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"noisy_actions":["f32",8,"$config.horizon","$config.action_width"],"time":["f32",8]},
+      "outputs": {"vector_field":["f32",8,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam2_steps5_b1.action_refine": {
+      "sources": ["megakernels.pi05.cam2_steps5_b1"],
+      "unit": "action_refine",
+      "workload": {"batch":1,"axes":{"b":1,"cam":2,"steps":5},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",1,2,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"noisy_actions":["f32",1,"$config.horizon","$config.action_width"],"time":["f32",1]},
+      "outputs": {"vector_field":["f32",1,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam2_steps5_b8.action_refine": {
+      "sources": ["megakernels.pi05.cam2_steps5_b8"],
+      "unit": "action_refine",
+      "workload": {"batch":8,"axes":{"b":8,"cam":2,"steps":5},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",8,2,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"noisy_actions":["f32",8,"$config.horizon","$config.action_width"],"time":["f32",8]},
+      "outputs": {"vector_field":["f32",8,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam3_steps10_b1.action_refine": {
+      "sources": ["megakernels.pi05.cam3_steps10_b1"],
+      "unit": "action_refine",
+      "workload": {"batch":1,"axes":{"b":1,"cam":3,"steps":10},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",1,3,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"noisy_actions":["f32",1,"$config.horizon","$config.action_width"],"time":["f32",1]},
+      "outputs": {"vector_field":["f32",1,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam3_steps10_b8.action_refine": {
+      "sources": ["megakernels.pi05.cam3_steps10_b8"],
+      "unit": "action_refine",
+      "workload": {"batch":8,"axes":{"b":8,"cam":3,"steps":10},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",8,3,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"noisy_actions":["f32",8,"$config.horizon","$config.action_width"],"time":["f32",8]},
+      "outputs": {"vector_field":["f32",8,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam3_steps5_b1.action_refine": {
+      "sources": ["megakernels.pi05.cam3_steps5_b1"],
+      "unit": "action_refine",
+      "workload": {"batch":1,"axes":{"b":1,"cam":3,"steps":5},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",1,3,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"noisy_actions":["f32",1,"$config.horizon","$config.action_width"],"time":["f32",1]},
+      "outputs": {"vector_field":["f32",1,"$config.horizon","$config.action_width"]}
+    },
+    "pi05.cam3_steps5_b8.action_refine": {
+      "sources": ["megakernels.pi05.cam3_steps5_b8"],
+      "unit": "action_refine",
+      "workload": {"batch":8,"axes":{"b":8,"cam":3,"steps":5},"generator":"action_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"cameras":["bf16",8,3,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"noisy_actions":["f32",8,"$config.horizon","$config.action_width"],"time":["f32",8]},
+      "outputs": {"vector_field":["f32",8,"$config.horizon","$config.action_width"]}
+    }
+  }
+}

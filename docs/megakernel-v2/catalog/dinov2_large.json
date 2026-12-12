@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "dinov2_large",
+    "family": "vision_encoders_and_perception",
+    "implementation": "dinov2_large.vision_forward.v1",
+    "slice": "vision_forward",
+    "checkpoint": {"repo":"facebook/dinov2-large","revision":"47b73eefe95e8d44ec3623f8890bd894b6ea2d6c","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"dinov2_large.vision_forward.gold.fp32.v1","standard":"dinov2_large.vision_forward.standard.checkpoint.v1","rows":{"features":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","format_metadata"],"baseline":"dinov2_large.vision_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "dinov2_large.r224_b1.vision_forward": {
+      "sources": ["megakernels.dinov2_large.r224_b1"],
+      "unit": "vision_forward",
+      "workload": {"batch":1,"axes":{"b":1,"r":224},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",1,3,224,224]},
+      "outputs": {"features":["f32",1,257,1024]}
+    },
+    "dinov2_large.r224_b256.vision_forward": {
+      "sources": ["megakernels.dinov2_large.r224_b256"],
+      "unit": "vision_forward",
+      "workload": {"batch":256,"axes":{"b":256,"r":224},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",256,3,224,224]},
+      "outputs": {"features":["f32",256,257,1024]}
+    },
+    "dinov2_large.r224_b64.vision_forward": {
+      "sources": ["megakernels.dinov2_large.r224_b64"],
+      "unit": "vision_forward",
+      "workload": {"batch":64,"axes":{"b":64,"r":224},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",64,3,224,224]},
+      "outputs": {"features":["f32",64,257,1024]}
+    },
+    "dinov2_large.r518_b1.vision_forward": {
+      "sources": ["megakernels.dinov2_large.r518_b1"],
+      "unit": "vision_forward",
+      "workload": {"batch":1,"axes":{"b":1,"r":518},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",1,3,518,518]},
+      "outputs": {"features":["f32",1,1370,1024]}
+    },
+    "dinov2_large.r518_b256.vision_forward": {
+      "sources": ["megakernels.dinov2_large.r518_b256"],
+      "unit": "vision_forward",
+      "workload": {"batch":256,"axes":{"b":256,"r":518},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",256,3,518,518]},
+      "outputs": {"features":["f32",256,1370,1024]}
+    },
+    "dinov2_large.r518_b64.vision_forward": {
+      "sources": ["megakernels.dinov2_large.r518_b64"],
+      "unit": "vision_forward",
+      "workload": {"batch":64,"axes":{"b":64,"r":518},"generator":"vision_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",64,3,518,518]},
+      "outputs": {"features":["f32",64,1370,1024]}
+    }
+  }
+}

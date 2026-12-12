@@ -1,0 +1,70 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "nemotron35_asr_streaming",
+    "family": "speech_recognition",
+    "implementation": "nemotron35_asr_streaming.speech_chunk.v1",
+    "slice": "speech_chunk",
+    "checkpoint": {"repo":"nvidia/nemotron-3.5-asr-streaming-0.6b","revision":"ea30d66debe3740a08b573244286791d423d6b3e","license":"other","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "accuracy": {"policy":"reference_relative.v1","gold":"nemotron35_asr_streaming.speech_chunk.gold.fp32.v1","standard":"nemotron35_asr_streaming.speech_chunk.standard.checkpoint.v1","rows":{"valid_lengths":"exact","frame_scores":"last_axis","stream.history":"last_axis","stream.offset":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","stream_io_and_update","format_metadata"],"baseline":"nemotron35_asr_streaming.speech_chunk.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "nemotron35_asr_streaming.chunk1120ms_st1.speech_chunk": {
+      "sources": ["megakernels.nemotron35_asr_streaming.chunk1120ms_st1"],
+      "unit": "speech_chunk",
+      "workload": {"batch":1,"axes":{"chunk":"1120ms","st":1},"generator":"speech_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"final":["bool",1],"stream.state_indices":["i32",1]},
+      "outputs": {"valid_lengths":["i32",1],"frame_scores":["bf16",1,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",3,"$config.stream.channels","$config.stream.history"],"offset":["i64",3,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "nemotron35_asr_streaming.chunk1120ms_st64.speech_chunk": {
+      "sources": ["megakernels.nemotron35_asr_streaming.chunk1120ms_st64"],
+      "unit": "speech_chunk",
+      "workload": {"batch":64,"axes":{"chunk":"1120ms","st":64},"generator":"speech_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",64,"$fixture.samples"],"lengths":["i32",64],"final":["bool",64],"stream.state_indices":["i32",64]},
+      "outputs": {"valid_lengths":["i32",64],"frame_scores":["bf16",64,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",66,"$config.stream.channels","$config.stream.history"],"offset":["i64",66,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "nemotron35_asr_streaming.chunk160ms_st1.speech_chunk": {
+      "sources": ["megakernels.nemotron35_asr_streaming.chunk160ms_st1"],
+      "unit": "speech_chunk",
+      "workload": {"batch":1,"axes":{"chunk":"160ms","st":1},"generator":"speech_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"final":["bool",1],"stream.state_indices":["i32",1]},
+      "outputs": {"valid_lengths":["i32",1],"frame_scores":["bf16",1,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",3,"$config.stream.channels","$config.stream.history"],"offset":["i64",3,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "nemotron35_asr_streaming.chunk160ms_st64.speech_chunk": {
+      "sources": ["megakernels.nemotron35_asr_streaming.chunk160ms_st64"],
+      "unit": "speech_chunk",
+      "workload": {"batch":64,"axes":{"chunk":"160ms","st":64},"generator":"speech_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",64,"$fixture.samples"],"lengths":["i32",64],"final":["bool",64],"stream.state_indices":["i32",64]},
+      "outputs": {"valid_lengths":["i32",64],"frame_scores":["bf16",64,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",66,"$config.stream.channels","$config.stream.history"],"offset":["i64",66,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "nemotron35_asr_streaming.chunk560ms_st1.speech_chunk": {
+      "sources": ["megakernels.nemotron35_asr_streaming.chunk560ms_st1"],
+      "unit": "speech_chunk",
+      "workload": {"batch":1,"axes":{"chunk":"560ms","st":1},"generator":"speech_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"final":["bool",1],"stream.state_indices":["i32",1]},
+      "outputs": {"valid_lengths":["i32",1],"frame_scores":["bf16",1,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",3,"$config.stream.channels","$config.stream.history"],"offset":["i64",3,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "nemotron35_asr_streaming.chunk560ms_st64.speech_chunk": {
+      "sources": ["megakernels.nemotron35_asr_streaming.chunk560ms_st64"],
+      "unit": "speech_chunk",
+      "workload": {"batch":64,"axes":{"chunk":"560ms","st":64},"generator":"speech_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",64,"$fixture.samples"],"lengths":["i32",64],"final":["bool",64],"stream.state_indices":["i32",64]},
+      "outputs": {"valid_lengths":["i32",64],"frame_scores":["bf16",64,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",66,"$config.stream.channels","$config.stream.history"],"offset":["i64",66,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    }
+  }
+}

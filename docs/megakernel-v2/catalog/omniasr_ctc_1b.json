@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "omniasr_ctc_1b",
+    "family": "speech_recognition",
+    "implementation": "omniasr_ctc_1b.speech_encode.v1",
+    "slice": "speech_encode",
+    "checkpoint": {"repo":"hf-audio/omniasr-ctc-1b-v2","revision":"9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"omniasr_ctc_1b.speech_encode.gold.fp32.v1","standard":"omniasr_ctc_1b.speech_encode.standard.checkpoint.v1","rows":{"frame_logits":"last_axis","valid_lengths":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"omniasr_ctc_1b.speech_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "omniasr_ctc_1b.a120s_b1.speech_encode": {
+      "sources": ["megakernels.omniasr_ctc_1b.a120s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"120s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"task_ids":["i32",1]},
+      "outputs": {"frame_logits":["bf16",1,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "omniasr_ctc_1b.a120s_b16.speech_encode": {
+      "sources": ["megakernels.omniasr_ctc_1b.a120s_b16"],
+      "unit": "speech_encode",
+      "workload": {"batch":16,"axes":{"a":"120s","b":16},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",16,"$fixture.samples"],"lengths":["i32",16],"task_ids":["i32",16]},
+      "outputs": {"frame_logits":["bf16",16,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",16]}
+    },
+    "omniasr_ctc_1b.a30s_b1.speech_encode": {
+      "sources": ["megakernels.omniasr_ctc_1b.a30s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"30s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"task_ids":["i32",1]},
+      "outputs": {"frame_logits":["bf16",1,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "omniasr_ctc_1b.a30s_b16.speech_encode": {
+      "sources": ["megakernels.omniasr_ctc_1b.a30s_b16"],
+      "unit": "speech_encode",
+      "workload": {"batch":16,"axes":{"a":"30s","b":16},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",16,"$fixture.samples"],"lengths":["i32",16],"task_ids":["i32",16]},
+      "outputs": {"frame_logits":["bf16",16,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",16]}
+    },
+    "omniasr_ctc_1b.a5s_b1.speech_encode": {
+      "sources": ["megakernels.omniasr_ctc_1b.a5s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"5s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"task_ids":["i32",1]},
+      "outputs": {"frame_logits":["bf16",1,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "omniasr_ctc_1b.a5s_b16.speech_encode": {
+      "sources": ["megakernels.omniasr_ctc_1b.a5s_b16"],
+      "unit": "speech_encode",
+      "workload": {"batch":16,"axes":{"a":"5s","b":16},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",16,"$fixture.samples"],"lengths":["i32",16],"task_ids":["i32",16]},
+      "outputs": {"frame_logits":["bf16",16,"$fixture.frames","$config.vocab_size"],"valid_lengths":["i32",16]}
+    }
+  }
+}

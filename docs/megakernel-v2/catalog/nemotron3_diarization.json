@@ -1,0 +1,69 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "nemotron3_diarization",
+    "family": "other_speech_and_audio",
+    "checkpoint": {"repo":"nvidia/Nemotron-3-Diarization","revision":"52a432672732425e4c19765b9fec9b5810e6f4ba","license":"openmdw-1.1","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"}
+  },
+  "cases": {
+    "nemotron3_diarization.a10min.audio_forward": {
+      "sources": ["megakernels.nemotron3_diarization.a10min"],
+      "unit": "audio_forward",
+      "implementation": "nemotron3_diarization.audio_forward.v1",
+      "slice": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"10min"},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+      "outputs": {"speaker_logits":["bf16",1,"$fixture.frames","$config.speakers"]},
+      "state": [],
+      "accuracy": {"policy":"reference_relative.v1","gold":"nemotron3_diarization.audio_forward.gold.fp32.v1","standard":"nemotron3_diarization.audio_forward.standard.checkpoint.v1","rows":{"speaker_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"nemotron3_diarization.audio_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+    },
+    "nemotron3_diarization.a60min.audio_forward": {
+      "sources": ["megakernels.nemotron3_diarization.a60min"],
+      "unit": "audio_forward",
+      "implementation": "nemotron3_diarization.audio_forward.v1",
+      "slice": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"60min"},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+      "outputs": {"speaker_logits":["bf16",1,"$fixture.frames","$config.speakers"]},
+      "state": [],
+      "accuracy": {"policy":"reference_relative.v1","gold":"nemotron3_diarization.audio_forward.gold.fp32.v1","standard":"nemotron3_diarization.audio_forward.standard.checkpoint.v1","rows":{"speaker_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"nemotron3_diarization.audio_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+    },
+    "nemotron3_diarization.chunk1s_st1.audio_chunk": {
+      "sources": ["megakernels.nemotron3_diarization.chunk1s_st1"],
+      "unit": "audio_chunk",
+      "implementation": "nemotron3_diarization.audio_chunk.v1",
+      "slice": "audio_chunk",
+      "workload": {"batch":1,"axes":{"chunk":"1s","st":1},"generator":"audio_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1],"final":["bool",1],"stream.state_indices":["i32",1]},
+      "outputs": {"valid_lengths":["i32",1],"frame_scores":["bf16",1,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",3,"$config.stream.channels","$config.stream.history"],"offset":["i64",3,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"nemotron3_diarization.audio_chunk.gold.fp32.v1","standard":"nemotron3_diarization.audio_chunk.standard.checkpoint.v1","rows":{"valid_lengths":"exact","frame_scores":"last_axis","stream.history":"last_axis","stream.offset":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","stream_io_and_update","format_metadata"],"baseline":"nemotron3_diarization.audio_chunk.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+    },
+    "nemotron3_diarization.chunk1s_st16.audio_chunk": {
+      "sources": ["megakernels.nemotron3_diarization.chunk1s_st16"],
+      "unit": "audio_chunk",
+      "implementation": "nemotron3_diarization.audio_chunk.v1",
+      "slice": "audio_chunk",
+      "workload": {"batch":16,"axes":{"chunk":"1s","st":16},"generator":"audio_chunk.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"waveform":["f32",16,"$fixture.samples"],"lengths":["i32",16],"final":["bool",16],"stream.state_indices":["i32",16]},
+      "outputs": {"valid_lengths":["i32",16],"frame_scores":["bf16",16,"$fixture.frames","$config.head_width"]},
+      "state": [{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",18,"$config.stream.channels","$config.stream.history"],"offset":["i64",18,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"nemotron3_diarization.audio_chunk.gold.fp32.v1","standard":"nemotron3_diarization.audio_chunk.standard.checkpoint.v1","rows":{"valid_lengths":"exact","frame_scores":"last_axis","stream.history":"last_axis","stream.offset":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","stream_io_and_update","format_metadata"],"baseline":"nemotron3_diarization.audio_chunk.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+    }
+  }
+}

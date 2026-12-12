@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "smolvlm2_22b",
+    "family": "vision_language_and_ocr",
+    "implementation": "smolvlm2_22b.multimodal_prefill.v1",
+    "slice": "multimodal_prefill",
+    "checkpoint": {"repo":"HuggingFaceTB/SmolVLM2-2.2B-Instruct","revision":"be92141c8d0ceb98596a923c308ac2bbb4a7c466","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+    "accuracy": {"policy":"reference_relative.v1","gold":"smolvlm2_22b.multimodal_prefill.gold.fp32.v1","standard":"smolvlm2_22b.multimodal_prefill.standard.checkpoint.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","modality_encoder","projector","selected_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"smolvlm2_22b.multimodal_prefill.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "smolvlm2_22b.imgs1_b1.multimodal_prefill": {
+      "sources": ["megakernels.smolvlm2_22b.imgs1_b1"],
+      "unit": "multimodal_prefill",
+      "workload": {"batch":1,"axes":{"b":1,"imgs":1},"generator":"multimodal_prefill.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"last_valid_per_row","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64","$fixture.tokens"],"selected":["i64",1],"placement":["i32","$fixture.placements",2],"pixels":["bf16",1,1,3,"$fixture.height","$fixture.width"],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"]},
+      "outputs": {"logits":["bf16",1,"$config.vocab_size"]}
+    },
+    "smolvlm2_22b.imgs1_b8.multimodal_prefill": {
+      "sources": ["megakernels.smolvlm2_22b.imgs1_b8"],
+      "unit": "multimodal_prefill",
+      "workload": {"batch":8,"axes":{"b":8,"imgs":1},"generator":"multimodal_prefill.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"last_valid_per_row","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64","$fixture.tokens"],"selected":["i64",8],"placement":["i32","$fixture.placements",2],"pixels":["bf16",8,1,3,"$fixture.height","$fixture.width"],"full.block_table":["i32",8,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"]},
+      "outputs": {"logits":["bf16",8,"$config.vocab_size"]}
+    },
+    "smolvlm2_22b.imgs4_b1.multimodal_prefill": {
+      "sources": ["megakernels.smolvlm2_22b.imgs4_b1"],
+      "unit": "multimodal_prefill",
+      "workload": {"batch":1,"axes":{"b":1,"imgs":4},"generator":"multimodal_prefill.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"last_valid_per_row","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",2],"seq_lens":["i32",1],"input_ids":["i64","$fixture.tokens"],"selected":["i64",1],"placement":["i32","$fixture.placements",2],"pixels":["bf16",1,4,3,"$fixture.height","$fixture.width"],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"]},
+      "outputs": {"logits":["bf16",1,"$config.vocab_size"]}
+    },
+    "smolvlm2_22b.imgs4_b8.multimodal_prefill": {
+      "sources": ["megakernels.smolvlm2_22b.imgs4_b8"],
+      "unit": "multimodal_prefill",
+      "workload": {"batch":8,"axes":{"b":8,"imgs":4},"generator":"multimodal_prefill.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"last_valid_per_row","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix","readback"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",9],"seq_lens":["i32",8],"input_ids":["i64","$fixture.tokens"],"selected":["i64",8],"placement":["i32","$fixture.placements",2],"pixels":["bf16",8,4,3,"$fixture.height","$fixture.width"],"full.block_table":["i32",8,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"]},
+      "outputs": {"logits":["bf16",8,"$config.vocab_size"]}
+    }
+  }
+}

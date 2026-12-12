@@ -1,0 +1,37 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "openvla_7b",
+    "family": "robotics",
+    "implementation": "openvla_7b.action_token.v1",
+    "slice": "action_token",
+    "checkpoint": {"repo":"openvla/openvla-7b","revision":"47a0ec7fc4ec123775a391911046cf33cf9ed83f","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+    "accuracy": {"policy":"reference_relative.v1","gold":"openvla_7b.action_token.gold.fp32.v1","standard":"openvla_7b.action_token.standard.checkpoint.v1","rows":{"logits":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","policy_head","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"openvla_7b.action_token.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "openvla_7b.cam1_b1.action_token": {
+      "sources": ["megakernels.openvla_7b.cam1_b1"],
+      "unit": "action_token",
+      "workload": {"batch":1,"axes":{"b":1,"cam":1},"generator":"action_token.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"cameras":["bf16",1,1,3,"$fixture.height","$fixture.width"],"observation":["f32",1,"$config.observation_width"],"instruction_ids":["i64",1,"$fixture.prompt"],"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"prior_action_id":["i64",1],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64",1]},
+      "outputs": {"logits":["bf16",1,"$config.action_vocab"]}
+    },
+    "openvla_7b.cam1_b8.action_token": {
+      "sources": ["megakernels.openvla_7b.cam1_b8"],
+      "unit": "action_token",
+      "workload": {"batch":8,"axes":{"b":8,"cam":1},"generator":"action_token.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1,1,1,1,1,1,1,1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"cameras":["bf16",8,1,3,"$fixture.height","$fixture.width"],"observation":["f32",8,"$config.observation_width"],"instruction_ids":["i64",8,"$fixture.prompt"],"positions":["i64",8],"qo_indptr":["i32",9],"seq_lens":["i32",8],"prior_action_id":["i64",8],"full.block_table":["i32",8,"$layout.table_width"],"full.slot_mapping":["i64",8]},
+      "outputs": {"logits":["bf16",8,"$config.action_vocab"]}
+    }
+  }
+}

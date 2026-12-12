@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "f5_tts",
+    "family": "text_to_speech",
+    "implementation": "f5_tts.speech_refine.v1",
+    "slice": "speech_refine",
+    "checkpoint": {"repo":"SWivid/F5-TTS","revision":"84e5a410d9cead4de2f847e7c9369a6440bdfaca","license":"cc-by-nc-4.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"f5_tts.speech_refine.gold.fp32.v1","standard":"f5_tts.speech_refine.standard.checkpoint.v1","rows":{"prediction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"f5_tts.speech_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "f5_tts.t10s_nfe16_b1.speech_refine": {
+      "sources": ["megakernels.f5_tts.t10s_nfe16_b1"],
+      "unit": "speech_refine",
+      "workload": {"batch":1,"axes":{"b":1,"nfe":16,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"noisy":["bf16",1,"$fixture.frames","$config.latent_width"]},
+      "outputs": {"prediction":["bf16",1,"$fixture.frames","$config.latent_width"]}
+    },
+    "f5_tts.t10s_nfe16_b8.speech_refine": {
+      "sources": ["megakernels.f5_tts.t10s_nfe16_b8"],
+      "unit": "speech_refine",
+      "workload": {"batch":8,"axes":{"b":8,"nfe":16,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"noisy":["bf16",8,"$fixture.frames","$config.latent_width"]},
+      "outputs": {"prediction":["bf16",8,"$fixture.frames","$config.latent_width"]}
+    },
+    "f5_tts.t10s_nfe32_b1.speech_refine": {
+      "sources": ["megakernels.f5_tts.t10s_nfe32_b1"],
+      "unit": "speech_refine",
+      "workload": {"batch":1,"axes":{"b":1,"nfe":32,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"noisy":["bf16",1,"$fixture.frames","$config.latent_width"]},
+      "outputs": {"prediction":["bf16",1,"$fixture.frames","$config.latent_width"]}
+    },
+    "f5_tts.t10s_nfe32_b8.speech_refine": {
+      "sources": ["megakernels.f5_tts.t10s_nfe32_b8"],
+      "unit": "speech_refine",
+      "workload": {"batch":8,"axes":{"b":8,"nfe":32,"t":"10s"},"generator":"speech_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"noisy":["bf16",8,"$fixture.frames","$config.latent_width"]},
+      "outputs": {"prediction":["bf16",8,"$fixture.frames","$config.latent_width"]}
+    }
+  }
+}

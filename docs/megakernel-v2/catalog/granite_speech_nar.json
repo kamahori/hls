@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "granite_speech_nar",
+    "family": "speech_recognition",
+    "implementation": "granite_speech_nar.speech_encode.v1",
+    "slice": "speech_encode",
+    "checkpoint": {"repo":"ibm-granite/granite-speech-4.1-2b-nar","revision":"2a43cb08122f9ec35ecfa12f67dc7d8a242dae6d","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"granite_speech_nar.speech_encode.gold.fp32.v1","standard":"granite_speech_nar.speech_encode.standard.checkpoint.v1","rows":{"edit_logits":"last_axis","valid_lengths":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"granite_speech_nar.speech_encode.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "granite_speech_nar.a30s_b1.speech_encode": {
+      "sources": ["megakernels.granite_speech_nar.a30s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"30s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",1,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",1],"task_ids":["i32",1],"hypothesis":["i64",1,"$fixture.words"]},
+      "outputs": {"edit_logits":["bf16",1,"$fixture.words","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "granite_speech_nar.a30s_b8.speech_encode": {
+      "sources": ["megakernels.granite_speech_nar.a30s_b8"],
+      "unit": "speech_encode",
+      "workload": {"batch":8,"axes":{"a":"30s","b":8},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",8,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",8],"task_ids":["i32",8],"hypothesis":["i64",8,"$fixture.words"]},
+      "outputs": {"edit_logits":["bf16",8,"$fixture.words","$config.vocab_size"],"valid_lengths":["i32",8]}
+    },
+    "granite_speech_nar.a5s_b1.speech_encode": {
+      "sources": ["megakernels.granite_speech_nar.a5s_b1"],
+      "unit": "speech_encode",
+      "workload": {"batch":1,"axes":{"a":"5s","b":1},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",1,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",1],"task_ids":["i32",1],"hypothesis":["i64",1,"$fixture.words"]},
+      "outputs": {"edit_logits":["bf16",1,"$fixture.words","$config.vocab_size"],"valid_lengths":["i32",1]}
+    },
+    "granite_speech_nar.a5s_b8.speech_encode": {
+      "sources": ["megakernels.granite_speech_nar.a5s_b8"],
+      "unit": "speech_encode",
+      "workload": {"batch":8,"axes":{"a":"5s","b":8},"generator":"speech_encode.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"features":["f32",8,"$fixture.input_frames","$config.feature_width"],"lengths":["i32",8],"task_ids":["i32",8],"hypothesis":["i64",8,"$fixture.words"]},
+      "outputs": {"edit_logits":["bf16",8,"$fixture.words","$config.vocab_size"],"valid_lengths":["i32",8]}
+    }
+  }
+}

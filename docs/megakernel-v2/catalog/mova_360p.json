@@ -1,0 +1,30 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "mova_360p",
+    "family": "image_and_video_generation",
+    "implementation": "mova_360p.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"OpenMOSS-Team/MOVA-360p","revision":"eab4aa91d6d5eb515e259a0c8533c90062b117a5","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "workload": {"batch":1,"axes":{"dur":"5s","op":"step","res":"360p"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"audio":["bf16",1,"$fixture.audio_frames","$config.audio_channels"]},
+    "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"],"audio_prediction":["bf16",1,"$fixture.audio_frames","$config.audio_channels"]},
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"mova_360p.denoise.gold.fp32.v1","standard":"mova_360p.denoise.standard.checkpoint.v1","rows":{"prediction":"last_axis","audio_prediction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","mask_pairs","guidance_branches","format_metadata"],"baseline":"mova_360p.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "mova_360p.step_res360p_dur5s.denoise": {
+      "sources": ["megakernels.mova_360p.step_res360p_dur5s"],
+      "unit": "denoise"
+    }
+  }
+}

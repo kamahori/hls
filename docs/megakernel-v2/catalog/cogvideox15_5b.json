@@ -1,0 +1,30 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "cogvideox15_5b",
+    "family": "image_and_video_generation",
+    "implementation": "cogvideox15_5b.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"zai-org/CogVideoX1.5-5B","revision":"fdc5267c90b5c06492985b966e43aae984e189e0","license":"other","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "workload": {"batch":1,"axes":{"f":81,"op":"step","res":"768x1360"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"]},
+    "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"]},
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"cogvideox15_5b.denoise.gold.fp32.v1","standard":"cogvideox15_5b.denoise.standard.checkpoint.v1","rows":{"prediction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","mask_pairs","guidance_branches","format_metadata"],"baseline":"cogvideox15_5b.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "cogvideox15_5b.step_res768x1360_f81.denoise": {
+      "sources": ["megakernels.cogvideox15_5b.step_res768x1360_f81"],
+      "unit": "denoise"
+    }
+  }
+}

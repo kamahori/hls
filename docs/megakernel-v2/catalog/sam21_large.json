@@ -1,0 +1,82 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "sam21_large",
+    "family": "vision_encoders_and_perception",
+    "checkpoint": {"repo":"facebook/sam2.1-hiera-large","revision":"665f8e2ad61cf5f53d65644ff27c8ee525124610","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"}
+  },
+  "cases": {
+    "sam21_large.mask_prompts1.mask": {
+      "sources": ["megakernels.sam21_large.mask_prompts1"],
+      "unit": "mask",
+      "implementation": "sam21_large.mask.v1",
+      "slice": "mask",
+      "workload": {"batch":1,"axes":{"op":"mask","prompts":1},"generator":"mask.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",1,3,"$fixture.height","$fixture.width"],"prompts":["bf16",1,1,"$config.prompt_width"]},
+      "outputs": {"mask_logits":["f32",1,1,"$config.mask_height","$config.mask_width"]},
+      "state": [],
+      "accuracy": {"policy":"reference_relative.v1","gold":"sam21_large.mask.gold.fp32.v1","standard":"sam21_large.mask.standard.checkpoint.v1","rows":{"mask_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","format_metadata"],"baseline":"sam21_large.mask.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+    },
+    "sam21_large.mask_prompts16.mask": {
+      "sources": ["megakernels.sam21_large.mask_prompts16"],
+      "unit": "mask",
+      "implementation": "sam21_large.mask.v1",
+      "slice": "mask",
+      "workload": {"batch":1,"axes":{"op":"mask","prompts":16},"generator":"mask.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",1,3,"$fixture.height","$fixture.width"],"prompts":["bf16",1,16,"$config.prompt_width"]},
+      "outputs": {"mask_logits":["f32",1,16,"$config.mask_height","$config.mask_width"]},
+      "state": [],
+      "accuracy": {"policy":"reference_relative.v1","gold":"sam21_large.mask.gold.fp32.v1","standard":"sam21_large.mask.standard.checkpoint.v1","rows":{"mask_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","format_metadata"],"baseline":"sam21_large.mask.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+    },
+    "sam21_large.mask_prompts4.mask": {
+      "sources": ["megakernels.sam21_large.mask_prompts4"],
+      "unit": "mask",
+      "implementation": "sam21_large.mask.v1",
+      "slice": "mask",
+      "workload": {"batch":1,"axes":{"op":"mask","prompts":4},"generator":"mask.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"pixels":["f32",1,3,"$fixture.height","$fixture.width"],"prompts":["bf16",1,4,"$config.prompt_width"]},
+      "outputs": {"mask_logits":["f32",1,4,"$config.mask_height","$config.mask_width"]},
+      "state": [],
+      "accuracy": {"policy":"reference_relative.v1","gold":"sam21_large.mask.gold.fp32.v1","standard":"sam21_large.mask.standard.checkpoint.v1","rows":{"mask_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","format_metadata"],"baseline":"sam21_large.mask.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+    },
+    "sam21_large.trackframe_objs1.track_frame": {
+      "sources": ["megakernels.sam21_large.trackframe_objs1"],
+      "unit": "track_frame",
+      "implementation": "sam21_large.track_frame.v1",
+      "slice": "track_frame",
+      "workload": {"batch":1,"axes":{"objs":1,"op":"trackframe"},"generator":"track_frame.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"pixels":["f32",1,3,"$fixture.height","$fixture.width"],"prompts":["bf16",1,1,"$config.prompt_width"],"tracking.state_indices":["i32",1]},
+      "outputs": {"mask_logits":["f32",1,1,"$config.mask_height","$config.mask_width"]},
+      "state": [{"group":"tracking","kind":"tracking","layers":"$layout.tracking.layers","instances":1,"tensors":{"objects":["bf16",3,1,"$config.tracking.frames","$config.tracking.width"],"frame":["i32",3,1]},"read":"tracking.state_indices","write":"tracking.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"sam21_large.track_frame.gold.fp32.v1","standard":"sam21_large.track_frame.standard.checkpoint.v1","rows":{"mask_logits":"last_axis","tracking.objects":"last_axis","tracking.frame":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","tracking_io_and_update","format_metadata"],"baseline":"sam21_large.track_frame.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+    },
+    "sam21_large.trackframe_objs8.track_frame": {
+      "sources": ["megakernels.sam21_large.trackframe_objs8"],
+      "unit": "track_frame",
+      "implementation": "sam21_large.track_frame.v1",
+      "slice": "track_frame",
+      "workload": {"batch":1,"axes":{"objs":8,"op":"trackframe"},"generator":"track_frame.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory"]},
+      "inputs": {"pixels":["f32",1,3,"$fixture.height","$fixture.width"],"prompts":["bf16",1,8,"$config.prompt_width"],"tracking.state_indices":["i32",1]},
+      "outputs": {"mask_logits":["f32",1,8,"$config.mask_height","$config.mask_width"]},
+      "state": [{"group":"tracking","kind":"tracking","layers":"$layout.tracking.layers","instances":1,"tensors":{"objects":["bf16",3,8,"$config.tracking.frames","$config.tracking.width"],"frame":["i32",3,1]},"read":"tracking.state_indices","write":"tracking.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}],
+      "accuracy": {"policy":"reference_relative.v1","gold":"sam21_large.track_frame.gold.fp32.v1","standard":"sam21_large.track_frame.standard.checkpoint.v1","rows":{"mask_logits":"last_axis","tracking.objects":"last_axis","tracking.frame":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+      "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","tracking_io_and_update","format_metadata"],"baseline":"sam21_large.track_frame.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+      "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+    }
+  }
+}

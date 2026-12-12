@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "sana_sprint_16b",
+    "family": "image_and_video_generation",
+    "implementation": "sana_sprint_16b.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers","revision":"19683c58b7ea290e55cedd8950ae1d86ada7ef96","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"sana_sprint_16b.denoise.gold.fp32.v1","standard":"sana_sprint_16b.denoise.standard.checkpoint.v1","rows":{"prediction":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","visual_graph","pixels_or_patches","projections","mask_pairs","guidance_branches","format_metadata"],"baseline":"sana_sprint_16b.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "sana_sprint_16b.loop_r1024_steps1_b1.denoise": {
+      "sources": ["megakernels.sana_sprint_16b.loop_r1024_steps1_b1"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"b":1,"op":"loop","r":1024,"steps":1},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"]},
+      "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"]}
+    },
+    "sana_sprint_16b.loop_r1024_steps1_b8.denoise": {
+      "sources": ["megakernels.sana_sprint_16b.loop_r1024_steps1_b8"],
+      "unit": "denoise",
+      "workload": {"batch":8,"axes":{"b":8,"op":"loop","r":1024,"steps":1},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"noisy":["bf16",8,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"]},
+      "outputs": {"prediction":["bf16",8,"$fixture.latent_tokens","$config.channels"]}
+    },
+    "sana_sprint_16b.loop_r1024_steps2_b1.denoise": {
+      "sources": ["megakernels.sana_sprint_16b.loop_r1024_steps2_b1"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"b":1,"op":"loop","r":1024,"steps":2},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"]},
+      "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"]}
+    },
+    "sana_sprint_16b.loop_r1024_steps2_b8.denoise": {
+      "sources": ["megakernels.sana_sprint_16b.loop_r1024_steps2_b8"],
+      "unit": "denoise",
+      "workload": {"batch":8,"axes":{"b":8,"op":"loop","r":1024,"steps":2},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"noisy":["bf16",8,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"]},
+      "outputs": {"prediction":["bf16",8,"$fixture.latent_tokens","$config.channels"]}
+    },
+    "sana_sprint_16b.loop_r1024_steps4_b1.denoise": {
+      "sources": ["megakernels.sana_sprint_16b.loop_r1024_steps4_b1"],
+      "unit": "denoise",
+      "workload": {"batch":1,"axes":{"b":1,"op":"loop","r":1024,"steps":4},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",1],"noisy":["bf16",1,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"]},
+      "outputs": {"prediction":["bf16",1,"$fixture.latent_tokens","$config.channels"]}
+    },
+    "sana_sprint_16b.loop_r1024_steps4_b8.denoise": {
+      "sources": ["megakernels.sana_sprint_16b.loop_r1024_steps4_b8"],
+      "unit": "denoise",
+      "workload": {"batch":8,"axes":{"b":8,"op":"loop","r":1024,"steps":4},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"time":["f32",8],"noisy":["bf16",8,"$fixture.latent_tokens","$config.channels"],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"]},
+      "outputs": {"prediction":["bf16",8,"$fixture.latent_tokens","$config.channels"]}
+    }
+  }
+}

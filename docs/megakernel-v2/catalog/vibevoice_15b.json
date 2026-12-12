@@ -1,0 +1,45 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "vibevoice_15b",
+    "family": "text_to_speech",
+    "implementation": "vibevoice_15b.speech_frame.v1",
+    "slice": "speech_frame",
+    "checkpoint": {"repo":"microsoft/VibeVoice-1.5B","revision":"c00898d257e6b46004e3e2866a47534085fb685a","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"positions":["i64",1],"qo_indptr":["i32",2],"seq_lens":["i32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"prior_latent":["bf16",1,"$config.latent_width"],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64",1]},
+    "outputs": {"latent_parameters":["bf16",1,"$config.parameter_width"]},
+    "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null}],
+    "accuracy": {"policy":"reference_relative.v1","gold":"vibevoice_15b.speech_frame.gold.fp32.v1","standard":"vibevoice_15b.speech_frame.standard.checkpoint.v1","rows":{"latent_parameters":"last_axis","full.k":"token_head","full.v":"token_head"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","temporal_and_depth_heads","allowed_pairs","paged_kv_io_and_update","format_metadata"],"baseline":"vibevoice_15b.speech_frame.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "vibevoice_15b.t10min_spk1.speech_frame": {
+      "sources": ["megakernels.vibevoice_15b.t10min_spk1"],
+      "unit": "speech_frame",
+      "workload": {"batch":1,"axes":{"spk":1,"t":"10min"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]}
+    },
+    "vibevoice_15b.t10min_spk4.speech_frame": {
+      "sources": ["megakernels.vibevoice_15b.t10min_spk4"],
+      "unit": "speech_frame",
+      "workload": {"batch":1,"axes":{"spk":4,"t":"10min"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]}
+    },
+    "vibevoice_15b.t60s_spk1.speech_frame": {
+      "sources": ["megakernels.vibevoice_15b.t60s_spk1"],
+      "unit": "speech_frame",
+      "workload": {"batch":1,"axes":{"spk":1,"t":"60s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]}
+    },
+    "vibevoice_15b.t60s_spk4.speech_frame": {
+      "sources": ["megakernels.vibevoice_15b.t60s_spk4"],
+      "unit": "speech_frame",
+      "workload": {"batch":1,"axes":{"spk":4,"t":"60s"},"generator":"speech_frame.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":[1],"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]}
+    }
+  }
+}

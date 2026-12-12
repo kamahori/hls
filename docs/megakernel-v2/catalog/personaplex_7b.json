@@ -1,0 +1,46 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "personaplex_7b",
+    "family": "full_duplex_and_speech_to_speech",
+    "implementation": "personaplex_7b.duplex_chunk.v1",
+    "slice": "duplex_chunk",
+    "checkpoint": {"repo":"nvidia/personaplex-7b-v1","revision":"fdaf4090a61cb315c138a1faee287ffd6c716309","license":"other","gated":"auto"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "accuracy": {"policy":"reference_relative.v1","gold":"personaplex_7b.duplex_chunk.gold.fp32.v1","standard":"personaplex_7b.duplex_chunk.standard.checkpoint.v1","rows":{"text_logits":"last_axis","code_logits":"last_axis","full.k":"token_head","full.v":"token_head","stream.history":"last_axis","stream.offset":"exact"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","temporal_and_depth_heads","allowed_pairs","paged_kv_io_and_update","stream_io_and_update","format_metadata"],"baseline":"personaplex_7b.duplex_chunk.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats","state_layout_and_masks"]
+  },
+  "cases": {
+    "personaplex_7b.frame80ms_conv1.duplex_chunk": {
+      "sources": ["megakernels.personaplex_7b.frame80ms_conv1"],
+      "unit": "duplex_chunk",
+      "workload": {"batch":1,"axes":{"conv":1,"op":"frame80ms"},"generator":"duplex_chunk.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",2],"seq_lens":["i32",1],"conditioning":["bf16",1,"$fixture.prompt","$config.condition_width"],"user_audio":["f32",1,"$fixture.samples"],"prior_text":["i64",1],"previous_codes":["i64",1,"$config.codebooks"],"teacher_codes":["i64",1,"$config.codebooks"],"full.block_table":["i32",1,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"],"stream.state_indices":["i32",1]},
+      "outputs": {"text_logits":["bf16",1,"$config.vocab_size"],"code_logits":["bf16",1,"$config.codebooks","$config.code_vocab"]},
+      "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null},{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",3,"$config.stream.channels","$config.stream.history"],"offset":["i64",3,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "personaplex_7b.frame80ms_conv32.duplex_chunk": {
+      "sources": ["megakernels.personaplex_7b.frame80ms_conv32"],
+      "unit": "duplex_chunk",
+      "workload": {"batch":32,"axes":{"conv":32,"op":"frame80ms"},"generator":"duplex_chunk.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",33],"seq_lens":["i32",32],"conditioning":["bf16",32,"$fixture.prompt","$config.condition_width"],"user_audio":["f32",32,"$fixture.samples"],"prior_text":["i64",32],"previous_codes":["i64",32,"$config.codebooks"],"teacher_codes":["i64",32,"$config.codebooks"],"full.block_table":["i32",32,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"],"stream.state_indices":["i32",32]},
+      "outputs": {"text_logits":["bf16",32,"$config.vocab_size"],"code_logits":["bf16",32,"$config.codebooks","$config.code_vocab"]},
+      "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null},{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",34,"$config.stream.channels","$config.stream.history"],"offset":["i64",34,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    },
+    "personaplex_7b.frame80ms_conv8.duplex_chunk": {
+      "sources": ["megakernels.personaplex_7b.frame80ms_conv8"],
+      "unit": "duplex_chunk",
+      "workload": {"batch":8,"axes":{"conv":8,"op":"frame80ms"},"generator":"duplex_chunk.fixtures.v1","calls":1,"context_capacity":"$fixture.context","initial_lengths":"$fixture.prefix_lengths","query_lengths":"$fixture.query_lengths","selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls","reset","reorder","reuse","continuation","inactive","independent_trajectory","ragged","page_boundary","shared_prefix"]},
+      "inputs": {"positions":["i64","$fixture.tokens"],"qo_indptr":["i32",9],"seq_lens":["i32",8],"conditioning":["bf16",8,"$fixture.prompt","$config.condition_width"],"user_audio":["f32",8,"$fixture.samples"],"prior_text":["i64",8],"previous_codes":["i64",8,"$config.codebooks"],"teacher_codes":["i64",8,"$config.codebooks"],"full.block_table":["i32",8,"$layout.table_width"],"full.slot_mapping":["i64","$fixture.tokens"],"stream.state_indices":["i32",8]},
+      "outputs": {"text_logits":["bf16",8,"$config.vocab_size"],"code_logits":["bf16",8,"$config.codebooks","$config.code_vocab"]},
+      "state": [{"group":"full","kind":"paged_kv","layers":"$layout.full.layers","instances":"$layout.full.instances","tensors":{"k":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"],"v":["bf16","$layout.pool_pages",16,"$config.full.kv_heads","$config.full.head_dim"]},"read":"full.block_table","write":"full.slot_mapping","update":"append","page_size":16,"pool_pages":"$layout.pool_pages","layout":"NHD","key_transform":"$graph.full.key_transform","window":null},{"group":"stream","kind":"stream","layers":"$layout.stream.layers","instances":"$layout.stream.instances","tensors":{"history":["bf16",10,"$config.stream.channels","$config.stream.history"],"offset":["i64",10,1]},"read":"stream.state_indices","write":"stream.state_indices","update":"shift","page_size":null,"pool_pages":null,"layout":"slot_major","key_transform":null,"window":null}]
+    }
+  }
+}

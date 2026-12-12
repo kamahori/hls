@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "timesfm25",
+    "family": "time_series",
+    "implementation": "timesfm25.forecast.v1",
+    "slice": "forecast",
+    "checkpoint": {"repo":"google/timesfm-2.5-200m-pytorch","revision":"1d952420fba87f3c6dee4f240de0f1a0fbc790e3","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"timesfm25.forecast.gold.fp32.v1","standard":"timesfm25.forecast.standard.checkpoint.v1","rows":{"forecast":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","context_encoder","distribution_head","format_metadata"],"baseline":"timesfm25.forecast.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "timesfm25.ctx16k_series1.forecast": {
+      "sources": ["megakernels.timesfm25.ctx16k_series1"],
+      "unit": "forecast",
+      "workload": {"batch":1,"axes":{"ctx":"16k","series":1},"generator":"forecast.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"context":["f32",1,16384],"observed":["bool",1,16384],"time_features":["f32",1,16384,"$config.time_width"]},
+      "outputs": {"forecast":["f32",1,"$config.patch","$config.parameters"]}
+    },
+    "timesfm25.ctx16k_series1024.forecast": {
+      "sources": ["megakernels.timesfm25.ctx16k_series1024"],
+      "unit": "forecast",
+      "workload": {"batch":1024,"axes":{"ctx":"16k","series":1024},"generator":"forecast.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"context":["f32",1024,16384],"observed":["bool",1024,16384],"time_features":["f32",1024,16384,"$config.time_width"]},
+      "outputs": {"forecast":["f32",1024,"$config.patch","$config.parameters"]}
+    },
+    "timesfm25.ctx512_series1.forecast": {
+      "sources": ["megakernels.timesfm25.ctx512_series1"],
+      "unit": "forecast",
+      "workload": {"batch":1,"axes":{"ctx":512,"series":1},"generator":"forecast.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"context":["f32",1,512],"observed":["bool",1,512],"time_features":["f32",1,512,"$config.time_width"]},
+      "outputs": {"forecast":["f32",1,"$config.patch","$config.parameters"]}
+    },
+    "timesfm25.ctx512_series1024.forecast": {
+      "sources": ["megakernels.timesfm25.ctx512_series1024"],
+      "unit": "forecast",
+      "workload": {"batch":1024,"axes":{"ctx":512,"series":1024},"generator":"forecast.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"context":["f32",1024,512],"observed":["bool",1024,512],"time_features":["f32",1024,512,"$config.time_width"]},
+      "outputs": {"forecast":["f32",1024,"$config.patch","$config.parameters"]}
+    }
+  }
+}

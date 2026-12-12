@@ -1,0 +1,37 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "rfdiffusion",
+    "family": "biology",
+    "implementation": "rfdiffusion.structure_refine.v1",
+    "slice": "structure_refine",
+    "checkpoint": {"repo":"github:RosettaCommons/RFdiffusion","revision":null,"license":null,"gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"rfdiffusion.structure_refine.gold.fp32.v1","standard":"rfdiffusion.structure_refine.standard.checkpoint.v1","rows":{"update":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","sequence_graph","interaction_terms","prediction_heads","format_metadata"],"baseline":"rfdiffusion.structure_refine.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","pin_checkpoint","operand_formats"]
+  },
+  "cases": {
+    "rfdiffusion.n100_denoisestep.structure_refine": {
+      "sources": ["megakernels.rfdiffusion.n100_denoisestep"],
+      "unit": "structure_refine",
+      "workload": {"batch":1,"axes":{"n":100,"op":"denoisestep"},"generator":"structure_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"single":["bf16",1,100,"$config.width"],"pair":["bf16",1,100,100,"$config.pair_width"],"coordinates":["f32",1,100,"$config.sites",3],"time":["f32",1]},
+      "outputs": {"update":["f32",1,100,"$config.sites",3]}
+    },
+    "rfdiffusion.n300_denoisestep.structure_refine": {
+      "sources": ["megakernels.rfdiffusion.n300_denoisestep"],
+      "unit": "structure_refine",
+      "workload": {"batch":1,"axes":{"n":300,"op":"denoisestep"},"generator":"structure_refine.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"single":["bf16",1,300,"$config.width"],"pair":["bf16",1,300,300,"$config.pair_width"],"coordinates":["f32",1,300,"$config.sites",3],"time":["f32",1]},
+      "outputs": {"update":["f32",1,300,"$config.sites",3]}
+    }
+  }
+}

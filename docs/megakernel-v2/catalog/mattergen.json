@@ -1,0 +1,35 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "mattergen",
+    "family": "weather_physics_and_other_science",
+    "implementation": "mattergen.denoise.v1",
+    "slice": "denoise",
+    "checkpoint": {"repo":"microsoft/mattergen","revision":"5244495dd9a979ff71abc7548a0b14b9deb0069a","license":"mit","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "inputs": {"time":["f32",64],"coordinates":["f32",64,"$fixture.sites",3],"lattice":["f32",64,3,3],"types":["i64",64,"$fixture.sites"]},
+    "outputs": {"coordinate_update":["f32",64,"$fixture.sites",3],"lattice_update":["f32",64,3,3],"type_logits":["bf16",64,"$fixture.sites","$config.classes"]},
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"mattergen.denoise.gold.fp32.v1","standard":"mattergen.denoise.standard.checkpoint.v1","rows":{"coordinate_update":"last_axis","lattice_update":"last_axis","type_logits":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","periodic_graph","message_passing","prediction_heads","format_metadata"],"baseline":"mattergen.denoise.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "mattergen.b64_loop1000.denoise": {
+      "sources": ["megakernels.mattergen.b64_loop1000"],
+      "unit": "denoise",
+      "workload": {"batch":64,"axes":{"b":64,"op":"loop1000"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    },
+    "mattergen.b64_step.denoise": {
+      "sources": ["megakernels.mattergen.b64_step"],
+      "unit": "denoise",
+      "workload": {"batch":64,"axes":{"b":64,"op":"step"},"generator":"denoise.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"one_timestep_per_fixture","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]}
+    }
+  }
+}

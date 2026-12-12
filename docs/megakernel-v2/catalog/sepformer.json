@@ -1,0 +1,51 @@
+{
+  "shared": {
+    "version": 2,
+    "status": "design",
+    "model": "sepformer",
+    "family": "other_speech_and_audio",
+    "implementation": "sepformer.audio_forward.v1",
+    "slice": "audio_forward",
+    "checkpoint": {"repo":"speechbrain/sepformer-wsj02mix","revision":"3a2826343a10e2d2e8a75f79aeab5ff3a2473531","license":"apache-2.0","gated":"none"},
+    "auxiliary": null,
+    "method": null,
+    "hardware": {"kind":"B200","count":1,"memory_gb":180,"partition":"single","outputs":"replicated"},
+    "precision": {"weights":"$config.precision","activations":"$graph.activations","cache":"bf16","graph":"checkpoint.v1","rules":["operand_map"],"reference":"fp32","tf32":false},
+    "weights": "read_only_named_tensors_and_metadata",
+    "state": [],
+    "accuracy": {"policy":"reference_relative.v1","gold":"sepformer.audio_forward.gold.fp32.v1","standard":"sepformer.audio_forward.standard.checkpoint.v1","rows":{"sources":"last_axis"},"bounds":"required_per_output_and_bucket","unchanged":"bitwise"},
+    "measurement": {"cost":["compulsory_bytes","acoustic_graph","valid_samples","projections","format_metadata"],"baseline":"sepformer.audio_forward.baseline.v1","score":"sol","score_status":"unranked","max_launches_per_gpu":1,"warmup":5,"repeats":30,"timer":"synchronized_wall","workspace_cap_bytes":21474836480,"audit":"trusted_device_trace"},
+    "agent": {"abi":"build_step.v2","hardware":"references/hardware/B200/README.md","contract":"bundle.json","brief":"AGENT.md"},
+    "requires": ["tensor_inventory","reference_graph","fixture_commitments","environment","capacity_check","error_bounds","held_out_controls","device_profile","cost_trace","trusted_audit","baseline_run","operand_formats"]
+  },
+  "cases": {
+    "sepformer.a30s_spk2_b1.audio_forward": {
+      "sources": ["megakernels.sepformer.a30s_spk2_b1"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"30s","b":1,"spk":2},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+      "outputs": {"sources":["f32",1,2,"$fixture.samples"]}
+    },
+    "sepformer.a30s_spk2_b8.audio_forward": {
+      "sources": ["megakernels.sepformer.a30s_spk2_b8"],
+      "unit": "audio_forward",
+      "workload": {"batch":8,"axes":{"a":"30s","b":8,"spk":2},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",8,"$fixture.samples"],"lengths":["i32",8]},
+      "outputs": {"sources":["f32",8,2,"$fixture.samples"]}
+    },
+    "sepformer.a4s_spk2_b1.audio_forward": {
+      "sources": ["megakernels.sepformer.a4s_spk2_b1"],
+      "unit": "audio_forward",
+      "workload": {"batch":1,"axes":{"a":"4s","b":1,"spk":2},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",1,"$fixture.samples"],"lengths":["i32",1]},
+      "outputs": {"sources":["f32",1,2,"$fixture.samples"]}
+    },
+    "sepformer.a4s_spk2_b8.audio_forward": {
+      "sources": ["megakernels.sepformer.a4s_spk2_b8"],
+      "unit": "audio_forward",
+      "workload": {"batch":8,"axes":{"a":"4s","b":8,"spk":2},"generator":"audio_forward.fixtures.v1","calls":1,"context_capacity":null,"initial_lengths":null,"query_lengths":null,"selection":"all_valid","dev_sessions":1,"test_sessions":4,"reset":"fresh_session","probes":["held_out","fresh_scratch","negative_controls"]},
+      "inputs": {"waveform":["f32",8,"$fixture.samples"],"lengths":["i32",8]},
+      "outputs": {"sources":["f32",8,2,"$fixture.samples"]}
+    }
+  }
+}

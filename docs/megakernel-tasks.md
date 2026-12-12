@@ -1,6 +1,6 @@
 # Megakernel tasks (draft)
 
-> The [v2 bundle design](megakernel-bundles-v2.md) maps this catalog to GPU-resident inference steps. This page describes the existing implementation.
+> The [v2 bundle design](megakernel-bundles-v2.md) maps this catalog to GPU-resident inference steps. The [V2 catalog](megakernel-v2/README.md) contains per-model designs and export commands. This page describes the existing implementation.
 
 A megakernel task asks the agent for a decode server for one model whose decode loop runs the
 whole forward pass in at most one GPU kernel launch per token on each GPU. The tasks grew out of
