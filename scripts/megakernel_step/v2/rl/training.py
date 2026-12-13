@@ -13,6 +13,7 @@ import uuid
 
 from ..checks import Review
 from ..schema import digest
+from .sol import SCHEME
 from .suite import HERE, IMAGE, read
 
 
@@ -110,7 +111,7 @@ def training_episode(sample, result):
         ):
             raise Review("invalid action alignment")
         action["loss_mask"] = [0] * len(p) + [1] * len(y)
-    if not 0 <= result["reward"] <= 1:
+    if result.get("reward_scheme") != SCHEME or not 0 <= result["reward"] <= 1:
         raise Review("invalid terminal reward")
     return {
         "policy": meta["policy"],
@@ -133,6 +134,7 @@ def training_episode(sample, result):
         ),
         "task": meta["task"],
         "reward": result["reward"],
+        "reward_scheme": SCHEME,
         "status": result["status"],
         "seed": result["seed"],
         "profile": result["profile"],
@@ -154,6 +156,8 @@ def group_summary(folder, size):
         signature = tuple(t[k] for k in ("task", "profile", "policy", "revision", "setup", "seed"))
         if (
             result.get("split") != "train"
+            or result.get("reward_scheme") != SCHEME
+            or t.get("reward_scheme") != SCHEME
             or not result.get("done")
             or any(
                 t[k] != result[k] for k in ("agent", "policy", "reward", "status", "task", "profile", "seed")
@@ -171,6 +175,7 @@ def group_summary(folder, size):
     return {
         "status": "ready" if sd else "flat",
         "size": size,
+        "reward_scheme": SCHEME,
         "mean": avg,
         "std": sd,
         "members": [

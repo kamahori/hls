@@ -132,7 +132,7 @@ def grade_one(args, k, env, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
-    for act in ("list", "fetch", "capture", "baseline", "seal", "export", "sample", "grade"):
+    for act in ("list", "fetch", "capture", "baseline", "sol", "seal", "export", "sample", "grade"):
         s = subs.add_parser(act)
         if act not in ("list", "seal", "fetch"):
             s.add_argument("--key", choices=KEYS, action="append")
@@ -231,6 +231,10 @@ def main():
         from .baseline import prepare_baselines
 
         print(prepare_baselines(args.root, args.hub, keys))
+    elif args.action == "sol":
+        from .trace import prepare_sol
+
+        prepare_sol(args.root, args.hub, keys)
     elif args.action == "seal":
         from .env import freeze_profiles
 

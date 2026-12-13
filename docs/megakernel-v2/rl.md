@@ -41,11 +41,12 @@ export HF_HUB_OFFLINE=1
 bank=(--root "$RUN/banks" --hub "$HUB")
 "${gpu[@]}" "${pilot[@]}" capture "${bank[@]}" --data "$RUN/data" --seed 1337 --fit 6
 "${gpu[@]}" "${pilot[@]}" baseline "${bank[@]}"
+"${gpu[@]}" "${pilot[@]}" sol "${bank[@]}"
 "${pilot[@]}" seal --root "$RUN/banks" > "$RUN/commitment"
 "${pilot[@]}" export "${bank[@]}" --out "$RUN/tasks"
 ```
 
-Set your Slurm partition and account as appropriate. Place the OpenCode executable at `$OPENCODE` before sampling. The developer controls the trusted commitment file. Store it separately from mutable job output. A failed screening is a hold for investigation. Keep the bounds frozen during evaluation. The CLI accepts repeatable `--key` filters for capture, baseline, export, sample and grade. Sealing requires all 20 profiles.
+Set your Slurm partition and account as appropriate. Place the OpenCode executable at `$OPENCODE` before sampling. The developer controls the trusted commitment file. Store it separately from mutable job output. A failed screening is a hold for investigation. Keep the bounds frozen during evaluation. The CLI accepts repeatable `--key` filters for capture, baseline, sol, export, sample and grade. Sealing requires all 20 profiles.
 
 ## Collect and grade
 
@@ -81,7 +82,32 @@ The screened [accuracy gate](provisioning.md#screening-and-replay) fits six sess
 
 Missing, invalid, timed-out, noncompiling, incorrect or failed device submissions earn zero. Compilation has a 90-second limit. The worker allows 120 seconds per exchange and 600 seconds overall. Service errors, missing evidence, drift and audit failures require investigation. Exclude these from policy statistics. A timed-out coding episode has no complete action trajectory. Only development and compile errors expose diagnostics. Never forward private logs, example identities or captured tokens to a policy.
 
-For a correct submission take the geometric mean across sessions of `b / (b + t)`, where `b` and `t` are the matched eager and candidate medians. Equal speed earns 0.5. Both use synchronized wall time, five warmups and thirty timed repeats per call. Data transfer, verification and state restoration are outside the timing window. The decoder baseline assembles the contiguous prefix before timing and includes appending the new rows. AST includes feature extraction. Hardware load and clocks affect the comparison. These development rewards are unsuitable for cross-machine ranking. Use isolated, disposable GPU workers with operator-controlled images and data. Docker and the launch checks alone do not certify hostile CUDA code as safe.
+### Speed-of-light reward
+
+The pilot uses `sol.gb300.v1`. Every scored call must first pass correctness and the launch audit. The [private reference trace](../../scripts/megakernel_step/v2/rl/trace.py) counts logical work for the pinned model and input. The [memory model](../../scripts/megakernel_step/v2/rl/traffic.py) counts bytes under a streaming assumption. The [reward implementation](../../scripts/megakernel_step/v2/rl/sol.py) applies the [V2 roofline](../megakernel-bundles-v2.md#speed-of-light-sol) to each step.
+
+```text
+sol_seconds = max((weight_bytes + io_bytes + kv_bytes) / 8e12,
+                  dense_bf16_flops / 2.5e15,
+                  fp32_equivalent_flops / 80e12)
+raw_efficiency = sol_seconds / median_step_seconds
+step_credit = min(1, raw_efficiency)
+reward = geometric_mean(step_credit over all graded calls)
+```
+
+These rates use the individual GB300 column in the [Blackwell Ultra datasheet](https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-ultra-datasheet?lx=AJq6FY). The [NVL72 specifications](https://www.nvidia.com/en-us/data-center/gb300-nvl72/) report sparse Tensor Core throughput. The profile uses half that per-GPU rate for dense BF16. FP32 uses the scalar peak with TF32 disabled. Eager timings remain available for diagnostics and have no influence on the credit.
+
+Each step uses its own median of 30 synchronized measurements after five warmups. For two SmolLM2 training sessions this yields 16 ratios, one for each of the eight successive calls per session. A submission that takes four times the estimated SOL time on every step earns 0.25. Data transfer, verification, page remapping checks and state restoration stay outside the timing window. Private evidence retains each uncapped value in `sol_efficiency` and sets `sol_review` if any exceeds 1. Investigate these outliers before comparing runs.
+
+The profile assumes one streaming read of active checkpoint tensors in their stored dtypes. It counts only the requested tower or codec direction, distinct embedding and codebook rows for lookups, full active tables for searches, and one copy of a tied LM head. Each paged step reads distinct live physical KV rows and writes the new rows. Unused pages, scratch and avoidable intermediates receive no credit. Right-padded embeddings use the valid prefix for compute. A multiply-add counts as two operations. Attention follows the allowed query-key pairs. The trace also handles grouped and transposed convolution, recurrent matrices, codebook search and the AST log-mel front end.
+
+This is a performance model for training. Direct convolution, scalar equivalents for reductions and nonlinearities, streaming weights and ideal overlap are approximations. Cache residency, different algorithms and precision choices can exceed estimates. The ratio estimates efficiency under these assumptions and cannot measure actual GPU utilization. Changes to reference operations, rates or accounting require a new scheme and fresh profiles. Unknown operations, unexpected layer counts, missing calls or mismatched devices stop grading. Keep worker images and hardware fixed. Use isolated, disposable GPU workers with operator-controlled images and data. Docker and the launch checks alone do not certify hostile CUDA code as safe.
+
+### Updating an existing bank
+
+Keep a copy of the old `profiles.json` and commitment for reproducibility. With the original baselines and fixture bank, run the `sol`, `seal` and `export` commands above, using a fresh export directory. Each sealed profile commits to all call costs, hardware rates, the scheme and the prior baseline digest, which binds the gate, checkpoint and tensor table. The `reward_scheme` field identifies the scheme in grading records and training trajectories. The group reducer rejects older reward schemes. For a previously verified submission, rescore its original ordered timing samples only after matching the old profile digest to the new profile's `baseline` field and checking the recorded accuracy and launch evidence.
+
+In the 20-task GB300 pilot, two independent traces matched across all 211 graded sessions and 288 individual steps. The first SmolLM2 step has a modeled time of 174.15 microseconds, rising to 174.44 microseconds by step eight. The 32-token Qwen3 embedding is bandwidth limited at about 110.12 microseconds. The 512-token embedding is compute limited at 192.44 microseconds. These numbers describe the frozen examples and model assumptions.
 
 ## GB300 pilot measurements
 
@@ -106,4 +132,4 @@ Both passes used a 49,152-token server limit. Seven thinking-disabled sessions e
 
 A from-scratch MiniLM episode with thinking disabled used all 18 steps without submitting. Its 8,819 generated tokens each had a matching log probability and an active loss-mask position. Its training reward was zero.
 
-A private completion exercise removed both warp-wide reductions from a working SmolLM2 decoder. Two independent Qwen attempts with a ten-step limit compiled. On the same two training sessions one passed 600 audited launches and earned 0.85065. The other failed numerical correctness and earned zero. The normalized advantages were +1 and −1. This demonstrates a complete training group on a smaller coding problem. Neither attempt contributes to the held-out results.
+A private completion exercise removed both warp-wide reductions from a working SmolLM2 decoder. Two independent Qwen attempts with a ten-step limit compiled. On the same two training sessions one passed 600 audited launches and earned 0.85065 under the original eager-relative reward. The other failed numerical correctness and earned zero. Regrading both submissions on a GB300 with the same training seed produced SOL rewards of 0.03665 and 0. The normalized advantages remained +1 and −1, with identical recorded training tokens. This demonstrates a complete training group on a smaller coding problem. Neither attempt contributes to the held-out results.

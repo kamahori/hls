@@ -4,11 +4,11 @@ import hashlib
 import math
 from pathlib import Path
 import random
-import statistics
 import tempfile
 
 from ..checks import Review
 from ..schema import digest
+from .sol import SCHEME, reward, validate
 from .runner import Rejected, compile_cuda, submission, worker
 from .suite import IMAGE, contract, export, pilot, read, table, weights, write
 
@@ -26,22 +26,6 @@ def sessions(gate, split, seed):
             raise Review("overlapping or incomplete training pool")
         return random.Random(seed).sample(ids, 2)
     return list(ids)
-
-
-def reward(samples, measured):
-    values = []
-    for h, times in measured.items():
-        ref = samples[h]
-        if not times or any(not math.isfinite(t) or t <= 0 for t in times):
-            raise Review("invalid timing data")
-        t = statistics.median(times)
-        b = ref["median_ns"]
-        if not (math.isfinite(t) and t > 0 and math.isfinite(b) and b > 0) or len(times) != len(ref["ns"]):
-            raise Review("invalid or unmatched profile")
-        values.append(b / (b + t))
-    if not values:
-        raise Review("empty measurement")
-    return statistics.geometric_mean(values)
 
 
 def verify(driver, spec, gate, s, remap=False):
@@ -74,15 +58,20 @@ def verify(driver, spec, gate, s, remap=False):
     return error
 
 
+def profiles(d, bank, gate):
+    if not (bank / "sol.json").is_file():
+        raise Review("missing SOL profile, run sol and seal")
+    baseline = read(bank / "baseline.json")
+    sol = read(bank / "sol.json")
+    return baseline, sol, validate(d, gate, baseline, sol)
+
+
 def freeze_profiles(root):
     """Seal after provisioning. Keep this file and its digest outside the agent workspace."""
     commits = {}
     for k, d in pilot().items():
         _, gate, _ = contract(d, root)
-        baseline = read(root / k / "baseline.json")
-        if baseline["gate"] != digest(gate) or baseline["key"] != k:
-            raise Review("profile drift")
-        commits[k] = digest(baseline)
+        _, _, commits[k] = profiles(d, root / k, gate)
     write(root / "profiles.json", commits)
     return digest(commits)
 
@@ -101,16 +90,9 @@ class MegakernelEnv:
         self.bank = self.root / key
         self.split = split
         self.spec, self.gate, _ = contract(self.d, self.root)
-        self.baseline = read(self.bank / "baseline.json")
-        if (
-            digest(self.baseline) != commitment
-            or self.baseline["gate"] != digest(self.gate)
-            or self.baseline["key"] != key
-            or self.baseline["track"] != "cuda-device.v1"
-            or self.baseline["warmups"] != 5
-            or self.baseline["repeats"] != 30
-        ):
-            raise Review("profile mismatch")
+        self.baseline, self.sol, actual = profiles(self.d, self.bank, self.gate)
+        if actual != commitment:
+            raise Review("SOL commitment mismatch")
         self.commitment = commitment
         self._ids = None
 
@@ -118,7 +100,13 @@ class MegakernelEnv:
         self._ids = sessions(self.gate, self.split, seed)
         if workspace is not None:
             export(self.d, self.root, self.hub, Path(workspace))
-        return {"task": self.d.key, "profile": self.commitment, "split": self.split, "seed": seed}
+        return {
+            "task": self.d.key,
+            "profile": self.commitment,
+            "reward_scheme": SCHEME,
+            "split": self.split,
+            "seed": seed,
+        }
 
     def step(self, solution, *, private=None):
         if self._ids is None:
@@ -127,6 +115,7 @@ class MegakernelEnv:
         log = {
             "key": self.d.key,
             "profile": self.commitment,
+            "reward_scheme": SCHEME,
             "image": IMAGE,
             "sessions": ids,
             "split": self.split,
@@ -191,4 +180,4 @@ class MegakernelEnv:
             timings_ns=measured,
             device=self.baseline["device"],
         )
-        return reward(self.baseline["samples"], measured)
+        return reward(self.sol["samples"], measured, evidence=log)

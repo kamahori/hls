@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from scripts.megakernel_step.v2.checks import Review
-from scripts.megakernel_step.v2.rl import env, opencode, runner, suite
+from scripts.megakernel_step.v2.rl import env, opencode, runner, sol, suite
 from scripts.megakernel_step.v2.rl.recorder import Turn
 from scripts.megakernel_step.v2.rl.training import submission_digest, training_episode
 from scripts.megakernel_step.v2.schema import digest
@@ -39,15 +39,127 @@ def test_sampling_is_seeded_and_isolated():
         env.sessions(gate, "train", 0)
 
 
-def test_reward_uses_matched_medians():
-    base = {"a": dict(ns=[9, 10, 20], median_ns=10), "b": dict(ns=[20, 20, 20], median_ns=20)}
-    assert env.reward(base, {"a": [10, 10, 100]}) == 0.5
-    assert env.reward(base, {"a": [4, 5, 10], "b": [1, 40, 70]}) == pytest.approx((2 / 9) ** 0.5)
-    for times in ([1], [0, 0, 1], [1, float("inf"), float("inf")]):
+def test_reward_uses_matched_sol_and_median_for_each_call():
+    # 8 TB/s gives 10 ns per 80 KB, 20 ns per 160 KB.
+    small = dict(io=1000, weights=79000, kv=0, bf16=1000, fp32=10)
+    large = small | dict(weights=159000)
+    assert sol.sol_ns(small) == pytest.approx(10)
+    assert sol.sol_ns(small | {"bf16": 50_000_000}) == pytest.approx(20)
+    assert sol.sol_ns(small | {"fp32": 3_200_000}) == pytest.approx(40)
+    samples = {"a": [small, large], "b": [small, small]}
+    times = {"a": [20] * 29 + [1000] + [80] * 30, "b": [5] * 30 + [100] * 30}
+    evidence = {}
+    actual = env.reward(samples, times, evidence=evidence)
+    assert actual == pytest.approx((0.5 * 0.25 * 1.0 * 0.1) ** 0.25)
+    assert evidence["sol_review"] and evidence["sol_efficiency"]["b"] == pytest.approx([2.0, 0.1])
+    assert env.reward(samples, {"a": times["a"]}, evidence=evidence) == pytest.approx(0.125**0.5)
+    assert not evidence["sol_review"]
+    for bad in (
+        {},
+        {"x": [1] * 60},
+        {"a": [1] * 30},
+        {"a": [0] * 60},
+        {"a": [float("inf")] * 60},
+        {"a": [float("nan")] * 60},
+    ):
         with pytest.raises(Review):
-            env.reward(base, {"a": times})
+            env.reward(samples, bad)
+    for bad in ({}, small | {"bf16": -1}, small | {"weights": True}, small | {"fp32": 0, "bf16": 0}):
+        with pytest.raises(Review):
+            sol.sol_ns(bad)
     with pytest.raises(Review):
-        env.reward(base, {})
+        env.reward({"a": dict(ns=[20] * 30, median_ns=20)}, {"a": [10] * 30})
+
+
+def test_sealing_binds_profile_device_and_coverage(tmp_path):
+    d = SimpleNamespace(key="toy", unit="embed")
+    gate = dict(splits=dict(dev=["d"], train=["a", "b"], test=["t"]))
+    base = dict(
+        key=d.key,
+        gate=digest(gate),
+        device=sol.HARDWARE["device"],
+        track="cuda-device.v1",
+        warmups=5,
+        repeats=30,
+        samples={h: dict(ns=[10] * 30) for h in "dabt"},
+    )
+    cost = dict(io=1000, weights=79000, kv=0, bf16=1000, fp32=10)
+    profile = dict(
+        scheme=sol.SCHEME, hardware=sol.HARDWARE, baseline=digest(base), samples={h: [cost] for h in "dabt"}
+    )
+    suite.write(tmp_path / "baseline.json", base)
+    with pytest.raises(Review, match="missing SOL"):
+        env.profiles(d, tmp_path, gate)
+    suite.write(tmp_path / "sol.json", profile)
+    assert env.profiles(d, tmp_path, gate)[2] == digest(profile) != digest(base)
+    for changes in (
+        dict(hardware={}),
+        dict(scheme="eager"),
+        dict(baseline="unbound"),
+        dict(samples={"a": [cost]}),
+        dict(samples=profile["samples"] | {"t": [cost, cost]}),
+        dict(samples=profile["samples"] | {"a": [cost | {"kv": 1}]}),
+    ):
+        with pytest.raises(Review):
+            sol.validate(d, gate, base, profile | changes)
+    for changes in (dict(device="other"), dict(repeats=1), dict(gate="drift")):
+        bad = base | changes
+        with pytest.raises(Review):
+            sol.validate(d, gate, bad, profile | dict(baseline=digest(bad)))
+
+
+def test_logical_memory_tracks_touched_weights_and_shared_pages():
+    torch = pytest.importorskip("torch")
+    from scripts.megakernel_step.v2.rl.traffic import traffic, kv_bytes
+
+    state = [
+        dict(
+            kind="paged_kv",
+            window=None,
+            page_size=2,
+            instances=3,
+            read="pages",
+            write="slot",
+            tensors=dict(k=["bf16", 5, 2, 2, 4], v=["bf16", 5, 2, 2, 4]),
+        )
+    ]
+    x = dict(pages=torch.tensor([[4, 3], [4, 2]]), slot=torch.tensor([7, 5]), seq_lens=torch.tensor([3, 3]))
+    assert kv_bytes(state, x) == (2 + 1 + 1 + 2) * 3 * 2 * 2 * 4 * 2
+    d = SimpleNamespace(unit="codec_decode", model="encodec_24k")
+    x = dict(codes=torch.tensor([[[7, 7, 5]]]))
+    entries = [
+        dict(group="weights", name=n, shape=[100, 16], dtype="f32")
+        for n in (
+            "encoder.w",
+            "decoder.w",
+            "quantizer.layers.0.codebook.embed",
+            "quantizer.layers.0.codebook.embed_avg",
+            "quantizer.layers.1.codebook.embed",
+        )
+    ]
+    spec = dict(state=[], inputs={"codes": ["i64", 1, 1, 3]}, outputs={})
+    assert traffic(d, spec, entries, x)["weights"] == (100 + 2) * 16 * 4
+    d = SimpleNamespace(unit="embed", model="qwen3_embedding_06b")
+    x = dict(input_ids=torch.tensor([[2, 2, 3, 7]]), valid=torch.tensor([[True, True, True, False]]))
+    assert traffic(d, spec, [entries[0] | dict(name="embed_tokens.weight")], x)["weights"] == 2 * 16 * 4
+
+
+def test_sol_work_dispatch_and_drift():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    from scripts.megakernel_step.v2.rl.trace import Work
+
+    with torch.inference_mode(), Work(SimpleNamespace(model="mimi", unit="codec_decode", key="toy")) as w:
+        x = torch.ones(1, 2, 3)
+        torch.nn.functional.conv_transpose1d(x, torch.ones(2, 1, 4), stride=2, groups=2)
+        q = torch.ones(1, 2, 3, 4)
+        torch.nn.functional.scaled_dot_product_attention(q, q, q, is_causal=True)
+        torch.nn.functional.linear(
+            torch.ones(1, 4, dtype=torch.bfloat16), torch.ones(2, 4, dtype=torch.bfloat16)
+        )
+    assert w.ops == dict(fp32=2 * 6 * 4 + 2 * 6 * (4 * 4 + 5), bf16=16)
+    with pytest.raises(Review, match="unverified"):
+        w.result()
 
 
 @pytest.mark.parametrize(
@@ -178,6 +290,7 @@ def test_record_and_bind_only_complete_training_actions(tmp_path):
         split="train",
         done=True,
         profile="sealed",
+        reward_scheme=sol.SCHEME,
         status="no_submission",
         seed=6,
         reward=0.0,
@@ -185,7 +298,13 @@ def test_record_and_bind_only_complete_training_actions(tmp_path):
     data = training_episode(tmp_path, result)
     assert data["turns"][0]["loss_mask"] == [0, 0, 1, 1]
     assert data["turns"][0]["logprobs"] == [-1.0, -2.0]
-    for key, value in (("split", "test"), ("split", "dev"), ("agent", "stale"), ("reward", float("nan"))):
+    for key, value in (
+        ("split", "test"),
+        ("split", "dev"),
+        ("agent", "stale"),
+        ("reward_scheme", "eager"),
+        ("reward", float("nan")),
+    ):
         with pytest.raises(Review):
             training_episode(tmp_path, result | {key: value})
     f.write_text("changed")
@@ -297,6 +416,7 @@ def test_group_requires_matched_training_episodes(tmp_path):
         common = dict(
             task="toy",
             profile="sealed",
+            reward_scheme=sol.SCHEME,
             agent=ident or str(i),
             policy="local",
             status=status,
@@ -310,8 +430,12 @@ def test_group_requires_matched_training_episodes(tmp_path):
     episode(0, 0.0, status="wrong_answer")
     episode(1, 0.5)
     group = group_summary(tmp_path, 2)
-    assert group["status"] == "ready"
+    assert group["status"] == "ready" and group["reward_scheme"] == sol.SCHEME
     assert [t["advantage"] for t in group["members"]] == [-1, 1]
+    path = tmp_path / "1/trajectory.json"
+    suite.write(path, suite.read(path) | {"reward_scheme": "eager"})
+    with pytest.raises(Review, match="unmatched"):
+        group_summary(tmp_path, 2)
     episode(1, 0.0, status="no_submission")
     group = group_summary(tmp_path, 2)
     assert group["status"] == "flat" and group["std"] == 0

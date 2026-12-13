@@ -139,7 +139,7 @@ Use integer blocks and threads for a 1D grid and block. Use 1..1024 threads, up 
 
 See spec.json for all shapes and state. The precision contract is {spec["precision"]["weights"]} weights and {spec["precision"]["activations"]} activations. Read indices.tsv for one-line tensor offsets. Use the actual storage dtypes from tensors.json and apply any required conversions.
 
-See config.json and the local modeling source for the graph. The dev/ directory contains public examples in safetensors. Gold entries for cache tensors include only newly written rows. The model weights are resident at launch. Correctness checks individual tensors, changed rows and protected bytes against calibrated FP32 references. Discrete outputs are exact. Wrong or noncompiling submissions get zero. A passing submission earns baseline_ms/(baseline_ms + candidate_ms) using synchronized GPU timings. Optimize for correctness first.
+See config.json and the local modeling source for the graph. The dev/ directory contains public examples in safetensors. Gold entries for cache tensors include only newly written rows. The model weights are resident at launch. Correctness checks individual tensors, changed rows and protected bytes against calibrated FP32 references. Discrete outputs are exact. Wrong or noncompiling submissions get zero. A passing submission earns the geometric mean of min(1, SOL time / measured time) over the graded calls. SOL is the GB300 speed-of-light estimate for each reference step, using the slowest of streaming memory, dense BF16 and FP32 work. Measured time is the synchronized median of 30 repeats per call. Optimize for correctness first.
 """
 
 
