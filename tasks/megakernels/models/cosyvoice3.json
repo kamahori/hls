@@ -1,0 +1,27 @@
+{
+  "key": "cosyvoice3",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+    "revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "flowstep_t10s_b1": {"units": ["speech_refine"], "axes": {"b": 1, "op": "flowstep", "t": "10s"}},
+    "flowstep_t10s_b8": {"units": ["speech_refine"], "axes": {"b": 8, "op": "flowstep", "t": "10s"}},
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "10s"}},
+    "t10s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "10s"}},
+    "t60s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "60s"}},
+    "t60s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "60s"}},
+    "t60s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "60s"}}
+  }
+}

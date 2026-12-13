@@ -1,0 +1,25 @@
+{
+  "key": "spark_tts",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "SparkAudio/Spark-TTS-0.5B",
+    "revision": "642071559bfc6346c2359d19dcb6be3f9dd8a05d",
+    "license": "cc-by-nc-sa-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "10s"}},
+    "t10s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "10s"}},
+    "t60s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "60s"}},
+    "t60s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "60s"}},
+    "t60s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "60s"}}
+  }
+}

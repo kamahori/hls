@@ -1,0 +1,23 @@
+{
+  "key": "titanet_large",
+  "domain": "other_speech_and_audio",
+  "family": "Speaker embedding",
+  "checkpoint": {
+    "repo": "nvidia/speakerverification_en_titanet_large",
+    "revision": "0dc382f40121a5fbd34db10a2bb04d826c2be6a8",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10s_b1": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 1}},
+    "a10s_b256": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 256}},
+    "a3s_b1": {"units": ["audio_forward"], "axes": {"a": "3s", "b": 1}},
+    "a3s_b256": {"units": ["audio_forward"], "axes": {"a": "3s", "b": 256}}
+  }
+}

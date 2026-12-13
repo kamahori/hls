@@ -1,0 +1,21 @@
+{
+  "key": "skyreels_v2_df",
+  "domain": "image_and_video_generation",
+  "family": "Video generation (AR)",
+  "checkpoint": {
+    "repo": "Skywork/SkyReels-V2-DF-1.3B-540P-Diffusers",
+    "revision": "958acd63685c7e632e4b194549f2a703e34bd98b",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk_res540p_f257": {"units": ["video_chunk"], "axes": {"f": 257, "op": "chunk", "res": "540p"}},
+    "chunk_res540p_f97": {"units": ["video_chunk"], "axes": {"f": 97, "op": "chunk", "res": "540p"}}
+  }
+}

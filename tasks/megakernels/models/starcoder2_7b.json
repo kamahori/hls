@@ -1,0 +1,33 @@
+{
+  "key": "starcoder2_7b",
+  "domain": "llm",
+  "family": "dense",
+  "checkpoint": {
+    "repo": "bigcode/starcoder2-7b",
+    "revision": "bb9afde76d7945da5745592525db122d4d729eb1",
+    "license": "bigcode-openrail-m",
+    "gated": "none"
+  },
+  "facts": {
+    "hidden_size": 4608,
+    "model_type": "starcoder2",
+    "num_attention_heads": 36,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "precision": "bf16",
+    "sliding_window": 4096,
+    "vocab_size": 49152
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_bf16_b32_s2k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}, "alias": "step_bf16_prefill_b8_s8k"}
+  }
+}

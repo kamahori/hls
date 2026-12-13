@@ -1,0 +1,21 @@
+{
+  "key": "caduceus_ps",
+  "domain": "biology",
+  "family": "DNA LM",
+  "checkpoint": {
+    "repo": "kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16",
+    "revision": "d89eeb853136ea64da7feb3d0c8e909771b17ae6",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "len131k_b1": {"units": ["sequence_forward"], "axes": {"b": 1, "len": "131k"}},
+    "len131k_b16": {"units": ["sequence_forward"], "axes": {"b": 16, "len": "131k"}}
+  }
+}

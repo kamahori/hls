@@ -14,7 +14,7 @@ import uuid
 from ..checks import Review
 from ..schema import digest
 from .sol import SCHEME
-from .suite import HERE, IMAGE, read
+from .suite import HERE, IMAGE, LAUNCH_POLICIES, read
 
 
 @contextmanager
@@ -89,6 +89,8 @@ def training_episode(sample, result):
         raise Review("requires a completed training episode")
     if (
         meta["status"] not in ("completed", "no_submission")
+        or result.get("launch_policy", "single") not in LAUNCH_POLICIES
+        or result.get("launch_policy", "single") != meta.get("launch_policy", "single")
         or not meta.get("policy_revision")
         or result.get("agent") != digest(meta)
         or meta.get("submission") != submission_digest(sample)
@@ -134,6 +136,7 @@ def training_episode(sample, result):
         ),
         "task": meta["task"],
         "reward": result["reward"],
+        "launch_policy": result.get("launch_policy", "single"),
         "reward_scheme": SCHEME,
         "status": result["status"],
         "seed": result["seed"],
@@ -154,8 +157,11 @@ def group_summary(folder, size):
             return {"status": "incomplete", "size": size}
         t = read(path / "trajectory.json")
         signature = tuple(t[k] for k in ("task", "profile", "policy", "revision", "setup", "seed"))
+        signature += (t.get("launch_policy", "single"),)
         if (
-            result.get("split") != "train"
+            signature[-1] not in LAUNCH_POLICIES
+            or signature[-1] != result.get("launch_policy", "single")
+            or result.get("split") != "train"
             or result.get("reward_scheme") != SCHEME
             or t.get("reward_scheme") != SCHEME
             or not result.get("done")
@@ -176,6 +182,7 @@ def group_summary(folder, size):
         "status": "ready" if sd else "flat",
         "size": size,
         "reward_scheme": SCHEME,
+        "launch_policy": context[-1],
         "mean": avg,
         "std": sd,
         "members": [

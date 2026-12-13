@@ -1,0 +1,23 @@
+{
+  "key": "esm3_open",
+  "domain": "biology",
+  "family": "Protein generative",
+  "checkpoint": {
+    "repo": "EvolutionaryScale/esm3-sm-open-v1",
+    "revision": "8a058b3477b2e03f5871cad06a8ead1c66077441",
+    "license": null,
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "len1024_forward": {"units": ["sequence_forward"], "axes": {"len": 1024, "op": "forward"}},
+    "len1024_unmask8": {"units": ["sequence_refine"], "axes": {"len": 1024, "op": "unmask8"}},
+    "len256_forward": {"units": ["sequence_forward"], "axes": {"len": 256, "op": "forward"}},
+    "len256_unmask8": {"units": ["sequence_refine"], "axes": {"len": 256, "op": "unmask8"}}
+  }
+}

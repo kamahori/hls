@@ -177,7 +177,7 @@ def language(c):
 
 
 def codec(c):
-    from tasks.megakernels.common.codec import CODECS, frames
+    from .media_shapes import CODECS, frames
 
     u, b, a, m, x, y = c.unit, c.b, c.a, c.card["key"], c.inputs, c.outputs
     seconds = int(a.get("a", "1s")[:-1])
@@ -298,13 +298,13 @@ def visual(c):
     c.costs = ["visual_graph", "pixels_or_patches", "projections"]
     height, width = "$fixture.height", "$fixture.width"
     if u == "vision_forward":
-        from tasks.megakernels.common.vision import ENCODERS, out_decl
+        from .media_shapes import ENCODERS
 
         r = a.get("r", "$config.resolution")
         x["pixels"] = ["f32", b, *([a["f"]] if "f" in a else []), 3, r, r]
         if m in ENCODERS:
-            out = out_decl(ENCODERS[m], r, b)
-            y[out.name] = ["f32", *out.shape]
+            encoder = ENCODERS[m]
+            y[encoder.output] = ["f32", b, *encoder.shape(r)]
         elif m == "rtdetr_v2_r50":
             y.update(
                 boxes=["f32", b, "$config.queries", 4],

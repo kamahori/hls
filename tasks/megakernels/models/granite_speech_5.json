@@ -1,0 +1,24 @@
+{
+  "key": "granite_speech_5",
+  "domain": "speech_recognition",
+  "family": "ASR (speech LLM)",
+  "checkpoint": {
+    "repo": "ibm-granite/granite-speech-5.0-2b",
+    "revision": "cf467f6cc2698739019113bc71739c4663b81d80",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "granite_speech"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10min_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "10min", "b": 1}},
+    "a30s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b8": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 8}}
+  }
+}

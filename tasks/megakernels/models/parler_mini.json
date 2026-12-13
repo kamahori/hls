@@ -1,0 +1,27 @@
+{
+  "key": "parler_mini",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "parler-tts/parler-tts-mini-v1",
+    "revision": "0392b9451a601e528fd863bbb0598431fee810d9",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "parler_tts"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "10s"}},
+    "t10s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "10s"}},
+    "t60s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "60s"}},
+    "t60s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "60s"}},
+    "t60s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "60s"}}
+  }
+}

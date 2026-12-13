@@ -1,0 +1,23 @@
+{
+  "key": "smolvla",
+  "domain": "robotics",
+  "family": "Robotics VLA",
+  "checkpoint": {
+    "repo": "lerobot/smolvla_base",
+    "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "cam2_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 2}},
+    "cam2_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 2}},
+    "cam3_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 3}},
+    "cam3_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 3}}
+  }
+}

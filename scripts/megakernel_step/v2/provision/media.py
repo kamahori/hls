@@ -1,4 +1,4 @@
-"""Reuse original encoders and codecs for native and reference captures."""
+"""Pinned text, image and codec inference over resident tensors."""
 
 from pathlib import Path
 import json
@@ -7,10 +7,20 @@ import torch
 import transformers
 
 from ..checks import Review
+from ..media_shapes import CODECS, ENCODERS
 from ..schema import digest
 from .capture import file_hash
 from .policy import snapshot
 from .producer import produce
+
+
+CODEC_MODELS = {
+    "dac_44k": "DacModel",
+    "encodec_24k": "EncodecModel",
+    "mimi": "MimiModel",
+    "xcodec2": "Xcodec2Model",
+    "vibevoice_tokenizer": "VibeVoiceAcousticTokenizerModel",
+}
 
 
 class Media:
@@ -37,22 +47,31 @@ class Media:
             if not json.loads((path / "1_Pooling/config.json").read_text())["pooling_mode_mean_tokens"]:
                 raise Review("unverified pooling")
         elif d.unit == "vision_forward":
-            from tasks.megakernels.common.vision import ENCODERS
-            from tasks.megakernels.servers.unit_vision import HFVision
-
             self.kind = "image"
             enc = ENCODERS[d.model]
+            self.output = enc.output
             self.mean, self.std = (torch.tensor(t)[:, None, None] for t in enc.mean_std)
-            self.unit = HFVision(str(path), variant="reference", device=device, output=enc.output)
+            cls = (
+                transformers.AutoModelForDepthEstimation if self.output == "depth" else transformers.AutoModel
+            )
         elif d.unit in {"codec_encode", "codec_decode"}:
-            from tasks.megakernels.common.codec import CODECS
-            from tasks.megakernels.servers.unit_codec import HFCodec
-
             self.kind = "audio"
             self.codec = CODECS[d.model]
-            self.unit = HFCodec(str(path), variant="reference", device=device)
+            cls = getattr(transformers, CODEC_MODELS[d.model])
+            if d.model == "xcodec2":
+                self.extractor = transformers.AutoFeatureExtractor.from_pretrained(
+                    path, local_files_only=True
+                )
         else:
             raise Review("unsupported media boundary")
+        if self.kind != "text":
+            torch.set_float32_matmul_precision("highest")
+            torch.backends.cudnn.allow_tf32 = False
+            torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
+            torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
+            self.module = (
+                cls.from_pretrained(path, local_files_only=True, dtype=torch.float32).to(device).eval()
+            )
 
     def bindings(self, d):
         v = {"$config.precision": "fp32", "$graph.activations": "fp32"}
@@ -125,34 +144,65 @@ class Media:
         if spec["unit"] == "codec_encode":
             return {"waveform": audio}
         # Always take decoder inputs from a real encoder invocation.
-        return self.codec_call("encode", {"waveform": audio})
+        return {k: v.cpu() for k, v in self.encode(audio.to(self.device)).items()}
 
-    def codec_call(self, op, x):
-        from tasks.megakernels.servers.tensor_wire import Call
+    def encode(self, audio):
+        if self.model == "vibevoice_tokenizer":
+            z = self.module.encode(audio, sample=False).latents
+            return {"latent": z.float().contiguous()}
+        if self.model == "xcodec2":
+            features = self.extractor(
+                [a[0].float().cpu().numpy() for a in audio],
+                sampling_rate=self.extractor.sampling_rate,
+                return_tensors="pt",
+            )
+            out = self.module.encode(
+                **{
+                    k: v.to(self.device)
+                    for k, v in features.items()
+                    if k in {"input_values", "input_features", "input_features_mask"}
+                }
+            )
+        else:
+            options = {"bandwidth": 6.0} if self.model == "encodec_24k" else {}
+            out = self.module.encode(audio, **options)
+        codes = out.audio_codes if hasattr(out, "audio_codes") else out[0]
+        if self.model == "encodec_24k":
+            codes = codes[0]  # singleton chunk axis
+        return {"codes": codes.long().contiguous()}
 
-        aliases = {"waveform": "audio", "latent": "latents"}
-        inv = {v: k for k, v in aliases.items()}
-        y = self.unit(Call("reference", 0, op, True, {aliases.get(k, k): v for k, v in x.items()}))
-        return {inv.get(k, k): v.cpu() for k, v in y.items()}
+    def forward(self, x, *, broken=False):
+        if self.kind == "text":
+            valid = x["valid"]
+            h = self.module(input_ids=x["input_ids"], attention_mask=valid).last_hidden_state
+            pooled = h[:, 0] if broken else (h * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
+            return {"embedding": torch.nn.functional.normalize(pooled, dim=-1)}
+        if broken:
+            x = {k: torch.zeros_like(v) for k, v in x.items()}
+        if self.kind == "image":
+            if self.output == "embedding":
+                y = self.module.get_image_features(pixel_values=x["pixels"])
+                y = y.pooler_output if hasattr(y, "pooler_output") else y
+            else:
+                y = self.module(pixel_values=x["pixels"])
+                y = y.predicted_depth if self.output == "depth" else y.last_hidden_state
+            return {self.output: y.float().contiguous()}
+        if "waveform" in x:
+            return self.encode(x["waveform"])
+        if self.model == "vibevoice_tokenizer":
+            audio = self.module.decode(x["latent"]).audio
+        elif self.model == "encodec_24k":
+            audio = self.module.decode(x["codes"][None], [None]).audio_values
+        else:
+            audio = self.module.decode(audio_codes=x["codes"]).audio_values
+        return {"waveform": (audio[:, None] if audio.ndim == 2 else audio).float().contiguous()}
 
     @torch.inference_mode()
     def capture(self, spec, split, files, seed):
-        from tasks.megakernels.servers.tensor_wire import Call
-
         x = self.prepare(spec, files)
 
         def run(inputs, state, broken=False):
-            if self.kind == "text":
-                valid = inputs["valid"].to(self.device)
-                out = self.module(input_ids=inputs["input_ids"].to(self.device), attention_mask=valid)
-                h = out.last_hidden_state
-                pooled = h[:, 0] if broken else (h * valid[..., None]).sum(1) / valid.sum(1, keepdim=True)
-                return {"embedding": torch.nn.functional.normalize(pooled, dim=-1)}
-            if broken:
-                inputs = {k: torch.zeros_like(v) for k, v in inputs.items()}
-            if self.kind == "image":
-                return self.unit(Call("reference", 0, "forward", True, inputs))
-            return self.codec_call(spec["unit"].removeprefix("codec_"), inputs)
+            return self.forward({k: v.to(self.device) for k, v in inputs.items()}, broken=broken)
 
         def native(inputs, state):
             # Preserve the checkpoint precision. Exercise the normal PyTorch backend.

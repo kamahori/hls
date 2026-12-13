@@ -1,0 +1,25 @@
+{
+  "key": "bagel_7b_mot",
+  "domain": "omni_and_unified_generation",
+  "family": "Unified generation",
+  "checkpoint": {
+    "repo": "ByteDance-Seed/BAGEL-7B-MoT",
+    "revision": "5019f57d168e5816e8f3f701b17cc816bb7cf24b",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "bagel"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "genstep_r1024_b1": {"units": ["image_refine"], "axes": {"b": 1, "op": "genstep", "r": 1024}},
+    "genstep_r512_b1": {"units": ["image_refine"], "axes": {"b": 1, "op": "genstep", "r": 512}},
+    "understand_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "op": "understand"}},
+    "understand_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "op": "understand"}}
+  }
+}

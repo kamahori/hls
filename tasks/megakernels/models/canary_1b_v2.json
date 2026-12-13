@@ -1,0 +1,29 @@
+{
+  "key": "canary_1b_v2",
+  "domain": "speech_recognition",
+  "family": "ASR / translation",
+  "checkpoint": {
+    "repo": "nvidia/canary-1b-v2",
+    "revision": "d455706339a6b32e1aa40f82c713a482a0c938e2",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "canary"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "taskasr_a30s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 1, "task": "asr"}},
+    "taskasr_a30s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 16, "task": "asr"}},
+    "taskasr_a5s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "5s", "b": 1, "task": "asr"}},
+    "taskasr_a5s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "5s", "b": 16, "task": "asr"}},
+    "taskast_a30s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 1, "task": "ast"}},
+    "taskast_a30s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 16, "task": "ast"}},
+    "taskast_a5s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "5s", "b": 1, "task": "ast"}},
+    "taskast_a5s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "5s", "b": 16, "task": "ast"}}
+  }
+}

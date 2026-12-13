@@ -1,0 +1,27 @@
+{
+  "key": "xcodec2",
+  "domain": "audio_codecs",
+  "family": "Audio codec",
+  "checkpoint": {
+    "repo": "HKUSTAudio/xcodec2-hf",
+    "revision": "64bd034d12d441299cdd535b15c33efd6ccdf252",
+    "license": "cc-by-nc-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "dec_a10s_b1": {"units": ["codec_decode"], "axes": {"a": "10s", "b": 1, "op": "dec"}},
+    "dec_a10s_b32": {"units": ["codec_decode"], "axes": {"a": "10s", "b": 32, "op": "dec"}},
+    "dec_a1s_b1": {"units": ["codec_decode"], "axes": {"a": "1s", "b": 1, "op": "dec"}},
+    "dec_a1s_b32": {"units": ["codec_decode"], "axes": {"a": "1s", "b": 32, "op": "dec"}},
+    "enc_a10s_b1": {"units": ["codec_encode"], "axes": {"a": "10s", "b": 1, "op": "enc"}},
+    "enc_a10s_b32": {"units": ["codec_encode"], "axes": {"a": "10s", "b": 32, "op": "enc"}},
+    "enc_a1s_b1": {"units": ["codec_encode"], "axes": {"a": "1s", "b": 1, "op": "enc"}},
+    "enc_a1s_b32": {"units": ["codec_encode"], "axes": {"a": "1s", "b": 32, "op": "enc"}}
+  }
+}

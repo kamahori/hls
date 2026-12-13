@@ -1,0 +1,37 @@
+{
+  "key": "hyperclovax_14b",
+  "domain": "llm",
+  "family": "dense",
+  "checkpoint": {
+    "repo": "naver-hyperclovax/HyperCLOVAX-SEED-Think-14B",
+    "revision": "9b74e35d4c7e4ffec489f4171273caca8948a2b9",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {
+    "head_dim": 128,
+    "hidden_size": 6144,
+    "model_type": "hyperclovax",
+    "num_attention_heads": 48,
+    "num_hidden_layers": 38,
+    "num_key_value_heads": 8,
+    "precision": "fp32",
+    "vocab_size": 110592
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "fp32_b1_s128k": {"units": ["decode"], "axes": {"band": "s128k", "batch": 1, "mode": "decode"}, "alias": "step_fp32_b1_s128k"},
+    "fp32_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_fp32_b1_s2k"},
+    "fp32_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_fp32_b1_s32k"},
+    "fp32_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_fp32_b32_s2k"},
+    "fp32_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_fp32_b8_s2k"},
+    "fp32_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}, "alias": "step_fp32_b8_s32k"},
+    "fp32_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_fp32_prefill_b1_s32k"},
+    "fp32_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_fp32_prefill_b1_s8k"},
+    "fp32_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}, "alias": "step_fp32_prefill_b8_s8k"}
+  }
+}

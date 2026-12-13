@@ -1,0 +1,24 @@
+{
+  "key": "kyutai_tts_16b",
+  "domain": "text_to_speech",
+  "family": "TTS (streaming)",
+  "checkpoint": {
+    "repo": "kyutai/tts-1.6b-en_fr",
+    "revision": "f65439609986c392cb12df63938abcc550c3fb15",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "tts"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "frame_st1": {"units": ["speech_frame"], "axes": {"op": "frame", "st": 1}},
+    "frame_st32": {"units": ["speech_frame"], "axes": {"op": "frame", "st": 32}},
+    "frame_st8": {"units": ["speech_frame"], "axes": {"op": "frame", "st": 8}}
+  }
+}

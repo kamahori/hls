@@ -1,0 +1,22 @@
+{
+  "key": "parakeet_eou_120m",
+  "domain": "speech_recognition",
+  "family": "Streaming ASR + turn-taking",
+  "checkpoint": {
+    "repo": "nvidia/parakeet_realtime_eou_120m-v1",
+    "revision": "a7e2b4629593dce0ec19f600e00e9904353fda2d",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk160ms_st1": {"units": ["speech_chunk"], "axes": {"chunk": "160ms", "st": 1}},
+    "chunk160ms_st256": {"units": ["speech_chunk"], "axes": {"chunk": "160ms", "st": 256}},
+    "chunk160ms_st64": {"units": ["speech_chunk"], "axes": {"chunk": "160ms", "st": 64}}
+  }
+}

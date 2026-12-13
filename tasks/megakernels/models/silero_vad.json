@@ -1,0 +1,22 @@
+{
+  "key": "silero_vad",
+  "domain": "other_speech_and_audio",
+  "family": "VAD",
+  "checkpoint": {
+    "repo": "onnx-community/silero-vad",
+    "revision": "e71cae966052b992a7eca6b17738916ce0eca4ec",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "frame_st1": {"units": ["audio_chunk"], "axes": {"op": "frame", "st": 1}},
+    "frame_st1024": {"units": ["audio_chunk"], "axes": {"op": "frame", "st": 1024}},
+    "frame_st64": {"units": ["audio_chunk"], "axes": {"op": "frame", "st": 64}}
+  }
+}

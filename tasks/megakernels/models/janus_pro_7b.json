@@ -1,0 +1,24 @@
+{
+  "key": "janus_pro_7b",
+  "domain": "omni_and_unified_generation",
+  "family": "Unified generation",
+  "checkpoint": {
+    "repo": "deepseek-ai/Janus-Pro-7B",
+    "revision": "5c3eb3fb2a3b61094328465ba61fcd4272090d67",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "multi_modality"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "genimg384_cfgon_b1": {"units": ["image_token"], "axes": {"b": 1, "cfg": "on", "op": "genimg384"}},
+    "genimg384_cfgon_b8": {"units": ["image_token"], "axes": {"b": 8, "cfg": "on", "op": "genimg384"}},
+    "understand_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "op": "understand"}}
+  }
+}

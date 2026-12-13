@@ -1,0 +1,40 @@
+{
+  "key": "ouro_26b",
+  "domain": "llm",
+  "family": "looped",
+  "checkpoint": {
+    "repo": "ByteDance/Ouro-2.6B-Thinking",
+    "revision": "f1edd81e7ac41355db670500ceaf204e0f73af68",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "head_dim": 128,
+    "hidden_size": 2048,
+    "layer_types": {
+      "full_attention": 48
+    },
+    "model_type": "ouro",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 48,
+    "num_key_value_heads": 16,
+    "precision": "bf16",
+    "sliding_window": null,
+    "vocab_size": 49152
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}},
+    "bf16_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}}
+  }
+}

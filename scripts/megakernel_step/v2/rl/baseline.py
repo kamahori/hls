@@ -14,7 +14,7 @@ from ..provision.media import Media
 from ..provision.layout import view
 from ..schema import digest
 from .adapters import Extended
-from .suite import contract, weights, write, table, pilot
+from .suite import BASELINE_FILE, contract, weights, write, table, pilot
 
 
 def adapter(d, hub, device):
@@ -25,28 +25,6 @@ def adapter(d, hub, device):
     else:
         cls = Media
     return cls(d, hub, device)
-
-
-def stateless(d, model, x):
-    if isinstance(model, Extended):
-        return model.forward(x)
-    if d.unit == "embed":
-        valid = x["valid"]
-        h = model.module(input_ids=x["input_ids"], attention_mask=valid).last_hidden_state
-        return {
-            "embedding": torch.nn.functional.normalize(
-                (h * valid[..., None]).sum(1) / valid.sum(1, keepdim=True), dim=-1
-            )
-        }
-    if d.unit == "vision_forward":
-        return {model.unit.output: model.unit._forward(x["pixels"]).float().contiguous()}
-    if d.unit == "codec_encode":
-        y = model.unit._encode_eager(x["waveform"])
-        return (
-            {"latent": y.float().contiguous()} if "latent" in d.outputs else {"codes": y.long().contiguous()}
-        )
-    y = model.unit._decode_eager(x["codes"] if "codes" in x else x["latent"])
-    return {"waveform": (y[:, None] if y.ndim == 2 else y).float().contiguous()}
 
 
 def decoder(model, spec, s):
@@ -87,7 +65,7 @@ def measure(d, model, spec, session, gate, repeats, warmups):
     else:
 
         def run(x):
-            return stateless(d, model, x)
+            return model.forward(x)
 
     trial = []
     times = []
@@ -137,7 +115,7 @@ def benchmark(d, root, hub, model, repeats=30, warmups=5):
         warmups=warmups,
         samples=results,
     )
-    write(bank / "baseline.json", obj)
+    write(bank / BASELINE_FILE, obj)
     return digest(obj)
 
 

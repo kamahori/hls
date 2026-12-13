@@ -1,0 +1,20 @@
+{
+  "key": "magi2_preview",
+  "domain": "image_and_video_generation",
+  "family": "Video + audio generation",
+  "checkpoint": {
+    "repo": "sand-ai/MAGI-2-preview",
+    "revision": "2dea51b64db47ee5b4402d36fd90829a0c58913b",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 2,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk_res720p_gpus2": {"units": ["video_chunk"], "axes": {"gpus": 2, "op": "chunk", "res": "720p"}}
+  }
+}

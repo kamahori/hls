@@ -14,12 +14,6 @@ from hls.taskref import TaskRef, load_task
 
 VLLM = (["sh", "-c", 'exec vllm serve "$HLS_WEIGHTS_DIR" "$@"', "vllm-baseline"],
         {"PYTHONPATH": "/opt/hls-src/src:/opt/hls-src", "PYTHONUNBUFFERED": "1"})
-def _megakernel_start(task: str):
-    """A megakernel bundle's baseline starts as its kind's image block declares (stock vLLM, or the
-    family's adapters and servers in tasks/megakernels/servers); its own tests check each kind's."""
-    b = catalog.task_images(task).baseline
-    return (b.entrypoint, b.runtime_env)
-
 
 EXPECTED = {
     "multitenant_slo": VLLM,
@@ -29,8 +23,6 @@ EXPECTED = {
     "multimodal_omni": (["python", "/app/server_vllm_omni.py"], {}),
     "deepresearch": (["python", "/app/server.py"], {}),
     "agentic_coding": (["python3", "/app/server.py"], {"PYTHONPATH": "/app"}),
-    # The megakernel family's baselines start by their bundle's baseline block.
-    **{task: _megakernel_start(task) for task in catalog.task_keys() if task.startswith("megakernels.")},
 }
 
 

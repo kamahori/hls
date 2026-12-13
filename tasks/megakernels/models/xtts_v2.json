@@ -1,0 +1,21 @@
+{
+  "key": "xtts_v2",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "coqui/XTTS-v2",
+    "revision": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "10s"}}
+  }
+}

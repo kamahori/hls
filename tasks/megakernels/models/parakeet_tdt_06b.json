@@ -1,0 +1,27 @@
+{
+  "key": "parakeet_tdt_06b",
+  "domain": "speech_recognition",
+  "family": "ASR",
+  "checkpoint": {
+    "repo": "nvidia/parakeet-tdt-0.6b-v3",
+    "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "parakeet_tdt"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a120s_b1": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "120s", "b": 1}},
+    "a120s_b16": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "120s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "30s", "b": 16}},
+    "a5s_b1": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b16": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "5s", "b": 16}}
+  }
+}

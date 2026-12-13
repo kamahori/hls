@@ -1,0 +1,21 @@
+{
+  "key": "openvla_7b",
+  "domain": "robotics",
+  "family": "Robotics VLA",
+  "checkpoint": {
+    "repo": "openvla/openvla-7b",
+    "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "cam1_b1": {"units": ["action_token"], "axes": {"b": 1, "cam": 1}},
+    "cam1_b8": {"units": ["action_token"], "axes": {"b": 8, "cam": 1}}
+  }
+}

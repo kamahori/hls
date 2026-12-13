@@ -1,0 +1,25 @@
+{
+  "key": "aion_base",
+  "domain": "weather_physics_and_other_science",
+  "family": "Astronomy",
+  "checkpoint": {
+    "repo": "polymathic-ai/aion-base",
+    "revision": "40541618104bab0fa85c8af68daeb867a720bb8c",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "inpall_b1": {"units": ["field_forward"], "axes": {"b": 1, "inp": "all"}},
+    "inpall_b32": {"units": ["field_forward"], "axes": {"b": 32, "inp": "all"}},
+    "inpimage_b1": {"units": ["field_forward"], "axes": {"b": 1, "inp": "image"}},
+    "inpimage_b32": {"units": ["field_forward"], "axes": {"b": 32, "inp": "image"}},
+    "inpimage_spectrum_b1": {"units": ["field_forward"], "axes": {"b": 1, "inp": "image+spectrum"}},
+    "inpimage_spectrum_b32": {"units": ["field_forward"], "axes": {"b": 32, "inp": "image+spectrum"}}
+  }
+}

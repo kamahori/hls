@@ -1,0 +1,24 @@
+{
+  "key": "pixart_sigma",
+  "domain": "image_and_video_generation",
+  "family": "Image generation",
+  "checkpoint": {
+    "repo": "PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+    "revision": "e102b3591cc82e97071b8b4cb90d834d0c487207",
+    "license": "openrail++",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "loop_r1024_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "loop", "r": 1024}},
+    "step_r1024_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "step", "r": 1024}},
+    "step_r1024_b4": {"units": ["denoise"], "axes": {"b": 4, "op": "step", "r": 1024}},
+    "step_r512_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "step", "r": 512}},
+    "step_r512_b4": {"units": ["denoise"], "axes": {"b": 4, "op": "step", "r": 512}}
+  }
+}

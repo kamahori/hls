@@ -181,7 +181,7 @@ def test_a_reply_ending_on_a_pinned_terminator_scores_no_stop_row():
     rows[2][4] = 40.0       # would-be stop row: enormous if scored
     eng = _stub_engine(rows, protocol=RAW)
     out = eng._teacher_force_prepared(
-        [([{"role": "user", "content": "p"}], None, [1, 9], True)])
+        [([{"role": "user", "content": "p"}], None, False, [1, 9], True)])
     assert out[0] == pytest.approx([0.0, 0.0], abs=1e-5)
 
 
@@ -190,7 +190,7 @@ def test_a_reply_that_is_only_a_terminator_scores_one_position_not_zero():
     rows[0][9] = 5.0
     eng = _stub_engine(rows, protocol=RAW)
     out = eng._teacher_force_prepared(
-        [([{"role": "user", "content": "p"}], None, [9], True)])
+        [([{"role": "user", "content": "p"}], None, False, [9], True)])
     assert out[0] == pytest.approx([0.0], abs=1e-5)
 
 
@@ -201,7 +201,7 @@ def test_the_stop_row_is_scored_against_the_pinned_ids_not_the_checkpoints():
     rows[1][7] = 4.0        # best pinned terminator is 1 nat behind
     eng = _stub_engine(rows, protocol=RAW)
     out = eng._teacher_force_prepared(
-        [([{"role": "user", "content": "p"}], None, [1], True)])
+        [([{"role": "user", "content": "p"}], None, False, [1], True)])
     assert out[0][1] == pytest.approx(1.0, abs=1e-5)
 
 

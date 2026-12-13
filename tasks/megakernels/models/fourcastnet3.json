@@ -1,0 +1,23 @@
+{
+  "key": "fourcastnet3",
+  "domain": "weather_physics_and_other_science",
+  "family": "Weather",
+  "checkpoint": {
+    "repo": "nvidia/fourcastnet3",
+    "revision": "df5d8d005f2334c16502581abf0a510c634c295a",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "rollout60_ens1": {"units": ["field_update"], "axes": {"ens": 1, "op": "rollout60"}},
+    "rollout60_ens16": {"units": ["field_update"], "axes": {"ens": 16, "op": "rollout60"}},
+    "step_ens1": {"units": ["field_update"], "axes": {"ens": 1, "op": "step"}},
+    "step_ens16": {"units": ["field_update"], "axes": {"ens": 16, "op": "step"}}
+  }
+}

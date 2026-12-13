@@ -1,0 +1,27 @@
+{
+  "key": "encodec_24k",
+  "domain": "audio_codecs",
+  "family": "Audio codec",
+  "checkpoint": {
+    "repo": "facebook/encodec_24khz",
+    "revision": "c1dbe2ae3f1de713481a3b3e7c47f357092ee040",
+    "license": null,
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "dec_a10s_b1": {"units": ["codec_decode"], "axes": {"a": "10s", "b": 1, "op": "dec"}},
+    "dec_a10s_b32": {"units": ["codec_decode"], "axes": {"a": "10s", "b": 32, "op": "dec"}},
+    "dec_a1s_b1": {"units": ["codec_decode"], "axes": {"a": "1s", "b": 1, "op": "dec"}},
+    "dec_a1s_b32": {"units": ["codec_decode"], "axes": {"a": "1s", "b": 32, "op": "dec"}},
+    "enc_a10s_b1": {"units": ["codec_encode"], "axes": {"a": "10s", "b": 1, "op": "enc"}},
+    "enc_a10s_b32": {"units": ["codec_encode"], "axes": {"a": "10s", "b": 32, "op": "enc"}},
+    "enc_a1s_b1": {"units": ["codec_encode"], "axes": {"a": "1s", "b": 1, "op": "enc"}},
+    "enc_a1s_b32": {"units": ["codec_encode"], "axes": {"a": "1s", "b": 32, "op": "enc"}}
+  }
+}

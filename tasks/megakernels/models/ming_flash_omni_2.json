@@ -1,0 +1,23 @@
+{
+  "key": "ming_flash_omni_2",
+  "domain": "omni_and_unified_generation",
+  "family": "Omni",
+  "checkpoint": {
+    "repo": "inclusionAI/Ming-flash-omni-2.0",
+    "revision": "c1ed5565e64e85a76826255c000b66a20d4634c3",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "bailingmm_moe_v2_lite"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 2,
+    "memory_gb": 180
+  },
+  "configs": {
+    "imagegen_b1_gpus2": {"units": ["image_refine"], "axes": {"b": 1, "gpus": 2, "op": "imagegen"}},
+    "speechout_b1_gpus2": {"units": ["speech_frame"], "axes": {"b": 1, "gpus": 2, "op": "speechout"}}
+  }
+}

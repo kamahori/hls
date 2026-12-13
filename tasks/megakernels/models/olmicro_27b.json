@@ -1,0 +1,40 @@
+{
+  "key": "olmicro_27b",
+  "domain": "llm",
+  "family": "hybrid",
+  "checkpoint": {
+    "repo": "allenai/olmicro-2.7b-base",
+    "revision": "7a7826f1f95306b8e8f11da69a4ae6905dceab89",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "head_dim": 128,
+    "hidden_size": 1536,
+    "layer_types": {
+      "full_attention": 6,
+      "linear_attention": 24
+    },
+    "model_type": "olmicro",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "precision": "bf16",
+    "vocab_size": 100352
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}},
+    "bf16_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}}
+  }
+}

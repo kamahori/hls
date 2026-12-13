@@ -1,0 +1,24 @@
+{
+  "key": "sam21_large",
+  "domain": "vision_encoders_and_perception",
+  "family": "Segmentation",
+  "checkpoint": {
+    "repo": "facebook/sam2.1-hiera-large",
+    "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "mask_prompts1": {"units": ["mask"], "axes": {"op": "mask", "prompts": 1}},
+    "mask_prompts16": {"units": ["mask"], "axes": {"op": "mask", "prompts": 16}},
+    "mask_prompts4": {"units": ["mask"], "axes": {"op": "mask", "prompts": 4}},
+    "trackframe_objs1": {"units": ["track_frame"], "axes": {"objs": 1, "op": "trackframe"}},
+    "trackframe_objs8": {"units": ["track_frame"], "axes": {"objs": 8, "op": "trackframe"}}
+  }
+}

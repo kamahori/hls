@@ -1,0 +1,21 @@
+{
+  "key": "qwen_image_edit",
+  "domain": "image_and_video_generation",
+  "family": "Image editing",
+  "checkpoint": {
+    "repo": "Qwen/Qwen-Image-Edit-2511",
+    "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_r1024_refs1": {"units": ["denoise"], "axes": {"op": "step", "r": 1024, "refs": 1}},
+    "step_r1024_refs3": {"units": ["denoise"], "axes": {"op": "step", "r": 1024, "refs": 3}}
+  }
+}

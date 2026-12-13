@@ -1,0 +1,23 @@
+{
+  "key": "aurora",
+  "domain": "weather_physics_and_other_science",
+  "family": "Weather",
+  "checkpoint": {
+    "repo": "microsoft/aurora",
+    "revision": "a96afd7ee6d65e3bd2d476f3be798a25a56f2296",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "rollout40_ens1": {"units": ["field_update"], "axes": {"ens": 1, "op": "rollout40"}},
+    "rollout40_ens8": {"units": ["field_update"], "axes": {"ens": 8, "op": "rollout40"}},
+    "step_ens1": {"units": ["field_update"], "axes": {"ens": 1, "op": "step"}},
+    "step_ens8": {"units": ["field_update"], "axes": {"ens": 8, "op": "step"}}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "key": "citrinet_1024",
+  "domain": "speech_recognition",
+  "family": "ASR",
+  "checkpoint": {
+    "repo": "nvidia/stt_en_citrinet_1024_gamma_0_25",
+    "revision": "f7258b4b268353e88e1c3b3d853cc45c4cc9697a",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a120s_b1": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 1}},
+    "a120s_b16": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 16}},
+    "a5s_b1": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b16": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 16}}
+  }
+}

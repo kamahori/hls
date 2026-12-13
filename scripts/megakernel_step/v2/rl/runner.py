@@ -10,7 +10,7 @@ import time
 import uuid
 
 from ..checks import Review
-from .suite import HERE, IMAGE, LAUNCH, write
+from .suite import HERE, IMAGE, LAUNCH, LAUNCH_POLICIES, write
 
 
 class Rejected(Exception):
@@ -21,7 +21,33 @@ class Rejected(Exception):
         super().__init__(reason or status)
 
 
-def configuration(x):
+def configuration(x, launch_policy="single"):
+    if launch_policy not in LAUNCH_POLICIES:
+        raise ValueError("unknown launch policy")
+    if launch_policy == "sequence" and isinstance(x, dict) and "kernels" in x:
+        kernels = x["kernels"]
+        if (
+            x.keys() != {"scratch_bytes", "kernels"}
+            or not isinstance(kernels, list)
+            or not kernels
+            or type(x["scratch_bytes"]) is not int
+            or not 0 <= x["scratch_bytes"] <= 2**31
+        ):
+            raise Rejected("invalid_launch")
+        for item in kernels:
+            if (
+                not isinstance(item, dict)
+                or not {"name", "blocks", "threads"} <= item.keys()
+                or item.keys() - {"name", "blocks", "threads", "shared_bytes", "cooperative", "arg"}
+                or not isinstance(item["name"], str)
+                or not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", item["name"])
+                or type(item.get("arg", 0)) is not int
+                or not -(2**31) <= item.get("arg", 0) < 2**31
+            ):
+                raise Rejected("invalid_launch")
+            configuration(LAUNCH | {k: v for k, v in item.items() if k in LAUNCH})
+        return x
+
     limits = {
         "blocks": (0, 2**31 - 1),
         "threads": (1, 1024),
@@ -37,7 +63,7 @@ def configuration(x):
     return x
 
 
-def submission(directory):
+def submission(directory, launch_policy="single"):
     files = {}
     for name in ("step.cu", "launch.json"):
         path = directory / name
@@ -45,7 +71,7 @@ def submission(directory):
             raise Rejected("invalid_submission")
         files[name] = path.read_bytes()
     try:
-        return files["step.cu"], configuration(json.loads(files["launch.json"]))
+        return files["step.cu"], configuration(json.loads(files["launch.json"]), launch_policy)
     except (ValueError, RecursionError) as e:
         raise Rejected("invalid_launch") from e
 
@@ -119,7 +145,7 @@ def compile_cuda(src, build, timeout):
     return message
 
 
-def validate_activity(folder, windows):
+def validate_activity(folder, windows, *, launches_per_call=1):
     from hls.launch_audit.records import KIND_KERNEL, load_audit
 
     audit = load_audit(folder)
@@ -135,22 +161,36 @@ def validate_activity(folder, windows):
         raise Review("invalid CUPTI exit or record count")
     if exits[0]["pid"] != audit.processes[0] or (audit.records["pid"] != audit.processes[0]).any():
         raise Review("unexpected audit process")
+    # The worker does setup and verification on the same GPU outside each window.
+    # Sort once and slice by time, keeping long sequences linear in record count.
+    import numpy as np
+
     previous = 0
+    if type(launches_per_call) is not int or launches_per_call < 1:
+        raise Review("invalid declared kernel count")
+    ends = np.maximum.accumulate(audit.ends)
     for start, end in windows:
         if start < previous or end <= start:
             raise Review("invalid launch interval")
         previous = end
-        inside = (audit.starts < end) & (audit.ends > start)
-        if int(inside.sum()) != 1:
-            if not inside.any():
-                raise Review("missing launch activity")
-            raise Rejected("launch_violation")
-        item = audit.records[inside][0]
-        if item["start_ns"] < start or item["end_ns"] > end or item["start_ns"] >= item["end_ns"]:
+        lo, hi = audit.starts.searchsorted([start, end])
+        if lo and ends[lo - 1] > start:
             raise Review("incomplete launch window")
-        if item["kind"] != KIND_KERNEL or item["graph_id"] != 0 or item["device"] != 0:
+        items = audit.records[lo:hi]
+        if len(items) < launches_per_call:
+            raise Review("missing launch activity")
+        if len(items) > launches_per_call:
             raise Rejected("launch_violation")
-    return len(windows)
+        if (items["end_ns"] > end).any() or (items["start_ns"] >= items["end_ns"]).any():
+            raise Review("incomplete launch window")
+        if (
+            (items["kind"] != KIND_KERNEL).any()
+            or items["graph_id"].any()
+            or items["device"].any()
+            or (items["pid"] != audit.processes[0]).any()
+        ):
+            raise Rejected("launch_violation")
+    return len(windows) * launches_per_call
 
 
 def uuid_for_gpu():
@@ -264,7 +304,9 @@ def worker(build, config, weights, device, timeout=120):
             runner.peak = runner.expect("finished", "finish")["peak"]
             if proc.wait(timeout=45) != 0:
                 raise Review("worker failed to close")
-            runner.launches = validate_activity(bridge, runner.windows)
+            runner.launches = validate_activity(
+                bridge, runner.windows, launches_per_call=len(config["launch"].get("kernels", [None]))
+            )
         finally:
             if proc.poll() is None:
                 cleanup(name)

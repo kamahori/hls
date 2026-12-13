@@ -1,0 +1,25 @@
+{
+  "key": "granite_speech_nar",
+  "domain": "speech_recognition",
+  "family": "ASR (non-autoregressive)",
+  "checkpoint": {
+    "repo": "ibm-granite/granite-speech-4.1-2b-nar",
+    "revision": "2a43cb08122f9ec35ecfa12f67dc7d8a242dae6d",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "granite_speech_nar"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a30s_b1": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b8": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 8}},
+    "a5s_b1": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b8": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 8}}
+  }
+}

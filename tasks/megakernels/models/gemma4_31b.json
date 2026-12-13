@@ -1,0 +1,45 @@
+{
+  "key": "gemma4_31b",
+  "domain": "llm",
+  "family": "dense",
+  "checkpoint": {
+    "repo": "google/gemma-4-31B-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "head_dim": 256,
+    "hidden_size": 5376,
+    "layer_types": {
+      "full_attention": 10,
+      "sliding_attention": 50
+    },
+    "model_type": "gemma4",
+    "num_attention_heads": 32,
+    "num_experts": null,
+    "num_hidden_layers": 60,
+    "num_key_value_heads": 16,
+    "precision": "bf16",
+    "sliding_window": 1024,
+    "vocab_size": 262144
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_assistant_b1_s2k": {"units": ["propose", "verify_block"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "draft": {"method": "assistant", "checkpoint": {"repo": "google/gemma-4-31B-it-assistant", "revision": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1", "license": "apache-2.0", "gated": "none"}}},
+    "bf16_assistant_b32_s2k": {"units": ["propose", "verify_block"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "draft": {"method": "assistant", "checkpoint": {"repo": "google/gemma-4-31B-it-assistant", "revision": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1", "license": "apache-2.0", "gated": "none"}}},
+    "bf16_assistant_b8_s2k": {"units": ["propose", "verify_block"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "draft": {"method": "assistant", "checkpoint": {"repo": "google/gemma-4-31B-it-assistant", "revision": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1", "license": "apache-2.0", "gated": "none"}}},
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s32k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s32k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "fp8_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "weights_label": "fp8", "weights": {"repo": "RedHatAI/gemma-4-31B-it-FP8-block", "revision": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e", "license": "apache-2.0", "gated": "none"}},
+    "fp8_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "weights_label": "fp8", "weights": {"repo": "RedHatAI/gemma-4-31B-it-FP8-block", "revision": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e", "license": "apache-2.0", "gated": "none"}},
+    "fp8_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "weights_label": "fp8", "weights": {"repo": "RedHatAI/gemma-4-31B-it-FP8-block", "revision": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e", "license": "apache-2.0", "gated": "none"}}
+  }
+}

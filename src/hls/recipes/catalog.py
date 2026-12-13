@@ -267,7 +267,7 @@ class TaskImages(BaseModel):
 
 
 #: A task's key: its directory's path under ``tasks/``, dotted. One segment for a task at the top
-#: (``sample_task``), several for one nested in a family (``megakernels.qwen3_06b.decode_b1``).
+#: (``sample_task``), several for one nested in a family (``family.model.task_name``).
 TASK_KEY = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*")
 
 
@@ -294,7 +294,7 @@ def task_module(task: str) -> str:
 def task_keys(tasks_dir: Path = TASKS_DIR) -> list[str]:
     """Every task directory of *tasks_dir*, the checkout's ``tasks/``, by its dotted key, sorted:
     each package directory that holds a ``task.py``, found through packages only, so a family
-    directory (``tasks/megakernels``, a package with no ``task.py``) holds tasks at any depth;
+    directory (``tasks/family``, a package with no ``task.py``) holds tasks at any depth;
     none for a checkout that has no ``tasks/``."""
     if not tasks_dir.is_dir():
         return []
@@ -379,8 +379,8 @@ def _chain(name: str, own: dict[str, ImageDecl]) -> list[ImageDecl]:
 
 def owns(owner: str | None, task: str) -> bool:
     """Whether a layer whose locks are under *owner* may be one of task *task*'s own images: the
-    task's own directory, or a family directory the task is nested in (``megakernels`` for
-    ``megakernels.qwen3_06b.decode_b1``), whose images every task of the family shares."""
+    task's own directory, or a family directory the task is nested in (``family`` for
+    ``family.model.task_name``), whose images every task of the family shares."""
     if owner is None:
         return False
     return task == owner or task.startswith(owner + ".")

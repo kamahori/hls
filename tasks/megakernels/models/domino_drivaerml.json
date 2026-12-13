@@ -1,0 +1,21 @@
+{
+  "key": "domino_drivaerml",
+  "domain": "weather_physics_and_other_science",
+  "family": "CFD surrogate",
+  "checkpoint": {
+    "repo": "nvidia/domino_drivaerml",
+    "revision": "35b1bf1edafdaa2600d16182825890cd51c07427",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "pts100k": {"units": ["field_forward"], "axes": {"pts": "100k"}},
+    "pts1m": {"units": ["field_forward"], "axes": {"pts": "1M"}}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "key": "esmfold21",
+  "domain": "biology",
+  "family": "Protein structure",
+  "checkpoint": {
+    "repo": "biohub/ESMFold2.1",
+    "revision": "af73f4eb996c88c0ffdfab1e20a7e7488fc53ec2",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "n1024": {"units": ["sequence_forward"], "axes": {"n": 1024}},
+    "n256": {"units": ["sequence_forward"], "axes": {"n": 256}}
+  }
+}

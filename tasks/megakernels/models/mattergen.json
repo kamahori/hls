@@ -1,0 +1,21 @@
+{
+  "key": "mattergen",
+  "domain": "weather_physics_and_other_science",
+  "family": "Materials",
+  "checkpoint": {
+    "repo": "microsoft/mattergen",
+    "revision": "5244495dd9a979ff71abc7548a0b14b9deb0069a",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "b64_loop1000": {"units": ["denoise"], "axes": {"b": 64, "op": "loop1000"}},
+    "b64_step": {"units": ["denoise"], "axes": {"b": 64, "op": "step"}}
+  }
+}

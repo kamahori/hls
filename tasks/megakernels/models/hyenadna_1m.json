@@ -1,0 +1,21 @@
+{
+  "key": "hyenadna_1m",
+  "domain": "biology",
+  "family": "DNA LM",
+  "checkpoint": {
+    "repo": "LongSafari/hyenadna-large-1m-seqlen-hf",
+    "revision": "0a629abf9c7f85b4ec9aa6a1aefa3adcf1907446",
+    "license": "bsd-3-clause",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "len1m_b1": {"units": ["sequence_forward"], "axes": {"b": 1, "len": "1M"}},
+    "len32k_b1": {"units": ["sequence_forward"], "axes": {"b": 1, "len": "32k"}}
+  }
+}

@@ -10,7 +10,7 @@ from ..checks import Review
 from ..schema import digest
 from .sol import SCHEME, reward, validate
 from .runner import Rejected, compile_cuda, submission, worker
-from .suite import IMAGE, contract, export, pilot, read, table, weights, write
+from .suite import BASELINE_FILE, IMAGE, LAUNCH_POLICIES, contract, export, pilot, read, table, weights, write
 
 
 def sessions(gate, split, seed):
@@ -61,7 +61,7 @@ def verify(driver, spec, gate, s, remap=False):
 def profiles(d, bank, gate):
     if not (bank / "sol.json").is_file():
         raise Review("missing SOL profile, run sol and seal")
-    baseline = read(bank / "baseline.json")
+    baseline = read(bank / BASELINE_FILE)
     sol = read(bank / "sol.json")
     return baseline, sol, validate(d, gate, baseline, sol)
 
@@ -83,7 +83,10 @@ class MegakernelEnv:
     Review or unexpected exceptions are infrastructure failures. Never label them zero.
     """
 
-    def __init__(self, key, root, hub, *, commitment, split="train"):
+    def __init__(self, key, root, hub, *, commitment, split="train", launch_policy="single"):
+        if launch_policy not in LAUNCH_POLICIES:
+            raise ValueError("unknown launch policy")
+        self.launch_policy = launch_policy
         self.d = pilot()[key]
         self.root = Path(root)
         self.hub = Path(hub)
@@ -99,11 +102,12 @@ class MegakernelEnv:
     def reset(self, seed, workspace=None):
         self._ids = sessions(self.gate, self.split, seed)
         if workspace is not None:
-            export(self.d, self.root, self.hub, Path(workspace))
+            export(self.d, self.root, self.hub, Path(workspace), launch_policy=self.launch_policy)
         return {
             "task": self.d.key,
             "profile": self.commitment,
             "reward_scheme": SCHEME,
+            "launch_policy": self.launch_policy,
             "split": self.split,
             "seed": seed,
         }
@@ -116,6 +120,7 @@ class MegakernelEnv:
             "key": self.d.key,
             "profile": self.commitment,
             "reward_scheme": SCHEME,
+            "launch_policy": self.launch_policy,
             "image": IMAGE,
             "sessions": ids,
             "split": self.split,
@@ -144,8 +149,12 @@ class MegakernelEnv:
     def _grade(self, solution, ids, log, folder):
         from ..provision.capture import file_hash, load, manifest
 
-        src, launch = submission(solution)
-        log.update(source=hashlib.sha256(src).hexdigest(), launch=launch)
+        src, launch = submission(solution, self.launch_policy)
+        log.update(
+            source=hashlib.sha256(src).hexdigest(),
+            launch=launch,
+            launches_per_call=len(launch.get("kernels", [None])),
+        )
         compile_cuda(src, folder, 90)
         log["compiled"] = True
         file = weights(self.d, self.hub)

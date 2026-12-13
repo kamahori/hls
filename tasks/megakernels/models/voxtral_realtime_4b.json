@@ -1,0 +1,23 @@
+{
+  "key": "voxtral_realtime_4b",
+  "domain": "speech_recognition",
+  "family": "Streaming ASR",
+  "checkpoint": {
+    "repo": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "revision": "2769294da9567371363522aac9bbcfdd19447add",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "voxtral_realtime"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk480ms_st1": {"units": ["speech_chunk"], "axes": {"chunk": "480ms", "st": 1}},
+    "chunk480ms_st16": {"units": ["speech_chunk"], "axes": {"chunk": "480ms", "st": 16}}
+  }
+}

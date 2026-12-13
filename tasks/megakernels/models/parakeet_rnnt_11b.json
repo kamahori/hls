@@ -1,0 +1,27 @@
+{
+  "key": "parakeet_rnnt_11b",
+  "domain": "speech_recognition",
+  "family": "ASR",
+  "checkpoint": {
+    "repo": "nvidia/parakeet-rnnt-1.1b",
+    "revision": "2acc4c61eede2f52ddefe74935de1930a9064d4a",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "parakeet_rnnt"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a120s_b1": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "120s", "b": 1}},
+    "a120s_b16": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "120s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "30s", "b": 16}},
+    "a5s_b1": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b16": {"units": ["speech_encode", "transducer_join"], "axes": {"a": "5s", "b": 16}}
+  }
+}

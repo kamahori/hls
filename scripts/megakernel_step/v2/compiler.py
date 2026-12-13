@@ -1,9 +1,9 @@
-"""Compile every V1 source group into one or more standalone V2 source designs."""
+"""Compile the per-model inference configurations into step contracts."""
 
 import json
 from pathlib import Path
 
-from ..plan import FAMILY, plan
+from .catalog import MODELS
 from .interfaces import interface
 from .schema import Accuracy, Artifact, Design, Hardware, Measurement, Precision
 from .state import allocate
@@ -177,14 +177,32 @@ def compile_design(bundle, card, unit, alias=""):
     )
 
 
-def designs(root: Path = FAMILY):
-    cards = {}
-    for source, alias, _, units in plan(root):
-        _, model, config = source.split(".")
-        if model not in cards:
-            cards[model] = json.loads((root / model / "model.json").read_text())
-        bundle = json.loads((root / model / config / "bundle.json").read_text())
-        if model != bundle["model"] or model != cards[model]["key"]:
-            raise ValueError(f"inconsistent model for {source}")
-        for unit in units.split("+"):
-            yield compile_design(bundle, cards[model], unit, alias)
+def designs(root: Path = MODELS):
+    """Expand explicit units, retaining historical aliases only for trace identity."""
+    for path in sorted(root.glob("*.json")):
+        card = json.loads(path.read_text())
+        model = card["key"]
+        if model != path.stem or not card["configs"]:
+            raise ValueError(f"invalid model file {path}")
+        sources = set()
+        for config, case in sorted(card["configs"].items()):
+            units = case["units"]
+            if not isinstance(units, list) or not units or len(set(units)) != len(units):
+                raise ValueError(f"invalid operations in {model}.{config}")
+            names = [config] + ([case["alias"]] if "alias" in case else [])
+            for name in names:
+                if not name or "." in name or name in sources:
+                    raise ValueError(f"invalid or duplicate source {model}.{name}")
+                sources.add(name)
+            prefix = f"megakernels.{model}."
+            bundle = dict(
+                model=model,
+                key=prefix + config,
+                hardware=case.get("hardware", card["hardware"]),
+                axes=case["axes"],
+                draft=case.get("draft"),
+                weights=case.get("weights"),
+                weights_label=case.get("weights_label", ""),
+            )
+            for unit in units:
+                yield compile_design(bundle, card, unit, prefix + case["alias"] if "alias" in case else "")

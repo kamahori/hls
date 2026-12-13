@@ -1,0 +1,40 @@
+{
+  "key": "qwen3_32b",
+  "domain": "llm",
+  "family": "dense",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-32B",
+    "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "head_dim": 128,
+    "hidden_size": 5120,
+    "model_type": "qwen3",
+    "num_attention_heads": 64,
+    "num_hidden_layers": 64,
+    "num_key_value_heads": 8,
+    "precision": "bf16",
+    "sliding_window": null,
+    "vocab_size": 151936
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "awq_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "weights_label": "awq", "weights": {"repo": "Qwen/Qwen3-32B-AWQ", "revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8", "license": "apache-2.0", "gated": "none"}},
+    "awq_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "weights_label": "awq", "weights": {"repo": "Qwen/Qwen3-32B-AWQ", "revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8", "license": "apache-2.0", "gated": "none"}},
+    "awq_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "weights_label": "awq", "weights": {"repo": "Qwen/Qwen3-32B-AWQ", "revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8", "license": "apache-2.0", "gated": "none"}},
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s32k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s32k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "nvfp4_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "weights_label": "nvfp4", "weights": {"repo": "nvidia/Qwen3-32B-FP4", "revision": "16426c6eb87be9e27c14cc9fb318f9c7a5f8588c", "license": "apache-2.0", "gated": "none"}},
+    "nvfp4_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "weights_label": "nvfp4", "weights": {"repo": "nvidia/Qwen3-32B-FP4", "revision": "16426c6eb87be9e27c14cc9fb318f9c7a5f8588c", "license": "apache-2.0", "gated": "none"}},
+    "nvfp4_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "weights_label": "nvfp4", "weights": {"repo": "nvidia/Qwen3-32B-FP4", "revision": "16426c6eb87be9e27c14cc9fb318f9c7a5f8588c", "license": "apache-2.0", "gated": "none"}}
+  }
+}

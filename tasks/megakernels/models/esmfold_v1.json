@@ -1,0 +1,22 @@
+{
+  "key": "esmfold_v1",
+  "domain": "biology",
+  "family": "Protein structure",
+  "checkpoint": {
+    "repo": "facebook/esmfold_v1",
+    "revision": "75a3841ee059df2bf4d56688166c8fb459ddd97a",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "n1024": {"units": ["sequence_forward"], "axes": {"n": 1024}},
+    "n128": {"units": ["sequence_forward"], "axes": {"n": 128}},
+    "n384": {"units": ["sequence_forward"], "axes": {"n": 384}}
+  }
+}

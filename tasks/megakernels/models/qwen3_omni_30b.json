@@ -1,0 +1,27 @@
+{
+  "key": "qwen3_omni_30b",
+  "domain": "omni_and_unified_generation",
+  "family": "Omni",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+    "revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "qwen3_omni_moe"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "inpspeech10s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "speech10s"}},
+    "inpspeech10s_b4": {"units": ["multimodal_prefill"], "axes": {"b": 4, "inp": "speech10s"}},
+    "inpspeech60s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "speech60s"}},
+    "inpspeech60s_b4": {"units": ["multimodal_prefill"], "axes": {"b": 4, "inp": "speech60s"}},
+    "inpvideo30s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "video30s"}},
+    "inpvideo30s_b4": {"units": ["multimodal_prefill"], "axes": {"b": 4, "inp": "video30s"}}
+  }
+}

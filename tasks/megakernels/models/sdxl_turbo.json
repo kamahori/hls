@@ -1,0 +1,23 @@
+{
+  "key": "sdxl_turbo",
+  "domain": "image_and_video_generation",
+  "family": "Image generation",
+  "checkpoint": {
+    "repo": "stabilityai/sdxl-turbo",
+    "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "loop_r512_steps1_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "loop", "r": 512, "steps": 1}},
+    "loop_r512_steps1_b8": {"units": ["denoise"], "axes": {"b": 8, "op": "loop", "r": 512, "steps": 1}},
+    "loop_r512_steps4_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "loop", "r": 512, "steps": 4}},
+    "loop_r512_steps4_b8": {"units": ["denoise"], "axes": {"b": 8, "op": "loop", "r": 512, "steps": 4}}
+  }
+}

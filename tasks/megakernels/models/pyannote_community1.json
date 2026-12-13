@@ -1,0 +1,22 @@
+{
+  "key": "pyannote_community1",
+  "domain": "other_speech_and_audio",
+  "family": "Speaker diarization",
+  "checkpoint": {
+    "repo": "pyannote/speaker-diarization-community-1",
+    "revision": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee",
+    "license": "cc-by-4.0",
+    "gated": "auto"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10min": {"units": ["audio_forward"], "axes": {"a": "10min"}},
+    "a1min": {"units": ["audio_forward"], "axes": {"a": "1min"}},
+    "a60min": {"units": ["audio_forward"], "axes": {"a": "60min"}}
+  }
+}

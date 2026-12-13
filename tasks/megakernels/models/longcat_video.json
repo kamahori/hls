@@ -1,0 +1,21 @@
+{
+  "key": "longcat_video",
+  "domain": "image_and_video_generation",
+  "family": "Video generation",
+  "checkpoint": {
+    "repo": "meituan-longcat/LongCat-Video",
+    "revision": "03b55529b1d1d4045f5fbe14d65c8c6e8116b278",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res720p_f93_continue": {"units": ["denoise"], "axes": {"f": 93, "mode": "continue", "op": "step", "res": "720p"}},
+    "step_res720p_f93_t2v": {"units": ["denoise"], "axes": {"f": 93, "mode": "t2v", "op": "step", "res": "720p"}}
+  }
+}

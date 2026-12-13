@@ -1,0 +1,21 @@
+{
+  "key": "depth_anything_v2_s",
+  "domain": "vision_encoders_and_perception",
+  "family": "Depth",
+  "checkpoint": {
+    "repo": "depth-anything/Depth-Anything-V2-Small-hf",
+    "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "r518_b1": {"units": ["vision_forward"], "axes": {"b": 1, "r": 518}},
+    "r518_b16": {"units": ["vision_forward"], "axes": {"b": 16, "r": 518}}
+  }
+}

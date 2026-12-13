@@ -1,0 +1,22 @@
+{
+  "key": "personaplex_7b",
+  "domain": "full_duplex_and_speech_to_speech",
+  "family": "Full-duplex speech",
+  "checkpoint": {
+    "repo": "nvidia/personaplex-7b-v1",
+    "revision": "fdaf4090a61cb315c138a1faee287ffd6c716309",
+    "license": "other",
+    "gated": "auto"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "frame80ms_conv1": {"units": ["duplex_chunk"], "axes": {"conv": 1, "op": "frame80ms"}},
+    "frame80ms_conv32": {"units": ["duplex_chunk"], "axes": {"conv": 32, "op": "frame80ms"}},
+    "frame80ms_conv8": {"units": ["duplex_chunk"], "axes": {"conv": 8, "op": "frame80ms"}}
+  }
+}

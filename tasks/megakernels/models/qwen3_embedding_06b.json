@@ -1,0 +1,26 @@
+{
+  "key": "qwen3_embedding_06b",
+  "domain": "embedding_and_retrieval",
+  "family": "Embedding",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "qwen3"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bl1x32": {"units": ["embed"], "axes": {"bl": "1x32"}},
+    "bl1x512": {"units": ["embed"], "axes": {"bl": "1x512"}},
+    "bl32x128": {"units": ["embed"], "axes": {"bl": "32x128"}},
+    "bl8x4096": {"units": ["embed"], "axes": {"bl": "8x4096"}},
+    "precfp8_bl32x128": {"units": ["embed"], "axes": {"bl": "32x128", "prec": "fp8"}}
+  }
+}

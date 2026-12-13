@@ -1,0 +1,42 @@
+{
+  "key": "command_r7b",
+  "domain": "llm",
+  "family": "dense",
+  "checkpoint": {
+    "repo": "CohereLabs/c4ai-command-r7b-12-2024",
+    "revision": "4f3d0aa6856e322f2f4480fe65420d5d53d297b8",
+    "license": "cc-by-nc-4.0",
+    "gated": "auto"
+  },
+  "facts": {
+    "head_dim": 128,
+    "hidden_size": 4096,
+    "layer_types": {
+      "full_attention": 8,
+      "sliding_attention": 24
+    },
+    "model_type": "cohere2",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 8,
+    "precision": "bf16",
+    "sliding_window": 4096,
+    "vocab_size": 256000
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s128k": {"units": ["decode"], "axes": {"band": "s128k", "batch": 1, "mode": "decode"}},
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}},
+    "bf16_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}}
+  }
+}

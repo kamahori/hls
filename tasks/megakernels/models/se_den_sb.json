@@ -1,0 +1,23 @@
+{
+  "key": "se_den_sb",
+  "domain": "other_speech_and_audio",
+  "family": "Speech enhancement",
+  "checkpoint": {
+    "repo": "nvidia/se_den_sb_16k_small",
+    "revision": "fe9725b1ae90f7f6b11d9b95c5f9ccec736a211f",
+    "license": "cc-by-nc-sa-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a30s_steps10": {"units": ["speech_refine"], "axes": {"a": "30s", "steps": 10}},
+    "a30s_steps50": {"units": ["speech_refine"], "axes": {"a": "30s", "steps": 50}},
+    "a4s_steps10": {"units": ["speech_refine"], "axes": {"a": "4s", "steps": 10}},
+    "a4s_steps50": {"units": ["speech_refine"], "axes": {"a": "4s", "steps": 50}}
+  }
+}

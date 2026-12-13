@@ -1,0 +1,33 @@
+{
+  "key": "superapriel_15b",
+  "domain": "llm",
+  "family": "hybrid",
+  "checkpoint": {
+    "repo": "ServiceNow-AI/SuperApriel-15B-Instruct",
+    "revision": "7012e860ae4f8d49d2482f3ce32e4a2befa56127",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "hidden_size": 5120,
+    "model_type": "apriel2",
+    "precision": "bf16",
+    "vocab_size": 131072
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s32k"},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_bf16_b32_s2k"},
+    "bf16_b512_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 512, "mode": "decode"}, "alias": "step_bf16_b512_s2k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s32k"},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s32k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}, "alias": "step_bf16_prefill_b8_s8k"}
+  }
+}

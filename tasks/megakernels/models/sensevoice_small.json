@@ -1,0 +1,25 @@
+{
+  "key": "sensevoice_small",
+  "domain": "speech_recognition",
+  "family": "ASR + tagging",
+  "checkpoint": {
+    "repo": "FunAudioLLM/SenseVoiceSmall",
+    "revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a120s_b1": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 1}},
+    "a120s_b16": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 16}},
+    "a5s_b1": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b16": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 16}}
+  }
+}

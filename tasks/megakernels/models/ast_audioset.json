@@ -1,0 +1,23 @@
+{
+  "key": "ast_audioset",
+  "domain": "other_speech_and_audio",
+  "family": "Audio classification",
+  "checkpoint": {
+    "repo": "MIT/ast-finetuned-audioset-10-10-0.4593",
+    "revision": "f826b80d28226b62986cc218e5cec390b1096902",
+    "license": "bsd-3-clause",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10s_b1": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 1}},
+    "a10s_b64": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 64}},
+    "a30s_b1": {"units": ["audio_forward"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b64": {"units": ["audio_forward"], "axes": {"a": "30s", "b": 64}}
+  }
+}

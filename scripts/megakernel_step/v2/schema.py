@@ -141,7 +141,7 @@ class Measurement(Record):
     baseline: str
     score: Literal["sol"] = "sol"
     score_status: Literal["unranked"] = "unranked"
-    max_launches_per_gpu: Literal[1] = 1
+    max_launches_per_gpu: Literal[1] | None = 1
     warmup: Literal[5] = 5
     repeats: Literal[30] = 30
     timer: Literal["synchronized_wall"] = "synchronized_wall"

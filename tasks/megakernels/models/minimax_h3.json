@@ -1,0 +1,20 @@
+{
+  "key": "minimax_h3",
+  "domain": "image_and_video_generation",
+  "family": "Video + audio generation",
+  "checkpoint": {
+    "repo": "MiniMaxAI/MiniMax-H3",
+    "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res720p_dur5s": {"units": ["denoise"], "axes": {"dur": "5s", "op": "step", "res": "720p"}}
+  }
+}

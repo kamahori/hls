@@ -629,7 +629,7 @@ def test_teacher_forcing_penalizes_the_capped_logits_not_the_raw_ones():
     continuation = [3, 5, 3, 3]
     penalty = 0.1
     engine, embed, head = _stub_engine(penalty, 30.0)
-    prepared = [([{"role": "user", "content": "hi"}], None, continuation, False)]
+    prepared = [([{"role": "user", "content": "hi"}], None, False, continuation, False)]
     got = engine._teacher_force_prepared(prepared)[0]
 
     # The same arithmetic spelled out: hidden rows from the context's last position on,
@@ -660,7 +660,7 @@ def test_teacher_forcing_without_a_declared_cap_scores_the_raw_logits():
 
     continuation = [3, 5, 3]
     engine, embed, head = _stub_engine(0.0, None)
-    prepared = [([{"role": "user", "content": "hi"}], None, continuation, False)]
+    prepared = [([{"role": "user", "content": "hi"}], None, False, continuation, False)]
     got = engine._teacher_force_prepared(prepared)[0]
 
     hidden = embed(torch.tensor([[1, 2, *continuation]]))[0][1:]

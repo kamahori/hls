@@ -1,0 +1,25 @@
+{
+  "key": "pi0fast",
+  "domain": "robotics",
+  "family": "Robotics VLA",
+  "checkpoint": {
+    "repo": "lerobot/pi0fast-base",
+    "revision": "308eb844dabdf46cd9dcd5138c1988b7a234f1d9",
+    "license": "gemma",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "cam1_b1": {"units": ["action_token"], "axes": {"b": 1, "cam": 1}},
+    "cam1_b8": {"units": ["action_token"], "axes": {"b": 8, "cam": 1}},
+    "cam2_b1": {"units": ["action_token"], "axes": {"b": 1, "cam": 2}},
+    "cam2_b8": {"units": ["action_token"], "axes": {"b": 8, "cam": 2}},
+    "cam3_b1": {"units": ["action_token"], "axes": {"b": 1, "cam": 3}},
+    "cam3_b8": {"units": ["action_token"], "axes": {"b": 8, "cam": 3}}
+  }
+}

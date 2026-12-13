@@ -35,13 +35,38 @@ def check(err):
 
 
 def launcher(launch, table):
+    """Bind all entry points and host argument storage once, before timing."""
     lib = C.CDLL("libcuda.so.1")
-    module, fn = P(), P()
+    module = P()
     check(lib.cuModuleLoad(C.byref(module), b"/tmp/step.cubin"))
-    check(lib.cuModuleGetFunction(C.byref(fn), module, b"step"))
+    kernels = launch.get("kernels", [launch])
+    # Dynamic shared memory is a function attribute, shared by every launch
+    # of that entry point. Set it to the maximum before querying occupancy.
+    limits = {}
+    for item in kernels:
+        name = item.get("name", "step")
+        limits[name] = max(limits.get(name, 0), item.get("shared_bytes", 0))
+    functions = {}
+    for name, limit in limits.items():
+        fn = P()
+        check(lib.cuModuleGetFunction(C.byref(fn), module, name.encode("ascii")))
+        if limit:
+            check(lib.cuFuncSetAttribute(fn, 8, limit))
+        functions[name] = fn
+    bound = [_bind(lib, functions[k.get("name", "step")], table, k) for k in kernels]
+    if len(bound) == 1:
+        return bound[0]
+
+    def sequence():
+        for invoke in bound:
+            invoke()
+
+    return sequence
+
+
+def _bind(lib, fn, table, launch):
+    launch = {"cooperative": False, "shared_bytes": 0} | launch
     grid, threads, smem = launch["blocks"], launch["threads"], launch["shared_bytes"]
-    if smem:
-        check(lib.cuFuncSetAttribute(fn, 8, smem))
     if launch["cooperative"]:
         active = C.c_int()
         check(lib.cuOccupancyMaxActiveBlocksPerMultiprocessor(C.byref(active), fn, threads, C.c_size_t(smem)))
@@ -51,7 +76,18 @@ def launcher(launch, table):
             raise ValueError("invalid cooperative grid")
     addr = P(table.data_ptr())
     # Keep the host argument storage alive as long as the driver can read it.
-    args = (P * 1)(C.cast(C.pointer(addr), P))
+    values = [addr]
+    if "arg" in launch:
+        values.append(C.c_int(launch["arg"]))
+    # Reject ABI mistakes before the driver can read past a host argument.
+    offset, size = C.c_size_t(), C.c_size_t()
+    for i, value in enumerate(values):
+        check(lib.cuFuncGetParamInfo(fn, C.c_size_t(i), C.byref(offset), C.byref(size)))
+        if size.value != C.sizeof(value):
+            raise ValueError("CUDA argument size mismatch")
+    if lib.cuFuncGetParamInfo(fn, C.c_size_t(len(values)), C.byref(offset), C.byref(size)) != 1:
+        raise ValueError("unexpected CUDA argument count")
+    args = (P * len(values))(*(C.cast(C.pointer(v), P) for v in values))
     stream = P(torch.cuda.current_stream().cuda_stream)
     params = (fn, grid, 1, 1, threads, 1, 1, smem, stream, args)
 
@@ -77,7 +113,7 @@ def fill(dst, src):
 
 def resident_weights():
     # Keep every pointer 256-byte aligned. One contiguous allocation permits
-    # a single bytewise comparison after every launch, outside its time window.
+    # a single bytewise comparison after every step, outside its time window.
     source = load_file("/model.safetensors", device="cuda:0")
     size = sum((t.nbytes + 255) // 256 * 256 for t in source.values())
     storage = torch.zeros(size, dtype=torch.uint8, device="cuda")

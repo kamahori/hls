@@ -1,0 +1,23 @@
+{
+  "key": "hunyuanvideo_15",
+  "domain": "image_and_video_generation",
+  "family": "Video generation",
+  "checkpoint": {
+    "repo": "tencent/HunyuanVideo-1.5",
+    "revision": "9b49404b3f5df2a8f0b31df27a0c7ab872e7b038",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res480p_f121_attndense": {"units": ["denoise"], "axes": {"attn": "dense", "f": 121, "op": "step", "res": "480p"}},
+    "step_res480p_f121_attnssta": {"units": ["denoise"], "axes": {"attn": "ssta", "f": 121, "op": "step", "res": "480p"}},
+    "step_res720p_f121_attndense": {"units": ["denoise"], "axes": {"attn": "dense", "f": 121, "op": "step", "res": "720p"}},
+    "step_res720p_f121_attnssta": {"units": ["denoise"], "axes": {"attn": "ssta", "f": 121, "op": "step", "res": "720p"}}
+  }
+}

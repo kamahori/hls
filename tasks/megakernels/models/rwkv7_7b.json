@@ -1,0 +1,35 @@
+{
+  "key": "rwkv7_7b",
+  "domain": "llm",
+  "family": "rnn",
+  "checkpoint": {
+    "repo": "RWKV/RWKV7-G1m-7.2B-20261130",
+    "revision": "1343a51e93577b1e3772d614d464a8f12ed7886b",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "hidden_size": 4096,
+    "model_type": "rwkv",
+    "num_attention_heads": 64,
+    "num_hidden_layers": 32,
+    "precision": "bf16",
+    "vocab_size": 65536
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s32k"},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_bf16_b32_s2k"},
+    "bf16_b512_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 512, "mode": "decode"}, "alias": "step_bf16_b512_s2k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s32k"},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s32k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}, "alias": "step_bf16_prefill_b8_s8k"}
+  }
+}

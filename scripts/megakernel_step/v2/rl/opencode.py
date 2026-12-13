@@ -15,10 +15,10 @@ from ..checks import Review
 from .suite import IMAGE, POLICY, write
 from .training import collector, submission_digest
 
-PROMPT = """You are writing a real CUDA inference kernel. Read /task/TASK.md now.
+PROMPT = """You are writing CUDA code for a complete inference step. Read /task/TASK.md now.
 Write /work/step.cu and /work/launch.json using the write/edit tools. No other files are submitted.
 There is no GPU here. Compile with nvcc --cubin -arch=sm_103 -std=c++17 -O3 step.cu -o /tmp/test.cubin and fix errors.
-Look up offsets in /task/indices.tsv. Use the exact keys in /task/launch.json. Read only the relevant portions of large modeling files to conserve context.
+Look up offsets in /task/indices.tsv. Follow the launch format in /task/TASK.md. Read only the relevant portions of large modeling files to conserve context.
 Time is limited. Prefer a simple correct implementation and write files early. Do not query another model or the internet. Stop after your submission compiles."""
 
 
@@ -237,6 +237,9 @@ def run_agent(
             tool_calls=sum(e.get("type") == "tool_use" for e in events),
             tokens=[f.get("tokens") for f in finished],
             task=task.name,
+            launch_policy="sequence"
+            if "kernels" in json.loads((task / "launch.json").read_text())
+            else "single",
             prompt=prompt,
             assisted=assisted,
             settings=config(model, steps),

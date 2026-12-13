@@ -1,0 +1,23 @@
+{
+  "key": "clap_htsat",
+  "domain": "other_speech_and_audio",
+  "family": "Audio-text embedding",
+  "checkpoint": {
+    "repo": "laion/clap-htsat-fused",
+    "revision": "365dea6ef167def6676140ed93bbc43f84dabb28",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10s_b1": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 1}},
+    "a10s_b64": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 64}},
+    "a30s_b1": {"units": ["audio_forward"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b64": {"units": ["audio_forward"], "axes": {"a": "30s", "b": 64}}
+  }
+}

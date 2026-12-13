@@ -1,0 +1,25 @@
+{
+  "key": "dinov2_large",
+  "domain": "vision_encoders_and_perception",
+  "family": "Vision encoder",
+  "checkpoint": {
+    "repo": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "r224_b1": {"units": ["vision_forward"], "axes": {"b": 1, "r": 224}},
+    "r224_b256": {"units": ["vision_forward"], "axes": {"b": 256, "r": 224}},
+    "r224_b64": {"units": ["vision_forward"], "axes": {"b": 64, "r": 224}},
+    "r518_b1": {"units": ["vision_forward"], "axes": {"b": 1, "r": 518}},
+    "r518_b256": {"units": ["vision_forward"], "axes": {"b": 256, "r": 518}},
+    "r518_b64": {"units": ["vision_forward"], "axes": {"b": 64, "r": 518}}
+  }
+}

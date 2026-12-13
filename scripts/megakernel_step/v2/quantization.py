@@ -118,3 +118,26 @@ def linear(x, weights):
     if torch.is_autocast_enabled(x.device.type) or torch.get_float32_matmul_precision() != "highest":
         raise ValueError("FP32 reference requires highest precision and no autocast")
     return finite(finite(x.float()) @ finite(weights.float()).T)
+
+
+def dequantize_awq(qweight, qzeros, scales):
+    """AWQ GEMM packs eight permuted 4-bit columns in each signed word."""
+    import torch
+
+    order = torch.tensor([0, 4, 1, 5, 2, 6, 3, 7], device=qweight.device)
+    shifts = torch.arange(0, 32, 4, device=qweight.device, dtype=torch.int32)
+
+    def decode(x):
+        nibbles = (x.to(torch.int32).unsqueeze(-1) >> shifts) & 15
+        return nibbles[..., order].flatten(1).float()
+
+    q, z = decode(qweight), decode(qzeros)
+    if (
+        not scales.shape[0]
+        or q.shape[0] % scales.shape[0]
+        or z.shape != scales.shape
+        or q.shape[1] != z.shape[1]
+    ):
+        raise ValueError("invalid AWQ grouping")
+    rows = torch.arange(q.shape[0], device=q.device) // (q.shape[0] // scales.shape[0])
+    return ((q - z[rows]) * scales.float()[rows]).t().contiguous()

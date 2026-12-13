@@ -1,0 +1,22 @@
+{
+  "key": "canary_qwen_25b",
+  "domain": "speech_recognition",
+  "family": "ASR (speech LLM)",
+  "checkpoint": {
+    "repo": "nvidia/canary-qwen-2.5b",
+    "revision": "b1469e1bba1cfe140205529c79c434ca47180960",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10min_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "10min", "b": 1}},
+    "a30s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b8": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 8}}
+  }
+}

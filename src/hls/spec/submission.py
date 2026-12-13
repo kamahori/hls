@@ -24,8 +24,7 @@ class SubmissionError(RuntimeError):
 @dataclass(frozen=True)
 class SubmissionContract:
     server_filename: str = "server.py"
-    #: Files the repo must hold byte for byte, as ``(path, text)`` pairs: a task whose server the
-    #: harness writes (``hls.step``) fixes the server file to a stub that runs it.
+    #: Files the submission must preserve byte for byte, as (path, text) pairs.
     fixed_files: tuple[tuple[str, str], ...] = ()
 
     @property

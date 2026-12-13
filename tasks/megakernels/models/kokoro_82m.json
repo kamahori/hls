@@ -1,0 +1,25 @@
+{
+  "key": "kokoro_82m",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "ph100_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 100}},
+    "ph100_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 100}},
+    "ph20_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 20}},
+    "ph20_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 20}},
+    "ph400_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 400}},
+    "ph400_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 400}}
+  }
+}

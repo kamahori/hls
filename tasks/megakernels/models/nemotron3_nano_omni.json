@@ -1,0 +1,27 @@
+{
+  "key": "nemotron3_nano_omni",
+  "domain": "omni_and_unified_generation",
+  "family": "Omni",
+  "checkpoint": {
+    "repo": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+    "revision": "e5e9932441de940c9a62185c870ea5bcd4cd24e2",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "NemotronH_Nano_Omni_Reasoning_V3"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "inpaudio30s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "audio30s"}},
+    "inpaudio30s_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "inp": "audio30s"}},
+    "inpimage_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "image"}},
+    "inpimage_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "inp": "image"}},
+    "inpvideo30s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "video30s"}},
+    "inpvideo30s_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "inp": "video30s"}}
+  }
+}

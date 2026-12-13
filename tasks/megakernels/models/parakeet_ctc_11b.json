@@ -1,0 +1,27 @@
+{
+  "key": "parakeet_ctc_11b",
+  "domain": "speech_recognition",
+  "family": "ASR",
+  "checkpoint": {
+    "repo": "nvidia/parakeet-ctc-1.1b",
+    "revision": "20e63a0fed6aedba145b74b826dbd41df0941730",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "parakeet_ctc"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a120s_b1": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 1}},
+    "a120s_b16": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 16}},
+    "a5s_b1": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b16": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 16}}
+  }
+}

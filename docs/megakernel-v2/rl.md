@@ -1,6 +1,6 @@
 # Training CUDA megakernels with OpenCode
 
-This pilot runs one coding episode per submission. OpenCode reads a task, edits CUDA and can invoke the compiler. A trusted verifier then grades one inference step at a time and assigns a terminal reward to the episode. The [20 selected tasks](../../scripts/megakernel_step/v2/rl/pilot.json) are a development set. The V1 registry and official scores are unchanged.
+This pilot runs one coding episode per submission. OpenCode reads a task, edits CUDA and can invoke the compiler. A trusted verifier then grades one inference step at a time and assigns a terminal reward to the episode. The [20 selected tasks](../../scripts/megakernel_step/v2/rl/pilot.json) are a development set. The results below are development measurements.
 
 | Operation | Tasks | Models and shapes |
 |---|---:|---|
@@ -75,10 +75,28 @@ For direct integration, instantiate [MegakernelEnv](../../scripts/megakernel_ste
 
 The agent sees a read-only task pack, a writable scratch directory, the CUDA compiler and the local policy. The pack contains a brief, model configuration, modeling source when available, the resolved specification, indexed tensor tables, a launch configuration template and one public example. Hardware notes can be added in [the exporter](../../scripts/megakernel_step/v2/rl/suite.py) before it hashes the assets. The agent has no GPU or access to the private bank. It submits two files.
 
+The default `--launch-policy single` uses the following interface.
+
 * `step.cu` defines `extern "C" __global__ void step(void **t)`. The device pointer array follows `tensors.json` and `indices.tsv` in order. It contains inputs, outputs, state, checkpoint weights and one zeroed scratch region. The verifier runs no submitted host or Python code.
 * `launch.json` specifies integer `blocks`, `threads`, `shared_bytes`, `scratch_bytes` and boolean `cooperative`. A cooperative launch with zero blocks uses the maximum resident grid. Each file has a 1 MiB limit.
 
-The screened [accuracy gate](provisioning.md#screening-and-replay) fits six sessions. Two validation sessions exercise controls. Training draws two sessions without replacement from six per task or three for vision. All four test sessions are held out. The verifier checks output values against FP32 captures, exact discrete codes, all new KV rows and byte preservation of protected state. The decoder also runs with remapped physical pages. Each timed repetition restores starting state, poisons outputs and clears scratch. Outputs and state must be bitwise repeatable. Inputs, weights and the pointer table must remain unchanged. CUPTI checks one kernel launch per measured or correctness call.
+To allow multiple kernels, set **`--launch-policy sequence` on both `export` and `grade`**, using separate task, sample and reward directories. OpenCode reads the policy from the exported template. For Python, pass `launch_policy="sequence"` to `MegakernelEnv`. The chosen policy is part of each record. A training group must use a single policy. Existing single-kernel submissions also work in sequence mode.
+
+Example of a two-kernel `launch.json` in sequence mode
+
+```json
+{
+  "scratch_bytes": 4096,
+  "kernels": [
+    {"name": "partial", "blocks": 16, "threads": 256},
+    {"name": "finish", "blocks": 1, "threads": 128, "arg": 0}
+  ]
+}
+```
+
+Define `extern "C" __global__ void partial(void **t)` and `extern "C" __global__ void finish(void **t, int arg)` in `step.cu`. The optional signed 32-bit `arg` supports calling the same kernel for several layers or operations. Each entry can override `shared_bytes` (default 0) and `cooperative` (default false). The trusted host binds the functions once. It dispatches the entire nonempty list in order on one stream with a shared pointer table and scratch space. Scratch is zeroed before each step. Timing includes every launch and final synchronization. There is no kernel-count penalty or bonus. The usual file size, memory, timeout and audit limits apply. Keep results for the two policies separate.
+
+The screened [accuracy gate](provisioning.md#screening-and-replay) fits six sessions. Two validation sessions exercise controls. Training draws two sessions without replacement from six per task or three for vision. All four test sessions are held out. The verifier checks output values against FP32 captures, exact discrete codes, all new KV rows and byte preservation of protected state. The decoder also runs with remapped physical pages. Each timed repetition restores starting state, poisons outputs and clears scratch. Outputs and state must be bitwise repeatable. Inputs, weights and the pointer table must remain unchanged. CUPTI checks the exact declared launch count for every measured or correctness call.
 
 Missing, invalid, timed-out, noncompiling, incorrect or failed device submissions earn zero. Compilation has a 90-second limit. The worker allows 120 seconds per exchange and 600 seconds overall. Service errors, missing evidence, drift and audit failures require investigation. Exclude these from policy statistics. A timed-out coding episode has no complete action trajectory. Only development and compile errors expose diagnostics. Never forward private logs, example identities or captured tokens to a policy.
 
@@ -105,7 +123,7 @@ This is a performance model for training. Direct convolution, scalar equivalents
 
 ### Updating an existing bank
 
-Keep a copy of the old `profiles.json` and commitment for reproducibility. With the original baselines and fixture bank, run the `sol`, `seal` and `export` commands above, using a fresh export directory. Each sealed profile commits to all call costs, hardware rates, the scheme and the prior baseline digest, which binds the gate, checkpoint and tensor table. The `reward_scheme` field identifies the scheme in grading records and training trajectories. The group reducer rejects older reward schemes. For a previously verified submission, rescore its original ordered timing samples only after matching the old profile digest to the new profile's `baseline` field and checking the recorded accuracy and launch evidence.
+Keep a copy of the old `profiles.json` and commitment for reproducibility. With the original baselines and fixture bank, run the `sol`, `seal` and `export` commands above, using a fresh export directory. Each sealed profile commits to all call costs, hardware rates, the scheme and the prior baseline digest, which binds the gate, checkpoint and tensor table. The `reward_scheme` field identifies the scheme in grading records and training trajectories. The group reducer rejects older reward schemes. For a verified submission, rescore its original ordered timing samples only after matching the old profile digest to the new profile's `baseline` field and checking the recorded accuracy and launch evidence.
 
 In the 20-task GB300 pilot, two independent traces matched across all 211 graded sessions and 288 individual steps. The first SmolLM2 step has a modeled time of 174.15 microseconds, rising to 174.44 microseconds by step eight. The 32-token Qwen3 embedding is bandwidth limited at about 110.12 microseconds. The 512-token embedding is compute limited at 192.44 microseconds. These numbers describe the frozen examples and model assumptions.
 
@@ -127,6 +145,25 @@ Each pass used one attempt per task, an OpenCode step setting of 18, 1,200 secon
 Compiled is a subset of submitted. Mean reward was zero in both passes. In the first pass, the three sessions ending early reached the response length limit. In the second, the one-second EnCodec encoder returned incorrect discrete codes, the 32-token Qwen3 embedding kernel encountered an illegal memory access and the VibeVoice encoder used an invalid launch configuration. Two file pairs recovered from excluded sessions were checked separately. Neither passed.
 
 Both passes used a 49,152-token server limit. Seven thinking-disabled sessions exited with context overflow and were excluded. One timeout in each pass also logged a context error before reaching the wall limit. The current launcher keeps OpenCode's advertised budget and provides extra room on the server for large tool results. A separate probe succeeded with 64,025 input tokens. The release packs also include a copyable launch configuration and a revised prompt. The table predates these fixes. A single attempt per task with these budgets only characterizes this setup.
+
+### Paired launch-policy experiment
+
+The unmodified `Qwen/Qwen4-35B-A3B` policy used OpenCode with thinking disabled and no starter code. Each of ten tasks had one attempt per policy, with both attempts on the same model server. The two servers each ran five pairs concurrently. Each attempt had an 18-step setting and a 1,200-second budget. The agent could compile but had no GPU feedback. The grader used the training split, seed 1337, two sessions per task and the same sealed GB300 SOL profiles for both policies. For each task only the launch instructions, template and launch limit differed between packs.
+
+The tasks were SmolLM2 paged decode, MiniLM and Qwen3 embedding at 32 tokens, DINOv2 at 224 pixels, AST at ten seconds, EnCodec encode and decode, and Mimi, DAC and VibeVoice decode. All codec clips used the one-second shape.
+
+| Launch policy | Missing file pair | Coding timeout | Submitted in time | Compiled | Passed | Mean SOL reward |
+|---|---:|---:|---:|---:|---:|---:|
+| Single | 9 | 0 | 1 | 1 | 0/10 | 0 |
+| Sequence | 8 | 1 | 1 | 1 | 0/10 | 0 |
+
+Single-launch MiniLM compiled and failed at launch with CUDA error 701 (insufficient resources). Sequence-mode DINOv2 declared one kernel, compiled and reached the 120-second GPU execution timeout. Neither submission was rejected for kernel count.
+
+Two extra checks were excluded from the scores. The incomplete single-launch Mimi submission used a zero-fill kernel. Providing the missing launch file from its task template allowed compilation, then it failed correctness. The sequence-mode MiniLM attempt reached the coding deadline with both files on disk. Its plan declared one kernel with an integer argument, while the implementation accepted only the pointer table. It compiled and failed at runtime.
+
+The extra freedom yielded no reward in these attempts. Qwen4 never submitted a multiple-kernel plan. This experiment measures the effect of offering the option under this budget. It does not estimate how fast a correct Qwen4 sequence could run.
+
+A separate two-kernel MiniLM control passed both training sessions, with 148 audited launches across all calls and a reward of 0.0364 on a repeat run. The same plan was rejected under the single-launch policy. A three-launch version also passed with 222 audited launches. These controls check that the grader accepts multi-kernel work. They are excluded from Qwen4 statistics.
 
 ### Separate training checks
 

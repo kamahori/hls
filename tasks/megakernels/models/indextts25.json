@@ -1,0 +1,25 @@
+{
+  "key": "indextts25",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "IndexTeam/IndexTTS-2.5",
+    "revision": "c39ce5ba981572cb187443877ff559dfb246ce63",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "10s"}},
+    "t10s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "10s"}},
+    "t60s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "60s"}},
+    "t60s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "60s"}},
+    "t60s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "60s"}}
+  }
+}

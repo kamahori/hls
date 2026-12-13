@@ -1,0 +1,24 @@
+{
+  "key": "magi1_45b",
+  "domain": "image_and_video_generation",
+  "family": "Video generation (AR)",
+  "checkpoint": {
+    "repo": "sand-ai/MAGI-1",
+    "revision": "ca8bdfb28b1d88a29ec2a3ea423029f801a891bd",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk_res480p_kv0_b1": {"units": ["video_chunk"], "axes": {"b": 1, "kv": 0, "op": "chunk", "res": "480p"}},
+    "chunk_res480p_kv0_b4": {"units": ["video_chunk"], "axes": {"b": 4, "kv": 0, "op": "chunk", "res": "480p"}},
+    "chunk_res480p_kvfull_b1": {"units": ["video_chunk"], "axes": {"b": 1, "kv": "full", "op": "chunk", "res": "480p"}},
+    "chunk_res480p_kvfull_b4": {"units": ["video_chunk"], "axes": {"b": 4, "kv": "full", "op": "chunk", "res": "480p"}},
+    "precfp8_chunk_res720p": {"units": ["video_chunk"], "axes": {"op": "chunk", "prec": "fp8", "res": "720p"}}
+  }
+}

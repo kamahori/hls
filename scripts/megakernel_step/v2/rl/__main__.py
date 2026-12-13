@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ..checks import Review
 from ..schema import digest
-from .suite import KEYS, POLICY, REVISION, export, pilot, read, write
+from .suite import KEYS, LAUNCH_POLICIES, POLICY, REVISION, export, pilot, read, write
 
 
 def capture(args, keys):
@@ -86,7 +86,9 @@ def grade(args, keys):
     if args.solution and len(keys) != 1:
         raise ValueError("--solution requires one --key")
     for k in keys:
-        env = MegakernelEnv(k, args.root, args.hub, commitment=commits[k], split=args.split)
+        env = MegakernelEnv(
+            k, args.root, args.hub, commitment=commits[k], split=args.split, launch_policy=args.launch_policy
+        )
         for path in members(k, args.group_size):
             grade_one(args, k, env, path)
         if args.group_size > 1:
@@ -107,6 +109,8 @@ def grade_one(args, k, env, path):
         raise Review("invalid rollout or harness error")
     if agent and agent.get("assisted") and args.split == "test":
         raise Review("starter exercises cannot enter held-out evaluation")
+    if agent and agent.get("launch_policy", "single") != env.launch_policy:
+        raise Review("rollout and grader launch policies differ")
     if agent and "submission" in agent:
         from .training import submission_digest
 
@@ -142,6 +146,8 @@ def main():
             s.add_argument("--hub", type=Path, required=True)
         if act in ("export", "sample", "grade"):
             s.add_argument("--out", type=Path, required=True)
+        if act in ("export", "grade"):
+            s.add_argument("--launch-policy", choices=LAUNCH_POLICIES, default="single")
         if act in ("capture", "grade"):
             s.add_argument("--seed", type=int, default=1337)
         if act == "export":
@@ -203,7 +209,14 @@ def main():
         if args.starter and len(keys) != 1:
             parser.error("--starter requires one --key")
         for key in keys:
-            export(pilot()[key], args.root, args.hub, args.out / key, starter=args.starter)
+            export(
+                pilot()[key],
+                args.root,
+                args.hub,
+                args.out / key,
+                starter=args.starter,
+                launch_policy=args.launch_policy,
+            )
     elif args.action == "fetch":
         from .service import fetch
 

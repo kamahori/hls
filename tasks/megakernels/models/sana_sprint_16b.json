@@ -1,0 +1,25 @@
+{
+  "key": "sana_sprint_16b",
+  "domain": "image_and_video_generation",
+  "family": "Image generation",
+  "checkpoint": {
+    "repo": "Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers",
+    "revision": "19683c58b7ea290e55cedd8950ae1d86ada7ef96",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "loop_r1024_steps1_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "loop", "r": 1024, "steps": 1}},
+    "loop_r1024_steps1_b8": {"units": ["denoise"], "axes": {"b": 8, "op": "loop", "r": 1024, "steps": 1}},
+    "loop_r1024_steps2_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "loop", "r": 1024, "steps": 2}},
+    "loop_r1024_steps2_b8": {"units": ["denoise"], "axes": {"b": 8, "op": "loop", "r": 1024, "steps": 2}},
+    "loop_r1024_steps4_b1": {"units": ["denoise"], "axes": {"b": 1, "op": "loop", "r": 1024, "steps": 4}},
+    "loop_r1024_steps4_b8": {"units": ["denoise"], "axes": {"b": 8, "op": "loop", "r": 1024, "steps": 4}}
+  }
+}

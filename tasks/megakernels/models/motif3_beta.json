@@ -1,0 +1,35 @@
+{
+  "key": "motif3_beta",
+  "domain": "llm",
+  "family": "layer",
+  "checkpoint": {
+    "repo": "Motif-Technologies/Motif-3-Beta",
+    "revision": "ad36ceadd3cadb3629e5d91da4ee85c1650f37ac",
+    "license": null,
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "full_diff_moe_t1_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "full_diff_moe", "tokens": 1}},
+    "full_diff_moe_t1_s32k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "32k", "layer_type": "full_diff_moe", "tokens": 1}},
+    "full_diff_moe_t2048_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "full_diff_moe", "tokens": 2048}},
+    "full_diff_moe_t64_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "full_diff_moe", "tokens": 64}},
+    "full_diff_moe_t8_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "full_diff_moe", "tokens": 8}},
+    "full_diff_moe_t8_s32k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "32k", "layer_type": "full_diff_moe", "tokens": 8}},
+    "moe_ep4_t256": {"units": ["experts"], "axes": {"expert_parallel": 4, "kv": null, "layer_type": "moe", "tokens": 256}, "hardware": {"gpu": "B200", "count": 4, "memory_gb": 180}},
+    "moe_ep4_t4096": {"units": ["experts"], "axes": {"expert_parallel": 4, "kv": null, "layer_type": "moe", "tokens": 4096}, "hardware": {"gpu": "B200", "count": 4, "memory_gb": 180}},
+    "moe_t256": {"units": ["experts"], "axes": {"expert_parallel": 1, "kv": null, "layer_type": "moe", "tokens": 256}},
+    "moe_t4096": {"units": ["experts"], "axes": {"expert_parallel": 1, "kv": null, "layer_type": "moe", "tokens": 4096}},
+    "swa_diff_moe_t1_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "swa_diff_moe", "tokens": 1}},
+    "swa_diff_moe_t1_s32k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "32k", "layer_type": "swa_diff_moe", "tokens": 1}},
+    "swa_diff_moe_t2048_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "swa_diff_moe", "tokens": 2048}},
+    "swa_diff_moe_t64_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "swa_diff_moe", "tokens": 64}},
+    "swa_diff_moe_t8_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "swa_diff_moe", "tokens": 8}},
+    "swa_diff_moe_t8_s32k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "32k", "layer_type": "swa_diff_moe", "tokens": 8}}
+  }
+}

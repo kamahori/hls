@@ -1,0 +1,25 @@
+{
+  "key": "wan21_13b",
+  "domain": "image_and_video_generation",
+  "family": "Video generation",
+  "checkpoint": {
+    "repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "loop_res480p_f81": {"units": ["denoise"], "axes": {"f": 81, "op": "loop", "res": "480p"}},
+    "step_res480p_f33": {"units": ["denoise"], "axes": {"f": 33, "op": "step", "res": "480p"}},
+    "step_res480p_f81": {"units": ["denoise"], "axes": {"f": 81, "op": "step", "res": "480p"}},
+    "step_res480p_f81_cfgoff": {"units": ["denoise"], "axes": {"cfg": "off", "f": 81, "op": "step", "res": "480p"}},
+    "step_res720p_f33": {"units": ["denoise"], "axes": {"f": 33, "op": "step", "res": "720p"}},
+    "step_res720p_f81": {"units": ["denoise"], "axes": {"f": 81, "op": "step", "res": "720p"}}
+  }
+}

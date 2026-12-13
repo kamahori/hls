@@ -1,0 +1,23 @@
+{
+  "key": "melotts",
+  "domain": "text_to_speech",
+  "family": "TTS (VITS)",
+  "checkpoint": {
+    "repo": "myshell-ai/MeloTTS-English",
+    "revision": "bb4fb7346d566d277ba8c8c7dbfdf6786139b8ef",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "ph200_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 200}},
+    "ph200_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 200}},
+    "ph20_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 20}},
+    "ph20_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 20}}
+  }
+}

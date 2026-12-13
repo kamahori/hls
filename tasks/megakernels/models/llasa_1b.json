@@ -1,0 +1,27 @@
+{
+  "key": "llasa_1b",
+  "domain": "text_to_speech",
+  "family": "TTS",
+  "checkpoint": {
+    "repo": "HKUSTAudio/Llasa-1B",
+    "revision": "cef8ce6a6eea3b593c5b28868d2391ec15eb9058",
+    "license": "cc-by-nc-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "llama"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "10s"}},
+    "t10s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "10s"}},
+    "t60s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "60s"}},
+    "t60s_b32": {"units": ["speech_frame"], "axes": {"b": 32, "t": "60s"}},
+    "t60s_b8": {"units": ["speech_frame"], "axes": {"b": 8, "t": "60s"}}
+  }
+}

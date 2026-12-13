@@ -1,0 +1,21 @@
+{
+  "key": "rfdiffusion",
+  "domain": "biology",
+  "family": "Protein design",
+  "checkpoint": {
+    "repo": "github:RosettaCommons/RFdiffusion",
+    "revision": null,
+    "license": null,
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "n100_denoisestep": {"units": ["structure_refine"], "axes": {"n": 100, "op": "denoisestep"}},
+    "n300_denoisestep": {"units": ["structure_refine"], "axes": {"n": 300, "op": "denoisestep"}}
+  }
+}

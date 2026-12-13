@@ -1,0 +1,23 @@
+{
+  "key": "fastpitch_hifigan",
+  "domain": "text_to_speech",
+  "family": "TTS (parallel)",
+  "checkpoint": {
+    "repo": "nvidia/tts_en_fastpitch",
+    "revision": "2c8305b7b41b33fd6367f0635796dc3a7a33cbf9",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "ph200_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 200}},
+    "ph200_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 200}},
+    "ph20_b1": {"units": ["synthesize"], "axes": {"b": 1, "ph": 20}},
+    "ph20_b32": {"units": ["synthesize"], "axes": {"b": 32, "ph": 20}}
+  }
+}

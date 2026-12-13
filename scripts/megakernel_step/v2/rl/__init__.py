@@ -1,1 +1,1 @@
-"""Training episodes for a pinned, single-launch V2 CUDA track."""
+"""Training episodes for GPU-resident inference steps."""

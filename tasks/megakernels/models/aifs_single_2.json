@@ -1,0 +1,21 @@
+{
+  "key": "aifs_single_2",
+  "domain": "weather_physics_and_other_science",
+  "family": "Weather",
+  "checkpoint": {
+    "repo": "ecmwf/aifs-single-2.0",
+    "revision": "df8ae3e270e273fa6ebadaab31b489d855dcb332",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "rollout40": {"units": ["field_update"], "axes": {"op": "rollout40"}},
+    "step": {"units": ["field_update"], "axes": {"op": "step"}}
+  }
+}

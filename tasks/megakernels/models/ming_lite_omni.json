@@ -1,0 +1,23 @@
+{
+  "key": "ming_lite_omni",
+  "domain": "omni_and_unified_generation",
+  "family": "Omni",
+  "checkpoint": {
+    "repo": "inclusionAI/Ming-Lite-Omni-1.5",
+    "revision": "a1085e8483509daf34024b434591b09205d0a384",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "bailingmm"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "imagegen_b1": {"units": ["image_refine"], "axes": {"b": 1, "op": "imagegen"}},
+    "speechout_b1": {"units": ["speech_frame"], "axes": {"b": 1, "op": "speechout"}}
+  }
+}

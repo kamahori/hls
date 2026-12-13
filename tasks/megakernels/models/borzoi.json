@@ -1,0 +1,21 @@
+{
+  "key": "borzoi",
+  "domain": "biology",
+  "family": "Genomics",
+  "checkpoint": {
+    "repo": "johahi/borzoi-replicate-0",
+    "revision": "521db103372769581b8d1d616e6a3b496da490c5",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "len524k_b1": {"units": ["sequence_forward"], "axes": {"b": 1, "len": "524k"}},
+    "len524k_b4": {"units": ["sequence_forward"], "axes": {"b": 4, "len": "524k"}}
+  }
+}

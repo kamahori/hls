@@ -1,0 +1,32 @@
+{
+  "key": "zamba2_7b",
+  "domain": "llm",
+  "family": "hybrid",
+  "checkpoint": {
+    "repo": "Zyphra/Zamba2-7B-Instruct",
+    "revision": "3146688c5286a3d1ac54ac287bc276b6803e193e",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "hidden_size": 3584,
+    "model_type": "zamba2",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 81,
+    "num_key_value_heads": 32,
+    "precision": "bf16",
+    "vocab_size": 32000
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_bf16_b32_s2k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_prefill_b1_s2k": {"units": ["prefill"], "axes": {"band": "s2k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s2k"},
+    "bf16_prefill_b8_s2k": {"units": ["prefill"], "axes": {"band": "s2k", "batch": 8, "mode": "prefill"}, "alias": "step_bf16_prefill_b8_s2k"}
+  }
+}

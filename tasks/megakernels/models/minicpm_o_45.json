@@ -1,0 +1,25 @@
+{
+  "key": "minicpm_o_45",
+  "domain": "full_duplex_and_speech_to_speech",
+  "family": "Full-duplex omni",
+  "checkpoint": {
+    "repo": "openbmb/MiniCPM-o-4_5",
+    "revision": "fb09628e98b1f55d8d5b863e0eccfcdd11bff499",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "minicpmo"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk1s_inpaudio_conv1": {"units": ["duplex_chunk"], "axes": {"conv": 1, "inp": "audio", "op": "chunk1s"}},
+    "chunk1s_inpaudio_conv4": {"units": ["duplex_chunk"], "axes": {"conv": 4, "inp": "audio", "op": "chunk1s"}},
+    "chunk1s_inpaudio_video_conv1": {"units": ["duplex_chunk"], "axes": {"conv": 1, "inp": "audio+video", "op": "chunk1s"}},
+    "chunk1s_inpaudio_video_conv4": {"units": ["duplex_chunk"], "axes": {"conv": 4, "inp": "audio+video", "op": "chunk1s"}}
+  }
+}

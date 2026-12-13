@@ -10,9 +10,9 @@ from torch.utils._python_dispatch import TorchDispatchMode
 from ..checks import Review
 from ..provision.capture import file_hash, load
 from ..schema import digest
-from .baseline import adapter, decoder, stateless
+from .baseline import adapter, decoder
 from .sol import HARDWARE, SCHEME, sol_ns, validate
-from .suite import contract, pilot, read, table, weights, write
+from .suite import BASELINE_FILE, contract, pilot, read, table, weights, write
 from .traffic import traffic
 
 # Independent architecture checks. Reject graph or dispatch drift instead of silently
@@ -144,7 +144,7 @@ def trace(d, model, spec, entries, session):
     else:
 
         def run(x):
-            return stateless(d, model, x)
+            return model.forward(x)
 
     costs = []
     for inputs in session.inputs:
@@ -159,7 +159,7 @@ def trace(d, model, spec, entries, session):
         # Mimi lazily normalizes and caches whole codebooks on the first invocation.
         # Move that outside tracing. Charge clamp and division for touched rows only.
         if d.model == "mimi":
-            for module in model.unit.model.modules():
+            for module in model.module.modules():
                 if hasattr(module, "embed_sum") and hasattr(module, "cluster_usage"):
                     _ = module.embed
         with Work(d) as work:
@@ -186,7 +186,7 @@ def prepare_sol(root, hub, keys):
         print("Tracing", key, flush=True)
         spec, gate, _ = contract(d, root)
         bank = root / key
-        baseline = read(bank / "baseline.json")
+        baseline = read(bank / BASELINE_FILE)
         file = weights(d, hub)
         entries = table(spec, file)
         if baseline["weights"] != file_hash(file) or baseline["table"] != digest(entries):

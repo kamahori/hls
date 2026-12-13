@@ -1,0 +1,23 @@
+{
+  "key": "maskgct",
+  "domain": "text_to_speech",
+  "family": "TTS (non-AR)",
+  "checkpoint": {
+    "repo": "amphion/MaskGCT",
+    "revision": "265c6cef07625665d0c28d2faafb1415562379dc",
+    "license": "cc-by-nc-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_steps25_b1": {"units": ["speech_refine"], "axes": {"b": 1, "steps": 25, "t": "10s"}},
+    "t10s_steps25_b8": {"units": ["speech_refine"], "axes": {"b": 8, "steps": 25, "t": "10s"}},
+    "t10s_steps50_b1": {"units": ["speech_refine"], "axes": {"b": 1, "steps": 50, "t": "10s"}},
+    "t10s_steps50_b8": {"units": ["speech_refine"], "axes": {"b": 8, "steps": 50, "t": "10s"}}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "key": "diffusion_pusht",
+  "domain": "robotics",
+  "family": "Robotics policy",
+  "checkpoint": {
+    "repo": "lerobot/diffusion_pusht",
+    "revision": "046fc281b07dcb97b191aaf3d48b457347f3dabe",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "steps100_b1": {"units": ["action_refine"], "axes": {"b": 1, "steps": 100}},
+    "steps100_b8": {"units": ["action_refine"], "axes": {"b": 8, "steps": 100}},
+    "steps10_b1": {"units": ["action_refine"], "axes": {"b": 1, "steps": 10}},
+    "steps10_b8": {"units": ["action_refine"], "axes": {"b": 8, "steps": 10}}
+  }
+}

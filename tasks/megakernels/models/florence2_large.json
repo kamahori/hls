@@ -1,0 +1,27 @@
+{
+  "key": "florence2_large",
+  "domain": "vision_language_and_ocr",
+  "family": "OCR / vision",
+  "checkpoint": {
+    "repo": "microsoft/Florence-2-large",
+    "revision": "21a599d414c4d928c9032694c424fb94458e3594",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "florence2"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "taskcaption_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "task": "caption"}},
+    "taskcaption_b16": {"units": ["multimodal_prefill"], "axes": {"b": 16, "task": "caption"}},
+    "taskdetect_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "task": "detect"}},
+    "taskdetect_b16": {"units": ["multimodal_prefill"], "axes": {"b": 16, "task": "detect"}},
+    "taskocr_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "task": "ocr"}},
+    "taskocr_b16": {"units": ["multimodal_prefill"], "axes": {"b": 16, "task": "ocr"}}
+  }
+}

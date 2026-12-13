@@ -1,0 +1,27 @@
+{
+  "key": "moonshine_base",
+  "domain": "speech_recognition",
+  "family": "ASR (edge)",
+  "checkpoint": {
+    "repo": "UsefulSensors/moonshine-base",
+    "revision": "7a73d8d55ac0ba2ef3ae761593f6784b51f96dcf",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "moonshine"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "10s", "b": 1}},
+    "a10s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "10s", "b": 16}},
+    "a2s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "2s", "b": 1}},
+    "a2s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "2s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 16}}
+  }
+}

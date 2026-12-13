@@ -1,0 +1,23 @@
+{
+  "key": "f5_tts",
+  "domain": "text_to_speech",
+  "family": "TTS (flow matching)",
+  "checkpoint": {
+    "repo": "SWivid/F5-TTS",
+    "revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+    "license": "cc-by-nc-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_nfe16_b1": {"units": ["speech_refine"], "axes": {"b": 1, "nfe": 16, "t": "10s"}},
+    "t10s_nfe16_b8": {"units": ["speech_refine"], "axes": {"b": 8, "nfe": 16, "t": "10s"}},
+    "t10s_nfe32_b1": {"units": ["speech_refine"], "axes": {"b": 1, "nfe": 32, "t": "10s"}},
+    "t10s_nfe32_b8": {"units": ["speech_refine"], "axes": {"b": 8, "nfe": 32, "t": "10s"}}
+  }
+}

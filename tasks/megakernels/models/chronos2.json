@@ -1,0 +1,25 @@
+{
+  "key": "chronos2",
+  "domain": "time_series",
+  "family": "Time series",
+  "checkpoint": {
+    "repo": "amazon/chronos-2",
+    "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "ctx2048_series1": {"units": ["forecast"], "axes": {"ctx": 2048, "series": 1}},
+    "ctx2048_series1024": {"units": ["forecast"], "axes": {"ctx": 2048, "series": 1024}},
+    "ctx512_series1": {"units": ["forecast"], "axes": {"ctx": 512, "series": 1}},
+    "ctx512_series1024": {"units": ["forecast"], "axes": {"ctx": 512, "series": 1024}},
+    "ctx8192_series1": {"units": ["forecast"], "axes": {"ctx": 8192, "series": 1}},
+    "ctx8192_series1024": {"units": ["forecast"], "axes": {"ctx": 8192, "series": 1024}}
+  }
+}

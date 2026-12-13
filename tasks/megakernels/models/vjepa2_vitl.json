@@ -1,0 +1,23 @@
+{
+  "key": "vjepa2_vitl",
+  "domain": "vision_encoders_and_perception",
+  "family": "Video encoder",
+  "checkpoint": {
+    "repo": "facebook/vjepa2-vitl-fpc64-256",
+    "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "f16_b1": {"units": ["vision_forward"], "axes": {"b": 1, "f": 16}},
+    "f16_b8": {"units": ["vision_forward"], "axes": {"b": 8, "f": 16}},
+    "f64_b1": {"units": ["vision_forward"], "axes": {"b": 1, "f": 64}},
+    "f64_b8": {"units": ["vision_forward"], "axes": {"b": 8, "f": 64}}
+  }
+}

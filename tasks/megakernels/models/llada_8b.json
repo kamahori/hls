@@ -1,0 +1,25 @@
+{
+  "key": "llada_8b",
+  "domain": "llm",
+  "family": "diffusion-lm",
+  "checkpoint": {
+    "repo": "GSAI-ML/LLaDA-8B-Instruct",
+    "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "llada",
+    "precision": "bf16",
+    "vocab_size": 126464
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["text_refine"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}},
+    "bf16_b8_s2k": {"units": ["text_refine"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}}
+  }
+}

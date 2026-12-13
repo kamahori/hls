@@ -1,0 +1,21 @@
+{
+  "key": "mochi_1",
+  "domain": "image_and_video_generation",
+  "family": "Video generation",
+  "checkpoint": {
+    "repo": "Comfy-Org/Mochi-Preview",
+    "revision": "ed4b8585dc4d3204397291c35e100884686178d6",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res480p_f163": {"units": ["denoise"], "axes": {"f": 163, "op": "step", "res": "480p"}},
+    "step_res480p_f85": {"units": ["denoise"], "axes": {"f": 85, "op": "step", "res": "480p"}}
+  }
+}

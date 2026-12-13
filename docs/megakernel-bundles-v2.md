@@ -1,38 +1,15 @@
 # Megakernel bundles v2
 
-**V2 design specification · 12 December 2026.** A bundle measures one inference operation on resident tensors. The system under test is the implementation of that operation. HLS owns the workload, allocations, reference, clock and verification. Every family uses the same invocation, including media and science. The existing [v1 tasks](megakernel-tasks.md) remain runnable during migration.
+**V2 design specification · 12 December 2026.** A bundle measures one inference operation on resident tensors. The system under test is the implementation of that operation. HLS owns the workload, allocations, reference, clock and verification. Every family uses the same invocation, including media and science.
 
-[Design catalog and commands](megakernel-v2/README.md) · [All 244 model files](megakernel-v2/catalog/) · [Worked Qwen3 manifest](megakernel-bundle-example.json) · [Migration inventory](megakernel-migration.csv) · [Inventory generator](../scripts/megakernel_step/plan.py)
+[Design catalog and commands](megakernel-v2/README.md) · [All 244 model files](megakernel-v2/catalog/) · [Worked Qwen3 manifest](megakernel-bundle-example.json) · [Model definitions](../tasks/megakernels/models/) · [CUDA training environment](megakernel-v2/rl.md)
 
-## What changes
+## Scope
 
-- Retire end-to-end serving from the v2 catalog. Keep tokenization, data loading, page allocation, scheduling, network transport, text sampling and decoding outside measured calls. A model's own encoder, decoder or codec is eligible as an explicitly named operation.
+- Keep tokenization, data loading, page allocation, scheduling, network transport, text sampling and decoding outside measured calls. A model's own encoder, decoder or codec is eligible as an explicitly named operation.
 - Choose one boundary per bundle. A token, a block of candidates, a decoder layer, a video chunk and one solver evaluation are different choices. All must produce an observable output or state transition. A sequence of 100 solver calls gives 100 individual timing samples, never a hidden loop inside one call.
-- Compare tensors and state to an independent FP32 implementation. Measure latency only for the specified computation. Require at most one kernel launch per participating GPU for the primary track. Register multi-launch work separately for development.
-- The planner reads **2,047** source manifests in **17** kinds at `dac8118`. The **430** matched step/serve pairs reduce this to **1,617** source groups. Splitting draft from verification and speech encoding from decoding yields **1,725 candidate operations** across **42 operation names** before semantic deduplication. These counts describe the migration, not runnable v2 tasks.
-
-### Source coverage
-
-| V1 kind | Source bundles | Candidate steps | Migration |
-|---|---:|---:|---|
-| serve | 823 | 888 | 497 plain decode, 255 prefill, 2 adapter, 4 text refinement, 65 proposal/verification pairs |
-| step | 430 | 0 additional | Merge into matching plain workloads and retain both source keys |
-| layer | 215 | 215 | 159 full layers and 56 expert blocks |
-| asr | 90 | 133 | Split 43 encoder/decoder or encoder/join pairs |
-| tts | 114 | 114 | Frame, acoustic refinement or parallel synthesis |
-| duplex | 13 | 13 | One simultaneous user/model chunk |
-| codec | 60 | 60 | One window or streaming frame |
-| audio | 45 | 45 | One acoustic model evaluation, frame or chunk |
-| chat | 48 | 48 | 46 multimodal prefills and 2 speech outputs |
-| omni | 6 | 6 | One image token or refinement |
-| embedding | 18 | 18 | 16 embedding and 2 reranking |
-| vision | 22 | 22 | Encoder, detection head, mask or tracking |
-| generation | 59 | 59 | One denoising evaluation or streaming video chunk |
-| robotics | 36 | 36 | Token, direct action chunk or action refinement |
-| science | 31 | 31 | Field, denoiser or energy/force evaluation |
-| biology | 27 | 27 | Sequence, structure or autoregressive step |
-| timeseries | 10 | 10 | One forecast patch |
-| **Total** | **2,047** | **1,725** | **Before deduplicating equivalent steps across variants** |
+- Compare tensors and state to an independent FP32 implementation. Measure latency only for the specified computation. The RL grader supports a single launch or a sequence of CUDA kernels per step. Both policies time the complete step and use the same accuracy and speed-of-light rules. Report them separately.
+- The 244 model files contain 1,617 configurations. Splitting operations such as draft and verification yields **1,725 candidate steps** across 42 operations before semantic deduplication. The RL pilot implements 20 of these steps.
 
 ## One contract
 
@@ -51,7 +28,7 @@ All four maps contain named device tensors with stable addresses. Export `build`
 - **Inputs** are read-only. The harness supplies contiguous tensors by default. Explicit strides, padding and view aliases are authoritative. Noise, timesteps, guidance, masks, candidate trees and any stochastic decisions are tensors supplied by the harness. Each fixture has a versioned generator and seed.
 - **Outputs** are caller-owned buffers. Fill every required element. The harness invalidates them before each call. Specify valid ranges for ragged or padded outputs and exact lengths. No returned replacement tensors.
 - **State** is the sole channel for information between calls. Scratch is private, charged to the workspace cap, and must be safe to discard between calls. Durable weight repacks count against capacity. No precomputation on secret inputs or persistent duplicate cache outside declared state.
-- The Python entry point may bind compiled CUDA/C++, Triton, CuTe or other permitted tools. A future native adapter can expose the same descriptors, pointers and stream through `build/step/destroy` with an opaque handle. It must use the same timed boundary. V1 still requires a Python entry point. The agent never writes a v2 HTTP server.
+- The Python entry point may bind compiled CUDA/C++, Triton, CuTe or other permitted tools. In the runnable [RL pilot](megakernel-v2/rl.md#submission-and-reward), HLS owns the host adapter. The agent supplies CUDA device code and a JSON launch plan. Both interfaces use the same tensor roles and step boundary.
 - Default to one process per rank, device tensors local to the rank and a harness-created communicator. Specify replicated, sharded and reduced outputs, weight partition, global token order and allowed peers. All ranks start from a common barrier. Count communication kernels. A host barrier cannot hide an unfinished collective.
 
 ### Bundle definition and identity
@@ -72,7 +49,7 @@ Hash the resolved execution and grading fields together with fixture commitments
 
 ## Operation catalog
 
-The CSV names the source keys and operations. A `+` separates independent bundles. Each has a separate invocation, reference and score. Resolve dimensions and model-specific heads from each card, axes and pinned config. Preserve checkpoint variants, conditioning, streams, precision, parallelism and context axes. Normalize v1 concurrency to simultaneous rows. Durations select fixture shapes or history positions. Loop counts select representative early, middle and late timesteps and never multiply one call's credit. Deduplicate identical resolved workloads even when different v1 loops or draft models produce them.
+Each model configuration lists its operations in `units`. Each unit has a separate invocation, reference and score. Resolve dimensions and model-specific heads from each card, axes and pinned config. Preserve checkpoint variants, conditioning, streams, precision, parallelism and context axes. Map concurrency to simultaneous rows. Durations select fixture shapes or history positions. Loop counts select representative early, middle and late timesteps and never multiply one call's credit. Deduplicate identical resolved workloads even when different loops or draft models produce them.
 
 Notation uses B sequences, N new tokens, H hidden width, V vocabulary, K candidates, P selected output rows. Each row specifies the default boundary. Declare any named optional outputs actually required by the checkpoint before publication. Compare pre-sampling values. Teacher-force discrete history from the fixture, including previous codec streams. Freeze causal ordering and mask conventions in the unit.
 
@@ -90,7 +67,7 @@ Notation uses B sequences, N new tokens, H hidden width, V vocabulary, K candida
 | `experts` | Hidden rows, expert indices and mixing weights → combined output [N,H] | Fixed routing. Include dispatch, gather and exchange if specified. Count selected experts once per rank for weight traffic. |
 | `embed`, `rerank` | IDs, masks, segment offsets or pairs → pooled vectors, declared lexical/late-interaction heads or scores | No autoregressive cache. Count encoder and required pooling/scoring heads. |
 
-A full MoE layer computes its own router. Only `experts` receives fixed routing. For an isolated attention unit, use the same paged contract with Q, K, V input and attention output [N,heads,D]. Keep QKV projection and positional transformation boundaries explicit. This additional granularity has no separate v1 source. Speculative verification with identical candidates, target and masks counts once regardless of draft label.
+A full MoE layer computes its own router. Only `experts` receives fixed routing. For an isolated attention unit, use the same paged contract with Q, K, V input and attention output [N,heads,D]. Keep QKV projection and positional transformation boundaries explicit. Speculative verification with identical candidates, target and masks counts once regardless of draft label.
 
 ### Speech, audio and multimodal inputs
 
@@ -176,13 +153,13 @@ row_limit(i)  = max(relative_floor, 4 * quantile_0.999(row_errors(S_i,G_i)))
 
 These multipliers are shared V2 defaults. Calculate the quantile by nearest rank. Use every valid row, including a separate row per token and KV head in the example. For a reference of all zeros, require the absolute floor to be positive. Use an explicit absolute floor in that tensor's units and a starting relative floor of 1e-4. Apply the same denominator rule to each row. Reject if a candidate exceeds any call limit, its mean exceeds the mean limit, or more than 0.1% of valid rows in any call exceed the row limit. Give every valid call equal weight within its operation and shape bucket. Empty optional outputs require an explicit empty-case rule. Reject missing or extra outputs, incorrect shapes/dtypes, nonfinite results, invalid masks and unexpected mutations. Check deterministic IDs, indices, lengths and packed codes exactly. For genuine ties publish a deterministic tie breaker or a bounded admissible set derived from gold. Check floating logits before discrete choices where possible.
 
-Before assigning thresholds require a validated ceiling on normalized error for each output family and granularity. If the computed limits exceed it, **hold the bundle for review**. Never widen a limit in response to a submission. Test held-out seeds and an independent conforming implementation, then inject representative errors such as a skipped layer, altered quantization, wrong scale, missing final cache write, corrupted inactive page or wrong recurrent slot. For unstable routing compare router outputs and near-tie choices, or separate a fixed-routing expert task. Preserve the full-router task as pending if it cannot discriminate. V1 tolerances are useful evidence, not v2 thresholds. Cache calibration per fingerprint and rerun when math, fixtures, stack or hardware changes.
+Before assigning thresholds require a validated ceiling on normalized error for each output family and granularity. If the computed limits exceed it, **hold the bundle for review**. Never widen a limit in response to a submission. Test held-out seeds and an independent conforming implementation, then inject representative errors such as a skipped layer, altered quantization, wrong scale, missing final cache write, corrupted inactive page or wrong recurrent slot. For unstable routing compare router outputs and near-tie choices, or separate a fixed-routing expert task. Preserve the full-router task as pending if it cannot discriminate. Cache calibration per fingerprint and rerun when math, fixtures, stack or hardware changes.
 
 ## Timing, launch audit and scoring
 
 1. Reset inputs and state, warm the built implementation on disjoint fixtures, then synchronize every participating device. No preprocessing of timed inputs before this barrier.
 2. Start a trusted monotonic timer, invoke a single `step()`, wait for all streams and participating devices and stop the timer. Include dispatch and communication. Exclude fixture generation, harness setup, allocations by the harness, oracle and verification. Every call starts with valid state. For repetitions replay full sessions or restore snapshots outside timing.
-3. Validate complete per-device activity records. Count actual kernel executions, including graph nodes and device launches. For the primary track require at most one per participating GPU and evidence of the required computation on every active rank. Reject missing audit data, prestarted workers doing timed work, hidden transfers or off-device computation. Persistent cross-call work needs a separate protocol and is excluded here. The current in-process host and unaudited path are development-only.
+3. Validate complete per-device activity records. Count actual kernel executions, including graph nodes and device launches. Require the declared launch count on each participating GPU and evidence of the required computation on every active rank. The default policy permits a single launch. The RL sequence policy permits any nonempty declared list and includes all dispatches and synchronization in latency. Reject missing audit data, prestarted workers doing timed work, hidden transfers or off-device computation. Persistent cross-call work needs a separate protocol and is excluded here. The current in-process host and unaudited path are development-only.
 4. Default to five warmup calls and 30 timed repetitions per fixture, randomized implementation order for paired baseline measurements, fixed clocks/profile where available and identical residency policy. Report median and p95, sample count, hardware, software, device count, memory high-water mark and audit evidence. Repeat unstable runs under a published jitter policy. An invalid harness run is retried and excluded from publication. A submission failure scores zero.
 
 ### Speed of light (SOL)
@@ -206,22 +183,14 @@ Use a declared streaming assumption. Count each distinct required weight or scal
 | Recurrent, hybrid and streamed | Read and write each live state once per call, plus snapshot outputs if requested. Count projections, recurrence and convolution over valid tokens. Sum layer costs, with no sequence-length KV term for SSM layers. |
 | Diffusion, vision, speech, fields and graph tasks | Trace declared operators at actual resolutions, guidance branches, edges, ensemble members and valid samples. Include transforms, nonlinear reductions, scans and force derivatives. Unsupported dominant operations make the model provisional. |
 
-For Qwen3-8B B8 S2K the v1 estimate gives (15,136,811,008 + 147,456 × 8 × 2,048) / 8e12 ≈ 2.19 ms using its B200 bandwidth assumption. At 3 ms that gives about 73% modeled efficiency. This illustrates the arithmetic only. V2 includes exact per-call prefix lengths, physical storage, writes and output costs. Never reuse B200 rates for GB300 results.
+For Qwen3-8B B8 S2K a simplified estimate gives (15,136,811,008 + 147,456 × 8 × 2,048) / 8e12 ≈ 2.19 ms using its B200 bandwidth assumption. At 3 ms that gives about 73% modeled efficiency. This illustrates the arithmetic only. V2 includes exact per-call prefix lengths, physical storage, writes and output costs. Never reuse B200 rates for GB300 results.
 
 **Ranking.** Publish raw latency, SOL efficiency and baseline speedup. Use SOL only for validated cost models. Flag efficiencies above 100% for review, preserve raw values and cap ranking credit at 1. Provisional models have a separate speedup table. No ranked score without correctness, reproducible measurements and launch evidence. For a valid task take the geometric mean of capped fixture efficiencies. A failed or unsolved task gets zero. Take the arithmetic mean across a model's fixed eligible tasks, then across models within each family, then across families. Report coverage separately. The fixed denominators ensure that dropping a slow task cannot improve the score. Lock eligible tasks and weights before submissions. Keep different hardware classes, device counts and launch tracks separate.
 
-## Agent materials and migration
+## Agent materials
 
-The [offline exporter](megakernel-v2/README.md) renders agent design packs for all 1,725 candidates. They include the operation boundary, read and write maps, a hardware guide, a binding checklist and asset digests. The [conformance tests](../tasks/megakernels/common/tests/test_v2_checks.py) exercise the gate, cache invariants and score calculation independently of model weights. These files are design artifacts. They do not register live tasks.
+The [offline exporter](megakernel-v2/README.md) renders agent design packs for all 1,725 candidates. They include the operation boundary, read and write maps, a hardware guide, a binding checklist and asset digests. The [conformance tests](../tasks/megakernels/tests/test_v2_checks.py) exercise the gate, cache invariants and score calculation independently of model weights. These files are design artifacts. They do not register live tasks.
 
 Generate the brief from the resolved manifest. Include mathematical boundaries, a complete tensor table, state diagrams and write examples, page and slot mappings, quantization rules, numerical metrics, scoring arithmetic, memory and launch limits, compiler versions and a runnable local fixture. Place architecture-specific notes under `/workspace/references/hardware/<device>/`, linked from the [hardware block](../src/hls/prompts/brief.jinja). Include capacities, throughput by dtype, occupancy, synchronization, interconnect and profiler examples, each tied to the measured device. Pin the uploaded asset digest. Show development inputs and expected results while keeping evaluation seeds private.
 
-Reproduce the inventory from the repository root with `python scripts/megakernel_step/plan.py > docs/megakernel-migration.csv`. The generator only reads source manifests. The [coverage tests](../tasks/megakernels/common/tests/test_step_plan.py) check every source appears exactly once, matched aliases agree and every planned operation has a definition above.
-
-### Runtime rollout after design
-
-1. Connect the structural resolver to trusted checkpoint adapters and a measurement path beside v1. Implement dense decode and prefill first, with shuffled page tests and reference-state checks.
-2. Add precision adapters, recurrent state, layer/expert and multi-device units. Validate each model's actual tensor inventory and transforms against its pinned checkpoint.
-3. Migrate the remaining operation families using the same interfaces. Resolve any ambiguous model boundary before publication. Keep unresolved cases in the inventory with no score.
-4. Track each new fingerprint through **design → resolved → validated → ranked**. Resolution requires all bindings and resources. Validation requires reference agreement, negative controls and regression tests. Ranking additionally requires a trusted audit, measured baseline and approved device/cost profile. Record blockers at each transition.
-5. Freeze a deduplicated v2 catalog, archive old score tables and retire v1 serving entries only after the replacement mapping has been reviewed. Do not import v1 scores or readiness. The inventory, example and design do not change the live registry.
+Run `python -m scripts.megakernel_step.v2 --check` to verify the generated inventory against the source definitions. See the [pilot guide](megakernel-v2/rl.md) for executable training tasks, launch options and validation results.

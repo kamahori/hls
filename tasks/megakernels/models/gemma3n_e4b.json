@@ -1,0 +1,24 @@
+{
+  "key": "gemma3n_e4b",
+  "domain": "vision_language_and_ocr",
+  "family": "VLM / audio",
+  "checkpoint": {
+    "repo": "google/gemma-3n-E4B-it",
+    "revision": "c1221e9c62e34a43ab7ffacd1be0ea71f126ef10",
+    "license": "gemma",
+    "gated": "manual"
+  },
+  "facts": {
+    "model_type": "gemma3n"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "inpaudio30s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "audio30s"}},
+    "inpimage_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "image"}},
+    "inptext_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "text"}}
+  }
+}

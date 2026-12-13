@@ -1,0 +1,34 @@
+{
+  "key": "xlstm_7b",
+  "domain": "llm",
+  "family": "rnn",
+  "checkpoint": {
+    "repo": "NX-AI/xLSTM-7b",
+    "revision": "9dc507bd0939cf372a4a4f667335651d8e49dddb",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {
+    "head_dim": 512,
+    "model_type": "xlstm",
+    "precision": "bf16",
+    "vocab_size": 50304
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s128k": {"units": ["decode"], "axes": {"band": "s128k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s128k"},
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s32k"},
+    "bf16_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_bf16_b32_s2k"},
+    "bf16_b512_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 512, "mode": "decode"}, "alias": "step_bf16_b512_s2k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_b8_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s32k"},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s32k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "bf16_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}, "alias": "step_bf16_prefill_b8_s8k"}
+  }
+}

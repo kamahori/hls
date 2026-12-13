@@ -1,0 +1,23 @@
+{
+  "key": "wavlm_large",
+  "domain": "other_speech_and_audio",
+  "family": "Speech SSL encoder",
+  "checkpoint": {
+    "repo": "microsoft/wavlm-large",
+    "revision": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+    "license": null,
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10s_b1": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 1}},
+    "a10s_b64": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 64}},
+    "a30s_b1": {"units": ["audio_forward"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b64": {"units": ["audio_forward"], "axes": {"a": "30s", "b": 64}}
+  }
+}

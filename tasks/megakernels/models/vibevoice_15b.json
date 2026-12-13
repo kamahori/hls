@@ -1,0 +1,25 @@
+{
+  "key": "vibevoice_15b",
+  "domain": "text_to_speech",
+  "family": "TTS (long-form)",
+  "checkpoint": {
+    "repo": "microsoft/VibeVoice-1.5B",
+    "revision": "c00898d257e6b46004e3e2866a47534085fb685a",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "vibevoice"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10min_spk1": {"units": ["speech_frame"], "axes": {"spk": 1, "t": "10min"}},
+    "t10min_spk4": {"units": ["speech_frame"], "axes": {"spk": 4, "t": "10min"}},
+    "t60s_spk1": {"units": ["speech_frame"], "axes": {"spk": 1, "t": "60s"}},
+    "t60s_spk4": {"units": ["speech_frame"], "axes": {"spk": 4, "t": "60s"}}
+  }
+}

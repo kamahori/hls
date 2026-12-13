@@ -1,0 +1,34 @@
+{
+  "key": "longcat_flash_lite",
+  "domain": "llm",
+  "family": "mla",
+  "checkpoint": {
+    "repo": "meituan-longcat/LongCat-Flash-Lite",
+    "revision": "b62b68827ead0b7fef3ba98b57f18484acaaec06",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "hidden_size": 3072,
+    "kv_lora_rank": 512,
+    "n_routed_experts": 256,
+    "num_attention_heads": 32,
+    "precision": "bf16",
+    "qk_rope_head_dim": 64,
+    "vocab_size": 131072
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bf16_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s2k"},
+    "bf16_b1_s32k": {"units": ["decode"], "axes": {"band": "s32k", "batch": 1, "mode": "decode"}, "alias": "step_bf16_b1_s32k"},
+    "bf16_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_bf16_b8_s2k"},
+    "bf16_prefill_b1_s32k": {"units": ["prefill"], "axes": {"band": "s32k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s32k"},
+    "bf16_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_bf16_prefill_b1_s8k"},
+    "sparse_attn_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "weights_label": "sparse_attn", "weights": {"repo": "meituan-longcat/LongCat-Flash-Lite-Sparse", "revision": "35de83a18b5838ec1657edb3f885a59bbdd7888f", "license": "mit", "gated": "none"}},
+    "sparse_attn_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "weights_label": "sparse_attn", "weights": {"repo": "meituan-longcat/LongCat-Flash-Lite-Sparse", "revision": "35de83a18b5838ec1657edb3f885a59bbdd7888f", "license": "mit", "gated": "none"}}
+  }
+}

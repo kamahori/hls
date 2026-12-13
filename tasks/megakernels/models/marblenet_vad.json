@@ -1,0 +1,22 @@
+{
+  "key": "marblenet_vad",
+  "domain": "other_speech_and_audio",
+  "family": "VAD",
+  "checkpoint": {
+    "repo": "nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0",
+    "revision": "9d25eb877d9edab5101ccc843edd04787a6c72c4",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "frame_st1": {"units": ["audio_chunk"], "axes": {"op": "frame", "st": 1}},
+    "frame_st1024": {"units": ["audio_chunk"], "axes": {"op": "frame", "st": 1024}},
+    "frame_st64": {"units": ["audio_chunk"], "axes": {"op": "frame", "st": 64}}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "key": "multitalker_parakeet",
+  "domain": "speech_recognition",
+  "family": "Multi-talker ASR",
+  "checkpoint": {
+    "repo": "nvidia/multitalker-parakeet-streaming-0.6b-v1",
+    "revision": "8749fc71fd6e2d88ef230159bbf2aea69b524ee1",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "spk2_st1": {"units": ["speech_chunk"], "axes": {"spk": 2, "st": 1}},
+    "spk2_st16": {"units": ["speech_chunk"], "axes": {"spk": 2, "st": 16}},
+    "spk4_st1": {"units": ["speech_chunk"], "axes": {"spk": 4, "st": 1}},
+    "spk4_st16": {"units": ["speech_chunk"], "axes": {"spk": 4, "st": 16}}
+  }
+}

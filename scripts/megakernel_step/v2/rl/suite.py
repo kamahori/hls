@@ -15,6 +15,7 @@ KEYS = tuple(json.loads((HERE / "pilot.json").read_text()))
 POLICY = "Qwen/Qwen4-35B-A3B"
 REVISION = "c93e56b88723044caa5fb44d752795e41f7a0cc8"
 IMAGE = "sha256:2207e32ab09acb8ee120abd9a6ef0dba17c1570d19117f306b08b9e3faf42cc6"
+BASELINE_FILE = "baseline.json"
 LAUNCH = dict(blocks=1, threads=256, shared_bytes=0, scratch_bytes=0, cooperative=False)
 
 
@@ -99,7 +100,47 @@ NOTES = {
 }
 
 
-def brief(d, spec, entries):
+LAUNCH_POLICIES = ("single", "sequence")
+SEQUENCE = dict(scratch_bytes=0, kernels=[dict(name="step", blocks=1, threads=256, arg=0)])
+
+
+def launch_brief(policy):
+    if policy == "sequence":
+        return f"""Submit only step.cu and launch.json. You can use as many CUDA kernels per step as needed. The host launches the kernels in list order on one stream. Each launch completes before the next, so intermediate results can be shared via scratch. No host code. The grader times the entire sequence. There is no separate kernel-count penalty.
+
+```cuda
+#include <cuda_bf16.h>
+extern "C" __global__ void step(void **t, int arg) {{
+    // Cast the device pointers in t to the types in tensors.json.
+}}
+```
+
+Write /work/launch.json using /task/launch.json as a template.
+
+```json
+{json.dumps(SEQUENCE)}
+```
+
+Set scratch_bytes once. Provide a nonempty kernels list. Each item requires name (an extern C kernel in step.cu), blocks and threads. Optional shared_bytes and cooperative default to 0 and false. If arg is present the signature is void name(void **t, int arg), with a signed 32-bit integer such as a layer or operation index. Omit arg for void name(void **t). You may reuse a kernel with different arguments and generate the list with Python. You can also use the original single-kernel format with void step(void **t) and the five top-level fields blocks, threads, cooperative, shared_bytes and scratch_bytes."""
+    if policy != "single":
+        raise ValueError("unknown launch policy")
+    return f"""Submit only step.cu and launch.json. Use exactly one CUDA launch per inference step. No host code or extra launches. Use this exact CUDA entry point.
+
+```cuda
+#include <cuda_bf16.h>
+extern "C" __global__ void step(void **t) {{
+    // Cast the device pointers in t to the types in tensors.json.
+}}
+```
+
+Write /work/launch.json with exactly these five keys and types. Use /task/launch.json as a template and set the values to match your kernel.
+
+```json
+{json.dumps(LAUNCH)}
+```"""
+
+
+def brief(d, spec, entries, launch_policy="single"):
     io = "\n".join(
         f"- t[{i}] {e['group']}.{e['name']} {e['dtype']} {e['shape']}"
         for i, e in enumerate(entries)
@@ -110,7 +151,7 @@ def brief(d, spec, entries):
         "codec_decode": "Return decoded audio.",
         "decode": "For sequence b and absolute token j, physical row = 16*block_table[b,j/16]+j%16. seq_lens excludes the new token. Append to slot_mapping and include the new token in attention. Only those rows in each layer may change. The state carries over for eight calls.",
     }.get(d.unit, "")
-    return f"""# One CUDA launch per inference step
+    return f"""# One inference step on CUDA
 
 Implement {d.key} from checkpoint {d.checkpoint.repo} at {d.checkpoint.revision}.
 {NOTES[d.model]} Compute the complete {d.unit} for the shapes below.
@@ -118,22 +159,9 @@ Implement {d.key} from checkpoint {d.checkpoint.repo} at {d.checkpoint.revision}
 
 {io}
 
-Submit only step.cu and launch.json. Use this exact CUDA entry point.
+{launch_brief(launch_policy)}
 
-```cuda
-#include <cuda_bf16.h>
-extern "C" __global__ void step(void **t) {{
-    // Cast the device pointers in t to the types in tensors.json.
-}}
-```
-
-The device pointer table contains the named inputs, outputs, state, checkpoint weights in lexical order, then one zeroed scratch region. All tensors are contiguous row major. bf16 is __nv_bfloat16, f32 is float, i64 is int64_t. Index by the array offsets in tensors.json. Inputs, weights and the pointer table are read-only. Overwrite every output. Each launch starts with fresh scratch. No host code or extra launches. The grader runs nvcc --cubin -O3 -std=c++17 -arch=sm_103 step.cu on GB300. You can run that command with -o /tmp/test.cubin for compiler diagnostics. The editing container has no GPU.
-
-Write /work/launch.json with exactly these five keys and types. Use /task/launch.json as a template and set the values to match your kernel.
-
-```json
-{json.dumps(LAUNCH)}
-```
+The device pointer table contains the named inputs, outputs, state, checkpoint weights in lexical order, then one zeroed scratch region. All tensors are contiguous row major. bf16 is __nv_bfloat16, f32 is float, i64 is int64_t. Index by the array offsets in tensors.json. Inputs, weights and the pointer table are read-only. Overwrite every output. Scratch is cleared once before each inference step. The grader runs nvcc --cubin -O3 -std=c++17 -arch=sm_103 step.cu on GB300. You can run that command with -o /tmp/test.cubin for compiler diagnostics. The editing container has no GPU.
 
 Use integer blocks and threads for a 1D grid and block. Use 1..1024 threads, up to 2 GiB scratch and up to 220 KiB dynamic shared memory. Use cooperative=true for grid.sync() and blocks=0 to choose the maximum resident cooperative grid. No includes outside standard CUDA or system headers.
 
@@ -155,7 +183,7 @@ def install_starter(out, starter):
         shutil.copyfile(f, destination / f.name)
 
 
-def export(d, root, hub, out, *, starter=None):
+def export(d, root, hub, out, *, starter=None, launch_policy="single"):
     import transformers
     from ..provision.capture import file_hash
 
@@ -163,8 +191,11 @@ def export(d, root, hub, out, *, starter=None):
     path = snapshot(hub, d.checkpoint)
     inventory = table(spec, weights(d, hub))
     out.mkdir(parents=True, exist_ok=False)
+    if launch_policy == "sequence":
+        # Keep the original frozen numerical fixture untouched.
+        spec = spec | {"measurement": spec["measurement"] | {"max_launches_per_gpu": None}}
     write(out / "spec.json", spec)
-    write(out / "launch.json", LAUNCH)
+    write(out / "launch.json", SEQUENCE if launch_policy == "sequence" else LAUNCH)
     write(out / "tensors.json", inventory)
     (out / "indices.tsv").write_text(
         "index\tgroup\tname\tdtype\tshape\n"
@@ -172,7 +203,7 @@ def export(d, root, hub, out, *, starter=None):
             f"{i}\t{v['group']}\t{v['name']}\t{v['dtype']}\t{v['shape']}\n" for i, v in enumerate(inventory)
         )
     )
-    (out / "TASK.md").write_text(brief(d, spec, inventory))
+    (out / "TASK.md").write_text(brief(d, spec, inventory, launch_policy))
     for name in ("config.json", "preprocessor_config.json"):
         if (path / name).is_file():
             shutil.copyfile(path / name, out / name)

@@ -1,0 +1,21 @@
+{
+  "key": "act_aloha",
+  "domain": "robotics",
+  "family": "Robotics policy",
+  "checkpoint": {
+    "repo": "lerobot/act_aloha_sim_transfer_cube_human",
+    "revision": "27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "cam1_b1": {"units": ["action_chunk"], "axes": {"b": 1, "cam": 1}},
+    "cam4_b1": {"units": ["action_chunk"], "axes": {"b": 1, "cam": 4}}
+  }
+}

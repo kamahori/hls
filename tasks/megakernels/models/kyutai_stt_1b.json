@@ -1,0 +1,23 @@
+{
+  "key": "kyutai_stt_1b",
+  "domain": "speech_recognition",
+  "family": "Streaming ASR",
+  "checkpoint": {
+    "repo": "kyutai/stt-1b-en_fr",
+    "revision": "1c34c6b4f7e9299bb61985f145052ff131005dde",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "stt"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "frame80ms_st1": {"units": ["speech_chunk"], "axes": {"op": "frame80ms", "st": 1}},
+    "frame80ms_st64": {"units": ["speech_chunk"], "axes": {"op": "frame80ms", "st": 64}}
+  }
+}

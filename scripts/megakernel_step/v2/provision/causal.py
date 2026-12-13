@@ -9,8 +9,7 @@ import torch
 import transformers
 from safetensors.torch import load_file
 
-from tasks.megakernels.common.quant import dequantize_awq
-
+from ..quantization import dequantize_awq
 from ..checks import Review
 from ..resolution import bind
 from ..schema import digest

@@ -1,0 +1,23 @@
+{
+  "key": "musicgen_small",
+  "domain": "other_speech_and_audio",
+  "family": "Music",
+  "checkpoint": {
+    "repo": "facebook/musicgen-small",
+    "revision": "4c8334b02c6ec4e8664a91979669a501ec497792",
+    "license": "cc-by-nc-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "t10s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "10s"}},
+    "t10s_b4": {"units": ["speech_frame"], "axes": {"b": 4, "t": "10s"}},
+    "t30s_b1": {"units": ["speech_frame"], "axes": {"b": 1, "t": "30s"}},
+    "t30s_b4": {"units": ["speech_frame"], "axes": {"b": 4, "t": "30s"}}
+  }
+}

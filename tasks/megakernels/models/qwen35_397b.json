@@ -1,0 +1,33 @@
+{
+  "key": "qwen35_397b",
+  "domain": "llm",
+  "family": "layer",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3.5-397B-A17B",
+    "revision": "8472618112abcbd45acbcdc58436aff4233c23f7",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "gated_attn_moe_t1_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gated_attn_moe", "tokens": 1}},
+    "gated_attn_moe_t1_s32k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "32k", "layer_type": "gated_attn_moe", "tokens": 1}},
+    "gated_attn_moe_t2048_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gated_attn_moe", "tokens": 2048}},
+    "gated_attn_moe_t64_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gated_attn_moe", "tokens": 64}},
+    "gated_attn_moe_t8_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gated_attn_moe", "tokens": 8}},
+    "gated_attn_moe_t8_s32k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "32k", "layer_type": "gated_attn_moe", "tokens": 8}},
+    "gdn_moe_t1_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gdn_moe", "tokens": 1}},
+    "gdn_moe_t2048_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gdn_moe", "tokens": 2048}},
+    "gdn_moe_t64_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gdn_moe", "tokens": 64}},
+    "gdn_moe_t8_s2k": {"units": ["decoder_layer"], "axes": {"expert_parallel": 1, "kv": "2k", "layer_type": "gdn_moe", "tokens": 8}},
+    "moe_ep4_t256": {"units": ["experts"], "axes": {"expert_parallel": 4, "kv": null, "layer_type": "moe", "tokens": 256}, "hardware": {"gpu": "B200", "count": 4, "memory_gb": 180}},
+    "moe_ep4_t4096": {"units": ["experts"], "axes": {"expert_parallel": 4, "kv": null, "layer_type": "moe", "tokens": 4096}, "hardware": {"gpu": "B200", "count": 4, "memory_gb": 180}},
+    "moe_t256": {"units": ["experts"], "axes": {"expert_parallel": 1, "kv": null, "layer_type": "moe", "tokens": 256}},
+    "moe_t4096": {"units": ["experts"], "axes": {"expert_parallel": 1, "kv": null, "layer_type": "moe", "tokens": 4096}}
+  }
+}

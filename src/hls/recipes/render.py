@@ -222,8 +222,8 @@ def node_url(node: NodePin) -> str:
 
 def task_path(key: str, tasks_dir: Path = TASKS_DIR) -> Path:
     """The directory under *tasks_dir* that the dotted task key *key* names: ``sample_task`` is
-    ``tasks/sample_task``, ``megakernels.qwen3_06b.decode_b1`` is
-    ``tasks/megakernels/qwen3_06b/decode_b1``. A key is also the task module's package
+    ``tasks/sample_task``, ``family.model.task_name`` is
+    ``tasks/family/model/task_name``. A key is also the task module's package
     (``tasks.<key>.task``), so the two can never disagree."""
     return tasks_dir.joinpath(*key.split("."))
 

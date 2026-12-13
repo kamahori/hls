@@ -1,0 +1,23 @@
+{
+  "key": "corrdiff",
+  "domain": "weather_physics_and_other_science",
+  "family": "Weather downscaling",
+  "checkpoint": {
+    "repo": "nvidia/corrdiff-era5-hrrr",
+    "revision": "4534aa2d3d7a32157a10a54ee540d60693fab1b0",
+    "license": "openmdw-1.1",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "loop18_ens1": {"units": ["denoise"], "axes": {"ens": 1, "op": "loop18"}},
+    "loop18_ens8": {"units": ["denoise"], "axes": {"ens": 8, "op": "loop18"}},
+    "step_ens1": {"units": ["denoise"], "axes": {"ens": 1, "op": "step"}},
+    "step_ens8": {"units": ["denoise"], "axes": {"ens": 8, "op": "step"}}
+  }
+}

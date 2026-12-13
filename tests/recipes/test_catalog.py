@@ -135,11 +135,6 @@ REROLLS = {
 }
 
 
-#: Every task of the megakernel family (tasks/megakernels) rerolls on the same images.
-MEGAKERNEL_REROLL = ("s-a-tf-5-13-1-agent", "s-a-tf-5-13-1", "s-a-tf-5-13-1")
-REROLLS.update({key: MEGAKERNEL_REROLL for key in task_keys() if key.startswith("megakernels.")})
-
-
 def test_each_task_rerolls_on_the_images_its_module_declares():
     assert set(REROLLS) == set(task_keys())
     for task, expected in REROLLS.items():
@@ -151,9 +146,7 @@ def test_each_task_rerolls_on_the_images_its_module_declares():
 #: base whose base holds torch, none on deepresearch's and agentic_coding's, whose base, cuda,
 #: holds nothing.
 SUBMISSION_CONSTRAINTS = ({task: CONSTRAINTS for task in (*COMPARABILITY, "sample_task")}
-                          | {"deepresearch": None, "agentic_coding": None}
-                          # The megakernel family packages on the shared s-a layer, as sample_task does.
-                          | {task: CONSTRAINTS for task in task_keys() if task.startswith("megakernels.")})
+                          | {"deepresearch": None, "agentic_coding": None})
 
 
 def test_a_package_installs_under_the_constraints_file_its_submission_base_holds():

@@ -1,0 +1,23 @@
+{
+  "key": "ecapa_voxceleb",
+  "domain": "other_speech_and_audio",
+  "family": "Speaker embedding",
+  "checkpoint": {
+    "repo": "speechbrain/spkrec-ecapa-voxceleb",
+    "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10s_b1": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 1}},
+    "a10s_b256": {"units": ["audio_forward"], "axes": {"a": "10s", "b": 256}},
+    "a3s_b1": {"units": ["audio_forward"], "axes": {"a": "3s", "b": 1}},
+    "a3s_b256": {"units": ["audio_forward"], "axes": {"a": "3s", "b": 256}}
+  }
+}

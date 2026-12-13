@@ -176,10 +176,17 @@
           "type": "string"
         },
         "max_launches_per_gpu": {
-          "const": 1,
+          "anyOf": [
+            {
+              "const": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "default": 1,
-          "title": "Max Launches Per Gpu",
-          "type": "integer"
+          "title": "Max Launches Per Gpu"
         },
         "warmup": {
           "const": 5,

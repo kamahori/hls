@@ -1,0 +1,23 @@
+{
+  "key": "nemotron3_diarization",
+  "domain": "other_speech_and_audio",
+  "family": "Speaker diarization",
+  "checkpoint": {
+    "repo": "nvidia/Nemotron-3-Diarization",
+    "revision": "52a432672732425e4c19765b9fec9b5810e6f4ba",
+    "license": "openmdw-1.1",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10min": {"units": ["audio_forward"], "axes": {"a": "10min"}},
+    "a60min": {"units": ["audio_forward"], "axes": {"a": "60min"}},
+    "chunk1s_st1": {"units": ["audio_chunk"], "axes": {"chunk": "1s", "st": 1}},
+    "chunk1s_st16": {"units": ["audio_chunk"], "axes": {"chunk": "1s", "st": 16}}
+  }
+}

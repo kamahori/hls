@@ -1,0 +1,23 @@
+{
+  "key": "qwen3_reranker_06b",
+  "domain": "embedding_and_retrieval",
+  "family": "Reranker",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "qwen3"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "pairs1x1024": {"units": ["rerank"], "axes": {"pairs": "1x1024"}},
+    "pairs32x1024": {"units": ["rerank"], "axes": {"pairs": "32x1024"}}
+  }
+}

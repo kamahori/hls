@@ -1,0 +1,22 @@
+{
+  "key": "siglip2_so400m",
+  "domain": "vision_encoders_and_perception",
+  "family": "Vision encoder",
+  "checkpoint": {
+    "repo": "google/siglip2-so400m-patch14-384",
+    "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "r384_b1": {"units": ["vision_forward"], "axes": {"b": 1, "r": 384}},
+    "r384_b256": {"units": ["vision_forward"], "axes": {"b": 256, "r": 384}},
+    "r384_b64": {"units": ["vision_forward"], "axes": {"b": 64, "r": 384}}
+  }
+}

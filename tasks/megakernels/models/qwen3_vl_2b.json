@@ -1,0 +1,26 @@
+{
+  "key": "qwen3_vl_2b",
+  "domain": "vision_language_and_ocr",
+  "family": "VLM",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "qwen3_vl"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "img1344_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "img": 1344}},
+    "img1344_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "img": 1344}},
+    "img448_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "img": 448}},
+    "img448_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "img": 448}},
+    "vid8f_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "vid": "8f"}}
+  }
+}

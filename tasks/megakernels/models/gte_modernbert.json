@@ -1,0 +1,24 @@
+{
+  "key": "gte_modernbert",
+  "domain": "embedding_and_retrieval",
+  "family": "Embedding",
+  "checkpoint": {
+    "repo": "Alibaba-NLP/gte-modernbert-base",
+    "revision": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "modernbert"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bl1x128": {"units": ["embed"], "axes": {"bl": "1x128"}},
+    "bl64x512": {"units": ["embed"], "axes": {"bl": "64x512"}},
+    "bl8x8192": {"units": ["embed"], "axes": {"bl": "8x8192"}}
+  }
+}

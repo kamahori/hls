@@ -1,0 +1,23 @@
+{
+  "key": "timesfm25",
+  "domain": "time_series",
+  "family": "Time series",
+  "checkpoint": {
+    "repo": "google/timesfm-2.5-200m-pytorch",
+    "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "ctx16k_series1": {"units": ["forecast"], "axes": {"ctx": "16k", "series": 1}},
+    "ctx16k_series1024": {"units": ["forecast"], "axes": {"ctx": "16k", "series": 1024}},
+    "ctx512_series1": {"units": ["forecast"], "axes": {"ctx": 512, "series": 1}},
+    "ctx512_series1024": {"units": ["forecast"], "axes": {"ctx": 512, "series": 1024}}
+  }
+}

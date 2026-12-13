@@ -1,0 +1,24 @@
+{
+  "key": "lfm3_omni_2b",
+  "domain": "omni_and_unified_generation",
+  "family": "Omni",
+  "checkpoint": {
+    "repo": "LiquidAI/LFM3-Omni-2B",
+    "revision": "8a1db8d1217a2d50931d2b2e65038c9b362e2a83",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "lfm3_omni"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "inpspeech10s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "speech10s"}},
+    "inpspeech10s_b32": {"units": ["multimodal_prefill"], "axes": {"b": 32, "inp": "speech10s"}},
+    "inpspeech10s_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "inp": "speech10s"}}
+  }
+}

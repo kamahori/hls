@@ -1,0 +1,23 @@
+{
+  "key": "boltz2",
+  "domain": "biology",
+  "family": "Protein structure",
+  "checkpoint": {
+    "repo": "boltz-community/boltz-2",
+    "revision": "6fdef46d763fee7fbb83ca5501ccceff43b85607",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "n256_diffstep": {"units": ["structure_refine"], "axes": {"n": 256, "op": "diffstep"}},
+    "n256_trunk": {"units": ["structure_trunk"], "axes": {"n": 256, "op": "trunk"}},
+    "n768_diffstep": {"units": ["structure_refine"], "axes": {"n": 768, "op": "diffstep"}},
+    "n768_trunk": {"units": ["structure_trunk"], "axes": {"n": 768, "op": "trunk"}}
+  }
+}

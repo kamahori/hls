@@ -1,0 +1,21 @@
+{
+  "key": "kandinsky6_lite",
+  "domain": "image_and_video_generation",
+  "family": "Video + audio generation",
+  "checkpoint": {
+    "repo": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res512p_dur5s": {"units": ["denoise"], "axes": {"dur": "5s", "op": "step", "res": "512p"}},
+    "step_res768p_dur5s": {"units": ["denoise"], "axes": {"dur": "5s", "op": "step", "res": "768p"}}
+  }
+}

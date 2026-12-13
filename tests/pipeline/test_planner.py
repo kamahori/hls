@@ -220,10 +220,8 @@ def test_a_plans_own_task_and_the_known_tasks_key_resources_tables(tmp_path):
 
 
 def test_the_known_tasks_are_the_noop_task_and_each_graded_task_of_the_checkout():
-    from tasks.megakernels.common.manifest import bundles
-    megakernels = {b.task_id for _, b in bundles() if b.status.ready}
     assert known_task_ids() == {NOOP_TASK, "multitenant_slo", "tab_completion", "sample_task", "multimodal-tts",
-                                "multimodal-asr", "multimodal-omni", "deepresearch", "agentic_coding", *megakernels}
+                                "multimodal-asr", "multimodal-omni", "deepresearch", "agentic_coding"}
 
 
 def test_a_resources_table_sets_one_field_of_the_declared_shape(tmp_path):

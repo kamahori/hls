@@ -1,0 +1,33 @@
+{
+  "key": "motif_26b",
+  "domain": "llm",
+  "family": "dense",
+  "checkpoint": {
+    "repo": "Motif-Technologies/Motif-2.6B",
+    "revision": "5b901f07cdecaa3a3f55ad1a1a89ef78bf2beb4d",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "hidden_size": 2048,
+    "model_type": "Motif",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 16,
+    "precision": "fp32",
+    "sliding_window": null,
+    "vocab_size": 219520
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "fp32_b1_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 1, "mode": "decode"}, "alias": "step_fp32_b1_s2k"},
+    "fp32_b32_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 32, "mode": "decode"}, "alias": "step_fp32_b32_s2k"},
+    "fp32_b8_s2k": {"units": ["decode"], "axes": {"band": "s2k", "batch": 8, "mode": "decode"}, "alias": "step_fp32_b8_s2k"},
+    "fp32_prefill_b1_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 1, "mode": "prefill"}, "alias": "step_fp32_prefill_b1_s8k"},
+    "fp32_prefill_b8_s8k": {"units": ["prefill"], "axes": {"band": "s8k", "batch": 8, "mode": "prefill"}, "alias": "step_fp32_prefill_b8_s8k"}
+  }
+}

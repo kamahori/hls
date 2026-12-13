@@ -1,0 +1,20 @@
+{
+  "key": "cogvideox15_5b",
+  "domain": "image_and_video_generation",
+  "family": "Video generation",
+  "checkpoint": {
+    "repo": "zai-org/CogVideoX1.5-5B",
+    "revision": "fdc5267c90b5c06492985b966e43aae984e189e0",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res768x1360_f81": {"units": ["denoise"], "axes": {"f": 81, "op": "step", "res": "768x1360"}}
+  }
+}

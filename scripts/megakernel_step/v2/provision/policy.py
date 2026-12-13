@@ -3,8 +3,7 @@
 from functools import lru_cache
 import json
 
-from ...plan import FAMILY
-from ..catalog import V2, expand
+from ..catalog import MODELS, V2, expand
 from ..resolution import PIN
 
 # Name the actual producer of correlated inputs, including intermediate model states.
@@ -70,7 +69,7 @@ CAUSAL_TYPES = {
 
 @lru_cache(maxsize=None)
 def architecture(model):
-    return json.loads((FAMILY / model / "model.json").read_text())["facts"].get("model_type")
+    return json.loads((MODELS / f"{model}.json").read_text())["facts"].get("model_type")
 
 
 def catalog():

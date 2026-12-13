@@ -1,0 +1,21 @@
+{
+  "key": "kimi_audio_7b",
+  "domain": "omni_and_unified_generation",
+  "family": "Omni",
+  "checkpoint": {
+    "repo": "moonshotai/Kimi-Audio-7B-Instruct",
+    "revision": "9a82a84c37ad9eb1307fb6ed8d7b397862ef9e6b",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "inpspeech10s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "speech10s"}},
+    "inpspeech60s_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "inp": "speech60s"}}
+  }
+}

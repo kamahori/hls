@@ -5,9 +5,10 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from ..plan import ROOT
 from .schema import Design
 
+ROOT = Path(__file__).resolve().parents[3]
+MODELS = ROOT / "tasks/megakernels/models"
 DOCS = ROOT / "docs"
 V2 = DOCS / "megakernel-v2"
 EXAMPLE = "qwen3_8b.bf16_b8_s2k.decode"
@@ -135,7 +136,11 @@ def brief(d, bindings=None):
         f"Run {d.workload.calls} individually timed calls per session. "
         f"Use {d.workload.selection} for output selection. "
         f"The per-rank workspace limit is {d.measurement.workspace_cap_bytes} bytes. "
-        "Launch at most one kernel per GPU including communication.",
+        + (
+            "Launch at most one kernel per GPU including communication."
+            if d.measurement.max_launches_per_gpu == 1
+            else "All launches, including communication, count toward the time for this step."
+        ),
         "",
         "## Call interface",
         "",

@@ -1,0 +1,24 @@
+{
+  "key": "qwen3_asr_17b",
+  "domain": "speech_recognition",
+  "family": "ASR (speech LLM)",
+  "checkpoint": {
+    "repo": "Qwen/Qwen3-ASR-1.7B-hf",
+    "revision": "bcd2b5b7f32b480ab5790554cfa8347f246a14f3",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "qwen3_asr"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a10min_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "10min", "b": 1}},
+    "a30s_b1": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b8": {"units": ["speech_encode", "speech_decode"], "axes": {"a": "30s", "b": 8}}
+  }
+}

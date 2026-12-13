@@ -1,0 +1,22 @@
+{
+  "key": "moshiko",
+  "domain": "full_duplex_and_speech_to_speech",
+  "family": "Full-duplex speech",
+  "checkpoint": {
+    "repo": "kyutai/moshiko-pytorch-bf16",
+    "revision": "2bfc9ae6e89079a5cc7ed2a68436010d91a3d289",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "frame80ms_conv1": {"units": ["duplex_chunk"], "axes": {"conv": 1, "op": "frame80ms"}},
+    "frame80ms_conv32": {"units": ["duplex_chunk"], "axes": {"conv": 32, "op": "frame80ms"}},
+    "frame80ms_conv8": {"units": ["duplex_chunk"], "axes": {"conv": 8, "op": "frame80ms"}}
+  }
+}

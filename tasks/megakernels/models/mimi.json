@@ -1,0 +1,29 @@
+{
+  "key": "mimi",
+  "domain": "audio_codecs",
+  "family": "Audio codec",
+  "checkpoint": {
+    "repo": "kyutai/mimi",
+    "revision": "89091b3e466eb6a9d11e537bf26b144f194978f7",
+    "license": "cc-by-4.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "dec_a10s_b1": {"units": ["codec_decode"], "axes": {"a": "10s", "b": 1, "op": "dec"}},
+    "dec_a10s_b32": {"units": ["codec_decode"], "axes": {"a": "10s", "b": 32, "op": "dec"}},
+    "dec_a1s_b1": {"units": ["codec_decode"], "axes": {"a": "1s", "b": 1, "op": "dec"}},
+    "dec_a1s_b32": {"units": ["codec_decode"], "axes": {"a": "1s", "b": 32, "op": "dec"}},
+    "decframe_st1": {"units": ["codec_frame"], "axes": {"op": "decframe", "st": 1}},
+    "decframe_st64": {"units": ["codec_frame"], "axes": {"op": "decframe", "st": 64}},
+    "enc_a10s_b1": {"units": ["codec_encode"], "axes": {"a": "10s", "b": 1, "op": "enc"}},
+    "enc_a10s_b32": {"units": ["codec_encode"], "axes": {"a": "10s", "b": 32, "op": "enc"}},
+    "enc_a1s_b1": {"units": ["codec_encode"], "axes": {"a": "1s", "b": 1, "op": "enc"}},
+    "enc_a1s_b32": {"units": ["codec_encode"], "axes": {"a": "1s", "b": 32, "op": "enc"}}
+  }
+}

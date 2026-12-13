@@ -1,0 +1,31 @@
+{
+  "key": "pi05",
+  "domain": "robotics",
+  "family": "Robotics VLA",
+  "checkpoint": {
+    "repo": "lerobot/pi05_base",
+    "revision": "22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+    "license": "gemma",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "cam1_steps10_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 1, "steps": 10}},
+    "cam1_steps10_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 1, "steps": 10}},
+    "cam1_steps5_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 1, "steps": 5}},
+    "cam1_steps5_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 1, "steps": 5}},
+    "cam2_steps10_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 2, "steps": 10}},
+    "cam2_steps10_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 2, "steps": 10}},
+    "cam2_steps5_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 2, "steps": 5}},
+    "cam2_steps5_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 2, "steps": 5}},
+    "cam3_steps10_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 3, "steps": 10}},
+    "cam3_steps10_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 3, "steps": 10}},
+    "cam3_steps5_b1": {"units": ["action_refine"], "axes": {"b": 1, "cam": 3, "steps": 5}},
+    "cam3_steps5_b8": {"units": ["action_refine"], "axes": {"b": 8, "cam": 3, "steps": 5}}
+  }
+}

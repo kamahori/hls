@@ -1,0 +1,23 @@
+{
+  "key": "self_forcing",
+  "domain": "image_and_video_generation",
+  "family": "Video generation (AR)",
+  "checkpoint": {
+    "repo": "gdhe17/Self-Forcing",
+    "revision": "2f8b779212da279d212c22a509b66ad6552f350e",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk_res480p_kv0_b1": {"units": ["video_chunk"], "axes": {"b": 1, "kv": 0, "op": "chunk", "res": "480p"}},
+    "chunk_res480p_kv0_b4": {"units": ["video_chunk"], "axes": {"b": 4, "kv": 0, "op": "chunk", "res": "480p"}},
+    "chunk_res480p_kvfull_b1": {"units": ["video_chunk"], "axes": {"b": 1, "kv": "full", "op": "chunk", "res": "480p"}},
+    "chunk_res480p_kvfull_b4": {"units": ["video_chunk"], "axes": {"b": 4, "kv": "full", "op": "chunk", "res": "480p"}}
+  }
+}

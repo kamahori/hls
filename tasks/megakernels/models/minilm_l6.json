@@ -1,0 +1,23 @@
+{
+  "key": "minilm_l6",
+  "domain": "embedding_and_retrieval",
+  "family": "Embedding",
+  "checkpoint": {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "bert"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bl1x32": {"units": ["embed"], "axes": {"bl": "1x32"}},
+    "bl256x128": {"units": ["embed"], "axes": {"bl": "256x128"}}
+  }
+}

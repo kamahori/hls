@@ -1,0 +1,23 @@
+{
+  "key": "ltx25",
+  "domain": "image_and_video_generation",
+  "family": "Video + audio generation",
+  "checkpoint": {
+    "repo": "Lightricks/LTX-2.5",
+    "revision": "69ecadd4932572caf956135d41cbcdbd697aa442",
+    "license": "other",
+    "gated": "auto"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res1080p_dur10s": {"units": ["denoise"], "axes": {"dur": "10s", "op": "step", "res": "1080p"}},
+    "step_res1080p_dur5s": {"units": ["denoise"], "axes": {"dur": "5s", "op": "step", "res": "1080p"}},
+    "step_res720p_dur10s": {"units": ["denoise"], "axes": {"dur": "10s", "op": "step", "res": "720p"}},
+    "step_res720p_dur5s": {"units": ["denoise"], "axes": {"dur": "5s", "op": "step", "res": "720p"}}
+  }
+}

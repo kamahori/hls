@@ -1,0 +1,27 @@
+{
+  "key": "omniasr_ctc_1b",
+  "domain": "speech_recognition",
+  "family": "ASR (1600+ languages)",
+  "checkpoint": {
+    "repo": "hf-audio/omniasr-ctc-1b-v2",
+    "revision": "9e5b822cfca5bdbb03d8a0d42ff736189e15f5b2",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "omniasr_ctc"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "a120s_b1": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 1}},
+    "a120s_b16": {"units": ["speech_encode"], "axes": {"a": "120s", "b": 16}},
+    "a30s_b1": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 1}},
+    "a30s_b16": {"units": ["speech_encode"], "axes": {"a": "30s", "b": 16}},
+    "a5s_b1": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 1}},
+    "a5s_b16": {"units": ["speech_encode"], "axes": {"a": "5s", "b": 16}}
+  }
+}

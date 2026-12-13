@@ -1,0 +1,25 @@
+{
+  "key": "deepseek_ocr",
+  "domain": "vision_language_and_ocr",
+  "family": "OCR",
+  "checkpoint": {
+    "repo": "deepseek-ai/DeepSeek-OCR",
+    "revision": "9f30c71f441d010e5429c532364a86705536c53a",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "deepseek_vl_v2"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "base_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "mode": "base"}},
+    "base_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "mode": "base"}},
+    "tiled_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "mode": "tiled"}},
+    "tiled_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "mode": "tiled"}}
+  }
+}

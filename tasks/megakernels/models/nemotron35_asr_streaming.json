@@ -1,0 +1,27 @@
+{
+  "key": "nemotron35_asr_streaming",
+  "domain": "speech_recognition",
+  "family": "Streaming ASR",
+  "checkpoint": {
+    "repo": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "revision": "ea30d66debe3740a08b573244286791d423d6b3e",
+    "license": "other",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "nemotron3_5_asr"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "chunk1120ms_st1": {"units": ["speech_chunk"], "axes": {"chunk": "1120ms", "st": 1}},
+    "chunk1120ms_st64": {"units": ["speech_chunk"], "axes": {"chunk": "1120ms", "st": 64}},
+    "chunk160ms_st1": {"units": ["speech_chunk"], "axes": {"chunk": "160ms", "st": 1}},
+    "chunk160ms_st64": {"units": ["speech_chunk"], "axes": {"chunk": "160ms", "st": 64}},
+    "chunk560ms_st1": {"units": ["speech_chunk"], "axes": {"chunk": "560ms", "st": 1}},
+    "chunk560ms_st64": {"units": ["speech_chunk"], "axes": {"chunk": "560ms", "st": 64}}
+  }
+}

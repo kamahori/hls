@@ -110,7 +110,7 @@ PipPin = Annotated[str, _matching(_PIP_PIN, "a pip pin name==version")]
 #: A Python project's name, as a pip lock names it.
 ProjectName = Annotated[str, _matching(_PROJECT, "a project name")]
 #: A directory under ``tasks/`` by its dotted path: ``sample_task``, or a nested one such as
-#: ``megakernels`` or ``megakernels.qwen3_06b.decode_b1`` (``hls.recipes.render.task_path``).
+#: ``family`` or ``family.model.task_name`` (``hls.recipes.render.task_path``).
 TaskDir = Annotated[str, _matching(_TASK_DIR, "a task directory ([a-z][a-z0-9_]*, dotted when nested)")]
 #: A file of a task's directory, by its path relative to the directory.
 TaskFile = Annotated[str, _matching(_TASK_FILE, "a path relative to the task's directory")]

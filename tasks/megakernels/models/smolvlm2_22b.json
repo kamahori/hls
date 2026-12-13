@@ -1,0 +1,25 @@
+{
+  "key": "smolvlm2_22b",
+  "domain": "vision_language_and_ocr",
+  "family": "VLM",
+  "checkpoint": {
+    "repo": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "smolvlm"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "imgs1_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "imgs": 1}},
+    "imgs1_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "imgs": 1}},
+    "imgs4_b1": {"units": ["multimodal_prefill"], "axes": {"b": 1, "imgs": 4}},
+    "imgs4_b8": {"units": ["multimodal_prefill"], "axes": {"b": 8, "imgs": 4}}
+  }
+}

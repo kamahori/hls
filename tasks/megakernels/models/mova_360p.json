@@ -1,0 +1,20 @@
+{
+  "key": "mova_360p",
+  "domain": "image_and_video_generation",
+  "family": "Video + audio generation",
+  "checkpoint": {
+    "repo": "OpenMOSS-Team/MOVA-360p",
+    "revision": "eab4aa91d6d5eb515e259a0c8533c90062b117a5",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "step_res360p_dur5s": {"units": ["denoise"], "axes": {"dur": "5s", "op": "step", "res": "360p"}}
+  }
+}

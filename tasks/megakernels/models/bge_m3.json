@@ -1,0 +1,27 @@
+{
+  "key": "bge_m3",
+  "domain": "embedding_and_retrieval",
+  "family": "Embedding",
+  "checkpoint": {
+    "repo": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {
+    "model_type": "xlm-roberta"
+  },
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "bl1x64_headsall": {"units": ["embed"], "axes": {"bl": "1x64", "heads": "all"}},
+    "bl1x64_headsdense": {"units": ["embed"], "axes": {"bl": "1x64", "heads": "dense"}},
+    "bl32x256_headsall": {"units": ["embed"], "axes": {"bl": "32x256", "heads": "all"}},
+    "bl32x256_headsdense": {"units": ["embed"], "axes": {"bl": "32x256", "heads": "dense"}},
+    "bl4x8192_headsall": {"units": ["embed"], "axes": {"bl": "4x8192", "heads": "all"}},
+    "bl4x8192_headsdense": {"units": ["embed"], "axes": {"bl": "4x8192", "heads": "dense"}}
+  }
+}

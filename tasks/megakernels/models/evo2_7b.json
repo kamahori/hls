@@ -1,0 +1,25 @@
+{
+  "key": "evo2_7b",
+  "domain": "biology",
+  "family": "DNA LM",
+  "checkpoint": {
+    "repo": "arcinstitute/evo2_7b",
+    "revision": "bda0089f92582d5baabf0f22d9fc85f3588f6b58",
+    "license": "apache-2.0",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "decode_len131k_b1": {"units": ["decode"], "axes": {"b": 1, "len": "131k", "op": "decode"}},
+    "decode_len131k_b8": {"units": ["decode"], "axes": {"b": 8, "len": "131k", "op": "decode"}},
+    "decode_len8k_b1": {"units": ["decode"], "axes": {"b": 1, "len": "8k", "op": "decode"}},
+    "decode_len8k_b8": {"units": ["decode"], "axes": {"b": 8, "len": "8k", "op": "decode"}},
+    "prefill_len131k": {"units": ["prefill"], "axes": {"len": "131k", "op": "prefill"}},
+    "prefill_len8k": {"units": ["prefill"], "axes": {"len": "8k", "op": "prefill"}}
+  }
+}

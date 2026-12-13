@@ -1,0 +1,22 @@
+{
+  "key": "mace_mpa_0",
+  "domain": "weather_physics_and_other_science",
+  "family": "Materials",
+  "checkpoint": {
+    "repo": "mace-foundations/mace-mpa-0",
+    "revision": "066a0b68ddd0154110b065c3c64a564b60f368fc",
+    "license": "mit",
+    "gated": "none"
+  },
+  "facts": {},
+  "hardware": {
+    "gpu": "B200",
+    "count": 1,
+    "memory_gb": 180
+  },
+  "configs": {
+    "atoms10k_mdstep": {"units": ["energy_force"], "axes": {"atoms": "10k", "op": "mdstep"}},
+    "atoms1k_mdstep": {"units": ["energy_force"], "axes": {"atoms": "1k", "op": "mdstep"}},
+    "atoms64_mdstep": {"units": ["energy_force"], "axes": {"atoms": 64, "op": "mdstep"}}
+  }
+}
