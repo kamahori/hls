@@ -193,10 +193,12 @@ def validate_activity(folder, windows, *, launches_per_call=1):
     return len(windows) * launches_per_call
 
 
-def uuid_for_gpu():
+def uuid_for_gpu(selected=None):
     ids = subprocess.check_output(
         ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True
     ).splitlines()
+    if selected is not None:
+        ids = [gpu for gpu in ids if gpu == selected]
     if len(ids) != 1 or not re.fullmatch("GPU-[0-9a-fA-F-]+", ids[0]):
         raise Review("allocate one visible GPU per worker")
     return ids[0]
@@ -262,7 +264,7 @@ class Driver:
 
 
 @contextmanager
-def worker(build, config, weights, device, timeout=120):
+def worker(build, config, weights, device, timeout=120, *, gpu_uuid=None):
     name = "rl-device-" + uuid.uuid4().hex
     bridge = build / "bridge"
     bridge.mkdir()
@@ -272,7 +274,7 @@ def worker(build, config, weights, device, timeout=120):
         "--memory=32g",
         "--cpus=6",
         "--gpus",
-        "device=" + uuid_for_gpu(),
+        "device=" + uuid_for_gpu(gpu_uuid),
         "-i",
         "-v",
         f"{weights}:/model.safetensors:ro",

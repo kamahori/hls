@@ -83,10 +83,11 @@ class MegakernelEnv:
     Review or unexpected exceptions are infrastructure failures. Never label them zero.
     """
 
-    def __init__(self, key, root, hub, *, commitment, split="train", launch_policy="single"):
+    def __init__(self, key, root, hub, *, commitment, split="train", launch_policy="single", gpu_uuid=None):
         if launch_policy not in LAUNCH_POLICIES:
             raise ValueError("unknown launch policy")
         self.launch_policy = launch_policy
+        self.gpu_uuid = gpu_uuid
         self.d = pilot()[key]
         self.root = Path(root)
         self.hub = Path(hub)
@@ -166,7 +167,7 @@ class MegakernelEnv:
         )
         measured = {}
         errors = []
-        with worker(folder, cfg, file, self.baseline["device"]) as driver:
+        with worker(folder, cfg, file, self.baseline["device"], gpu_uuid=self.gpu_uuid) as driver:
             for timed in (False, True):
                 driver.timed = timed
                 for i, key in enumerate(ids):

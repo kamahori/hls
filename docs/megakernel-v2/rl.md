@@ -1,6 +1,6 @@
 # Training CUDA megakernels
 
-For a first optimizer check, [overfit one block-size decision](#overfit-a-single-qwen4-decision). For complete coding tasks, the pilot runs one coding episode per submission. OpenCode reads a task, edits CUDA and can invoke the compiler. A trusted verifier then grades one inference step at a time and assigns a terminal reward to the episode. The [20 selected tasks](../../scripts/megakernel_step/v2/rl/pilot.json) are a development set. The results below are development measurements.
+For a first optimizer check, [overfit one block-size decision](#overfit-a-single-qwen4-decision). For a multi-token GRPO check, [run Qwen4 on four CUDA completion environments with Miles](miles.md). For complete coding tasks, the pilot runs one coding episode per submission. OpenCode reads a task, edits CUDA and can invoke the compiler. A trusted verifier then grades one inference step at a time and assigns a terminal reward to the episode. The [20 selected tasks](../../scripts/megakernel_step/v2/rl/pilot.json) are a development set. The results below are development measurements.
 
 | Operation | Tasks | Models and shapes |
 |---|---:|---|
