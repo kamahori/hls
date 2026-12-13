@@ -16,6 +16,7 @@ POLICY = "Qwen/Qwen4-35B-A3B"
 REVISION = "c93e56b88723044caa5fb44d752795e41f7a0cc8"
 IMAGE = "sha256:2207e32ab09acb8ee120abd9a6ef0dba17c1570d19117f306b08b9e3faf42cc6"
 BASELINE_FILE = "baseline.json"
+SCRATCH_BYTES = 64 * 2**30
 LAUNCH = dict(blocks=1, threads=256, shared_bytes=0, scratch_bytes=0, cooperative=False)
 
 
@@ -163,7 +164,7 @@ Implement {d.key} from checkpoint {d.checkpoint.repo} at {d.checkpoint.revision}
 
 The device pointer table contains the named inputs, outputs, state, checkpoint weights in lexical order, then one zeroed scratch region. All tensors are contiguous row major. bf16 is __nv_bfloat16, f32 is float, i64 is int64_t. Index by the array offsets in tensors.json. Inputs, weights and the pointer table are read-only. Overwrite every output. Scratch is cleared once before each inference step. The grader runs nvcc --cubin -O3 -std=c++17 -arch=sm_103 step.cu on GB300. You can run that command with -o /tmp/test.cubin for compiler diagnostics. The editing container has no GPU.
 
-Use integer blocks and threads for a 1D grid and block. Use 1..1024 threads, up to 2 GiB scratch and up to 220 KiB dynamic shared memory. Use cooperative=true for grid.sync() and blocks=0 to choose the maximum resident cooperative grid. No includes outside standard CUDA or system headers.
+Use integer blocks and threads for a 1D grid and block. Use 1..1024 threads, up to {SCRATCH_BYTES // 2**30} GiB scratch and up to 220 KiB dynamic shared memory. Use 64-bit arithmetic for large byte offsets. Only the requested scratch size is allocated. Use cooperative=true for grid.sync() and blocks=0 to choose the maximum resident cooperative grid. No includes outside standard CUDA or system headers.
 
 See spec.json for all shapes and state. The precision contract is {spec["precision"]["weights"]} weights and {spec["precision"]["activations"]} activations. Read indices.tsv for one-line tensor offsets. Use the actual storage dtypes from tensors.json and apply any required conversions.
 
@@ -183,6 +184,20 @@ def install_starter(out, starter):
         shutil.copyfile(f, destination / f.name)
 
 
+def agent_spec(spec, launch_policy):
+    """Describe the pilot worker without modifying the sealed numerical fixture."""
+    if launch_policy not in LAUNCH_POLICIES:
+        raise ValueError("unknown launch policy")
+    return spec | {
+        "hardware": spec["hardware"] | dict(kind="GB300", memory_gb=288),
+        "measurement": spec["measurement"]
+        | dict(
+            workspace_cap_bytes=SCRATCH_BYTES,
+            max_launches_per_gpu=1 if launch_policy == "single" else None,
+        ),
+    }
+
+
 def export(d, root, hub, out, *, starter=None, launch_policy="single"):
     import transformers
     from ..provision.capture import file_hash
@@ -191,9 +206,7 @@ def export(d, root, hub, out, *, starter=None, launch_policy="single"):
     path = snapshot(hub, d.checkpoint)
     inventory = table(spec, weights(d, hub))
     out.mkdir(parents=True, exist_ok=False)
-    if launch_policy == "sequence":
-        # Keep the original frozen numerical fixture untouched.
-        spec = spec | {"measurement": spec["measurement"] | {"max_launches_per_gpu": None}}
+    spec = agent_spec(spec, launch_policy)
     write(out / "spec.json", spec)
     write(out / "launch.json", SEQUENCE if launch_policy == "sequence" else LAUNCH)
     write(out / "tensors.json", inventory)

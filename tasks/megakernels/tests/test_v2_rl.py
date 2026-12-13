@@ -167,7 +167,7 @@ def test_sol_work_dispatch_and_drift():
     [
         {"blocks": 0},
         {"cooperative": 1},
-        {"scratch_bytes": 2**31 + 1},
+        {"scratch_bytes": suite.SCRATCH_BYTES + 1},
         {"threads": False},
         {"threads": 1025},
         {"shared_bytes": -1},
@@ -179,6 +179,23 @@ def test_invalid_launch(bad):
     with pytest.raises(runner.Rejected):
         runner.configuration(suite.LAUNCH | bad)
     assert runner.configuration(suite.LAUNCH | dict(blocks=0, cooperative=True))["cooperative"]
+
+
+@pytest.mark.parametrize("policy,limit", [("single", 1), ("sequence", None)])
+def test_pilot_workspace(policy, limit):
+    design = next(iter(suite.pilot().values())).model_dump(mode="json")
+    before = digest(design)
+    spec = suite.agent_spec(design, policy)
+    assert digest(design) == before
+    assert spec["hardware"]["kind"] == "GB300" and spec["hardware"]["memory_gb"] == 288
+    assert spec["measurement"]["max_launches_per_gpu"] == limit
+    cap = spec["measurement"]["workspace_cap_bytes"]
+    assert cap == 64 * 2**30
+    template = suite.SEQUENCE if policy == "sequence" else suite.LAUNCH
+    for size in (20 * 2**30, cap):
+        assert runner.configuration(template | dict(scratch_bytes=size), policy)["scratch_bytes"] == size
+    with pytest.raises(runner.Rejected):
+        runner.configuration(template | dict(scratch_bytes=cap + 1), policy)
 
 
 def test_launch_sequence_is_opt_in(tmp_path):

@@ -10,7 +10,7 @@ import time
 import uuid
 
 from ..checks import Review
-from .suite import HERE, IMAGE, LAUNCH, LAUNCH_POLICIES, write
+from .suite import HERE, IMAGE, LAUNCH, LAUNCH_POLICIES, SCRATCH_BYTES, write
 
 
 class Rejected(Exception):
@@ -31,7 +31,7 @@ def configuration(x, launch_policy="single"):
             or not isinstance(kernels, list)
             or not kernels
             or type(x["scratch_bytes"]) is not int
-            or not 0 <= x["scratch_bytes"] <= 2**31
+            or not 0 <= x["scratch_bytes"] <= SCRATCH_BYTES
         ):
             raise Rejected("invalid_launch")
         for item in kernels:
@@ -52,7 +52,7 @@ def configuration(x, launch_policy="single"):
         "blocks": (0, 2**31 - 1),
         "threads": (1, 1024),
         "shared_bytes": (0, 220 * 1024),
-        "scratch_bytes": (0, 2**31),
+        "scratch_bytes": (0, SCRATCH_BYTES),
     }
     if not isinstance(x, dict) or x.keys() != LAUNCH.keys() or type(x["cooperative"]) is not bool:
         raise Rejected("invalid_launch")

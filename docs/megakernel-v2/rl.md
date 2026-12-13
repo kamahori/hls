@@ -1,6 +1,6 @@
-# Training CUDA megakernels with OpenCode
+# Training CUDA megakernels
 
-This pilot runs one coding episode per submission. OpenCode reads a task, edits CUDA and can invoke the compiler. A trusted verifier then grades one inference step at a time and assigns a terminal reward to the episode. The [20 selected tasks](../../scripts/megakernel_step/v2/rl/pilot.json) are a development set. The results below are development measurements.
+For a first optimizer check, [overfit one block-size decision](#overfit-a-single-qwen4-decision). For complete coding tasks, the pilot runs one coding episode per submission. OpenCode reads a task, edits CUDA and can invoke the compiler. A trusted verifier then grades one inference step at a time and assigns a terminal reward to the episode. The [20 selected tasks](../../scripts/megakernel_step/v2/rl/pilot.json) are a development set. The results below are development measurements.
 
 | Operation | Tasks | Models and shapes |
 |---|---:|---|
@@ -48,6 +48,40 @@ bank=(--root "$RUN/banks" --hub "$HUB")
 
 Set your Slurm partition and account as appropriate. Place the OpenCode executable at `$OPENCODE` before sampling. The developer controls the trusted commitment file. Store it separately from mutable job output. A failed screening is a hold for investigation. Keep the bounds frozen during evaluation. The CLI accepts repeatable `--key` filters for capture, baseline, sol, export, sample and grade. Sealing requires all 20 profiles.
 
+## Overfit a single Qwen4 decision
+
+Use this check before training on open-ended coding episodes. Start from a correct single-block MiniLM submission that supports variable block sizes. Keep `step.cu` fixed. Qwen4 reads the kernel and replies with one of eight digit tokens that select 128 through 1024 threads in increments of 128. This isolates credit assignment from editing, timeouts and submission formatting. OpenCode remains useful for measuring end-to-end ability.
+
+The [feature extractor](../../scripts/megakernel_step/v2/rl/feature.py) runs the pinned checkpoint locally. It stores the final hidden state, eight action logits and identifiers binding the decision to the prompt, model and submission. The [trainer](../../scripts/megakernel_step/v2/rl/overfit.py) measures each launch on the same pair of training sessions, then samples on-policy with replacement from this fixed reward table. Each action earns the usual correctness-gated SOL reward. A cached sample adds no independent timing evidence.
+
+Given the frozen hidden vector `h`, set `a = h / dot(h, h)` and initialize an eight-element vector `b` to zero. The adapter adds `outer(b, a)` to the eight digit rows of the language model head. For this one prompt that is equivalent to learning eight logit offsets. REINFORCE uses the sampled log probabilities and group-standardized rewards. Flat batches skip the update. The full distribution gives exact expected reward and pass probability on the cache for diagnostics. Higher cached reward can reflect avoiding failed launches or fitting timing noise. Report fresh timings separately.
+
+Install `wandb==0.31.3` in the trusted trainer environment for offline or online logging. The default is offline. Use `--wandb-mode disabled` for JSONL only. In an authenticated training environment choose `--wandb-mode online --wandb-project hls-megakernel`. Keep credentials outside the policy and grading containers. Only scalar metrics and selected hyperparameters are sent to W&B. Keep the scores, hidden state, adapter, source and raw records private.
+
+```bash
+# Continue from the private run setup. Supply your own working MiniLM pair.
+O="$RUN/overfit"
+mkdir -p "$O"
+solution=(--solution "$RUN/solutions/minilm_l6.bl1x32.embed")
+fit=(python -m scripts.megakernel_step.v2.rl.overfit)
+feature=(python -m scripts.megakernel_step.v2.rl.feature --hub "$HUB" "${solution[@]}")
+verify=("${bank[@]}" "${solution[@]}" --commitment "$(cat "$RUN/commitment")")
+
+"${gpu[@]}" "${fit[@]}" measure "${verify[@]}" --out "$O/train"
+"${gpu[@]}" "${feature[@]}" --out "$O/feature.json"
+"${gpu[@]}" "${fit[@]}" train --feature "$O/feature.json" --scores "$O/train/scores.json" \
+    --updates 40 --batch 64 --temperature 2 --lr 0.5 --seed 1337 --out "$O/run" \
+    --wandb-mode offline --verify "${verify[@]}"
+"${gpu[@]}" "${feature[@]}" --adapter "$O/run/adapter.json" --out "$O/replay.json"
+
+# Optional, on an authenticated host
+wandb sync "$O/run"/wandb/offline-run-*
+```
+
+With `--verify`, training finishes and saves the adapter before grading the original, base greedy and trained greedy choices on the four held-out sessions. Equal choices share one grade. For repeat training runs omit `--verify` and its bank arguments, use a fresh output directory and run on CPU. Keep test results out of tuning. The replay command merges the adapter in memory for one forward pass. The original weights on disk stay unchanged.
+
+Watch `policy/expected_sol`, `policy/pass_probability`, `policy/entropy`, `policy/kl_to_base`, `threads/*` and `batch/grad_norm`. The `batch/*` metrics describe the samples that produced each update. The `policy/*` metrics describe the resulting distribution, starting at update zero. A useful next exercise is to generate a short missing CUDA reduction with on-policy rollouts, grade groups on identical training inputs and update adapters on generated tokens. Expand to full coding episodes once sampled groups regularly contain both passes and failures.
+
 ## Collect and grade
 
 The first pair of commands measures one pre-training attempt per task. The next pair collects four independent episodes for one training task. Use fresh output directories for new attempts. Hold the seed fixed within a group and change it between training updates. Only use `test` for evaluation.
@@ -74,6 +108,8 @@ For direct integration, instantiate [MegakernelEnv](../../scripts/megakernel_ste
 ## Submission and reward
 
 The agent sees a read-only task pack, a writable scratch directory, the CUDA compiler and the local policy. The pack contains a brief, model configuration, modeling source when available, the resolved specification, indexed tensor tables, a launch configuration template and one public example. Hardware notes can be added in [the exporter](../../scripts/megakernel_step/v2/rl/suite.py) before it hashes the assets. The agent has no GPU or access to the private bank. It submits two files.
+
+Both launch policies allow up to **64 GiB** of GPU scratch per step on one GB300. Set `scratch_bytes` to the required size. Scratch is allocated once, zeroed before timing each step and shared across the launches of that step. Use 64-bit arithmetic for large offsets. This is separate from the editing container's CPU memory and filesystem. Regenerate existing packs in a new directory so `TASK.md`, `spec.json` and the verifier agree. Earlier packs inherited the catalog's 20 GiB and B200 in `spec.json` while the pilot verifier enforced 2 GiB. The underlying numerical fixtures and sealed SOL profiles are unchanged.
 
 The default `--launch-policy single` uses the following interface.
 
@@ -170,3 +206,16 @@ A separate two-kernel MiniLM control passed both training sessions, with 148 aud
 A from-scratch MiniLM episode with thinking disabled used all 18 steps without submitting. Its 8,819 generated tokens each had a matching log probability and an active loss-mask position. Its training reward was zero.
 
 A private completion exercise removed both warp-wide reductions from a working SmolLM2 decoder. Two independent Qwen attempts with a ten-step limit compiled. On the same two training sessions one passed 600 audited launches and earned 0.85065 under the original eager-relative reward. The other failed numerical correctness and earned zero. Regrading both submissions on a GB300 with the same training seed produced SOL rewards of 0.03665 and 0. The normalized advantages remained +1 and −1, with identical recorded training tokens. This demonstrates a complete training group on a smaller coding problem. Neither attempt contributes to the held-out results.
+
+### One-token overfit result
+
+On a working MiniLM kernel, 128, 256, 384, 512 and 640 threads passed both training sessions. The three larger launches failed at runtime. The unmodified policy already chose 384 threads greedily. At temperature 2, the adapter reduced the sampling probability of failed launches. Each row used 40 batches of 64 samples with eight cached grades. The seeds change sampling only.
+
+| Policy | Updates with nonconstant reward | Pass probability | Expected SOL | Probability of 384 threads |
+|---|---:|---:|---:|---:|
+| Base | 0 | 89.3321% | 0.0000448605 | 59.6922% |
+| Seed 1337 | 23 | 99.9968% | 0.0000505316 | 99.7849% |
+| Seed 1338 | 22 | 99.9907% | 0.0000505295 | 99.9058% |
+| Seed 1339 | 23 | 99.9925% | 0.0000505301 | 99.8596% |
+
+All four held-out sessions passed for the original 256-thread submission and the shared 384-thread greedy choice. Their respective median times were 372.02 ms and 368.38 ms on the verification GPU. A separate allocation measured 172.09 ms and 171.41 ms for the same pair. Compare timings within an allocation. The base and trained greedy policies used identical code and launch settings. These results establish a working update loop for a constrained decision. They give no evidence of improved code generation.
